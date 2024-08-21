@@ -1,0 +1,920 @@
+<!DOCTYPE html><html dir="ltr" lang="en"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 35.1.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+    
+    
+<title>Incremental RML generation in YARRRML</title>
+    
+    
+  
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+cite .bibref{font-style:normal}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none;display:inline-block}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+</style>
+<meta name="color-scheme" content="light">
+<style>
+.hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+var{position:relative;cursor:pointer}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "unofficial",
+  "editors": [
+    {
+      "name": "Gerald Haesendonck",
+      "url": "https://your-site.com"
+    }
+  ],
+  "github": "some-org/mySpec",
+  "shortName": "YARRRML IncRML",
+  "xref": "web-platform",
+  "group": "my-working-group",
+  "publishISODate": "2024-08-21T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 21 August 2024"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD"></head>
+  <body class="h-entry informative" data-cite="HTML INFRA URL WEBIDL DOM FETCH"><div class="head">
+    
+    <h1 id="title" class="title">Incremental RML generation in YARRRML</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2024-08-21">21 August 2024</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                <a href="https://www.w3.org/YARRRML%20IncRML/">https://www.w3.org/YARRRML%20IncRML/</a>
+              </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://some-org.github.io/mySpec/">https://some-org.github.io/mySpec/</a></dd>
+        <dt>History:</dt><dd>
+                    <a href="https://github.com/some-org/mySpec/commits/">Commit history</a>
+                  </dd>
+        
+        
+        
+        
+        
+        <dt>Editor:</dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://your-site.com">Gerald Haesendonck</a>
+  </dd>
+        
+        
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/some-org/mySpec/">GitHub some-org/mySpec</a>
+        (<a href="https://github.com/some-org/mySpec/pulls/">pull requests</a>,
+        <a href="https://github.com/some-org/mySpec/issues/new/choose">new issue</a>,
+        <a href="https://github.com/some-org/mySpec/issues/">open issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2024
+      the document editors/authors.
+      Text is available under the
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+  <section id="body"><div class="header-wrapper"><h2 id="x1-general-overview"><bdi class="secno">1. </bdi>General overview</h2><a class="self-link" href="#body" aria-label="Permalink for Section 1."></a></div>
+<p>This is a general full-fletched overview with all options and describes behaviour of how to generate IncRML with YARRRML.</p>
+<pre><code class="yaml hljs" aria-busy="false">sources:
+  data-source-1: a data source
+  data-source-2: another data source
+
+targets:
+  # an "ordinary" target'
+  my-boring-target:
+    access: out.nq
+    type: localfile
+    serialization: nquads
+  # an LDES target
+  my-special-target:
+    access: out-ldes.nq
+    type: localfile
+    serialization: nquads
+    ldes:   # LDES specific keys
+      id: https://my-ldes.org/the-one-and-only-ldes  # optional: uri for ldes:EventStream object. Invent a sensible default
+      timestampPath: dcterms:created     # optional, default = dcterms:created. Create a corresponding PO in mapping using target if not exists?
+      versionOfPath: dcterms:isVersionOf # optional, default = dcterms: isVersionOf. Create a corresponding PO in mapping using target if not exists?
+      generateImmutableIRI: false        # optional, default = false. If true, turn the member subject IRI into a unique one.
+
+mapping:
+  general-mapping:
+
+    # Here comes some traditional mapping stuff...
+    sources: data-source-1
+    graphs: ex:some-graph
+    subjects:
+      - value: ex:$(ObservationID)
+        targets: my-boring-target
+    po:
+      - some-PO-mappings: fun!
+
+    # Here's where the magic happens.
+    # Specify what to do when certain changes in data are detected.
+    # You can specify any combination of 'create', 'update' and 'delete' here
+    changeDetection:
+
+      # The operation to perform when change is detected.
+      # Can be `create`, `update` or `delete`.
+      # In this case the explicit creation of new data objects
+      create:
+
+        # The type of operation: is the create operation explicit or not?
+        # Optional.
+        #  `true` = explicitly advertised by the data source (default)
+        #  `false` = implicitly advertised by the data source
+        # See more explanation in section "Change detection".
+        explicit: true
+
+        # Optional. Things that will be *added to* the current mapping for this operation
+        mappingAdd:
+          sources: data-source-2
+          graphs: ex:a-second-graph
+          subjects:
+            - value: ex:$(Sensor)/$(ObservationID)
+              targets: my-special-target
+          po: [even more fun]
+
+        # Optional. Things that will be removed (ignored) from the original mapping
+        mappingRemove:
+          subjects: []  # This means "all subjects"
+          graphs: []
+          po: []
+          sources: []
+
+        # Here's an "implicit update" example:
+        update:
+          explicit: false
+
+          # References to data attributes that trigger an update when they change.
+          watchedProperties: [$(temperature)]
+
+          mappingAdd:
+            # Add a graph to the original mapping.
+            graphs: ex:update
+
+            # Add a target to the original subjects.
+            subjects:
+              - targets: my-special-target
+
+          # Remove the original graphs at mapping level
+          mappingRemove:
+            graphs: []
+
+        # The "delete" operation works the same.
+</code></pre>
+<section id="notes-remarks"><div class="header-wrapper"><h3 id="x1-1-notes-remarks"><bdi class="secno">1.1 </bdi>Notes, remarks</h3><a class="self-link" href="#notes-remarks" aria-label="Permalink for Section 1.1"></a></div>
+<ul>
+<li>The <code>delete</code> operation removes all PO maps from the generated triples map.
+By adding POmaps using <code>mappingAdd</code>, you can create RDF that provide hints/classifications
+e.g. <code>ex:id4 ex:currentState &lt;deleted&gt;</code> . If no <code>mappingAdd po</code> elements are added,
+all original <code>rdf:type</code> <code>po</code>s are kept.</li>
+</ul>
+</section><section id="examples-of-explicit-implicit-operation-spec"><div class="header-wrapper"><h3 id="x1-2-examples-of-explicit-implicit-operation-spec"><bdi class="secno">1.2 </bdi>Examples of explicit / implicit operation spec</h3><a class="self-link" href="#examples-of-explicit-implicit-operation-spec" aria-label="Permalink for Section 1.2"></a></div>
+<pre><code class="yaml hljs" aria-busy="false"># explicit create with default options
+create:
+  explicit: true
+
+# implicit create with default options
+create:
+  explicit: false
+
+# explicit create with a specific data source
+create:
+  explicit: true
+  mappingRemove:
+    sources: []
+  mappingAdd:
+    sources: create-source
+
+# implicit update with properties to watch for change.
+# Results in using the default `implicitUpdate` IDLab function
+# to check the properties.
+update:
+  explicit: false
+  watchedProperties: [$(temperature)]
+
+# Custom change detection can be accomplished by just using
+# functions at subjects level without specifying changeDetection.
+mappings:
+  general-mapping:
+    subjects:
+      - function: idlab-fn:implicitUpdate
+        parameters:
+          - [idlab-fn:watchedProperty, $(temperature)]
+</code></pre>
+</section><section id="the-details"><div class="header-wrapper"><h3 id="x1-3-the-details"><bdi class="secno">1.3 </bdi>The details</h3><a class="self-link" href="#the-details" aria-label="Permalink for Section 1.3"></a></div>
+<section id="change-detection"><div class="header-wrapper"><h4 id="x1-3-1-change-detection"><bdi class="secno">1.3.1 </bdi>Change detection</h4><a class="self-link" href="#change-detection" aria-label="Permalink for Section 1.3.1"></a></div>
+<p>To model changes in data (e.g., modeling a stream of events), we introduce the
+<code>changeDetection</code> key. It specifies how to detect and act upon changes in
+the data of a certain <code>mapping</code>.</p>
+<pre><code class="yaml hljs" aria-busy="false">
+mapping:
+  myMapping:
+    subjects: subject mappings
+    predicateObjects: predicate-object mappings
+    graphs: graph mappings
+
+    changeDetection:
+      ... # details of the change detection...
+</code></pre>
+<p>How changes are detected, depend on the data source: it can publish
+changes explicitly or implicitly.
+Types of changes are <code>create</code>, <code>update</code>, and <code>delete</code>.
+This results in handling the following combinations:</p>
+<p>In YARRRML this is defined by an <em>operation</em> (create, update, delete) key
+and a boolean <code>explicit</code> sub-key.</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    explicit: true
+</code></pre>
+<p>Implicit create:</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    explicit: false
+</code></pre>
+<p>Explicit update:</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  update:
+    explicit: true
+</code></pre>
+<p>Implicit update:</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  update:
+    explicit: false
+</code></pre>
+<p>Explicit delete:</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  delete:
+    explicit: true
+</code></pre>
+<p>Implicit delete:</p>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  delete:
+    explicit: false
+</code></pre>
+<p>By default, changes are detected by detecting presence or absence of
+the IRI generated by the <code>subjects</code> mappings.</p>
+<p>This translates to one of the IDLab functions
+<code>explicitCreate</code>, <code>implicitCreate</code>, <code>explicitUpdate</code>, <code>implicitUpdate</code>,
+<code>explicitDelete</code>, and <code>implicitDelete</code> applied to the subject mapping.</p>
+<p>The next table illustrates what a subject mapping with change detection generates:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Incoming IRI</th>
+<th>Create e</th>
+<th>Create i</th>
+<th>Update e</th>
+<th>Update i</th>
+<th>Delete e</th>
+<th>Delete i</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>example.org/1</td>
+<td>example.org/1</td>
+<td>example.org/1</td>
+<td>example.org/1</td>
+<td>x</td>
+<td>example.org/1</td>
+<td>x</td>
+</tr>
+<tr>
+<td>2</td>
+<td>example.org/2</td>
+<td>example.org/2</td>
+<td>example.org/2</td>
+<td>example.org/2</td>
+<td>x</td>
+<td>example.org/2</td>
+<td>example.org/1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>example.org/1</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>example.org/1</td>
+<td>x</td>
+<td>example.org/2</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Every row represents a new 'run', meaning (re-)mapping the data.
+So the first run the dataset consists of <code>example.org/1</code>. The second run the dataset consists of <code>example.org/2</code>,
+and the third run the dataset consists of <code>example.org/1</code> again.</li>
+<li><code>e</code> stands for <code>explicit</code>, <code>i</code> stands for <code>implicit</code>.</li>
+<li>The other cells display the IRI generated by the subject mapping; <code>x</code> means the subject mapping is not executed.</li>
+</ul>
+<p><strong>Explicit</strong> and <strong>Implicit create</strong> behave the same: if an IRI is not seen yet, it is considered new and gets
+generated by the subject mapping.</p>
+<p><strong>Explicit update</strong> and <strong>Explicit delete</strong> consider the incoming data as updates or deletes resp. and will
+get generated by the subject mapping.
+Duplicates are ignored: their IRIs <em>are already</em> updated or deleted by the data source.</p>
+<p><strong>Implicit update</strong> only considers IRIs that have already been seen as updates, and they get generated by the subject mapping.
+If updates in data fields that are not used when generating the subject IRI need to be considered, see <em>watchedProperties</em>.</p>
+<p><strong>Implicit delete</strong> considers IRIs it <em>does not</em> encounter the <em>next</em> run as deleted.
+The subject mapping generates those deleted IRIs.</p>
+</section><section id="watchedproperties"><div class="header-wrapper"><h4 id="x1-3-2-watchedproperties"><bdi class="secno">1.3.2 </bdi>watchedProperties</h4><a class="self-link" href="#watchedproperties" aria-label="Permalink for Section 1.3.2"></a></div>
+<p>Implicit changes sometimes require monitoring certain properties or
+attributes of the data that are <em>not</em> used for subject IRI generation.</p>
+<p>For example, consider this initial dataset:</p>
+<table>
+<thead>
+<tr>
+<th>sensorID</th>
+<th>temperature</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>15.1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14.9</td>
+</tr>
+</tbody></table>
+<p>We'd map this in YARRRML as an implicit create because an update would
+would use the same sensor IDs.</p>
+<pre><code class="yaml hljs" aria-busy="false">mapping:
+  temperatures:
+    subjects: https://thermometer.net/sensor_$(sensorID)
+    po:
+      - [ex:temperature, $(temperature)]
+    changeDetection:
+      create:
+        explicit: false
+</code></pre>
+<p>Next we get an update of this data set:</p>
+<table>
+<thead>
+<tr>
+<th>sensorID</th>
+<th>temperature</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14.9</td>
+</tr>
+</tbody></table>
+<p>Notice that sensor 1 changes its reading while sensor 2 stays the same.
+We want to capture the change in sensor 1's value.</p>
+<p>We'd map this in YARRRML as an implicit update:</p>
+<pre><code class="yaml hljs" aria-busy="false">mapping:
+  temperatures:
+    subjects: https://thermometer.net/sensor_$(sensorID)
+    po:
+      - [ex:temperature, $(temperature)]
+    changeDetection:
+      update:
+      create:
+        explicit: false
+      update:
+        explicit: false
+</code></pre>
+<p>This is not enough though; the result of this mapping would not generate triples:
+the <code>sensorID</code>s remain the same, so no change is detected in the subject IRI.</p>
+<p>To fix this, a <code>watchedProperties</code> key can be added: we can specify to
+monitor <code>temperature</code> for changes:</p>
+<pre><code class="yaml hljs" aria-busy="false">mapping:
+  temperatures:
+    subjects: https://thermometer.net/sensor_$(sensorID)
+    po:
+      - [ex:temperature, $(temperature)]
+    changeDetection:
+      update:
+      create:
+        explicit: false
+      update:
+        explicit: false
+        watchedProperties: [$(temperature)]
+</code></pre>
+<p>When processing the updated dataset the temperature change of sensor 1
+will be detected and a new triple will be generated.</p>
+</section><section id="modifying-the-original-mappings"><div class="header-wrapper"><h4 id="x1-3-3-modifying-the-original-mappings"><bdi class="secno">1.3.3 </bdi>Modifying the original mappings</h4><a class="self-link" href="#modifying-the-original-mappings" aria-label="Permalink for Section 1.3.3"></a></div>
+<p>It is possible to act differently on different changes.
+For example, changes could be written to a specific named graph,
+or another target.
+Or certain <code>predicateObject</code> mappings would not be executed for certain
+changes.
+This chapter descripbes the possibilities.</p>
+<p>Modifications in the original mappings can be specified with the
+<code>mappingAdd</code> and <code>mappingRemove</code> sub-keys of <code>changeDetection</code>.</p>
+<section id="modifying-source-mappings"><div class="header-wrapper"><h5 id="x1-3-3-1-modifying-source-mappings"><bdi class="secno">1.3.3.1 </bdi>Modifying source mappings</h5><a class="self-link" href="#modifying-source-mappings" aria-label="Permalink for Section 1.3.3.1"></a></div>
+<section id="example"><div class="header-wrapper"><h6 id="x1-3-3-1-1-example"><bdi class="secno">1.3.3.1.1 </bdi>Example</h6><a class="self-link" href="#example" aria-label="Permalink for Section 1.3.3.1.1"></a></div>
+<p>Suppose we process a stream of messages like these:</p>
+<pre><code class="json hljs" aria-busy="false">{
+  <span class="hljs-attr">"create"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"apple"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"green"</span>}, {<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"orange"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"orange"</span>}],
+  <span class="hljs-attr">"update"</span>: [],
+  <span class="hljs-attr">"delete"</span>: []
+}
+</code></pre>
+<pre><code class="json hljs" aria-busy="false">{
+  <span class="hljs-attr">"create"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"mellon"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"yellow"</span>}],
+  <span class="hljs-attr">"update"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"apple"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"red"</span>}],
+  <span class="hljs-attr">"delete"</span>: []
+}
+</code></pre>
+<pre><code class="json hljs" aria-busy="false">{
+  <span class="hljs-attr">"create"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"pear"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"green"</span>}],
+  <span class="hljs-attr">"update"</span>: [],
+  <span class="hljs-attr">"delete"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"apple"</span>}, {<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"mellon"</span>}]
+}
+</code></pre>
+<p>All changes are explicitly advertised in separate JSON keys for every type
+of change (what a coincidence!).</p>
+<p>One way of specifying this in YARRRML is by removing the
+original source(s) and add different sources
+since they have a different iterator:</p>
+<pre><code class="yaml hljs" aria-busy="false"># Different iterators, so different sources:
+sources:
+  create-source: [message.json~jsonpath, $.create.*]
+  update-source: [message.json~jsonpath, $.update.*]
+  delete-source: [message.json~jsonpath, $.delete.*]
+
+mappings:
+
+  s: http://fruit.org/$(fruit)
+
+  po:
+    - [ex:colour, $(colour)]
+
+  changeDetection:
+    create:
+      explicit: true
+      mappingAdd:
+        sources: create-source
+      mappingRemove:
+        sources: []
+    update:
+      explicit: true
+      mappingAdd:
+        sources: update-source
+      mappingRemove:
+        sources: []
+    update:
+      explicit: true
+      mappingAdd:
+        sources: delete-source
+      mappingRemove:
+        sources: []
+</code></pre>
+<p>A more concise way achieving the same result
+is "updating" the iterator from the source mapping:</p>
+<pre><code class="yaml hljs" aria-busy="false">mappings:
+
+  # This source will be updated by the operations:
+  sources: [message.json~jsonpath, $.*]
+  s: http://fruit.org/$(fruit)
+  po:
+    - [ex:colour, $(colour)]
+
+  changeDetection:
+    create:
+      explicit: true
+      mappingAdd:
+        sources:
+          - iterator: $.create.*
+    update:
+      explicit: true
+      mappingAdd:
+        sources:
+          - iterator: $.update.*
+    create:
+      explicit: true
+      mappingAdd:
+        sources:
+          - iterator: $.delete.*
+</code></pre>
+</section><section id="possibilities"><div class="header-wrapper"><h6 id="x1-3-3-1-2-possibilities"><bdi class="secno">1.3.3.1.2 </bdi>Possibilities</h6><a class="self-link" href="#possibilities" aria-label="Permalink for Section 1.3.3.1.2"></a></div>
+<p>This is what can be done with <code>mappingAdd</code> and <code>mappingRemove</code>:</p>
+<ul>
+<li>Add a new source for this operation:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingAdd:
+      # Adds a new source when processing this `create`
+      sources: reference-to-a-new-source
+</code></pre>
+<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingAdd:
+      # Adds a new source when processing this `create`, this time with
+      # an inline source definition
+      sources:
+        - [data.json~jsonpath, $.*]
+</code></pre>
+</li>
+<li>Change the original source for this operator can be done by omitting
+the <code>access</code> key at <code>mappingAdd/sources</code> level:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingAdd:
+      # Updates the original source with a new iterator:
+      sources:
+        - iterator: $.*
+</code></pre>
+The same can be done for all other sub-keys of <code>sources</code>, such as
+<code>delimiter</code>, <code>query</code>, <code>encoding</code>, etc.</li>
+<li>Remove all sources:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      sources: []
+</code></pre>
+</li>
+<li>Remove certain references to sources:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      sources:
+        - reference-to-a-source
+</code></pre>
+</li>
+<li>Remove certain keys from the original sources
+(in this case <code>compression</code> and <code>delimiter</code>):<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      sources:
+        - compression
+        - delimiter
+</code></pre>
+</li>
+<li>Remove certain keys from the original sources and all graphs:
+(in this case <code>compression</code> and <code>delimiter</code>):<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      sources:
+        - compression
+        - delimiter
+      graphs:
+</code></pre>
+</li>
+<li>Remove all predicate-object mappings:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      predicateobjects: []
+</code></pre>
+or<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      po: []
+</code></pre>
+</li>
+<li>Remove a specific predicate-object mapping:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      po: [["ex:pressure", "$(pressure)"]]
+</code></pre>
+</li>
+<li>Remove a specific subject mapping:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      subjects: ex:sensor/$(sensor)
+</code></pre>
+</li>
+<li>Remove all targets from all subjects:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      subjects:
+        targets: []
+</code></pre>
+</li>
+<li>Remove all targets from all subjects <em>and</em> remove a specific subject<pre><code class="yaml hljs" aria-busy="false">changeDetection:
+  create:
+    mappingRemove:
+      subjects:
+        - ex:sensor/$(id)  # specific subject
+        - targets: []      # all targets
+</code></pre>
+</li>
+</ul>
+<p><strong>Not possible yet</strong>:</p>
+<ul>
+<li>Remove all po mappings with a given predicate or a given object.</li>
+<li>Remove/add graphs from/to PO mappings.</li>
+<li>Remove/add data types from/to PO mappings.</li>
+<li>Add/remove inverse predicates</li>
+<li>Remove sub-keys of targets, e.g. <code>compression</code>.</li>
+</ul>
+</section></section></section></section></section>
+  
+
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement} */
+  let panel = null;
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (type === "keydown" && event.key !== "Enter") return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement} */
+        const dfn = target.closest("dfn, .index-term");
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        const coords = deriveCoordinates(event);
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        panel.style.left = null;
+        panel.style.top = null;
+        panel.classList.add("docked");
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+    const panel = target.closest(".dfn-panel");
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement} */
+    const caret = panel.querySelector(".caret");
+    caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
