@@ -73,6 +73,14 @@ dd{margin-left:0}
 }
 </style>
 <meta name="color-scheme" content="light">
+<meta name="description" content="Linked Data Event Streams (LDES) is an advanced Knowledge Graph (KG) publication specification
+aimed at continuous data source replication and synchronization with benefits such as data entities
+versioning and history retention while providing a self-descriptive API.
+However, building an LDES requires a high level of expertise in the Semantic Web ecosystem.
+In this specification provides an extension point to YARRRML,
+a human-friendly way to configure KG generation via RML.
+This extension provides an easy-to-use starting point for anyone
+wanting to create an LDES from non-semantic data.">
 <style>
 .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
 @media (prefers-color-scheme:dark){
@@ -110,14 +118,14 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "shortName": "YARRRML IncRML",
   "xref": "web-platform",
   "group": "my-working-group",
-  "publishISODate": "2024-08-21T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 21 August 2024"
+  "publishISODate": "2024-08-28T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 28 August 2024"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD"></head>
   <body class="h-entry informative" data-cite="HTML INFRA URL WEBIDL DOM FETCH"><div class="head">
     
     <h1 id="title" class="title">Incremental RML generation in YARRRML</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2024-08-21">21 August 2024</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2024-08-28">28 August 2024</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -160,6 +168,16 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </p>
     <hr title="Separator for header">
   </div>
+  <section id="abstract" class="introductory"><h2>Abstract</h2>
+<p>Linked Data Event Streams (LDES) is an advanced Knowledge Graph (KG) publication specification
+aimed at continuous data source replication and synchronization with benefits such as data entities
+versioning and history retention while providing a self-descriptive API.
+However, building an LDES requires a high level of expertise in the Semantic Web ecosystem.
+In this specification provides an extension point to YARRRML,
+a human-friendly way to configure KG generation via RML.
+This extension provides an easy-to-use starting point for anyone
+wanting to create an LDES from non-semantic data.</p>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#body"><bdi class="secno">1. </bdi>General overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#notes-remarks"><bdi class="secno">1.1 </bdi>Notes, remarks</a></li><li class="tocline"><a class="tocxref" href="#examples-of-explicit-implicit-operation-spec"><bdi class="secno">1.2 </bdi>Examples of explicit / implicit operation spec</a></li><li class="tocline"><a class="tocxref" href="#the-details"><bdi class="secno">1.3 </bdi>The details</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#change-detection"><bdi class="secno">1.3.1 </bdi>Change detection</a></li><li class="tocline"><a class="tocxref" href="#watchedproperties"><bdi class="secno">1.3.2 </bdi>watchedProperties</a></li><li class="tocline"><a class="tocxref" href="#modifying-the-original-mappings"><bdi class="secno">1.3.3 </bdi>Modifying the original mappings</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#modifying-source-mappings"><bdi class="secno">1.3.3.1 </bdi>Modifying source mappings</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#example"><bdi class="secno">1.3.3.1.1 </bdi>Example</a></li><li class="tocline"><a class="tocxref" href="#possibilities"><bdi class="secno">1.3.3.1.2 </bdi>Possibilities</a></li></ol></li></ol></li></ol></li></ol></li></ol></nav>
   <section id="body"><div class="header-wrapper"><h2 id="x1-general-overview"><bdi class="secno">1. </bdi>General overview</h2><a class="self-link" href="#body" aria-label="Permalink for Section 1."></a></div>
 <p>This is a general full-fletched overview with all options and describes behaviour of how to generate IncRML with YARRRML.</p>
 <pre><code class="yaml hljs" aria-busy="false">sources:
