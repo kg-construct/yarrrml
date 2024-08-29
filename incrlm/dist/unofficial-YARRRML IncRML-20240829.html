@@ -195,9 +195,9 @@ In this specification provides an extension point to YARRRML,
 a human-friendly way to configure KG generation via RML.
 This extension provides an easy-to-use starting point for anyone
 wanting to create an LDES from non-semantic data.</p>
-</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#body"><bdi class="secno">1. </bdi>General overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#notes-remarks"><bdi class="secno">1.1 </bdi>Notes, remarks</a></li><li class="tocline"><a class="tocxref" href="#examples-of-explicit-implicit-operation-spec"><bdi class="secno">1.2 </bdi>Examples of explicit / implicit operation spec</a></li><li class="tocline"><a class="tocxref" href="#the-details"><bdi class="secno">1.3 </bdi>The details</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#change-detection"><bdi class="secno">1.3.1 </bdi>Change detection</a></li><li class="tocline"><a class="tocxref" href="#watchedproperties"><bdi class="secno">1.3.2 </bdi>watchedProperties</a></li><li class="tocline"><a class="tocxref" href="#modifying-the-original-mappings"><bdi class="secno">1.3.3 </bdi>Modifying the original mappings</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#modifying-source-mappings"><bdi class="secno">1.3.3.1 </bdi>Modifying source mappings</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#example"><bdi class="secno">1.3.3.1.1 </bdi>Example</a></li><li class="tocline"><a class="tocxref" href="#possibilities"><bdi class="secno">1.3.3.1.2 </bdi>Possibilities</a></li></ol></li></ol></li></ol></li></ol></li></ol></nav>
-  <section id="body"><div class="header-wrapper"><h2 id="x1-general-overview"><bdi class="secno">1. </bdi>General overview</h2><a class="self-link" href="#body" aria-label="Permalink for Section 1."></a></div>
-<p>This is a general full-fletched overview with all options and describes behaviour of how to generate IncRML with YARRRML.</p>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">1. </bdi>General overview</a></li><li class="tocline"><a class="tocxref" href="#notes"><bdi class="secno">2. </bdi>Notes, remarks</a></li><li class="tocline"><a class="tocxref" href="#examples"><bdi class="secno">3. </bdi>Examples of explicit / implicit operation</a></li><li class="tocline"><a class="tocxref" href="#changedetection"><bdi class="secno">4. </bdi>Change detection</a></li><li class="tocline"><a class="tocxref" href="#watchedproperties"><bdi class="secno">5. </bdi>watchedProperties</a></li><li class="tocline"><a class="tocxref" href="#modmappings"><bdi class="secno">6. </bdi>Modifying the original mappings</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#example-modifying-source-mappings"><bdi class="secno">6.1 </bdi>Example: modifying source mappings</a></li><li class="tocline"><a class="tocxref" href="#adding-and-removing-mappings"><bdi class="secno">6.2 </bdi>Adding and removing mappings</a></li></ol></li></ol></nav>
+  <section id="overview"><div class="header-wrapper"><h2 id="x1-general-overview"><bdi class="secno">1. </bdi>General overview</h2><a class="self-link" href="#overview" aria-label="Permalink for Section 1."></a></div>
+<p>This is a general full-fletched example with all options which describes behaviour of how to generate IncRML with YARRRML.</p>
 <pre><code class="yaml hljs" aria-busy="false">sources:
   data-source-1: a data source
   data-source-2: another data source
@@ -214,15 +214,15 @@ targets:
     type: localfile
     serialization: nquads
     ldes:   # LDES specific keys
-      id: https://my-ldes.org/the-one-and-only-ldes  # optional: uri for ldes:EventStream object. Invent a sensible default
-      timestampPath: dcterms:created     # optional, default = dcterms:created. Create a corresponding PO in mapping using target if not exists?
-      versionOfPath: dcterms:isVersionOf # optional, default = dcterms: isVersionOf. Create a corresponding PO in mapping using target if not exists?
+      id: https://my-ldes.org/the-one-and-only-ldes  # The identifier of the Event Stream object.
+      timestampPath: dcterms:created     # optional, default = dcterms:created.
+      versionOfPath: dcterms:isVersionOf # optional, default = dcterms: isVersionOf.
       generateImmutableIRI: false        # optional, default = false. If true, turn the member subject IRI into a unique one.
 
 mapping:
   general-mapping:
 
-    # Here comes some traditional mapping stuff...
+    # Here come some existing YARRRML rules
     sources: data-source-1
     graphs: ex:some-graph
     subjects:
@@ -259,7 +259,7 @@ mapping:
 
         # Optional. Things that will be removed (ignored) from the original mapping
         mappingRemove:
-          subjects: []  # This means "all subjects"
+          subjects: []  # The empty list means "all subjects"
           graphs: []
           po: []
           sources: []
@@ -285,38 +285,39 @@ mapping:
 
         # The "delete" operation works the same.
 </code></pre>
-<section id="notes-remarks"><div class="header-wrapper"><h3 id="x1-1-notes-remarks"><bdi class="secno">1.1 </bdi>Notes, remarks</h3><a class="self-link" href="#notes-remarks" aria-label="Permalink for Section 1.1"></a></div>
-<ul>
-<li>The <code>delete</code> operation removes all PO maps from the generated triples map.
+</section>
+  <section id="notes"><div class="header-wrapper"><h2 id="x2-notes-remarks"><bdi class="secno">2. </bdi>Notes, remarks</h2><a class="self-link" href="#notes" aria-label="Permalink for Section 2."></a></div>
+<p>The <code>delete</code> operation removes all PO maps from the generated triples map.
 By adding POmaps using <code>mappingAdd</code>, you can create RDF that provide hints/classifications
 e.g. <code>ex:id4 ex:currentState &lt;deleted&gt;</code> . If no <code>mappingAdd po</code> elements are added,
-all original <code>rdf:type</code> <code>po</code>s are kept.</li>
-</ul>
-</section><section id="examples-of-explicit-implicit-operation-spec"><div class="header-wrapper"><h3 id="x1-2-examples-of-explicit-implicit-operation-spec"><bdi class="secno">1.2 </bdi>Examples of explicit / implicit operation spec</h3><a class="self-link" href="#examples-of-explicit-implicit-operation-spec" aria-label="Permalink for Section 1.2"></a></div>
+all original <code>rdf:type</code> <code>po</code>s are kept.</p>
+</section>
+  <section id="examples"><div class="header-wrapper"><h2 id="x3-examples-of-explicit-implicit-operation"><bdi class="secno">3. </bdi>Examples of explicit / implicit operation</h2><a class="self-link" href="#examples" aria-label="Permalink for Section 3."></a></div>
+<p>Here are some brief examples.</p>
 <pre><code class="yaml hljs" aria-busy="false"># explicit create with default options
 create:
   explicit: true
-
-# implicit create with default options
+</code></pre>
+<pre><code class="yaml hljs" aria-busy="false"># implicit create with default options
 create:
   explicit: false
-
-# explicit create with a specific data source
+</code></pre>
+<pre><code class="yaml hljs" aria-busy="false"># explicit create with a specific data source
 create:
   explicit: true
   mappingRemove:
     sources: []
   mappingAdd:
     sources: create-source
-
-# implicit update with properties to watch for change.
+</code></pre>
+<pre><code class="yaml hljs" aria-busy="false"># implicit update with properties to watch for change.
 # Results in using the default `implicitUpdate` IDLab function
 # to check the properties.
 update:
   explicit: false
   watchedProperties: [$(temperature)]
-
-# Custom change detection can be accomplished by just using
+</code></pre>
+<pre><code class="yaml hljs" aria-busy="false"># Custom change detection can be accomplished by just using
 # functions at subjects level without specifying changeDetection.
 mappings:
   general-mapping:
@@ -325,8 +326,8 @@ mappings:
         parameters:
           - [idlab-fn:watchedProperty, $(temperature)]
 </code></pre>
-</section><section id="the-details"><div class="header-wrapper"><h3 id="x1-3-the-details"><bdi class="secno">1.3 </bdi>The details</h3><a class="self-link" href="#the-details" aria-label="Permalink for Section 1.3"></a></div>
-<section id="change-detection"><div class="header-wrapper"><h4 id="x1-3-1-change-detection"><bdi class="secno">1.3.1 </bdi>Change detection</h4><a class="self-link" href="#change-detection" aria-label="Permalink for Section 1.3.1"></a></div>
+</section>
+  <section id="changedetection"><div class="header-wrapper"><h2 id="x4-change-detection"><bdi class="secno">4. </bdi>Change detection</h2><a class="self-link" href="#changedetection" aria-label="Permalink for Section 4."></a></div>
 <p>To model changes in data (e.g., modeling a stream of events), we introduce the
 <code>changeDetection</code> key. It specifies how to detect and act upon changes in
 the data of a certain <code>mapping</code>.</p>
@@ -441,7 +442,8 @@ Duplicates are ignored: their IRIs <em>are already</em> updated or deleted by th
 If updates in data fields that are not used when generating the subject IRI need to be considered, see <em>watchedProperties</em>.</p>
 <p><strong>Implicit delete</strong> considers IRIs it <em>does not</em> encounter the <em>next</em> run as deleted.
 The subject mapping generates those deleted IRIs.</p>
-</section><section id="watchedproperties"><div class="header-wrapper"><h4 id="x1-3-2-watchedproperties"><bdi class="secno">1.3.2 </bdi>watchedProperties</h4><a class="self-link" href="#watchedproperties" aria-label="Permalink for Section 1.3.2"></a></div>
+</section>
+  <section id="watchedproperties"><div class="header-wrapper"><h2 id="x5-watchedproperties"><bdi class="secno">5. </bdi>watchedProperties</h2><a class="self-link" href="#watchedproperties" aria-label="Permalink for Section 5."></a></div>
 <p>Implicit changes sometimes require monitoring certain properties or
 attributes of the data that are <em>not</em> used for subject IRI generation.</p>
 <p>For example, consider this initial dataset:</p>
@@ -523,7 +525,8 @@ monitor <code>temperature</code> for changes:</p>
 </code></pre>
 <p>When processing the updated dataset the temperature change of sensor 1
 will be detected and a new triple will be generated.</p>
-</section><section id="modifying-the-original-mappings"><div class="header-wrapper"><h4 id="x1-3-3-modifying-the-original-mappings"><bdi class="secno">1.3.3 </bdi>Modifying the original mappings</h4><a class="self-link" href="#modifying-the-original-mappings" aria-label="Permalink for Section 1.3.3"></a></div>
+</section>
+  <section id="modmappings"><div class="header-wrapper"><h2 id="x6-modifying-the-original-mappings"><bdi class="secno">6. </bdi>Modifying the original mappings</h2><a class="self-link" href="#modmappings" aria-label="Permalink for Section 6."></a></div>
 <p>It is possible to act differently on different changes.
 For example, changes could be written to a specific named graph,
 or another target.
@@ -532,8 +535,7 @@ changes.
 This chapter descripbes the possibilities.</p>
 <p>Modifications in the original mappings can be specified with the
 <code>mappingAdd</code> and <code>mappingRemove</code> sub-keys of <code>changeDetection</code>.</p>
-<section id="modifying-source-mappings"><div class="header-wrapper"><h5 id="x1-3-3-1-modifying-source-mappings"><bdi class="secno">1.3.3.1 </bdi>Modifying source mappings</h5><a class="self-link" href="#modifying-source-mappings" aria-label="Permalink for Section 1.3.3.1"></a></div>
-<section id="example"><div class="header-wrapper"><h6 id="x1-3-3-1-1-example"><bdi class="secno">1.3.3.1.1 </bdi>Example</h6><a class="self-link" href="#example" aria-label="Permalink for Section 1.3.3.1.1"></a></div>
+<section id="example-modifying-source-mappings"><div class="header-wrapper"><h3 id="x6-1-example-modifying-source-mappings"><bdi class="secno">6.1 </bdi>Example: modifying source mappings</h3><a class="self-link" href="#example-modifying-source-mappings" aria-label="Permalink for Section 6.1"></a></div>
 <p>Suppose we process a stream of messages like these:</p>
 <pre><code class="json hljs" aria-busy="false">{
   <span class="hljs-attr">"create"</span>: [{<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"apple"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"green"</span>}, {<span class="hljs-attr">"fruit"</span>: <span class="hljs-string">"orange"</span>, <span class="hljs-attr">"colour"</span>: <span class="hljs-string">"orange"</span>}],
@@ -618,7 +620,7 @@ is "updating" the iterator from the source mapping:</p>
         sources:
           - iterator: $.delete.*
 </code></pre>
-</section><section id="possibilities"><div class="header-wrapper"><h6 id="x1-3-3-1-2-possibilities"><bdi class="secno">1.3.3.1.2 </bdi>Possibilities</h6><a class="self-link" href="#possibilities" aria-label="Permalink for Section 1.3.3.1.2"></a></div>
+</section><section id="adding-and-removing-mappings"><div class="header-wrapper"><h3 id="x6-2-adding-and-removing-mappings"><bdi class="secno">6.2 </bdi>Adding and removing mappings</h3><a class="self-link" href="#adding-and-removing-mappings" aria-label="Permalink for Section 6.2"></a></div>
 <p>This is what can be done with <code>mappingAdd</code> and <code>mappingRemove</code>:</p>
 <ul>
 <li>Add a new source for this operation:<pre><code class="yaml hljs" aria-busy="false">changeDetection:
@@ -725,7 +727,7 @@ or<pre><code class="yaml hljs" aria-busy="false">changeDetection:
 <li>Add/remove inverse predicates</li>
 <li>Remove sub-keys of targets, e.g. <code>compression</code>.</li>
 </ul>
-</section></section></section></section></section>
+</section></section>
   
 
 
