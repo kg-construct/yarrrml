@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+- An extension explaining how to generate [IncRML](https://www.semantic-web-journal.net/system/files/swj3674.pdf), added in the `incrml` directory.
+
 ## [1.3.0] - 2023-01-26
 
 ### Added
