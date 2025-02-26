@@ -81,6 +81,17 @@
             publisher: "IDLab - imec - Ghent University",
             date: "18 May 2021",
           },
+          "RMLAHT": {
+            title: "HTTP Request Access in RML",
+            href: " https://w3id.org/imec/rml/specs/access/httprequest/",
+            status: "Unofficial Draft",
+            authors: [
+              "Els de Vleeschauwer",
+              "Ben De Meester"
+            ],
+            publisher: "IDLab - imec - Ghent University",
+            date: "18 May 2021",
+          },
         },
         specStatus: "unofficial",
         editors: [{
@@ -200,6 +211,8 @@
         <li>R2RML: applies the semantics specified by [[R2RML]];</li>
         <li>RML: applies the semantics specified by [[RML]]; and</li>
         <li>RMLT: applies the semantics specified by [[RMLT]].</li>
+        <li>RMLAHT: applies the semantics specified by [[RMLATH]].</li>
+        <li>RMLTDT: applies the semantics specified by [[RMLTDT]].</li>
       </ul>
 
       <p>
@@ -473,13 +486,13 @@
           <dt><dfn>contentType</dfn></dt>
           <dd>Content type to expect expressed as MIME types. <br />
             Required profiles: RML and WOT. <br />
-            Datatype: string. 
+            Datatype: string.
           </dd>
 
           <dt><dfn>operationType</dfn></dt>
           <dd>Indicates the operation type of the Web of Things description. <br />
             Required profiles: RML and WOT. <br />
-            Datatype: string. 
+            Datatype: string.
           </dd>
 
           <dt><dfn>referenceFormulation</dfn></dt>
@@ -558,9 +571,9 @@
           then you need to specify both the type and the query formulation.
         </p>
         <p>
-          In the case of SPARQL endpoints, defined by the value <code>sparql</code> for type, 
-          the query formulation is by default <code>sparql11</code>: the data sources are queried 
-          via a <a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a>. 
+          In the case of SPARQL endpoints, defined by the value <code>sparql</code> for type,
+          the query formulation is by default <code>sparql11</code>: the data sources are queried
+          via a <a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a>.
         </p>
 
         <table>
@@ -891,7 +904,7 @@
             Required profiles: RMLT and FORMATS. <br />
             Datatype: string.
           </dd>
-          <dt><dfn>ompression</dfn></dt>
+          <dt><dfn>compression</dfn></dt>
           <dd>Compression algorithm to use when exporting to the target.<br />
             Required profiles: RMLT and COMP. <br />
             Datatype: string.
@@ -924,7 +937,7 @@
 
         <p>This key's value is the serialization format that should be used to serialize
         the RDF when exporting to the target. By default, the serialization format is N-Quads
-        [[DataIO]]. The supported serialization formats are listed by the 
+        [[DataIO]]. The supported serialization formats are listed by the
         <a href="http://w3.org/ns/formats">W3C Formats namespace</a>. </p>
 
         <table>
@@ -1158,7 +1171,7 @@
             <pre id="example-ds-sc-yarrrml" class="example" title="mapping with one data source using shortcuts">
             mapping:
               person:
-                sources: 
+                sources:
                   - [data/person.json~jsonpath, $]
           </pre>
           </div>
@@ -1410,7 +1423,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets:
                           access: data/dump.ttl.gz
                           type: void
@@ -1448,7 +1461,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets:
                           - ["data/dump.ttl.gz~void", "turtle", "gzip"]
               </pre>
@@ -1485,7 +1498,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets:
                           - access: data/dump1.nq
                             type: void
@@ -1499,14 +1512,14 @@
                  rr:subjectMap [ a rr:SubjectMap;
                    rr:template "http://example.org/{id}";
                    # Target 1
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump1.nq&gt;;
                      ];
                    ];
                    # Target 2
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump2.nq&gt;;
@@ -1529,7 +1542,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets:
                           - ["data/dump1.nq~void"]
                           - ["data/dump2.nq~void"]
@@ -1541,14 +1554,14 @@
                  rr:subjectMap [ a rr:SubjectMap;
                    rr:template "http://example.org/{id}";
                    # Target 1
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump1.nq&gt;;
                      ];
                    ];
                    # Target 2
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump2.nq&gt;;
@@ -1578,7 +1591,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets: person-target
               </pre>
           </div>
@@ -1587,7 +1600,7 @@
                 &lt;#TriplesMap&gt; a rr:TriplesMap;
                  rr:subjectMap [ a rr:SubjectMap;
                    rr:template "http://example.org/{id}";
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump1.jsonld.gz&gt;;
@@ -1623,7 +1636,7 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
+                      - value: "http://example.org/$(id)"
                         targets:
                           - person-target1
                           - person-target2
@@ -1635,7 +1648,7 @@
                  rr:subjectMap [ a rr:SubjectMap;
                    rr:template "http://example.org/{id}";
                    # Target 1
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump1.jsonld.gz&gt;;
@@ -1644,7 +1657,7 @@
                      rmlt:compression comp:gzip;
                    ];
                    # Target 2
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump2.rdf&gt;;
@@ -1672,8 +1685,8 @@
                 mapping:
                   person:
                     subjects:
-                      - value: "http://example.org/{id}"
-                        targets: 
+                      - value: "http://example.org/$(id)"
+                        targets:
                           - person-target
                           - access: data/dump2.nq
               </pre>
@@ -1684,14 +1697,14 @@
                  rr:subjectMap [ a rr:SubjectMap;
                    rr:template "http://example.org/{id}";
                    # Target 1
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump1.nq&gt;;
                      ];
                    ];
                    # Target 2
-                   rml:logicalTarget [ 
+                   rml:logicalTarget [
                      a rmlt:LogicalTarget;
                      rmlt:target [ a void:Dataset;
                        void:dataDump &lt;file://data/dump2.nq&gt;;

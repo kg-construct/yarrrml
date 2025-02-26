@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 35.2.2">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+    
+    
+<title>Dynamic Targets in YARRRML</title>
+    
+    
+    
+<style type="text/css">
+
+        table, th, td {
+          background: white;
+          border-collapse: collapse;
+          border: 1px solid;
+        }
+        th, td {
+          padding: 5px;
+          text-align: left;
+        }
+        th {
+          font-weight: bold;
+          background-color: #cccccc;
+        }
+        /* Adapted from R2RML */
+        aside.ex-yarrrml,
+        aside.ex-rml {
+          word-wrap:normal;
+          margin-top: 1.5em;
+          padding: 1em;
+          font-size: 80%;
+        }
+        aside.ex-yarrrml:before,
+        aside.ex-rml:before {
+          background: white;
+          display: block;
+          font-family: sans-serif;
+          font-size: 90%;
+          margin: -1.5em 0 0.5em 0;
+          padding: 0.4em 0.4em;
+          width: 18em;
+        }
+        /* YARRRML input */
+        aside.ex-yarrrml {
+          background: #cee;
+        }
+        aside.ex-yarrrml,
+        aside.ex-input:before {
+          border: 1px solid #acc;
+          overflow: auto;
+        }
+        aside.ex-yarrrml:before {
+          content: "Input: YARRRML";
+        }
+        /* RML output */
+        aside.ex-rml {
+          background: #eeb;
+        }
+        aside.ex-rml,
+        aside.ex-mapping:before {
+          border: 1px solid #cc9;
+          overflow: auto;
+        }
+        aside.ex-rml:before {
+          content: "Output: RML";
+        }
+    
+</style>
+  
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+cite .bibref{font-style:normal}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none;display:inline-block}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="This extension of [YARRRML] applies the semantics specified by [RML-DYNAMIC-TARGET], an extension of [RML], dynamically defining targets based on source data.">
+<style>
+.hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+var{position:relative;cursor:pointer}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "preProcess": [
+    null
+  ],
+  "specStatus": "unofficial",
+  "editors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "company": "Ghent University &ndash; imec &ndash; IDLab",
+      "orcid": "https://orcid.org/0000-0002-8630-3947",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    },
+    {
+      "name": "Ben De Meester",
+      "company": "Ghent University &ndash; imec &ndash; IDLab",
+      "url": "https://ben.de-meester.org/#me",
+      "orcid": "https://orcid.org/0000-0003-0248-0987",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    }
+  ],
+  "shortName": "YARRRML HTTP Request Access",
+  "xref": "web-platform",
+  "edDraftURI": "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/",
+  "latestVersion": "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/",
+  "otherLinks": [
+    {
+      "key": "This Version",
+      "data": [
+        {
+          "value": "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/20250226/",
+          "href": "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/20250226/"
+        }
+      ]
+    }
+  ],
+  "localBiblio": {
+    "RML": {
+      "title": "RDF Mapping Language",
+      "href": "https://kg-construct.github.io/rml-resources/portal/",
+      "id": "rml"
+    },
+    "RML-Core": {
+      "title": "RML-Core",
+      "href": "https://w3id.org/rml/core/spec",
+      "status": "Draft Community Group Report",
+      "publisher": "W3C",
+      "date": "16 February 2024"
+    },
+    "RML-IO": {
+      "title": "RML-IO",
+      "href": "https://w3id.org/rml/io/spec",
+      "status": "Draft Community Group Report",
+      "publisher": "W3C",
+      "date": "27 September 2023"
+    },
+    "RML-DYNAMIC-TARGET": {
+      "title": "RML Dynamic Target",
+      "href": "https://w3id.org/imec/rml/specs/target/dynamictarget",
+      "status": "Unoffical Draft",
+      "date": "13 January 2025",
+      "id": "rml-dynamic-target"
+    },
+    "YARRRML": {
+      "title": "YARRRML",
+      "href": "https://w3id.org/imec/rml/yarrrml/spec/",
+      "status": "Unofficial Draft",
+      "date": "26 January 2023",
+      "id": "yarrrml"
+    },
+    "RDF": {
+      "title": "RDF 1.1 Concepts and Abstract Syntax",
+      "href": "https://www.w3.org/TR/rdf11-concepts/",
+      "status": "W3C Recommendation",
+      "publisher": "W3C",
+      "date": "25 February 2014",
+      "id": "rdf"
+    },
+    "Turtle": {
+      "title": "RDF 1.1 Turtle",
+      "href": "https://www.w3.org/TR/turtle/",
+      "status": "W3C Recommendation",
+      "publisher": "W3C",
+      "date": "25 February 2014",
+      "id": "turtle"
+    }
+  },
+  "publishISODate": "2025-02-26T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 26 February 2025"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD"></head>
+  <body class="h-entry" data-cite="HTML INFRA URL WEBIDL DOM FETCH"><div class="head">
+    
+    <h1 id="title" class="title">Dynamic Targets in YARRRML</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2025-02-26">26 February 2025</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                <a href="https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/">https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/</a>
+              </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/">https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/</a></dd>
+        
+        
+        
+        
+        
+        
+        <dt>Editors:</dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Els de Vleeschauwer</span><a class="p-name orcid" href="https://orcid.org/0000-0002-8630-3947"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">Ghent University – imec – IDLab</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://ben.de-meester.org/#me">Ben De Meester</a><a class="p-name orcid" href="https://orcid.org/0000-0003-0248-0987"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">Ghent University – imec – IDLab</a>)
+  </dd>
+        
+        
+        
+        
+        <dt>This Version</dt><dd>
+    <a href="https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/20250226/">https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/20250226/</a>
+  </dd>
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2025
+      the document editors/authors.
+      Text is available under the
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+  <section id="abstract" class="introductory"><h2>Abstract</h2>
+<p>This extension of [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] applies the semantics specified by [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml-dynamic-target" title="RML Dynamic Target">RML-DYNAMIC-TARGET</a></cite>], an extension of [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml" title="RDF Mapping Language">RML</a></cite>], dynamically defining <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">targets</a> based on source data.</p>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">1. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conventions"><bdi class="secno">1.1 </bdi>Document conventions</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.2 </bdi>Conformance</a></li></ol></li><li class="tocline"><a class="tocxref" href="#definitions"><bdi class="secno">2. </bdi>Dynamic targets</a></li><li class="tocline"><a class="tocxref" href="#examples"><bdi class="secno">3. </bdi>Examples</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#dynamic-target-with-id-key"><bdi class="secno">3.1 </bdi>Dynamic target with <code>id</code> key</a></li><li class="tocline"><a class="tocxref" href="#dynamic-target-without-id-key"><bdi class="secno">3.2 </bdi>Dynamic target without <code>id</code> key</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
+  <section id="overview"><div class="header-wrapper"><h2 id="overview"><bdi class="secno">1. </bdi>Overview</h2><a class="self-link" href="#overview" aria-label="Permalink for Section 1."></a></div><p><em>This section is non-normative.</em></p>
+<section id="document-conventions"><div class="header-wrapper"><h3 id="conventions"><bdi class="secno">1.1 </bdi>Document conventions</h3><a class="self-link" href="#conventions" aria-label="Permalink for Section 1.1"></a></div><p>We assume readers have basic familiarity with [<cite><a class="bibref" data-link-type="biblio" href="#bib-rdf" title="RDF 1.1 Concepts and Abstract Syntax">RDF</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml" title="RDF Mapping Language">RML</a></cite>] and [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] concepts.</p>
+<p>In this document, examples assume 
+the following namespace prefix bindings unless otherwise stated:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Namespace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rml:</code></td>
+<td><a href="http://w3id.org/rml/">http://w3id.org/rml/</a></td>
+</tr>
+<tr>
+<td><code>rmle:</code></td>
+<td><a href="https://w3id.org/imec/rml/ns/extensions#">https://w3id.org/imec/rml/ns/extensions#</a></td>
+</tr>
+<tr>
+<td><code>htv:</code></td>
+<td><a href="http://www.w3.org/2011/http#">http://www.w3.org/2011/http#</a></td>
+</tr>
+<tr>
+<td><code>ex:</code></td>
+<td><a href="http://example.org/">http://example.org/</a></td>
+</tr>
+<tr>
+<td><code>foaf:</code></td>
+<td><a href="http://xmlns.com/foaf/0.1/">http://xmlns.com/foaf/0.1/</a></td>
+</tr>
+</tbody></table>
+<p>The examples are contained in color-coded boxes. 
+We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="#bib-turtle" title="RDF 1.1 Turtle">Turtle</a></cite>] to write RDF.</p>
+<aside class="ex-yarrrml">
+# This box contains an example YARRRML document
+</aside>
+
+<aside class="ex-rml">
+# This box contains the corresponding RML document
+</aside></section><section id="conformance"><div class="header-wrapper"><h3 id="x1-2-conformance"><bdi class="secno">1.2 </bdi>Conformance</h3><a class="self-link" href="#conformance" aria-label="Permalink for Section 1.2"></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
+        The key word <em class="rfc2119">MAY</em> in this document
+        is to be interpreted as described in
+        <a href="https://datatracker.ietf.org/doc/html/bcp14">BCP 14</a>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
+        when, and only when, they appear in all capitals, as shown here.
+      </p> </section>
+
+</section>
+  <section id="definitions"><div class="header-wrapper"><h2 id="x2-dynamic-targets"><bdi class="secno">2. </bdi>Dynamic targets</h2><a class="self-link" href="#definitions" aria-label="Permalink for Section 2."></a></div>
+<p><dfn data-plurals="dynamic target" id="dfn-dynamic-targets" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Dynamic targets</dfn> generate <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">targets</a> based on data of a <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>, referred to in this specification as <dfn id="dfn-generated-targets" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">generated targets</dfn>. 
+<a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-1">Dynamic targets</a> are defined in the <code>targets</code> collections at the root of a [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] document. 
+To describe a <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-2">dynamic target</a>, [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] is extended with following keys for <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">targets</a>: </p>
+<dl>
+  <dt><dfn id="dfn-source" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">source</dfn></dt>
+  <dd>The unique key of a <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">source</a>, defined in the <code>sources</code> collection.<br>
+    Datatype: <code>string</code>.<br>
+  </dd>
+
+  <dt><dfn id="dfn-id" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">id</dfn></dt>
+  <dd>A <a href="https://w3id.org/imec/rml/yarrrml/spec/#template">template</a> generating identifiers for the <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-1">generated targets</a> with data of the <a ref="#dfn-source" href="#dfn-source" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-source-1">source</a> of the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-3">dynamic target</a>.<br>
+    Datatype: <a href="https://w3id.org/imec/rml/yarrrml/spec/#template">template</a>.<br>
+  </dd>
+</dl>
+
+<p>Every target with the key <code>source</code> is a <em><a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-4">dynamic target</a></em>. 
+The value of the other keys of <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-5">dynamic target</a> are (dynamic) <a href="https://w3id.org/imec/rml/yarrrml/spec/#template">templates</a> instead of (static) strings. 
+These <a href="https://w3id.org/imec/rml/yarrrml/spec/#template">templates</a> <em class="rfc2119">MAY</em> contain references to data in the <a data-link-type="dfn|abstract-op" href="#dfn-source" class="internalDFN" id="ref-for-dfn-source-2">source</a> of the mapping where the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-6">dynamic target</a> is used. 
+The <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> exporting its triples to the <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-2">generated targets</a>, refers to these <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-3">generated targets</a> by the <a href="#dfn-id" id="ref-for-dfn-id-1"><code>id</code></a> of those <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-4">generated targets</a>. For this purposing, this specification allows <a href="https://w3id.org/imec/rml/yarrrml/spec/#template">templates</a> as values for the <code>targets</code> key within a <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a>. 
+The mapping generates the <a href="#dfn-id" id="ref-for-dfn-id-2">identifiers</a>  for those <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">targets</a> using its own <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>, which is not necessarily the same <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a> as <a data-link-type="dfn|abstract-op" href="#dfn-source" class="internalDFN" id="ref-for-dfn-source-3">source</a> of the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-7">dynamic target</a>. </p>
+<p>If a <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> and a <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-8">dynamic target</a> have the same <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>, this <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> <em class="rfc2119">MAY</em> refer to the <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-5">generated targets</a> by the unique key of that dynamic target.
+If a <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-9">dynamic target</a> is only used in <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mappings</a> with the same source as this <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-10">dynamic targets</a>, the key <a href="#dfn-id" id="ref-for-dfn-id-3"><code>id</code></a> is optional for this <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-11">dynamic target</a>.</p>
+</section>
+  <section id="examples"><div class="header-wrapper"><h2 id="x3-examples"><bdi class="secno">3. </bdi>Examples</h2><a class="self-link" href="#examples" aria-label="Permalink for Section 3."></a></div>
+<section id="dynamic-target-with-id-key"><div class="header-wrapper"><h3 id="x3-1-dynamic-target-with-id-key"><bdi class="secno">3.1 </bdi>Dynamic target with <code>id</code> key</h3><a class="self-link" href="#dynamic-target-with-id-key" aria-label="Permalink for Section 3.1"></a></div>
+<p>In the following example the <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> <code>tm_people</code> has the same <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a> as the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-12">dynamic target</a> <code>lt_persons</code>, 
+while the <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> <code>tm_friends</code> has a different <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>. 
+The <a href="https://w3id.org/imec/rml/yarrrml/spec/#mappings">mapping</a> <code>tm_friends</code> can export data to the <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">targets</a> generated by the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-13">dynamic target</a> <code>lt_persons</code>, by generating matching <a href="#dfn-id" id="ref-for-dfn-id-4">identifiers</a>  for the <a data-link-type="dfn|abstract-op" href="#dfn-generated-targets" class="internalDFN" id="ref-for-dfn-generated-targets-6">generated targets</a>. </p>
+<aside class="ex-yarrrml">
+
+<pre><code class="yaml hljs" aria-busy="false">sources:
+  ls_friends:
+    access: friends.csv
+    referenceFormulation: csv
+  ls_people:
+    access: people.csv
+    referenceFormulation: csv
+targets:
+  lt_persons:
+    source: ls_people
+    id: id_lt_persons_$(regnr)
+    type: directhttprequest
+    access: "https://pod.playground.solidlab.be/user1/person/$(regnr)"
+    referenceFormulation: turtle
+mappings:
+  tm_people:
+    sources: ls_people
+    subjects:
+      - value: "http://example.org/$(regnr)"
+        targets: lt_persons
+    predicateobjects:
+      - [foaf:name, $(name)]
+  tm_friends:
+    sources: ls_friends
+    subjects:
+      - value: "http://example.org/$(registration)"
+        targets: id_lt_persons_$(registration)
+    predicateobjects:
+      - [foaf:nick, $(nickname)]
+</code></pre>
+</aside>
+
+<aside class="ex-rml">
+
+<pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#ls_friends&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:LogicalSource</span> ; 
+  <span class="hljs-symbol">rml:source</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:RelativePathSource</span> , <span class="hljs-symbol">rml:Source</span> ;
+    <span class="hljs-symbol">rml:root</span> <span class="hljs-symbol">rml:MappingDirectory</span> ;
+    <span class="hljs-symbol">rml:path</span> <span class="hljs-string">"friends.csv"</span> ;
+  ] ;
+  <span class="hljs-symbol">rml:referenceFormulation</span> <span class="hljs-symbol">rml:CSV</span> ;
+.
+<span class="hljs-literal">&lt;#tm_lt_person&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_friends&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:SubjectMap</span> ;
+<span class="hljs-comment"># This is the id template specified as value of the id key in the dynamic target</span>
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"id_lt_persons_{regnr}"</span> ;
+    <span class="hljs-symbol">rml:class</span> <span class="hljs-symbol">rml:LogicalTarget</span> ;
+    <span class="hljs-symbol">rml:logicalTarget</span> <span class="hljs-symbol">rmle:ThisMapping</span> ; 
+    ] ;
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">rml:target</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [      
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"t_person_{regnr}"</span> ; 
+    ] ;
+  ] ;
+.
+<span class="hljs-literal">&lt;#tm_t_person&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_friends&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"t_person_{regnr}"</span> ;
+    <span class="hljs-symbol">rml:class</span> <span class="hljs-symbol">rml:Target</span>, <span class="hljs-symbol">rmle:DirectHttpRequest</span> ;
+    <span class="hljs-symbol">rml:logicalTarget</span> <span class="hljs-symbol">rmle:ThisMapping</span> ; 
+  ] ;
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">htv:absoluteURI</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"https://pod.playground.solidlab.be/user1/person/{regnr}"</span> ;
+      <span class="hljs-symbol">rml:termType</span> <span class="hljs-symbol">rml:Literal</span> ;
+    ] ;
+  ] ;
+.
+<span class="hljs-literal">&lt;#tm_people&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_people&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:SubjectMap</span> ;
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.org/{regnr}"</span> ;
+    <span class="hljs-symbol">rmle:LogicalTargetMap</span> [
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rmle:LogicalTargetMap</span> ; 
+<span class="hljs-comment"># The id template specified as value of the id key in the dynamic target, is reused because the target was referenced by its key. </span>
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"id_lt_persons_{regnr}"</span> ;
+    ] ; 
+  ];
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">foaf:name</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [ 
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span> ;
+    ] ;
+  ] ;
+.
+<span class="hljs-literal">&lt;#tm_friends&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_friends&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:SubjectMap</span> ;
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.org/{registration}"</span> ;
+    <span class="hljs-symbol">rmle:LogicalTargetMap</span> [
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rmle:LogicalTargetMap</span> ; 
+<span class="hljs-comment"># The id template to refer to the generated targets was specified in the mapping</span>
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"id_lt_persons_{registration}"</span> ;
+    ] ; 
+  ];
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">foaf:nick</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [ 
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"nickname"</span> ;
+    ] ;
+  ] ;
+.
+</code></pre>
+</aside>
+
+</section><section id="dynamic-target-without-id-key"><div class="header-wrapper"><h3 id="x3-2-dynamic-target-without-id-key"><bdi class="secno">3.2 </bdi>Dynamic target without <code>id</code> key</h3><a class="self-link" href="#dynamic-target-without-id-key" aria-label="Permalink for Section 3.2"></a></div>
+<p>In the following example the <a data-link-type="dfn|abstract-op" href="#dfn-dynamic-targets" class="internalDFN" id="ref-for-dfn-dynamic-targets-14">dynamic target</a> <code>lt_persons</code> doesn't need an explicit <code>id</code> key, because it is only used in mappings with the same data source as the dynamic target. </p>
+<aside class="ex-yarrrml">
+
+<pre><code class="yaml hljs" aria-busy="false">sources:
+  ls_people:
+    access: people.csv
+    referenceFormulation: csv
+targets:
+  lt_persons:
+    source: ls_people
+    type: directhttprequest
+    access: "https://pod.playground.solidlab.be/user1/person/$(regnr)"
+    referenceFormulation: turtle
+mappings:
+  tm_people:
+    sources: ls_people
+    subjects:
+      - value: "http://example.org/$(regnr)"
+        targets: lt_persons
+    predicateobjects:
+      - [foaf:name, $(name)]
+</code></pre>
+</aside>
+
+<aside class="ex-rml">
+
+<pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#tm_lt_person&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_friends&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:SubjectMap</span> ;
+<span class="hljs-comment"># This identifier is generated by the YARRRML processor (as there is no id specified in the dynamic target)</span>
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"lt_persons_{regnr}"</span> ; 
+    <span class="hljs-symbol">rml:class</span> <span class="hljs-symbol">rml:LogicalTarget</span> ;
+    <span class="hljs-symbol">rml:logicalTarget</span> <span class="hljs-symbol">rmle:ThisMapping</span> ; 
+    ] ;
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">rml:target</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [      
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"t_person_{regnr}"</span> ; 
+    ] ;
+  ] ;
+.
+<span class="hljs-literal">&lt;#tm_t_person&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_friends&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"t_person_{regnr}"</span> ;
+    <span class="hljs-symbol">rml:class</span> <span class="hljs-symbol">rml:Target</span>, <span class="hljs-symbol">rmle:DirectHttpRequest</span> ;
+    <span class="hljs-symbol">rml:logicalTarget</span> <span class="hljs-symbol">rmle:ThisMapping</span> ; 
+  ] ;
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">htv:absoluteURI</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"https://pod.playground.solidlab.be/user1/person/{regnr}"</span> ;
+      <span class="hljs-symbol">rml:termType</span> <span class="hljs-symbol">rml:Literal</span> ;
+    ] ;
+  ] ;
+.
+<span class="hljs-literal">&lt;#tm_people&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:TriplesMap</span> ;
+  <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#ls_people&gt;</span> ;
+  <span class="hljs-symbol">rml:subjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:SubjectMap</span> ;
+    <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.org/{regnr}"</span> ;
+    <span class="hljs-symbol">rmle:LogicalTargetMap</span> [
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rmle:LogicalTargetMap</span> ; 
+<span class="hljs-comment"># This identifier template, generated by the YARRRML processor, is reused to refer to the generated targets</span>
+      <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"lt_persons_{regnr}"</span> ; 
+    ] ; 
+  ];
+  <span class="hljs-symbol">rml:predicateObjectMap</span> [ 
+    <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:PredicateObjectMap</span> ;
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">foaf:name</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [ 
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:ObjectMap</span> ;
+      <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span> ;
+    ] ;
+  ] ;
+.
+</code></pre>
+</aside></section></section>
+  
+
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="a-references"><bdi class="secno">A. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix A."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="a-1-normative-references"><bdi class="secno">A.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-rdf">[RDF]</dt><dd>
+      <a href="https://www.w3.org/TR/rdf11-concepts/"><cite>RDF 1.1 Concepts and Abstract Syntax</cite></a>.  W3C. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf11-concepts/">https://www.w3.org/TR/rdf11-concepts/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc8174"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>
+    </dd><dt id="bib-rml">[RML]</dt><dd>
+      <a href="https://kg-construct.github.io/rml-resources/portal/"><cite>RDF Mapping Language</cite></a>. URL: <a href="https://kg-construct.github.io/rml-resources/portal/">https://kg-construct.github.io/rml-resources/portal/</a>
+    </dd><dt id="bib-turtle">[Turtle]</dt><dd>
+      <a href="https://www.w3.org/TR/turtle/"><cite>RDF 1.1 Turtle</cite></a>.  W3C. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/turtle/">https://www.w3.org/TR/turtle/</a>
+    </dd><dt id="bib-yarrrml">[YARRRML]</dt><dd>
+      <a href="https://w3id.org/imec/rml/yarrrml/spec/"><cite>YARRRML</cite></a>. 26 January 2023. Unofficial Draft. URL: <a href="https://w3id.org/imec/rml/yarrrml/spec/">https://w3id.org/imec/rml/yarrrml/spec/</a>
+    </dd></dl>
+  </section><section id="informative-references"><div class="header-wrapper"><h3 id="a-2-informative-references"><bdi class="secno">A.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix A.2"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-rml-dynamic-target">[RML-DYNAMIC-TARGET]</dt><dd>
+      <a href="https://w3id.org/imec/rml/specs/target/dynamictarget"><cite>RML Dynamic Target</cite></a>. 13 January 2025. Unoffical Draft. URL: <a href="https://w3id.org/imec/rml/specs/target/dynamictarget">https://w3id.org/imec/rml/specs/target/dynamictarget</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-dynamic-targets" aria-label="Links in this document to definition: Dynamic targets">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-dynamic-targets" aria-label="Permalink for definition: Dynamic targets. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-dynamic-targets-1" title="§ 2. Dynamic targets">§ 2. Dynamic targets</a> <a href="#ref-for-dfn-dynamic-targets-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-dynamic-targets-3" title="Reference 3">(3)</a> <a href="#ref-for-dfn-dynamic-targets-4" title="Reference 4">(4)</a> <a href="#ref-for-dfn-dynamic-targets-5" title="Reference 5">(5)</a> <a href="#ref-for-dfn-dynamic-targets-6" title="Reference 6">(6)</a> <a href="#ref-for-dfn-dynamic-targets-7" title="Reference 7">(7)</a> <a href="#ref-for-dfn-dynamic-targets-8" title="Reference 8">(8)</a> <a href="#ref-for-dfn-dynamic-targets-9" title="Reference 9">(9)</a> <a href="#ref-for-dfn-dynamic-targets-10" title="Reference 10">(10)</a> <a href="#ref-for-dfn-dynamic-targets-11" title="Reference 11">(11)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-dynamic-targets-12" title="§ 3.1 Dynamic target with id key">§ 3.1 Dynamic target with id key</a> <a href="#ref-for-dfn-dynamic-targets-13" title="Reference 2">(2)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-dynamic-targets-14" title="§ 3.2 Dynamic target without id key">§ 3.2 Dynamic target without id key</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-generated-targets" aria-label="Links in this document to definition: generated targets">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-generated-targets" aria-label="Permalink for definition: generated targets. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-generated-targets-1" title="§ 2. Dynamic targets">§ 2. Dynamic targets</a> <a href="#ref-for-dfn-generated-targets-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-generated-targets-3" title="Reference 3">(3)</a> <a href="#ref-for-dfn-generated-targets-4" title="Reference 4">(4)</a> <a href="#ref-for-dfn-generated-targets-5" title="Reference 5">(5)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-generated-targets-6" title="§ 3.1 Dynamic target with id key">§ 3.1 Dynamic target with id key</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-source" aria-label="Links in this document to definition: source">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-source" aria-label="Permalink for definition: source. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-source-1" title="§ 2. Dynamic targets">§ 2. Dynamic targets</a> <a href="#ref-for-dfn-source-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-source-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-id" aria-label="Links in this document to definition: id">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-id" aria-label="Permalink for definition: id. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-id-1" title="§ 2. Dynamic targets">§ 2. Dynamic targets</a> <a href="#ref-for-dfn-id-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-id-3" title="Reference 3">(3)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-id-4" title="§ 3.1 Dynamic target with id key">§ 3.1 Dynamic target with id key</a> 
+    </li>
+  </ul>
+    </div><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement} */
+  let panel = null;
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (type === "keydown" && event.key !== "Enter") return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement} */
+        const dfn = target.closest("dfn, .index-term");
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        const coords = deriveCoordinates(event);
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        panel.style.left = null;
+        panel.style.top = null;
+        panel.classList.add("docked");
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+    const panel = target.closest(".dfn-panel");
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement} */
+    const caret = panel.querySelector(".caret");
+    caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
