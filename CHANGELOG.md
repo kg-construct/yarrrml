@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+## [1.4.0] - 2025-02-26
+
 ### Added
 - An extension explaining how to generate [IncRML](https://www.semantic-web-journal.net/system/files/swj3674.pdf), added in the `incrml` directory.
+- HTTP access and dynamic targets.
 
 ## [1.3.0] - 2023-01-26
 
@@ -56,6 +59,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - Release v1.0.0
 
+[1.4.0]: https://gitlab.ilabt.imec.be/yarrrml/spec/compare/v1.3.0...v1.4.0
 [1.3.0]: https://gitlab.ilabt.imec.be/yarrrml/spec/compare/v1.2.1...v1.3.0
 [1.2.1]: https://gitlab.ilabt.imec.be/yarrrml/spec/compare/v1.2.0...v1.2.1
 [1.2.0]: https://gitlab.ilabt.imec.be/yarrrml/spec/compare/v1.1.0...v1.2.0
