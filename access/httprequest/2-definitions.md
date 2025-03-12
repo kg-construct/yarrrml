@@ -10,14 +10,9 @@ To describe an HTTP request access, [[YARRRML]] is extended with following keys 
     Datatype: `string`.<br />
   </dd>
 
-  <dt><dfn>accept</dfn></dt>
-  <dd>Accept header of the HTTP request, expressed as Mime type.<br />
-    Datatype: `string`.<br /> 
-  </dd>
-
-  <dt><dfn>contentType</dfn></dt>
-  <dd>Content-Type header of the HTTP request, expressed as MIME type. <br />
-    Datatype: `string`. <br />
+  <dt><dfn>headers</dfn></dt>
+  <dd>Headers of the HTTP request.<br />
+    Datatype: `collection` or `sequence of collections`.<br /> 
   </dd>
 
   <dt><dfn>rel</dfn></dt>
@@ -39,13 +34,27 @@ The following values extend the supported values for the key `type` for [data so
 | [Direct HTTP Request](https://w3id.org/imec/rml/specs/access/httprequest/#DirectHttpRequest) | `directhttprequest` |
 | [Linked HTTP Request](https://w3id.org/imec/rml/specs/access/httprequest/#LinkedHttpRequest) | `linkedhttprequest` |
 
+### Headers
 
+This key's value describes one or more headers, as a collection or sequence of collections. A collection describing one header has following keys: 
+
+<dl>
+  <dt><dfn>name</dfn></dt>
+  <dd>The name of the header.<br />
+    Datatype: `string`.<br />
+  </dd>
+
+  <dt><dfn>value</dfn></dt>
+  <dd>The value of the header.<br />
+    Datatype: `string`.<br /> 
+  </dd>
+</dl>
 
 ### Default values for HTTP requests as data source
 
 If unspecified, the value of the key [=methodName=] is by default `"GET"`.
 
-If unspecified, the value of the key [=accept=] is by default derived from the [reference formulation](https://w3id.org/imec/rml/yarrrml/spec/#reference-formulation) of the [data source](https://w3id.org/imec/rml/yarrrml/spec/#data-sources), following the table below:
+If unspecified, the [accept header](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept) is by default derived from the [reference formulation](https://w3id.org/imec/rml/yarrrml/spec/#reference-formulation) of the [data source](https://w3id.org/imec/rml/yarrrml/spec/#data-sources), following the table below:
 
 | referenceFormulation | accept             |
 |----------------------|--------------------|
@@ -58,7 +67,7 @@ If unspecified, the value of the key [=accept=] is by default derived from the [
 
 If unspecified, the value of the key [=methodName=] is by default `PUT`.
 
-If unspecified, the value of the key [=contentType=] is by default derived from the [serialization](https://w3id.org/imec/rml/yarrrml/spec/#serialization) of the [target](https://w3id.org/imec/rml/yarrrml/spec/#targets), following the table below:
+If unspecified, the [content-type header](https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type) is by default derived from the [serialization](https://w3id.org/imec/rml/yarrrml/spec/#serialization) of the [target](https://w3id.org/imec/rml/yarrrml/spec/#targets), following the table below:
 
 | serialization | contentType             |
 |---------------|-------------------------|

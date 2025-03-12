@@ -12,7 +12,9 @@ sources:
     type: directhttprequest
     access: "https://w3id.org/imec/rml/specs/rml-target/Friends.json"
     methodName: GET
-    accept: application/json
+    headers: 
+      name: Accept
+      value: application/json
     referenceFormulation: jsonpath
     iterator: "$[*]"
 ```
@@ -25,7 +27,11 @@ sources:
     a rml:Source, rmle:HttpRequest ;
     htv:absoluteURI "https://w3id.org/imec/rml/specs/rml-target/Friends.json" ;
     htv:methodeName "GET" ; 
-    rmle:acceptHeader "application/json" ;   
+    htv:headers ([
+      a htv:RequestHeader ; 
+      htv:fieldName "Accept" ; 
+      htv:fieldValue "application/json" ; 
+    )] ;  
   ] ;
   rml:referenceFormulation rml:JSONPath ; 
   rml:iterator "$[*]" ;

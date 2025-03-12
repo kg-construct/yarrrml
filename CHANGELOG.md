@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - Release instructions
 
+### Fixed
+- Generic headers instead of accept and content-type for access/httprequest
+
 ## [1.4.0] - 2025-02-26
 
 ### Added

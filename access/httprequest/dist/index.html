@@ -185,9 +185,19 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "xref": "web-platform",
   "edDraftURI": "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/",
   "latestVersion": "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/",
+  "publishDate": "2025-03-12",
   "otherLinks": [
     {
       "key": "This Version",
+      "data": [
+        {
+          "value": "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250312/",
+          "href": "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250312/"
+        }
+      ]
+    },
+    {
+      "key": "Previous Version",
       "data": [
         {
           "value": "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250226/",
@@ -247,14 +257,14 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       "id": "turtle"
     }
   },
-  "publishISODate": "2025-02-26T00:00:00.000Z",
-  "generatedSubtitle": "Unofficial Draft 26 February 2025"
+  "publishISODate": "2025-03-12T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 12 March 2025"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD"></head>
   <body class="h-entry" data-cite="HTML INFRA URL WEBIDL DOM FETCH"><div class="head">
     
     <h1 id="title" class="title">HTTP Request Access in YARRRML</h1> 
-    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2025-02-26">26 February 2025</time></p>
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2025-03-12">12 March 2025</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -299,6 +309,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         
         
         <dt>This Version</dt><dd>
+    <a href="https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250312/">https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250312/</a>
+  </dd><dt>Previous Version</dt><dd>
     <a href="https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250226/">https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/20250226/</a>
   </dd>
       </dl>
@@ -318,7 +330,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
 <p>This extension of [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] applies the semantics specified by the RML extension for [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml-http-request-access" title="RML HTTP Request Access">RML-HTTP-REQUEST-ACCESS</a></cite>],
 describing the access to a web resource (both as source and as target),
 modelled as a simplified HTTP request with optional authentication.</p>
-</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">1. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conventions"><bdi class="secno">1.1 </bdi>Document conventions</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.2 </bdi>Conformance</a></li></ol></li><li class="tocline"><a class="tocxref" href="#definitions"><bdi class="secno">2. </bdi>HTTP Requests</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#default-values-for-http-requests-as-data-source"><bdi class="secno">2.1 </bdi>Default values for HTTP requests as data source</a></li><li class="tocline"><a class="tocxref" href="#default-values-for-http-requests-as-target"><bdi class="secno">2.2 </bdi>Default values for HTTP requests as target</a></li><li class="tocline"><a class="tocxref" href="#authentications"><bdi class="secno">2.3 </bdi>Authentications</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#type"><bdi class="secno">2.3.1 </bdi>Type</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#examples"><bdi class="secno">3. </bdi>Examples</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#direct-http-request-as-data-source"><bdi class="secno">3.1 </bdi>Direct HTTP request as data source</a></li><li class="tocline"><a class="tocxref" href="#direct-http-request-as-data-source-with-defaults"><bdi class="secno">3.2 </bdi>Direct HTTP request as data source, with defaults</a></li><li class="tocline"><a class="tocxref" href="#direct-http-request-and-linked-http-request-as-target-with-authentication"><bdi class="secno">3.3 </bdi>Direct HTTP request and linked HTTP request as target, with authentication</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">1. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conventions"><bdi class="secno">1.1 </bdi>Document conventions</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.2 </bdi>Conformance</a></li></ol></li><li class="tocline"><a class="tocxref" href="#definitions"><bdi class="secno">2. </bdi>HTTP Requests</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#headers"><bdi class="secno">2.1 </bdi>Headers</a></li><li class="tocline"><a class="tocxref" href="#default-values-for-http-requests-as-data-source"><bdi class="secno">2.2 </bdi>Default values for HTTP requests as data source</a></li><li class="tocline"><a class="tocxref" href="#default-values-for-http-requests-as-target"><bdi class="secno">2.3 </bdi>Default values for HTTP requests as target</a></li><li class="tocline"><a class="tocxref" href="#authentications"><bdi class="secno">2.4 </bdi>Authentications</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#type"><bdi class="secno">2.4.1 </bdi>Type</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#examples"><bdi class="secno">3. </bdi>Examples</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#direct-http-request-as-data-source"><bdi class="secno">3.1 </bdi>Direct HTTP request as data source</a></li><li class="tocline"><a class="tocxref" href="#direct-http-request-as-data-source-with-defaults"><bdi class="secno">3.2 </bdi>Direct HTTP request as data source, with defaults</a></li><li class="tocline"><a class="tocxref" href="#direct-http-request-and-linked-http-request-as-target-with-authentication"><bdi class="secno">3.3 </bdi>Direct HTTP request and linked HTTP request as target, with authentication</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
   <section id="overview"><div class="header-wrapper"><h2 id="overview"><bdi class="secno">1. </bdi>Overview</h2><a class="self-link" href="#overview" aria-label="Permalink for Section 1."></a></div><p><em>This section is non-normative.</em></p>
 <section id="document-conventions"><div class="header-wrapper"><h3 id="conventions"><bdi class="secno">1.1 </bdi>Document conventions</h3><a class="self-link" href="#conventions" aria-label="Permalink for Section 1.1"></a></div><p>We assume readers have basic familiarity with [<cite><a class="bibref" data-link-type="biblio" href="#bib-rdf" title="RDF 1.1 Concepts and Abstract Syntax">RDF</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml" title="RDF Mapping Language">RML</a></cite>] and [<cite><a class="bibref" data-link-type="biblio" href="#bib-yarrrml" title="YARRRML">YARRRML</a></cite>] concepts.</p>
 <p>In this document, examples assume 
@@ -371,14 +383,9 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
     Datatype: <code>string</code>.<br>
   </dd>
 
-  <dt><dfn id="dfn-accept" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">accept</dfn></dt>
-  <dd>Accept header of the HTTP request, expressed as Mime type.<br>
-    Datatype: <code>string</code>.<br> 
-  </dd>
-
-  <dt><dfn id="dfn-contenttype" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">contentType</dfn></dt>
-  <dd>Content-Type header of the HTTP request, expressed as MIME type. <br>
-    Datatype: <code>string</code>. <br>
+  <dt><dfn id="dfn-headers" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;headers&quot;, but nothing links to it. This is usually a spec bug!">headers</dfn></dt>
+  <dd>Headers of the HTTP request.<br>
+    Datatype: <code>collection</code> or <code>sequence of collections</code>.<br> 
   </dd>
 
   <dt><dfn id="dfn-rel" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">rel</dfn></dt>
@@ -409,9 +416,23 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
 <td><code>linkedhttprequest</code></td>
 </tr>
 </tbody></table>
-<section id="default-values-for-http-requests-as-data-source"><div class="header-wrapper"><h3 id="x2-1-default-values-for-http-requests-as-data-source"><bdi class="secno">2.1 </bdi>Default values for HTTP requests as data source</h3><a class="self-link" href="#default-values-for-http-requests-as-data-source" aria-label="Permalink for Section 2.1"></a></div>
+<section id="headers"><div class="header-wrapper"><h3 id="x2-1-headers"><bdi class="secno">2.1 </bdi>Headers</h3><a class="self-link" href="#headers" aria-label="Permalink for Section 2.1"></a></div>
+<p>This key's value describes one or more headers, as a collection or sequence of collections. A collection describing one header has following keys: </p>
+<dl>
+  <dt><dfn id="dfn-name" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;name&quot;, but nothing links to it. This is usually a spec bug!">name</dfn></dt>
+  <dd>The name of the header.<br>
+    Datatype: <code>string</code>.<br>
+  </dd>
+
+  <dt><dfn id="dfn-value" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;value&quot;, but nothing links to it. This is usually a spec bug!">value</dfn></dt>
+  <dd>The value of the header.<br>
+    Datatype: <code>string</code>.<br> 
+  </dd>
+</dl>
+
+</section><section id="default-values-for-http-requests-as-data-source"><div class="header-wrapper"><h3 id="x2-2-default-values-for-http-requests-as-data-source"><bdi class="secno">2.2 </bdi>Default values for HTTP requests as data source</h3><a class="self-link" href="#default-values-for-http-requests-as-data-source" aria-label="Permalink for Section 2.2"></a></div>
 <p>If unspecified, the value of the key <a data-link-type="dfn|abstract-op" href="#dfn-methodname" class="internalDFN" id="ref-for-dfn-methodname-1">methodName</a> is by default <code>"GET"</code>.</p>
-<p>If unspecified, the value of the key <a data-link-type="dfn|abstract-op" href="#dfn-accept" class="internalDFN" id="ref-for-dfn-accept-1">accept</a> is by default derived from the <a href="https://w3id.org/imec/rml/yarrrml/spec/#reference-formulation">reference formulation</a> of the <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>, following the table below:</p>
+<p>If unspecified, the <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-accept">accept header</a> is by default derived from the <a href="https://w3id.org/imec/rml/yarrrml/spec/#reference-formulation">reference formulation</a> of the <a href="https://w3id.org/imec/rml/yarrrml/spec/#data-sources">data source</a>, following the table below:</p>
 <table>
 <thead>
 <tr>
@@ -436,9 +457,9 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
 <td><code>application/xml</code></td>
 </tr>
 </tbody></table>
-</section><section id="default-values-for-http-requests-as-target"><div class="header-wrapper"><h3 id="x2-2-default-values-for-http-requests-as-target"><bdi class="secno">2.2 </bdi>Default values for HTTP requests as target</h3><a class="self-link" href="#default-values-for-http-requests-as-target" aria-label="Permalink for Section 2.2"></a></div>
+</section><section id="default-values-for-http-requests-as-target"><div class="header-wrapper"><h3 id="x2-3-default-values-for-http-requests-as-target"><bdi class="secno">2.3 </bdi>Default values for HTTP requests as target</h3><a class="self-link" href="#default-values-for-http-requests-as-target" aria-label="Permalink for Section 2.3"></a></div>
 <p>If unspecified, the value of the key <a data-link-type="dfn|abstract-op" href="#dfn-methodname" class="internalDFN" id="ref-for-dfn-methodname-2">methodName</a> is by default <code>PUT</code>.</p>
-<p>If unspecified, the value of the key <a data-link-type="dfn|abstract-op" href="#dfn-contenttype" class="internalDFN" id="ref-for-dfn-contenttype-1">contentType</a> is by default derived from the <a href="https://w3id.org/imec/rml/yarrrml/spec/#serialization">serialization</a> of the <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">target</a>, following the table below:</p>
+<p>If unspecified, the <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type">content-type header</a> is by default derived from the <a href="https://w3id.org/imec/rml/yarrrml/spec/#serialization">serialization</a> of the <a href="https://w3id.org/imec/rml/yarrrml/spec/#targets">target</a>, following the table below:</p>
 <table>
 <thead>
 <tr>
@@ -471,7 +492,7 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
 <td><code>application/trig</code></td>
 </tr>
 </tbody></table>
-</section><section id="authentications"><div class="header-wrapper"><h3 id="x2-3-authentications"><bdi class="secno">2.3 </bdi>Authentications</h3><a class="self-link" href="#authentications" aria-label="Permalink for Section 2.3"></a></div>
+</section><section id="authentications"><div class="header-wrapper"><h3 id="x2-4-authentications"><bdi class="secno">2.4 </bdi>Authentications</h3><a class="self-link" href="#authentications" aria-label="Permalink for Section 2.4"></a></div>
 <p>A <a data-link-type="dfn|abstract-op" href="#dfn-authentication" class="internalDFN" id="ref-for-dfn-authentication-1">authentication</a> is defined in the <code>authentications</code> collection in the root of the YARRRML document. Each <a data-link-type="dfn|abstract-op" href="#dfn-authentication" class="internalDFN" id="ref-for-dfn-authentication-2">authentication</a> is added to this collection via a key-value pair. The key has to be unique for every <a data-link-type="dfn|abstract-op" href="#dfn-authentication" class="internalDFN" id="ref-for-dfn-authentication-3">authentication</a>. The key's value is a collection with the keys described below.</p>
 <dl>
   <dt><dfn id="dfn-type" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">type</dfn></dt>
@@ -500,7 +521,7 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
   </dd>
 </dl>
 
-<section id="type"><div class="header-wrapper"><h4 id="x2-3-1-type"><bdi class="secno">2.3.1 </bdi>Type</h4><a class="self-link" href="#type" aria-label="Permalink for Section 2.3.1"></a></div>
+<section id="type"><div class="header-wrapper"><h4 id="x2-4-1-type"><bdi class="secno">2.4.1 </bdi>Type</h4><a class="self-link" href="#type" aria-label="Permalink for Section 2.4.1"></a></div>
 <p>This key's value describes what <a data-link-type="dfn|abstract-op" href="#dfn-type" class="internalDFN" id="ref-for-dfn-type-1">type</a> of <a data-link-type="dfn|abstract-op" href="#dfn-authentication" class="internalDFN" id="ref-for-dfn-authentication-4">authentication</a> is used, so that the correct way of authenticating be determined. The following values are supported:</p>
 <table>
 <thead>
@@ -525,7 +546,9 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
     type: directhttprequest
     access: "https://w3id.org/imec/rml/specs/rml-target/Friends.json"
     methodName: GET
-    accept: application/json
+    headers: 
+      name: Accept
+      value: application/json
     referenceFormulation: jsonpath
     iterator: "$[*]"
 </code></pre>
@@ -537,7 +560,11 @@ We use the Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="
     <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Source</span>, <span class="hljs-symbol">rmle:HttpRequest</span> ;
     <span class="hljs-symbol">htv:absoluteURI</span> <span class="hljs-string">"https://w3id.org/imec/rml/specs/rml-target/Friends.json"</span> ;
     <span class="hljs-symbol">htv:methodeName</span> <span class="hljs-string">"GET"</span> ; 
-    <span class="hljs-symbol">rmle:acceptHeader</span> <span class="hljs-string">"application/json"</span> ;   
+    <span class="hljs-symbol">htv:headers</span> ([
+      <span class="hljs-built_in">a</span> <span class="hljs-symbol">htv:RequestHeader</span> ; 
+      <span class="hljs-symbol">htv:fieldName</span> <span class="hljs-string">"Accept"</span> ; 
+      <span class="hljs-symbol">htv:fieldValue</span> <span class="hljs-string">"application/json"</span> ; 
+    )] ;  
   ] ;
   <span class="hljs-symbol">rml:referenceFormulation</span> <span class="hljs-symbol">rml:JSONPath</span> ; 
   <span class="hljs-symbol">rml:iterator</span> <span class="hljs-string">"$[*]"</span> ;
@@ -658,35 +685,21 @@ authentications:
       <p><b>Referenced in:</b></p>
       <ul>
     <li>
-      <a href="#ref-for-dfn-methodname-1" title="§ 2.1 Default values for HTTP requests as data source">§ 2.1 Default values for HTTP requests as data source</a> 
+      <a href="#ref-for-dfn-methodname-1" title="§ 2.2 Default values for HTTP requests as data source">§ 2.2 Default values for HTTP requests as data source</a> 
     </li><li>
-      <a href="#ref-for-dfn-methodname-2" title="§ 2.2 Default values for HTTP requests as target">§ 2.2 Default values for HTTP requests as target</a> 
+      <a href="#ref-for-dfn-methodname-2" title="§ 2.3 Default values for HTTP requests as target">§ 2.3 Default values for HTTP requests as target</a> 
     </li>
   </ul>
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-accept" aria-label="Links in this document to definition: accept">
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-headers" aria-label="Links in this document to definition: headers">
       <span class="caret"></span>
       <div>
-        <a class="self-link" href="#dfn-accept" aria-label="Permalink for definition: accept. Activate to close this dialog.">Permalink</a>
+        <a class="self-link" href="#dfn-headers" aria-label="Permalink for definition: headers. Activate to close this dialog.">Permalink</a>
          
       </div>
       <p><b>Referenced in:</b></p>
       <ul>
-    <li>
-      <a href="#ref-for-dfn-accept-1" title="§ 2.1 Default values for HTTP requests as data source">§ 2.1 Default values for HTTP requests as data source</a> 
-    </li>
-  </ul>
-    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-contenttype" aria-label="Links in this document to definition: contentType">
-      <span class="caret"></span>
-      <div>
-        <a class="self-link" href="#dfn-contenttype" aria-label="Permalink for definition: contentType. Activate to close this dialog.">Permalink</a>
-         
-      </div>
-      <p><b>Referenced in:</b></p>
-      <ul>
-    <li>
-      <a href="#ref-for-dfn-contenttype-1" title="§ 2.2 Default values for HTTP requests as target">§ 2.2 Default values for HTTP requests as target</a> 
-    </li>
-  </ul>
+      <li>Not referenced in this document.</li>
+    </ul>
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-rel" aria-label="Links in this document to definition: rel">
       <span class="caret"></span>
       <div>
@@ -708,13 +721,33 @@ authentications:
       <p><b>Referenced in:</b></p>
       <ul>
     <li>
-      <a href="#ref-for-dfn-authentication-1" title="§ 2.3 Authentications">§ 2.3 Authentications</a> <a href="#ref-for-dfn-authentication-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-authentication-3" title="Reference 3">(3)</a> 
+      <a href="#ref-for-dfn-authentication-1" title="§ 2.4 Authentications">§ 2.4 Authentications</a> <a href="#ref-for-dfn-authentication-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-authentication-3" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-authentication-4" title="§ 2.3.1 Type">§ 2.3.1 Type</a> 
+      <a href="#ref-for-dfn-authentication-4" title="§ 2.4.1 Type">§ 2.4.1 Type</a> 
     </li><li>
       <a href="#ref-for-dfn-authentication-5" title="§ 3.3 Direct HTTP request and linked HTTP request as target, with authentication">§ 3.3 Direct HTTP request and linked HTTP request as target, with authentication</a> 
     </li>
   </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-name" aria-label="Links in this document to definition: name">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-name" aria-label="Permalink for definition: name. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-value" aria-label="Links in this document to definition: value">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-value" aria-label="Permalink for definition: value. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-type" aria-label="Links in this document to definition: type">
       <span class="caret"></span>
       <div>
@@ -724,7 +757,7 @@ authentications:
       <p><b>Referenced in:</b></p>
       <ul>
     <li>
-      <a href="#ref-for-dfn-type-1" title="§ 2.3.1 Type">§ 2.3.1 Type</a> 
+      <a href="#ref-for-dfn-type-1" title="§ 2.4.1 Type">§ 2.4.1 Type</a> 
     </li>
   </ul>
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-email" aria-label="Links in this document to definition: email">
