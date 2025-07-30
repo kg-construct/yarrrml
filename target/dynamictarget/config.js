@@ -43,6 +43,7 @@ var respecConfig = {
         xref: "web-platform",
         edDraftURI: "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/",
         latestVersion: "https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/",
+        publishDate:  "2025-07-30",
         otherLinks: [
           {
             key: "This Version",

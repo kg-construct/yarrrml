@@ -43,7 +43,7 @@ var respecConfig = {
         xref: "web-platform",
         edDraftURI: "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/",
         latestVersion: "https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/",
-        publishDate:  "2025-03-12",
+        publishDate:  "2025-07-30",
         otherLinks: [
           {
             key: "This Version",
