@@ -81,13 +81,13 @@ targets:
   lt_persons:
     type: directhttprequest
     access: "https://pod.playground.solidlab.be/user1/persons"
-    referenceFormulation: turtle
+    serialization: turtle
     authentication: auth
   lt_persons_acl:
     type: linkedhttprequest
     access: "https://pod.playground.solidlab.be/user1/persons"
     rel: acl
-    referenceFormulation: turtle
+    serialization: turtle
     authentication: auth
 
 authentications:

@@ -22,7 +22,7 @@ targets:
     id: id_lt_persons_$(regnr)
     type: directhttprequest
     access: "https://pod.playground.solidlab.be/user1/person/$(regnr)"
-    referenceFormulation: turtle
+    serialization: turtle
 mappings:
   tm_people:
     sources: ls_people
