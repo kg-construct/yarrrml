@@ -3,9 +3,7 @@
   <head>
     <meta charset='utf-8'>
     <title>YARRRML</title>
-    <script
-     src='resources/js/respec-w3c-common.js'
-     class='remove'></script>
+    <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
     <script class='remove'>
       var respecConfig = {
         localBiblio: {
@@ -83,36 +81,82 @@
           },
           "RMLAHT": {
             title: "HTTP Request Access in RML",
-            href: " https://w3id.org/imec/rml/specs/access/httprequest/",
+            href: "https://w3id.org/imec/rml/specs/access/httprequest/",
             status: "Unofficial Draft",
             authors: [
               "Els de Vleeschauwer",
               "Ben De Meester"
             ],
             publisher: "IDLab - imec - Ghent University",
-            date: "18 May 2021",
+            date: "23 April 2025",
+          },
+          "RMLTDT": {
+            title: "DYNAMIC TARGETS",
+            href: "https://w3id.org/imec/rml/specs/target/dynamictarget",
+            status: "Unofficial Draft",
+            authors: [
+              "Els de Vleeschauwer",
+              "Ben De Meester"
+            ],
+            publisher: "IDLab - imec - Ghent University",
+            date: "13 January 2025",
           },
         },
         specStatus: "unofficial",
         editors: [{
-          name: "Dylan Van Assche",
-          url: "https://dylanvanassche.be/",
-          mailto: "dylan.vanassche@ugent.be",
-          company: 'Ghent University - IDLab, imec',
-        },{
           name: "Ben De Meester",
-          url: "https://ben.de-meester.org",
-          mailto: "ben.demeester@ugent.be",
-          company: 'Ghent University - IDLab, imec',
-        },{
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          url: "https://ben.de-meester.org/#me",
+          orcid: "0000-0003-0248-0987",
+          companyURL: "https://knows.idlab.ugent.be/"
+        }],
+        formerEditors: [{
+          name: "Dylan Van Assche",
+          url: "https://dylanvanassche.be/"
+        }, {
           name: "Pieter Heyvaert",
           url: "https://pieterheyvaert.com",
-          mailto: "pieter.heyvaert@ugent.be",
-          company: 'Ghent University - IDLab, imec',
-        },{
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          companyURL: "https://knows.idlab.ugent.be/"
+        }, {
           name: "Anastasia Dimou",
-          mailto: "anastasia.dimou@ugent.be",
-          company: 'Ghent University - IDLab, imec',
+          mailto: "anastasia.dimou@kuleuven.be",
+          company: "KU Leuven",
+          orcid: "0000-0003-2138-7972",
+          companyURL: "https://dtai.cs.kuleuven.be/"
+        }],
+        authors: [{
+          name: "Els de Vleeschauwer",
+          mailto: "els.devleeschauwer@ugent.be",
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          companyURL: "https://knows.idlab.ugent.be/"
+        },
+        {
+          name: "Dylan Van Assche",
+          url: "https://dylanvanassche.be/"
+        },
+        {
+          name: "Gerald Haesendonck",
+          mailto: "gerald.haesendonck@ugent.be",
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          companyURL: "https://knows.idlab.ugent.be/"
+        }, {
+          name: "Ben De Meester",
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          url: "https://ben.de-meester.org/#me",
+          orcid: "0000-0003-0248-0987",
+          companyURL: "https://knows.idlab.ugent.be/"
+        }, {
+          name: "Pieter Heyvaert",
+          mailto: "pieter.heyvaert@ugent.be",
+          company: "Ghent University &ndash; imec &ndash; IDLab",
+          companyURL: "https://knows.idlab.ugent.be/"
+        }, {
+          name: "Anastasia Dimou",
+          mailto: "anastasia.dimou@kuleuven.be",
+          company: "KU Leuven",
+          orcid: "0000-0003-2138-7972",
+          companyURL: "https://dtai.cs.kuleuven.be/"
         }],
         // edDraftURI: "http://some.github.repo",
         shortName: "yarrrml",
@@ -168,6 +212,11 @@
         YARRRML (pronounced /jɑɹməl/) is a human readable text-based representation for declarative generation rules.
         It is a subset of [[YAML]],
         a widely used data serialization language designed to be human-friendly.
+      </p>  
+      <p data-format="markdown" class="note">
+        To have a good idea of all the different kinds of generation rules you can construct with YARRRML,
+        please have a look at the [test cases](https://github.com/RMLio/yarrrml-parser/tree/master/test)
+        of the reference implementation: [YARRRML Parser](https://github.com/RMLio/yarrrml-parser).
       </p>
     </section>
     <section id='sotd'>
@@ -210,9 +259,9 @@
       <ul>
         <li>R2RML: applies the semantics specified by [[R2RML]];</li>
         <li>RML: applies the semantics specified by [[RML]]; and</li>
-        <li>RMLT: applies the semantics specified by [[RMLT]].</li>
-        <li>RMLAHT: applies the semantics specified by [[RMLATH]].</li>
-        <li>RMLTDT: applies the semantics specified by [[RMLTDT]].</li>
+        <li>RMLT: applies the semantics specified by RML Target [[RMLT]].</li>
+        <li>RMLAHT: applies the semantics specified by RML Access HTTP Request [[RMLAHT]].</li>
+        <li>RMLTDT: applies the semantics specified by RML Dynamic Target [[RMLTDT]].</li>
       </ul>
 
       <p>

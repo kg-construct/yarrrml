@@ -8,9 +8,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## Unreleased
 
 ### Added
+
 - Release instructions
+- Reference to YARRRML-Parser and tests
+
+### Changed
+
+- Author and editor list
+- Respec fixes
 
 ### Fixed
+
 - Generic headers instead of accept and content-type for access/httprequest
 
 ## [1.4.0] - 2025-02-26
