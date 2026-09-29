@@ -315,8 +315,8 @@
 
       <pre id="example-custom-prefixes" class="nohighlight example" title="custom prefixes">
         prefixes:
-          ex: http://www.example.com
-          test: http://www.test.com
+          ex: http://www.example.com/
+          test: http://www.test.com/
       </pre>
     </section>
 
@@ -403,7 +403,7 @@
                 ], [
                   a foaf:Person;
                   rdfs:label "Jane Doe";
-                  foaf:homepage &lt;https://janedoe.com>&gt;
+                  foaf:homepage &lt;https://janedoe.com&gt;
                 ].
             </pre>
         </div>
@@ -580,10 +580,10 @@
           <tr><td><a href="https://www.ibm.com/products/db2-database">IBM DB2</a></td><td>db2</td><td>RML and D2RQ</td></tr>
           <tr><td><a href="https://www.ibm.com/products/informix">IBM Informix</a></td><td>informix</td><td>RML and D2RQ</td></tr>
           <tr><td><a href="https://www.actian.com/data-management/actian-x-hybrid-rdbms/">Ingres</a></td><td>ingres</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise</a></td><td>sapase</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere</a></td><td>sapsqlanywhere</td><td>RML and D2RQ</td></tr>
+          <tr><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise (formerly Sybase ASE)</a></td><td>sybasease</td><td>RML and D2RQ</td></tr>
+          <tr><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere (formerly Sybase SQL Anywhere)</a></td><td>sybasesqlanywhere</td><td>RML and D2RQ</td></tr>
           <tr><td><a href="https://firebirdsql.org/">Firebird</a></td><td>firebird</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>mssqlserver</td><td>RML and D2RQ</td></tr>
+          <tr><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>mssql</td><td>RML and D2RQ</td></tr>
           <tr><td><a href="https://virtuoso.openlinksw.com/">Virtuoso</a></td><td>virtuoso</td><td>RML and D2RQ</td></tr>
           <tr><td><a href="https://www.w3.org/WoT/">Web of Things</a></td><td>wot</td><td>RML and WOT</td></tr>
           <tr><td>SPARQL endpoint</td><td>sparql</td><td>RML and SD</td></tr>
@@ -890,7 +890,7 @@
           </ul>
           <div id="tab3-1">
               <pre id="example-db-yarrrrml" class="example" title="mapping with database as source">
-                mapping:
+                mappings:
                   person:
                     sources:
                       access: http://localhost/example
@@ -971,8 +971,10 @@
 
         <table>
           <tr><th>Target type</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td>SPARQL endpoint</td><td><code>sparql</code></td><td>RML, RMLT and SD</td></tr>
-          <tr><td>Local file</td><td><code>localfile</code></td><td>RML, RMLT and VOID/DCAT</td></tr>
+          <tr><td>Local file (default)</td><td><code>localfile</code></td><td>RML and RMLT</td></tr>
+          <tr><td>Local file, described as a VoID data dump</td><td><code>void</code></td><td>RML, RMLT and VOID</td></tr>
+          <tr><td>Local file, described as a DCAT data dump</td><td><code>dcat</code></td><td>RML, RMLT and DCAT</td></tr>
+          <tr><td>SPARQL endpoint, updated with SPARQL Update</td><td><code>sparql</code> or <code>sd</code></td><td>RML, RMLT and SD</td></tr>
         </table>
       </section>
 
@@ -1028,7 +1030,7 @@
           <tr><th>Compression algorithm</th><th>Value</th></tr>
           <tr><td>GZip</td><td>gzip</td></tr>
           <tr><td>Zip</td><td>zip</td></tr>
-          <tr><td>TarGZip</td><td>targzip</td></tr>
+          <tr><td>TarGZip</td><td>targz</td></tr>
           <tr><td>TarXz</td><td>tarxz</td></tr>
         </table>
       </section>
@@ -1105,7 +1107,7 @@
           </ul>
           <div id="tab39-1">
               <pre id="example-sparql-target-yarrrrml" class="example" title="mapping with SPARQL endpoint as target">
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: http://example.org/{id}
@@ -1148,6 +1150,10 @@
           In the following example two mappings are defined: <code>person</code> and <code>project</code>.
         </p>
 
+        <p>
+          The key <code>mappings</code> can also be written <code>mapping</code> or <code>m</code> (see <a href="#shortcuts">Shortcuts</a>).
+        </p>
+
         <div id="tabs-4" class="nanotabs">
           <ul>
             <li><a href="#tab4-1" class="selected">YARRRML</a></li>
@@ -1187,7 +1193,7 @@
           </ul>
           <div id="tab5-1">
             <pre id="example-ds-yarrrml" class="example" title="mapping with one data source">
-            mapping:
+            mappings:
               person:
                 sources:
                   access: data/person.json
@@ -1203,7 +1209,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
             </pre>
           </div>
@@ -1218,7 +1224,7 @@
           </ul>
           <div id="tab6-1">
             <pre id="example-ds-sc-yarrrml" class="example" title="mapping with one data source using shortcuts">
-            mapping:
+            mappings:
               person:
                 sources:
                   - [data/person.json~jsonpath, $]
@@ -1232,13 +1238,13 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
             </pre>
           </div>
         </div>
 
-          In case a mapping needs to be applied to multiple data sources, multiple sources can be added to the <code>scources</code> collection.
+          In case a mapping needs to be applied to multiple data sources, multiple sources can be added to the <code>sources</code> collection.
           In the following example the <code>person</code> mapping has two data sources.
 
         <div id="tabs-7" class="nanotabs">
@@ -1248,7 +1254,7 @@
           </ul>
           <div id="tab7-1">
             <pre id="example-ds2-yarrrml" class="nohighlight example" title="mapping with two data sources">
-              mapping:
+              mappings:
                 person:
                   sources:
                     - access: data/person.json
@@ -1267,7 +1273,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
 
               <#TriplesMap2> a rr:TriplesMap; #person, second source
@@ -1276,7 +1282,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person2.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$.persons[*]".
+                  rml:iterator "$.persons[*]"
                 ].
             </pre>
           </div>
@@ -1291,7 +1297,7 @@
           </ul>
           <div id="tab8-1">
             <pre id="example-ds2-sc-yarrrml" class="nohighlight example" title="mapping with two data sources using shortcuts">
-              mapping:
+              mappings:
                 person:
                   sources:
                     - [data/person.json~jsonpath, $]
@@ -1306,7 +1312,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
 
               <#TriplesMap2> a rr:TriplesMap; #person, second source
@@ -1315,7 +1321,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person2.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$.persons[*]".
+                  rml:iterator "$.persons[*]"
                 ].
             </pre>
           </div>
@@ -1336,7 +1342,7 @@
                   referenceFormulation: jsonpath
                   iterator: $
 
-              mapping:
+              mappings:
                 person:
                   sources: person-source
             </pre>
@@ -1349,7 +1355,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
             </pre>
           </div>
@@ -1372,9 +1378,9 @@
                 person-source2:
                   access: data/person2.json
                   referenceFormulation: jsonpath
-                  iterator: "$.person[*]"
+                  iterator: "$.persons[*]"
 
-              mapping:
+              mappings:
                 person:
                   sources:
                     - person-source
@@ -1389,7 +1395,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
 
               <#TriplesMap2> a rr:TriplesMap; #person, second source
@@ -1398,7 +1404,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person2.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$.persons[*]".
+                  rml:iterator "$.persons[*]"
                 ].
             </pre>
           </div>
@@ -1419,7 +1425,7 @@
                   referenceFormulation: jsonpath
                   iterator: $
 
-              mapping:
+              mappings:
                 person:
                   sources:
                    - person-source
@@ -1436,7 +1442,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+                  rml:iterator "$"
                 ].
 
               <#TriplesMap2> a rr:TriplesMap; #person, second source
@@ -1445,7 +1451,7 @@
                   a rml:LogicalSource;
                   rml:source "data/person2.json";
                   rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$.persons[*]".
+                  rml:iterator "$.persons[*]"
                 ].
             </pre>
           </div>
@@ -1469,7 +1475,7 @@
           </ul>
           <div id="tab40-1">
               <pre id="example-t-yarrrrml" class="example" title="mapping with one target">
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1491,7 +1497,7 @@
                        void:dataDump <file://data/dump.ttl.gz>
                      ];
                      rmlt:serialization formats:Turtle;
-                     rmlt:compression comp:gzip.
+                     rmlt:compression comp:gzip
                    ];
                  ].
               </pre>
@@ -1507,7 +1513,7 @@
           </ul>
           <div id="tab41-1">
               <pre id="example-ts-yarrrrml" class="example" title="mapping with one target using shortcuts">
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1526,7 +1532,7 @@
                        void:dataDump <file://data/dump.ttl.gz>
                      ];
                      rmlt:serialization formats:Turtle;
-                     rmlt:compression comp:gzip.
+                     rmlt:compression comp:gzip
                    ];
                  ].
               </pre>
@@ -1535,7 +1541,7 @@
 
         <p>In case the output of a mapping needs to be exported to multiple targets, multiple targets
         can be added to the targets collection. In the following example the <code>person</code> mapping
-        has two data sources. </p>
+        has two targets. </p>
 
         <div id="tabs-42" class="nanotabs">
           <ul>
@@ -1544,7 +1550,7 @@
           </ul>
           <div id="tab42-1">
               <pre id="example-tt-yarrrrml" class="example" title="mapping with two targets for subject">
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1588,7 +1594,7 @@
           </ul>
           <div id="tab43-1">
               <pre id="example-tts-yarrrrml" class="example" title="mapping with two targets for subject using shortcuts">
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1637,7 +1643,7 @@
                     serialization: jsonld
                     compression: gzip
 
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1651,8 +1657,8 @@
                    rr:template "http://example.org/{id}";
                    rml:logicalTarget [
                      a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump1.jsonld.gz&gt;;
+                     rmlt:target [ a dcat:Dataset;
+                       dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;;
                      ];
                      rmlt:serialization formats:JSON-LD;
                      rmlt:compression comp:gzip;
@@ -1682,7 +1688,7 @@
                     type: void
                     serialization: rdfxml
 
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1699,8 +1705,8 @@
                    # Target 1
                    rml:logicalTarget [
                      a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump1.jsonld.gz&gt;;
+                     rmlt:target [ a dcat:Dataset;
+                       dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;;
                      ];
                      rmlt:serialization formats:JSON-LD;
                      rmlt:compression comp:gzip;
@@ -1731,7 +1737,7 @@
                   person-target:
                     access: data/dump1.nq
 
-                mapping:
+                mappings:
                   person:
                     subjects:
                       - value: "http://example.org/$(id)"
@@ -1838,7 +1844,19 @@
           </div>
         </div>
 
-          It is possible to apply functions on subjects.
+        <p>
+          A function can also generate the subject (see <a href="#functions">Functions</a>).
+          In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
+        </p>
+
+        <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
+          mappings:
+            person:
+              subjects:
+                function: ex:toIRI
+                parameters:
+                  - [ex:input, $(id)]
+        </pre>
       </section>
 
       <section>
@@ -2008,7 +2026,7 @@
                   rr:objectMap [
                     a rr:ObjectMap;
                     rml:reference "colleague";
-                    rr:TermType rr:IRI
+                    rr:termType rr:IRI
                   ]
                 ].
             </pre>
@@ -2027,7 +2045,7 @@
               mappings:
                 person:
                   predicateobjects:
-                    - [[foaf:knows, rdfs:label], $(colleague)~iri]
+                    - [foaf:knows, $(colleague)~iri]
             </pre>
           </div>
           <div id="tab19-2">
@@ -2040,7 +2058,7 @@
                   rr:objectMap [
                     a rr:ObjectMap;
                     rml:reference "colleague";
-                    rr:TermType rr:IRI
+                    rr:termType rr:IRI
                   ]
                 ].
             </pre>
@@ -2056,13 +2074,19 @@
               predicateobjects:
                 - predicates: ex:createdBy
                   inversepredicates: ex:created
-                  objects: $(foafprofile)
-                  type: iri
+                  objects:
+                    value: $(foafprofile)
+                    type: iri
         </pre>
       </section>
 
       <section>
         <h2>Datatypes</h2>
+
+        <p>
+          The key <code>datatype</code> of an object gives the datatype of the literals that the object generates.
+          In the following example the first names are literals with the datatype <code>xsd:string</code>.
+        </p>
 
         <div id="tabs-20" class="nanotabs">
           <ul>
@@ -2216,6 +2240,11 @@
 
       <section>
         <h2>Languages</h2>
+
+        <p>
+          The key <code>language</code> of an object gives the language tag of the literals that the object generates.
+          In the following example the first names are literals with the language tag <code>en</code>.
+        </p>
 
         <div id="tabs-24" class="nanotabs">
           <ul>
@@ -2443,7 +2472,11 @@
         <h2>Graphs</h2>
 
         <p>
-
+          The key <code>graphs</code> (or <code>graph</code>, <code>g</code>) gives the named graphs of the generated triples.
+          On a mapping, it applies to all triples of the mapping;
+          on a predicate-object combination, it applies to the triples of that combination.
+          Its value is a template, or a list of templates for several graphs.
+          The examples use the prefix <code>ex</code> for <code>http://example.org/</code>.
         </p>
 
         <section>
@@ -2469,7 +2502,7 @@
                     a rr:SubjectMap;
                     rr:graphMap [
                       a rr:GraphMap;
-                      rr:template "http://example.org/myGraph"
+                      rr:constant ex:myGraph
                     ]
                   ].
               </pre>
@@ -2504,11 +2537,11 @@
                     rr:predicate foaf:firstName;
                     rr:objectMap [
                       a rr:ObjectMap;
-                      rr:template "{firstname}"
+                      rml:reference "firstname"
                     ];
                     rr:graphMap [
                       a rr:GraphMap;
-                      rr:template "http://example.org/myGraph"
+                      rr:constant ex:myGraph
                     ]
                   ].
               </pre>
@@ -2593,7 +2626,7 @@
 
                 rr:predicateObjectMap [
                   a rr:PredicateObjectMap;
-                  rr:predicate foaf:worksFor;
+                  rr:predicate foaf:firstName;
                   rr:objectMap <#FunctionMap>
                 ].
 
@@ -2640,7 +2673,7 @@
 
                 rr:predicateObjectMap [
                   a rr:PredicateObjectMap;
-                  rr:predicate foaf:worksFor;
+                  rr:predicate ex:age;
                   rr:objectMap <#FunctionMap>
                 ].
 
@@ -2650,12 +2683,12 @@
                     rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toLowerCase ]
+                      rr:objectMap [ rr:constant ex:double ]
                     ] ;
 
                     rr:predicateObjectMap [
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "firstname" ]
+                      rr:objectMap [ rml:reference "age" ]
                     ]
                   ] .
             </pre>
@@ -2758,7 +2791,7 @@
 
                 rr:predicateObjectMap [
                   a rr:PredicateObjectMap;
-                  rr:predicate foaf:worksFor;
+                  rr:predicate foaf:firstName;
                   rr:objectMap <#FunctionMap>
                 ].
 
@@ -2803,7 +2836,7 @@
 
                 rr:predicateObjectMap [
                   a rr:PredicateObjectMap;
-                  rr:predicate foaf:worksFor;
+                  rr:predicate foaf:firstName;
                   rr:objectMap <#FunctionMap>
                 ].
 
@@ -2850,7 +2883,7 @@
         <pre id="example-cond2" class="example" title="mapping with condition">
           mappings:
             person:
-              subjects: http://example.com/{ID}
+              subjects: http://example.com/$(ID)
               condition:
                   function: ex:isSet
                   parameters:

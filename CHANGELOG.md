@@ -17,9 +17,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Author and editor list
 - Respec fixes
 
+### Added
+
+- Target types `void`, `dcat`, and `sd` in the table of target types.
+- An example of a function on a subject, and text for the sections Datatypes, Languages, and Graphs.
+
 ### Fixed
 
 - Generic headers instead of accept and content-type for access/httprequest
+- Examples use `mappings` instead of `mapping`, with a note that `mapping` and `m` are short keys.
+- The compression `targzip` is called `targz`, as in RML-IO and YARRRML-Parser, which never supported `targzip`.
+- Typos.
 
 ## [1.4.0] - 2025-02-26
 
