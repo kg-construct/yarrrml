@@ -264,6 +264,14 @@
         <li>RMLTDT: applies the semantics specified by RML Dynamic Target [[RMLTDT]].</li>
       </ul>
 
+      <p class="note">
+        Every example shows the YARRRML rules and the rules generated from them by the reference implementation
+        in two profiles: RML Core with the RML modules it needs (such as <code>RML-Core (+IO/FNML)</code>),
+        and RML of rml.io (such as <code>RML.io (FNML)</code>).
+        The prefix <code>ex</code> is <code>http://example.org/</code> when an example does not declare it,
+        and prefix declarations are left out of the generated rules.
+      </p>
+
       <p>
         These profiles can be extended with additional profiles, which cannot be used on their own:
       </p>
@@ -344,34 +352,57 @@
         In the following example two authors are defined.
       </p>
 
+      <p class="note">
+        The authors describe the rules as a whole: the generated rules are a <code>void:Dataset</code> with the authors as contributors.
+        The reference implementation also links that dataset to the triples maps it contains with <code>void:exampleResource</code>,
+        as the generated rules below show.
+        This link is a choice of YARRRML-Parser, not a requirement of YARRRML.
+      </p>
+
       <div id="tabs-author" class="nanotabs">
         <ul>
           <li><a href="#tab-author-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-2">RML</a></li>
+          <li><a href="#tab-author-2">RML-Core</a></li>
+          <li><a href="#tab-author-3">RML.io</a></li>
         </ul>
         <div id="tab-author-1">
-            <pre id="example-author-yarrrml" class="nohighlight example" title="mapping with multiple authors">
-              authors:
-                - name: John Doe
-                  email: john@doe.com
-                - name: Jane Doe
-                  website: https://janedoe.com
-            </pre>
+          <pre id="example-author-yarrrml" class="nohighlight example" title="mapping with multiple authors">
+            authors:
+              - name: John Doe
+                email: john@doe.com
+              - name: Jane Doe
+                website: https://janedoe.com
+          </pre>
         </div>
         <div id="tab-author-2">
-            <pre id="example-author-rml" class="example" title="mapping with multiple authors">
-              :Rules a void:Dataset;
-                void:exampleResource <#TM>; # linking all Triples Maps
-                dcterms:contributor [
-                  a foaf:Person;
-                  rdfs:label "John Doe";
-                  foaf:mbox &lt;mailto:john@doe.com&gt;
-                ], [
-                  a foaf:Person;
-                  rdfs:label "Jane Doe";
-                  foaf:homepage &lt;https://janedoe.com&gt;
-                ].
-            </pre>
+          <pre id="example-author-yarrrml-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+        <div id="tab-author-3">
+          <pre id="example-author-yarrrml-rmlio" class="example" title="mapping with multiple authors (RML.io)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
         </div>
       </div>
 
@@ -383,29 +414,45 @@
       <div id="tabs-author-sc" class="nanotabs">
         <ul>
           <li><a href="#tab-author-sc-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-sc-2">RML</a></li>
+          <li><a href="#tab-author-sc-2">RML-Core</a></li>
+          <li><a href="#tab-author-sc-3">RML.io</a></li>
         </ul>
         <div id="tab-author-sc-1">
-            <pre id="example-author-yarrrml-sc" class="nohighlight example" title="mapping with multiple authors">
-              authors:
-                - John Doe &lt;john@doe.com&gt;
-                - Jane Doe (https://janedoe.com)
-            </pre>
+          <pre id="example-author-yarrrml-sc" class="nohighlight example" title="mapping with multiple authors">
+            authors:
+              - John Doe &lt;john@doe.com&gt;
+              - Jane Doe (https://janedoe.com)
+          </pre>
         </div>
         <div id="tab-author-sc-2">
-            <pre id="example-author-rml-sc" class="example" title="mapping with multiple authors">
-              :Rules a void:Dataset;
-                void:exampleResource <#TM>; # linking all Triples Maps
-                dcterms:contributor [
-                  a foaf:Person;
-                  rdfs:label "John Doe";
-                  foaf:mbox &lt;mailto:john@doe.com&gt;
-                ], [
-                  a foaf:Person;
-                  rdfs:label "Jane Doe";
-                  foaf:homepage &lt;https://janedoe.com&gt;
-                ].
-            </pre>
+          <pre id="example-author-yarrrml-sc-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+        <div id="tab-author-sc-3">
+          <pre id="example-author-yarrrml-sc-rmlio" class="example" title="mapping with multiple authors (RML.io)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
         </div>
       </div>
 
@@ -417,22 +464,29 @@
       <div id="tabs-author-webid" class="nanotabs">
         <ul>
           <li><a href="#tab-author-webid-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-webid-2">RML</a></li>
+          <li><a href="#tab-author-webid-2">RML-Core</a></li>
+          <li><a href="#tab-author-webid-3">RML.io</a></li>
         </ul>
         <div id="tab-author-webid-1">
-            <pre id="example-author-yarrrml-webid" class="nohighlight example" title="mapping with multiple authors">
-              authors:
-                - http://johndoe.com/#me
-                - http://janedoe.com/#me
-            </pre>
+          <pre id="example-author-yarrrml-webid" class="nohighlight example" title="mapping with multiple authors">
+            authors:
+              - http://johndoe.com/#me
+              - http://janedoe.com/#me
+          </pre>
         </div>
         <div id="tab-author-webid-2">
-            <pre id="example-author-rml-webid" class="example" title="mapping with multiple authors">
-                :Rules a void:Dataset;
-                  void:exampleResource <#TM>; # linking all Triples Maps
-                  dcterms:contributor &lt;http://johndoe.com/#me&gt;,
-                    &lt;http://janedoe.com/#me&gt;.
-            </pre>
+          <pre id="example-author-yarrrml-webid-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor &lt;http://johndoe.com/#me&gt;, &lt;http://janedoe.com/#me&gt; ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+        <div id="tab-author-webid-3">
+          <pre id="example-author-yarrrml-webid-rmlio" class="example" title="mapping with multiple authors (RML.io)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor &lt;http://johndoe.com/#me&gt;, &lt;http://janedoe.com/#me&gt; ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
         </div>
       </div>
 
@@ -444,23 +498,35 @@
       <div id="tabs-author-sc-single" class="nanotabs">
         <ul>
           <li><a href="#tab-author-sc-single-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-sc-single-2">RML</a></li>
+          <li><a href="#tab-author-sc-single-2">RML-Core</a></li>
+          <li><a href="#tab-author-sc-single-3">RML.io</a></li>
         </ul>
         <div id="tab-author-sc-single-1">
-            <pre id="example-author-yarrrml-sc-single" class="nohighlight example" title="mapping with multiple authors">
-              authors: John Doe &lt;john@doe.com&gt;
-            </pre>
+          <pre id="example-author-yarrrml-sc-single" class="nohighlight example" title="mapping with multiple authors">
+            authors: John Doe &lt;john@doe.com&gt;
+          </pre>
         </div>
         <div id="tab-author-sc-single-2">
-            <pre id="example-author-rml-sc-single" class="example" title="mapping with multiple authors">
-              :Rules a void:Dataset;
-                void:exampleResource <#TM>; # linking all Triples Maps
-                dcterms:contributor [
-                  a foaf:Person;
-                  rdfs:label "John Doe";
-                  foaf:mbox &lt;mailto:john@doe.com&gt;
-                ].
-            </pre>
+          <pre id="example-author-yarrrml-sc-single-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+        <div id="tab-author-sc-single-3">
+          <pre id="example-author-yarrrml-sc-single-rmlio" class="example" title="mapping with multiple authors (RML.io)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ] ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
         </div>
       </div>
     </section>
@@ -826,23 +892,38 @@
         <div id="tabs-1" class="nanotabs">
           <ul>
             <li><a href="#tab1-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab1-2">RML</a></li>
+            <li><a href="#tab1-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab1-3">RML.io</a></li>
           </ul>
           <div id="tab1-1">
-            <pre id="example-ds1-yarrrml" class="example" title="one data source">
-            sources:
-              person-source:
-                access: data/person.json
-                referenceFormulation: jsonpath
-                iterator: $
+            <pre id="example-ds1-yarrrml" class="nohighlight example" title="one data source">
+              sources:
+                person-source:
+                  access: data/person.json
+                  referenceFormulation: jsonpath
+                  iterator: $
             </pre>
           </div>
           <div id="tab1-2">
-            <pre id="example-ds1-rml" class="example" title="one data source">
-              <#LogicalSource> a rml:LogicalSource;
-                rml:source "data/person.json";
-                rml:referenceFormulation ql:JSONPath;
-                rml:iterator "$".
+            <pre id="example-ds1-yarrrml-rmlcore" class="example" title="one data source (RML-Core (+IO))">
+              [
+                a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$"
+              ] .
+            </pre>
+          </div>
+          <div id="tab1-3">
+            <pre id="example-ds1-yarrrml-rmlio" class="example" title="one data source (RML.io)">
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source "data/person.json" ;
+                rml:referenceFormulation ql:JSONPath ;
+                rml:iterator "$" .
             </pre>
           </div>
         </div>
@@ -854,20 +935,35 @@
           <div id="tabs-2" class="nanotabs">
             <ul>
               <li><a href="#tab2-1" class="selected">YARRRML</a></li>
-              <li><a href="#tab2-2">RML</a></li>
+              <li><a href="#tab2-2">RML-Core (+IO)</a></li>
+              <li><a href="#tab2-3">RML.io</a></li>
             </ul>
             <div id="tab2-1">
-              <pre id="example-ds1-sc" class="example" title="one data source using shortcuts">
+              <pre id="example-ds1-sc" class="nohighlight example" title="one data source using shortcuts">
                 sources:
                   person-source: [data/person.json~jsonpath, $]
               </pre>
             </div>
             <div id="tab2-2">
-              <pre id="example-ds1-sc-rml" class="example" title="one data source using shortcuts">
-                <#LogicalSource> a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
-                  rml:iterator "$".
+              <pre id="example-ds1-sc-rmlcore" class="example" title="one data source using shortcuts (RML-Core (+IO))">
+                [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$"
+                ] .
+              </pre>
+            </div>
+            <div id="tab2-3">
+              <pre id="example-ds1-sc-rmlio" class="example" title="one data source using shortcuts (RML.io)">
+                &lt;#person-source&gt; a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$" .
               </pre>
             </div>
           </div>
@@ -886,46 +982,71 @@
         <div id="tabs-3" class="nanotabs">
           <ul>
             <li><a href="#tab3-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab3-2">RML</a></li>
+            <li><a href="#tab3-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab3-3">RML.io (D2RQ)</a></li>
           </ul>
           <div id="tab3-1">
-              <pre id="example-db-yarrrrml" class="example" title="mapping with database as source">
-                mappings:
-                  person:
-                    sources:
-                      access: http://localhost/example
-                      type: mysql
-                      credentials:
-                        username: root
-                        password: root
-                      queryFormulation: sql2008
-                      query: |
-                        SELECT DEPTNO, DNAME, LOC,
-                        (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
-                        FROM DEPT;
-                      referenceFormulation: csv
-              </pre>
+            <pre id="example-db-yarrrrml" class="nohighlight example" title="mapping with database as source">
+              mappings:
+                person:
+                  sources:
+                    access: jdbc:mysql://localhost/example
+                    type: mysql
+                    credentials:
+                      username: root
+                      password: root
+                    queryFormulation: sql2008
+                    query: |
+                      SELECT DEPTNO, DNAME, LOC,
+                      (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
+                      FROM DEPT;
+                    referenceFormulation: csv
+            </pre>
           </div>
           <div id="tab3-2">
-              <pre id="example-db-rml" class="example" title="mapping with database as source">
-                <#TriplesMap> a rr:TriplesMap;
-
-                  rml:logicalSource [
-                    a rml:LogicalSource;
-                    rml:source <#DataSource>;
-                    rr:sqlVersion rr:SQL2008;
-                    rml:query "SELECT DEPTNO, DNAME, LOC,
-                          (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
-                          FROM DEPT;";
-                    rml:referenceFormulation ql:CSV
-                  ].
-
-                <#DataSource> a d2rq:Database;
-                  d2rq:jdbcDSN "jdbc:mysql://localhost/example";
-                  d2rq:jdbcDriver "com.mysql.jdbc.Driver";
-                  d2rq:username "root";
-                  d2rq:password "root" .
-              </pre>
+            <pre id="example-db-yarrrrml-rmlcore" class="example" title="mapping with database as source (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a d2rq:Database ;
+                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+                    d2rq:username "root" ;
+                    d2rq:password "root"
+                  ] ;
+                  rml:query """SELECT DEPTNO, DNAME, LOC,
+              (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
+              FROM DEPT;""" ;
+                  rr:sqlVersion rr:SQL2008 ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab3-3">
+            <pre id="example-db-yarrrrml-rmlio" class="example" title="mapping with database as source (RML.io (D2RQ))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a d2rq:Database ;
+                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+                    d2rq:username "root" ;
+                    d2rq:password "root"
+                  ] ;
+                  rml:query """SELECT DEPTNO, DNAME, LOC,
+              (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
+              FROM DEPT;""" ;
+                  rr:sqlVersion rr:SQL2008 ;
+                  rml:referenceFormulation ql:CSV
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
+            </pre>
           </div>
         </div>
       </section>
@@ -1043,27 +1164,41 @@
         <div id="tabs-37" class="nanotabs">
           <ul>
             <li><a href="#tab37-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab37-2">RML</a></li>
+            <li><a href="#tab37-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab37-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab37-1">
-              <pre id="example-singletarget-yarrrrml" class="example" title="one target">
-                targets:
-                  person-target:
-                    access: data/dump.ttl.gz
-                    type: void
-                    serialization: turtle
-                    compression: gzip
-              </pre>
+            <pre id="example-singletarget-yarrrrml" class="nohighlight example" title="one target">
+              targets:
+                person-target:
+                  access: data/dump.ttl.gz
+                  type: void
+                  serialization: turtle
+                  compression: gzip
+            </pre>
           </div>
           <div id="tab37-2">
-              <pre id="example-singletarget-rml" class="example" title="one target">
-                &lt;#LogicalTarget&gt; a rmlt:LogicalTarget;
-                  rmlt:target [ a void:Dataset;
-                    void:dataDump &lt;file://data/dump.ttl.gz&gt;
-                  ];
-                  rmlt:serialization formats:Turtle;
-                  rmlt:compression comp:gzip.
-              </pre>
+            <pre id="example-singletarget-yarrrrml-rmlcore" class="example" title="one target (RML-Core (+IO))">
+              &lt;#target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:Turtle ;
+                rml:compression rml:gzip ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:root rml:CurrentWorkingDirectory ;
+                  rml:path "data/dump.ttl.gz"
+                ] .
+            </pre>
+          </div>
+          <div id="tab37-3">
+            <pre id="example-singletarget-yarrrrml-rmlio" class="example" title="one target (RML.io (RMLT))">
+              &lt;#person-target&gt; a rmlt:LogicalTarget ;
+                rmlt:serialization formats:Turtle ;
+                rmlt:compression comp:gzip ;
+                rmlt:target [
+                  a void:Dataset ;
+                  void:dataDump &lt;file://data/dump.ttl.gz&gt;
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1072,23 +1207,37 @@
         <div id="tabs-38" class="nanotabs">
           <ul>
             <li><a href="#tab38-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab38-2">RML</a></li>
+            <li><a href="#tab38-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab38-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab38-1">
-              <pre id="example-st-shortcut-yarrrrml" class="example" title="one target using shortcuts">
-                targets:
-                  person-target: [data/dump.ttl.gz~void, turtle, gzip]
-              </pre>
+            <pre id="example-st-shortcut-yarrrrml" class="nohighlight example" title="one target using shortcuts">
+              targets:
+                person-target: [data/dump.ttl.gz~void, turtle, gzip]
+            </pre>
           </div>
           <div id="tab38-2">
-              <pre id="example-st-shortcut-rml" class="example" title="one target using shortcuts">
-                &lt;#LogicalTarget&gt; a rmlt:LogicalTarget;
-                  rmlt:target [ a void:Dataset;
-                    void:dataDump &lt;file://data/dump.ttl.gz&gt;
-                  ];
-                  rmlt:serialization formats:Turtle;
-                  rmlt:compression comp:gzip.
-              </pre>
+            <pre id="example-st-shortcut-yarrrrml-rmlcore" class="example" title="one target using shortcuts (RML-Core (+IO))">
+              &lt;#target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:Turtle ;
+                rml:compression rml:gzip ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:root rml:CurrentWorkingDirectory ;
+                  rml:path "data/dump.ttl.gz"
+                ] .
+            </pre>
+          </div>
+          <div id="tab38-3">
+            <pre id="example-st-shortcut-yarrrrml-rmlio" class="example" title="one target using shortcuts (RML.io (RMLT))">
+              &lt;#person-target&gt; a rmlt:LogicalTarget ;
+                rmlt:serialization formats:Turtle ;
+                rmlt:compression comp:gzip ;
+                rmlt:target [
+                  a void:Dataset ;
+                  void:dataDump &lt;file://data/dump.ttl.gz&gt;
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1103,34 +1252,55 @@
         <div id="tabs-39" class="nanotabs">
           <ul>
             <li><a href="#tab39-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab39-2">RML</a></li>
+            <li><a href="#tab39-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab39-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab39-1">
-              <pre id="example-sparql-target-yarrrrml" class="example" title="mapping with SPARQL endpoint as target">
-                mappings:
-                  person:
-                    subjects:
-                      - value: http://example.org/{id}
-                        targets:
-                          access: http://localhost/sparql
-                          type: sparql
-              </pre>
+            <pre id="example-sparql-target-yarrrrml" class="nohighlight example" title="mapping with SPARQL endpoint as target">
+              mappings:
+                person:
+                  subjects:
+                    - value: http://example.org/$(id)
+                      targets:
+                        access: http://localhost/sparql
+                        type: sparql
+            </pre>
           </div>
           <div id="tab39-2">
-              <pre id="example-sparql-target-rml" class="example" title="mapping with SPARQL endpoint as target">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target &lt;#Target&gt;
-                   ];
-                 ].
-
-                &lt;#Target&gt; a sd:Service;
-                  sd:endpoint &lt;http://localhost/sparql&gt;
-                  sd:supportedLanguage sd:SPARQL11Update.
-              </pre>
+            <pre id="example-sparql-target-yarrrrml-rmlcore" class="example" title="mapping with SPARQL endpoint as target (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a sd:Service ;
+                      sd:supportedLanguage sd:SPARQL11Update ;
+                      sd:endpoint &lt;http://localhost/sparql&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab39-3">
+            <pre id="example-sparql-target-yarrrrml-rmlio" class="example" title="mapping with SPARQL endpoint as target (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a sd:Service ;
+                      sd:supportedLanguage sd:SPARQL11Update ;
+                      sd:endpoint &lt;http://localhost/sparql&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1189,28 +1359,48 @@
         <div id="tabs-5" class="nanotabs">
           <ul>
             <li><a href="#tab5-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab5-2">RML</a></li>
+            <li><a href="#tab5-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab5-3">RML.io</a></li>
           </ul>
           <div id="tab5-1">
-            <pre id="example-ds-yarrrml" class="example" title="mapping with one data source">
-            mappings:
-              person:
-                sources:
-                  access: data/person.json
-                  referenceFormulation: jsonpath
-                  iterator: $
+            <pre id="example-ds-yarrrml" class="nohighlight example" title="mapping with one data source">
+              mappings:
+                person:
+                  sources:
+                    access: data/person.json
+                    referenceFormulation: jsonpath
+                    iterator: $
             </pre>
           </div>
           <div id="tab5-2">
-            <pre id="example-ds-rml" class="example" title="mapping with one data source">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-ds-yarrrml-rmlcore" class="example" title="mapping with one data source (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab5-3">
+            <pre id="example-ds-yarrrml-rmlio" class="example" title="mapping with one data source (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1220,26 +1410,46 @@
         <div id="tabs-6" class="nanotabs">
           <ul>
             <li><a href="#tab6-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab6-2">RML</a></li>
+            <li><a href="#tab6-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab6-3">RML.io</a></li>
           </ul>
           <div id="tab6-1">
-            <pre id="example-ds-sc-yarrrml" class="example" title="mapping with one data source using shortcuts">
-            mappings:
-              person:
-                sources:
-                  - [data/person.json~jsonpath, $]
-          </pre>
+            <pre id="example-ds-sc-yarrrml" class="nohighlight example" title="mapping with one data source using shortcuts">
+              mappings:
+                person:
+                  sources:
+                    - [data/person.json~jsonpath, $]
+            </pre>
           </div>
           <div id="tab6-2">
-            <pre id="example-ds-sc-rml" class="example" title="mapping with one data source using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-ds-sc-yarrrml-rmlcore" class="example" title="mapping with one data source using shortcuts (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab6-3">
+            <pre id="example-ds-sc-yarrrml-rmlio" class="example" title="mapping with one data source using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1250,7 +1460,8 @@
         <div id="tabs-7" class="nanotabs">
           <ul>
             <li><a href="#tab7-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab7-2">RML</a></li>
+            <li><a href="#tab7-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab7-3">RML.io</a></li>
           </ul>
           <div id="tab7-1">
             <pre id="example-ds2-yarrrml" class="nohighlight example" title="mapping with two data sources">
@@ -1266,24 +1477,59 @@
             </pre>
           </div>
           <div id="tab7-2">
-            <pre id="example-ds2-rml" class="example" title="mapping with two data sources">
-              <#TriplesMap> a rr:TriplesMap; #person, first source
-
+            <pre id="example-ds2-yarrrml-rmlcore" class="example" title="mapping with two data sources (RML-Core (+IO))">
+              &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              <#TriplesMap2> a rr:TriplesMap; #person, second source
-
+              &lt;#person_1&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person2.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person2.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.persons[*]"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab7-3">
+            <pre id="example-ds2-yarrrml-rmlio" class="example" title="mapping with two data sources (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
+
+              &lt;#person-2&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person2.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$.persons[*]"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1293,7 +1539,8 @@
         <div id="tabs-8" class="nanotabs">
           <ul>
             <li><a href="#tab8-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab8-2">RML</a></li>
+            <li><a href="#tab8-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab8-3">RML.io</a></li>
           </ul>
           <div id="tab8-1">
             <pre id="example-ds2-sc-yarrrml" class="nohighlight example" title="mapping with two data sources using shortcuts">
@@ -1305,24 +1552,59 @@
             </pre>
           </div>
           <div id="tab8-2">
-            <pre id="example-ds2-sc-rml" class="example" title="mapping with two data sources using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person, first source
-
+            <pre id="example-ds2-sc-yarrrml-rmlcore" class="example" title="mapping with two data sources using shortcuts (RML-Core (+IO))">
+              &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              <#TriplesMap2> a rr:TriplesMap; #person, second source
-
+              &lt;#person_1&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person2.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person2.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.persons[*]"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab8-3">
+            <pre id="example-ds2-sc-yarrrml-rmlio" class="example" title="mapping with two data sources using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
+
+              &lt;#person-2&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person2.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$.persons[*]"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1332,15 +1614,13 @@
         <div id="tabs-9" class="nanotabs">
           <ul>
             <li><a href="#tab9-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab9-2">RML</a></li>
+            <li><a href="#tab9-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab9-3">RML.io</a></li>
           </ul>
           <div id="tab9-1">
             <pre id="example-ds3-yarrrml" class="nohighlight example" title="mapping with one data sources">
               sources:
-                person-source:
-                  access: data/person.json
-                  referenceFormulation: jsonpath
-                  iterator: $
+                person-source: [data/person.json~jsonpath, $]
 
               mappings:
                 person:
@@ -1348,15 +1628,34 @@
             </pre>
           </div>
           <div id="tab9-2">
-            <pre id="example-ds3-rml" class="example" title="mapping with one data sources">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-ds3-yarrrml-rmlcore" class="example" title="mapping with one data sources (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab9-3">
+            <pre id="example-ds3-yarrrml-rmlio" class="example" title="mapping with one data sources (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1366,19 +1665,14 @@
         <div id="tabs-10" class="nanotabs">
           <ul>
             <li><a href="#tab10-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab10-2">RML</a></li>
+            <li><a href="#tab10-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab10-3">RML.io</a></li>
           </ul>
           <div id="tab10-1">
-            <pre id="example-ds4" class="example" title="mapping with two data sources">
+            <pre id="example-ds4" class="nohighlight example" title="mapping with two data sources">
               sources:
-                person-source:
-                  access: data/person.json
-                  referenceFormulation: jsonpath
-                  iterator: $
-                person-source2:
-                  access: data/person2.json
-                  referenceFormulation: jsonpath
-                  iterator: "$.persons[*]"
+                person-source: [data/person.json~jsonpath, $]
+                person-source2: [data/person2.json~jsonpath, "$.persons[*]"]
 
               mappings:
                 person:
@@ -1388,24 +1682,59 @@
             </pre>
           </div>
           <div id="tab10-2">
-            <pre id="example-ds4-rml" class="example" title="mapping with two data sources">
-              <#TriplesMap> a rr:TriplesMap; #person, first source
-
+            <pre id="example-ds4-rmlcore" class="example" title="mapping with two data sources (RML-Core (+IO))">
+              &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              <#TriplesMap2> a rr:TriplesMap; #person, second source
-
+              &lt;#person_1&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person2.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person2.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.persons[*]"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab10-3">
+            <pre id="example-ds4-rmlio" class="example" title="mapping with two data sources (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
+
+              &lt;#person-2&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person2.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$.persons[*]"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1415,44 +1744,75 @@
         <div id="tabs-11" class="nanotabs">
           <ul>
             <li><a href="#tab11-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab11-2">RML</a></li>
+            <li><a href="#tab11-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab11-3">RML.io</a></li>
           </ul>
           <div id="tab11-1">
-            <pre id="example-ds5" class="example" title="mapping with two data sources">
+            <pre id="example-ds5" class="nohighlight example" title="mapping with two data sources">
               sources:
-                person-source:
-                  access: data/person.json
-                  referenceFormulation: jsonpath
-                  iterator: $
+                person-source: [data/person.json~jsonpath, $]
 
               mappings:
                 person:
                   sources:
                    - person-source
-                   - access: data/person2.json
-                     referenceFormulation: jsonpath
-                     iterator: "$.persons[*]"
+                   - [data/person2.json~jsonpath, "$.persons[*]"]
             </pre>
           </div>
           <div id="tab11-2">
-            <pre id="example-ds5-rml" class="example" title="mapping with two data sources">
-              <#TriplesMap> a rr:TriplesMap; #person, first source
-
+            <pre id="example-ds5-rmlcore" class="example" title="mapping with two data sources (RML-Core (+IO))">
+              &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              <#TriplesMap2> a rr:TriplesMap; #person, second source
-
+              &lt;#person_1&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  a rml:LogicalSource;
-                  rml:source "data/person2.json";
-                  rml:referenceFormulation ql:JSONPath;
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person2.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.persons[*]"
-                ].
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+          <div id="tab11-3">
+            <pre id="example-ds5-rmlio" class="example" title="mapping with two data sources (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
+
+              &lt;#person-2&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalSource ;
+                  rml:source "data/person2.json" ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$.persons[*]"
+                ] ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] .
             </pre>
           </div>
         </div>
@@ -1471,36 +1831,58 @@
         <div id="tabs-40" class="nanotabs">
           <ul>
             <li><a href="#tab40-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab40-2">RML</a></li>
+            <li><a href="#tab40-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab40-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab40-1">
-              <pre id="example-t-yarrrrml" class="example" title="mapping with one target">
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          access: data/dump.ttl.gz
-                          type: void
-                          serialization: turtle
-                          compression: gzip
-              </pre>
+            <pre id="example-t-yarrrrml" class="nohighlight example" title="mapping with one target">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        access: data/dump.ttl.gz
+                        type: void
+                        serialization: turtle
+                        compression: gzip
+            </pre>
           </div>
           <div id="tab40-2">
-              <pre id="example-t-rml" class="example" title="mapping with one target">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump <file://data/dump.ttl.gz>
-                     ];
-                     rmlt:serialization formats:Turtle;
-                     rmlt:compression comp:gzip
-                   ];
-                 ].
-              </pre>
+            <pre id="example-t-yarrrrml-rmlcore" class="example" title="mapping with one target (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:Turtle ;
+                    rml:compression rml:gzip ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump.ttl.gz"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab40-3">
+            <pre id="example-t-yarrrrml-rmlio" class="example" title="mapping with one target (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:Turtle ;
+                    rmlt:compression comp:gzip ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump.ttl.gz&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1509,33 +1891,55 @@
         <div id="tabs-41" class="nanotabs">
           <ul>
             <li><a href="#tab41-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab41-2">RML</a></li>
+            <li><a href="#tab41-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab41-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab41-1">
-              <pre id="example-ts-yarrrrml" class="example" title="mapping with one target using shortcuts">
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          - ["data/dump.ttl.gz~void", "turtle", "gzip"]
-              </pre>
+            <pre id="example-ts-yarrrrml" class="nohighlight example" title="mapping with one target using shortcuts">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - ["data/dump.ttl.gz~void", "turtle", "gzip"]
+            </pre>
           </div>
           <div id="tab41-2">
-              <pre id="example-ts-rml" class="example" title="mapping with one target using shortcuts">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump <file://data/dump.ttl.gz>
-                     ];
-                     rmlt:serialization formats:Turtle;
-                     rmlt:compression comp:gzip
-                   ];
-                 ].
-              </pre>
+            <pre id="example-ts-yarrrrml-rmlcore" class="example" title="mapping with one target using shortcuts (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:Turtle ;
+                    rml:compression rml:gzip ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump.ttl.gz"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab41-3">
+            <pre id="example-ts-yarrrrml-rmlio" class="example" title="mapping with one target using shortcuts (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:Turtle ;
+                    rmlt:compression comp:gzip ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump.ttl.gz&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1546,42 +1950,71 @@
         <div id="tabs-42" class="nanotabs">
           <ul>
             <li><a href="#tab42-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab42-2">RML</a></li>
+            <li><a href="#tab42-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab42-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab42-1">
-              <pre id="example-tt-yarrrrml" class="example" title="mapping with two targets for subject">
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          - access: data/dump1.nq
-                            type: void
-                          - access: data/dump2.nq
-                            type: void
-              </pre>
+            <pre id="example-tt-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - access: data/dump1.nq
+                          type: void
+                        - access: data/dump2.nq
+                          type: void
+            </pre>
           </div>
           <div id="tab42-2">
-              <pre id="example-tt-rml" class="example" title="mapping with two targets for subject">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   # Target 1
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump1.nq&gt;;
-                     ];
-                   ];
-                   # Target 2
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump2.nq&gt;;
-                     ];
-                   ].
-                 ].
-              </pre>
+            <pre id="example-tt-yarrrrml-rmlcore" class="example" title="mapping with two targets for subject (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump1.nq"
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump2.nq"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab42-3">
+            <pre id="example-tt-yarrrrml-rmlio" class="example" title="mapping with two targets for subject (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump1.nq&gt;
+                    ]
+                  ], [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump2.nq&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1590,40 +2023,69 @@
         <div id="tabs-43" class="nanotabs">
           <ul>
             <li><a href="#tab43-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab43-2">RML</a></li>
+            <li><a href="#tab43-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab43-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab43-1">
-              <pre id="example-tts-yarrrrml" class="example" title="mapping with two targets for subject using shortcuts">
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          - ["data/dump1.nq~void"]
-                          - ["data/dump2.nq~void"]
-              </pre>
+            <pre id="example-tts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject using shortcuts">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - ["data/dump1.nq~void"]
+                        - ["data/dump2.nq~void"]
+            </pre>
           </div>
           <div id="tab43-2">
-              <pre id="example-tts-rml" class="example" title="mapping with two targets for subject using shortcuts">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   # Target 1
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump1.nq&gt;;
-                     ];
-                   ];
-                   # Target 2
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump2.nq&gt;;
-                     ];
-                   ].
-                 ].
-              </pre>
+            <pre id="example-tts-yarrrrml-rmlcore" class="example" title="mapping with two targets for subject using shortcuts (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump1.nq"
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump2.nq"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab43-3">
+            <pre id="example-tts-yarrrrml-rmlio" class="example" title="mapping with two targets for subject using shortcuts (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump1.nq&gt;
+                    ]
+                  ], [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump2.nq&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1632,39 +2094,56 @@
         <div id="tabs-44" class="nanotabs">
           <ul>
             <li><a href="#tab44-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab44-2">RML</a></li>
+            <li><a href="#tab44-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab44-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab44-1">
-              <pre id="example-oto-yarrrrml" class="example" title="mapping with one target for subject">
-                targets:
-                  person-target:
-                    access: data/dump.jsonld.gz
-                    type: dcat
-                    serialization: jsonld
-                    compression: gzip
+            <pre id="example-oto-yarrrrml" class="nohighlight example" title="mapping with one target for subject">
+              targets:
+                person-target: [data/dump.jsonld.gz~dcat, jsonld, gzip]
 
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets: person-target
-              </pre>
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets: person-target
+            </pre>
           </div>
           <div id="tab44-2">
-              <pre id="example-oto-rml" class="example" title="mapping with one target for subject">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a dcat:Dataset;
-                       dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;;
-                     ];
-                     rmlt:serialization formats:JSON-LD;
-                     rmlt:compression comp:gzip;
-                   ].
-                 ].
-              </pre>
+            <pre id="example-oto-yarrrrml-rmlcore" class="example" title="mapping with one target for subject (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:JSON-LD ;
+                    rml:compression rml:gzip ;
+                    rml:target [
+                      a dcat:Dataset ;
+                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab44-3">
+            <pre id="example-oto-yarrrrml-rmlio" class="example" title="mapping with one target for subject (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:JSON-LD ;
+                    rmlt:compression comp:gzip ;
+                    rmlt:target [
+                      a dcat:Dataset ;
+                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1673,54 +2152,74 @@
         <div id="tabs-45" class="nanotabs">
           <ul>
             <li><a href="#tab45-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab45-2">RML</a></li>
+            <li><a href="#tab45-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab45-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab45-1">
-              <pre id="example-otts-yarrrrml" class="example" title="mapping with two targets for subject">
-                targets:
-                  person-target1:
-                    access: data/dump.jsonld.gz
-                    type: dcat
-                    serialization: jsonld
-                    compression: gzip
-                  person-target2:
-                    access: data/dump2.rdf
-                    type: void
-                    serialization: rdfxml
+            <pre id="example-otts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+              targets:
+                person-target1: [data/dump.jsonld.gz~dcat, jsonld, gzip]
+                person-target2: [data/dump2.rdf~void, rdfxml]
 
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          - person-target1
-                          - person-target2
-              </pre>
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - person-target1
+                        - person-target2
+            </pre>
           </div>
           <div id="tab45-2">
-              <pre id="example-otts-rml" class="example" title="mapping with two targets for subject">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   # Target 1
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a dcat:Dataset;
-                       dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;;
-                     ];
-                     rmlt:serialization formats:JSON-LD;
-                     rmlt:compression comp:gzip;
-                   ];
-                   # Target 2
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump2.rdf&gt;;
-                     ];
-                     rmlt:serialization formats:RDF_XML;
-                   ];
-                 ].
-              </pre>
+            <pre id="example-otts-yarrrrml-rmlcore" class="example" title="mapping with two targets for subject (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:JSON-LD ;
+                    rml:compression rml:gzip ;
+                    rml:target [
+                      a dcat:Dataset ;
+                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:RDF_XML ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump2.rdf"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab45-3">
+            <pre id="example-otts-yarrrrml-rmlio" class="example" title="mapping with two targets for subject (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:JSON-LD ;
+                    rmlt:compression comp:gzip ;
+                    rmlt:target [
+                      a dcat:Dataset ;
+                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                    ]
+                  ], [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:RDF_XML ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump2.rdf&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1729,44 +2228,72 @@
         <div id="tabs-46" class="nanotabs">
           <ul>
             <li><a href="#tab46-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab46-2">RML</a></li>
+            <li><a href="#tab46-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab46-3">RML.io (RMLT)</a></li>
           </ul>
           <div id="tab46-1">
-              <pre id="example-otc-yarrrrml" class="example" title=" mapping with two targets for subject">
-                targets:
-                  person-target:
-                    access: data/dump1.nq
+            <pre id="example-otc-yarrrrml" class="nohighlight example" title=" mapping with two targets for subject">
+              targets:
+                person-target: data/dump1.nq
 
-                mappings:
-                  person:
-                    subjects:
-                      - value: "http://example.org/$(id)"
-                        targets:
-                          - person-target
-                          - access: data/dump2.nq
-              </pre>
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - person-target
+                        - [data/dump2.nq]
+            </pre>
           </div>
           <div id="tab46-2">
-              <pre id="example-otc-rml" class="example" title=" mapping with two targets for subject">
-                &lt;#TriplesMap&gt; a rr:TriplesMap;
-                 rr:subjectMap [ a rr:SubjectMap;
-                   rr:template "http://example.org/{id}";
-                   # Target 1
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump1.nq&gt;;
-                     ];
-                   ];
-                   # Target 2
-                   rml:logicalTarget [
-                     a rmlt:LogicalTarget;
-                     rmlt:target [ a void:Dataset;
-                       void:dataDump &lt;file://data/dump2.nq&gt;;
-                     ];
-                   ].
-                 ].
-              </pre>
+            <pre id="example-otc-yarrrrml-rmlcore" class="example" title=" mapping with two targets for subject (RML-Core (+IO))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:termType rml:IRI ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump1.nq"
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump2.nq"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab46-3">
+            <pre id="example-otc-yarrrrml-rmlio" class="example" title=" mapping with two targets for subject (RML.io (RMLT))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump1.nq&gt;
+                    ]
+                  ], [
+                    a rmlt:LogicalTarget ;
+                    rmlt:serialization formats:N-Quads ;
+                    rmlt:target [
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump2.nq&gt;
+                    ]
+                  ]
+                ] .
+            </pre>
           </div>
         </div>
 
@@ -1781,65 +2308,82 @@
           In the case of an IRI, this collection contains 0 or more templates that specify the IRI.
           In the case of a blank node, this collection is set to <code>null</code> or is not specified at all.
 
-          In the following example the mapping <code>person</code> generate IRI for the subjects based on the template <code>http://wwww.example.com/person/$(id)</code>.
+          In the following example the mapping <code>person</code> generate IRI for the subjects based on the template <code>http://www.example.com/person/$(id)</code>.
         </p>
 
         <div id="tabs-12" class="nanotabs">
           <ul>
             <li><a href="#tab12-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab12-2">RML</a></li>
+            <li><a href="#tab12-2">RML-Core</a></li>
+            <li><a href="#tab12-3">RML.io</a></li>
           </ul>
           <div id="tab12-1">
             <pre id="example-subject" class="nohighlight example" title="mapping with one subject">
               mappings:
                 person:
-                  subjects: http://wwww.example.com/person/$(id)
+                  subjects: http://www.example.com/person/$(id)
             </pre>
           </div>
           <div id="tab12-2">
-            <pre id="example-subject-rml" class="example" title="mapping with one subject">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-subject-rmlcore" class="example" title="mapping with one subject (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://www.example.com/person/{id}" ;
+                  rml:termType rml:IRI
+                ] .
+            </pre>
+          </div>
+          <div id="tab12-3">
+            <pre id="example-subject-rmlio" class="example" title="mapping with one subject (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
                 rr:subjectMap [
-                  a rr:SubjectMap;
-                  rr:template "http://wwww.example.com/person/{id}"
-                ].
+                  a rr:SubjectMap ;
+                  rr:template "http://www.example.com/person/{id}"
+                ] .
             </pre>
           </div>
         </div>
 
           It is also possible to specify multiple subjects.
           In this case an array of templates is used.
-          In the following example the mapping <code>person</code> generate subjects based on the templates <code>http://wwww.example.com/person/$(id)</code>
+          In the following example the mapping <code>person</code> generate subjects based on the templates <code>http://www.example.com/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
         <div id="tabs-13" class="nanotabs">
           <ul>
             <li><a href="#tab13-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab13-2">RML</a></li>
+            <li><a href="#tab13-2">RML-Core</a></li>
+            <li><a href="#tab13-3">RML.io</a></li>
           </ul>
           <div id="tab13-1">
-            <pre id="example-subject2" class="example" title="mapping with two subjects">
+            <pre id="example-subject2" class="nohighlight example" title="mapping with two subjects">
               mappings:
                 person:
-                  subjects: [http://wwww.example.com/person/$(id), http://www.test.com/$(firstname)]
+                  subjects: [http://www.example.com/person/$(id), http://www.test.com/$(firstname)]
             </pre>
           </div>
           <div id="tab13-2">
-            <pre id="example-subject2-rml" class="example" title="mapping with two subject">
-              <#TriplesMap> a rr:TriplesMap; #person, first subject
-
+            <pre id="example-subject2-rmlcore" class="example" title="mapping with two subjects (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://www.example.com/person/{id}" ;
+                  rml:termType rml:IRI
+                ], [
+                  rml:template "http://www.test.com/{firstname}" ;
+                  rml:termType rml:IRI
+                ] .
+            </pre>
+          </div>
+          <div id="tab13-3">
+            <pre id="example-subject2-rmlio" class="example" title="mapping with two subjects (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
                 rr:subjectMap [
-                  a rr:SubjectMap;
-                  rr:template "http://wwww.example.com/person/{id}"
-                ].
-
-              <#TriplesMap2> a rr:TriplesMap; #person, second subject
-
-                rr:subjectMap [
-                  a rr:SubjectMap;
+                  a rr:SubjectMap ;
+                  rr:template "http://www.example.com/person/{id}"
+                ], [
+                  a rr:SubjectMap ;
                   rr:template "http://www.test.com/{firstname}"
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -1849,14 +2393,60 @@
           In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
         </p>
 
-        <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
-          mappings:
-            person:
-              subjects:
-                function: ex:toIRI
-                parameters:
-                  - [ex:input, $(id)]
-        </pre>
+        <div id="tabs-101" class="nanotabs">
+          <ul>
+            <li><a href="#tab101-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab101-2">RML-Core (+FNML)</a></li>
+            <li><a href="#tab101-3">RML.io (FNML)</a></li>
+          </ul>
+          <div id="tab101-1">
+            <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
+              mappings:
+                person:
+                  subjects:
+                    function: ex:toIRI
+                    parameters:
+                      - [ex:input, $(id)]
+            </pre>
+          </div>
+          <div id="tab101-2">
+            <pre id="example-subject-fn-rmlcore" class="example" title="mapping with a function on the subject (RML-Core (+FNML))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:functionExecution [
+                    rml:function ex:toIRI ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "id" ]
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab101-3">
+            <pre id="example-subject-fn-rmlio" class="example" title="mapping with a function on the subject (RML.io (FNML))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap, fnml:FunctionTermMap ;
+                  rr:termType rr:IRI ;
+                  fnml:functionValue [
+                    rr:predicateObjectMap [
+                      rr:predicate fno:executes ;
+                      rr:object ex:toIRI
+                    ], [
+                      a rr:PredicateObjectMap ;
+                      rr:predicate ex:input ;
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "id" ;
+                        rr:termType rr:Literal
+                      ]
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -1868,10 +2458,11 @@
         <div id="tabs-14" class="nanotabs">
           <ul>
             <li><a href="#tab14-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab14-2">RML</a></li>
+            <li><a href="#tab14-2">RML-Core</a></li>
+            <li><a href="#tab14-3">RML.io</a></li>
           </ul>
           <div id="tab14-1">
-            <pre id="example-po" class="example" title="mapping with one predicate and object">
+            <pre id="example-po" class="nohighlight example" title="mapping with one predicate and object">
               mappings:
                 person:
                   predicateobjects:
@@ -1880,17 +2471,34 @@
             </pre>
           </div>
           <div id="tab14-2">
-            <pre id="example-po-rml" class="example" title="mapping with one predicate and object">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname"
+            <pre id="example-po-rmlcore" class="example" title="mapping with one predicate and object (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab14-3">
+            <pre id="example-po-rmlio" class="example" title="mapping with one predicate and object (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -1900,10 +2508,11 @@
         <div id="tabs-15" class="nanotabs">
           <ul>
             <li><a href="#tab15-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab15-2">RML</a></li>
+            <li><a href="#tab15-2">RML-Core</a></li>
+            <li><a href="#tab15-3">RML.io</a></li>
           </ul>
           <div id="tab15-1">
-            <pre id="example-po-sc" class="example" title="mapping with one predicate and object using shortcuts">
+            <pre id="example-po-sc" class="nohighlight example" title="mapping with one predicate and object using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -1911,17 +2520,34 @@
             </pre>
           </div>
           <div id="tab15-2">
-            <pre id="example-po-sc-rml" class="example" title="mapping with one predicate and object using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname"
+            <pre id="example-po-sc-rmlcore" class="example" title="mapping with one predicate and object using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab15-3">
+            <pre id="example-po-sc-rmlio" class="example" title="mapping with one predicate and object using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -1932,10 +2558,11 @@
         <div id="tabs-16" class="nanotabs">
           <ul>
             <li><a href="#tab16-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab16-2">RML</a></li>
+            <li><a href="#tab16-2">RML-Core</a></li>
+            <li><a href="#tab16-3">RML.io</a></li>
           </ul>
           <div id="tab16-1">
-            <pre id="example-po2" class="example" title="mapping with two predicates and objects">
+            <pre id="example-po2" class="nohighlight example" title="mapping with two predicates and objects">
               mappings:
                 person:
                   predicateobjects:
@@ -1944,22 +2571,41 @@
             </pre>
           </div>
           <div id="tab16-2">
-            <pre id="example-po2-rml" class="example" title="mapping with two predicates and objects">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
-                  rr:predicate rdfs:label;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname"
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname"
+            <pre id="example-po2-rmlcore" class="example" title="mapping with two predicates and objects (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name, rdfs:label ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab16-3">
+            <pre id="example-po2-rmlio" class="example" title="mapping with two predicates and objects (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name, rdfs:label ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -1969,10 +2615,11 @@
         <div id="tabs-17" class="nanotabs">
           <ul>
             <li><a href="#tab17-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab17-2">RML</a></li>
+            <li><a href="#tab17-2">RML-Core</a></li>
+            <li><a href="#tab17-3">RML.io</a></li>
           </ul>
           <div id="tab17-1">
-            <pre id="example-po2-sc" class="example" title="mapping with two predicates and objects using shortcuts">
+            <pre id="example-po2-sc" class="nohighlight example" title="mapping with two predicates and objects using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -1980,22 +2627,41 @@
             </pre>
           </div>
           <div id="tab17-2">
-            <pre id="example-po2-sc-rml" class="example" title="mapping with two predicates and objects using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
-                  rr:predicate rdfs:label;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname"
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname"
+            <pre id="example-po2-sc-rmlcore" class="example" title="mapping with two predicates and objects using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name, rdfs:label ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab17-3">
+            <pre id="example-po2-sc-rmlio" class="example" title="mapping with two predicates and objects using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name, rdfs:label ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2003,10 +2669,11 @@
         <div id="tabs-18" class="nanotabs">
           <ul>
             <li><a href="#tab18-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab18-2">RML</a></li>
+            <li><a href="#tab18-2">RML-Core</a></li>
+            <li><a href="#tab18-3">RML.io</a></li>
           </ul>
           <div id="tab18-1">
-            <pre id="example-po3" class="example" title="mapping with object that generates an IRI">
+            <pre id="example-po3" class="nohighlight example" title="mapping with object that generates an IRI">
               mappings:
                 person:
                   predicateobjects:
@@ -2017,18 +2684,34 @@
             </pre>
           </div>
           <div id="tab18-2">
-            <pre id="example-po3-rml" class="example" title="mapping with object that generates an IRI">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-po3-rmlcore" class="example" title="mapping with object that generates an IRI (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:knows ;
+                  rml:objectMap [
+                    rml:reference "colleague" ;
+                    rml:termType rml:IRI
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab18-3">
+            <pre id="example-po3-rmlio" class="example" title="mapping with object that generates an IRI (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:knows;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:knows ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "colleague";
+                    a rr:ObjectMap ;
+                    rml:reference "colleague" ;
                     rr:termType rr:IRI
                   ]
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -2038,10 +2721,11 @@
         <div id="tabs-19" class="nanotabs">
           <ul>
             <li><a href="#tab19-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab19-2">RML</a></li>
+            <li><a href="#tab19-2">RML-Core</a></li>
+            <li><a href="#tab19-3">RML.io</a></li>
           </ul>
           <div id="tab19-1">
-            <pre id="example-po3-sc" class="example" title="mapping with object that generates an IRI using shortcuts">
+            <pre id="example-po3-sc" class="nohighlight example" title="mapping with object that generates an IRI using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2049,18 +2733,34 @@
             </pre>
           </div>
           <div id="tab19-2">
-            <pre id="example-po3-sc-rml" class="example" title="mapping with object that generates an IRI using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-po3-sc-rmlcore" class="example" title="mapping with object that generates an IRI using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:knows ;
+                  rml:objectMap [
+                    rml:reference "colleague" ;
+                    rml:termType rml:IRI
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab19-3">
+            <pre id="example-po3-sc-rmlio" class="example" title="mapping with object that generates an IRI using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:knows;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:knows ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "colleague";
+                    a rr:ObjectMap ;
+                    rml:reference "colleague" ;
                     rr:termType rr:IRI
                   ]
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -2068,16 +2768,86 @@
         The inverse predicate can also be added.
         This is only valid when the object is an IRI or a blank node.
 
-        <pre id="example-po-inverse" class="example" title="mapping with one inverse predicate">
-          mappings:
-            work:
-              predicateobjects:
-                - predicates: ex:createdBy
-                  inversepredicates: ex:created
-                  objects:
-                    value: $(foafprofile)
-                    type: iri
-        </pre>
+        <div id="tabs-102" class="nanotabs">
+          <ul>
+            <li><a href="#tab102-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab102-2">RML-Core</a></li>
+            <li><a href="#tab102-3">RML.io</a></li>
+          </ul>
+          <div id="tab102-1">
+            <pre id="example-po-inverse" class="nohighlight example" title="mapping with one inverse predicate">
+              mappings:
+                work:
+                  subjects: http://example.org/work/$(id)
+                  predicateobjects:
+                    - predicates: ex:createdBy
+                      inversepredicates: ex:created
+                      objects: $(foafprofile)~iri
+            </pre>
+          </div>
+          <div id="tab102-2">
+            <pre id="example-po-inverse-rmlcore" class="example" title="mapping with one inverse predicate (RML-Core)">
+              &lt;#work&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/work/{id}" ;
+                  rml:termType rml:IRI
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:createdBy ;
+                  rml:objectMap [
+                    rml:reference "foafprofile" ;
+                    rml:termType rml:IRI
+                  ]
+                ] .
+
+              &lt;#work_inverse_0&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:reference "foafprofile" ;
+                  rml:termType rml:IRI
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:created ;
+                  rml:objectMap [
+                    rml:template "http://example.org/work/{id}" ;
+                    rml:termType rml:IRI
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab102-3">
+            <pre id="example-po-inverse-rmlio" class="example" title="mapping with one inverse predicate (RML.io)">
+              &lt;#work&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:template "http://example.org/work/{id}"
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate ex:createdBy ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "foafprofile" ;
+                    rr:termType rr:IRI
+                  ]
+                ] .
+
+              &lt;#work_inverse_0&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rml:reference "foafprofile"
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate ex:created ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rr:template "http://example.org/work/{id}" ;
+                    rr:termType rr:IRI
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -2091,10 +2861,11 @@
         <div id="tabs-20" class="nanotabs">
           <ul>
             <li><a href="#tab20-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab20-2">RML</a></li>
+            <li><a href="#tab20-2">RML-Core</a></li>
+            <li><a href="#tab20-3">RML.io</a></li>
           </ul>
           <div id="tab20-1">
-            <pre id="example-datatype" class="example" title="mapping with one datatype">
+            <pre id="example-datatype" class="nohighlight example" title="mapping with one datatype">
               mappings:
                 person:
                   predicateobjects:
@@ -2105,18 +2876,36 @@
             </pre>
           </div>
           <div id="tab20-2">
-            <pre id="example-datatype-rml" class="example" title="mapping with one datatype">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-datatype-rmlcore" class="example" title="mapping with one datatype (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype xsd:string
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab20-3">
+            <pre id="example-datatype-rmlio" class="example" title="mapping with one datatype (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype xsd:string
                   ]
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -2126,10 +2915,11 @@
         <div id="tabs-21" class="nanotabs">
           <ul>
             <li><a href="#tab21-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab21-2">RML</a></li>
+            <li><a href="#tab21-2">RML-Core</a></li>
+            <li><a href="#tab21-3">RML.io</a></li>
           </ul>
           <div id="tab21-1">
-            <pre id="example-datatype-sc" class="example" title="mapping with one datatype using shortcuts">
+            <pre id="example-datatype-sc" class="nohighlight example" title="mapping with one datatype using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2137,18 +2927,36 @@
             </pre>
           </div>
           <div id="tab21-2">
-            <pre id="example-datatype-sc-rml" class="example" title="mapping with one datatype using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-datatype-sc-rmlcore" class="example" title="mapping with one datatype using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype xsd:string
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab21-3">
+            <pre id="example-datatype-sc-rmlio" class="example" title="mapping with one datatype using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype xsd:string
                   ]
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -2156,10 +2964,11 @@
         <div id="tabs-22" class="nanotabs">
           <ul>
             <li><a href="#tab22-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab22-2">RML</a></li>
+            <li><a href="#tab22-2">RML-Core</a></li>
+            <li><a href="#tab22-3">RML.io</a></li>
           </ul>
           <div id="tab22-1">
-            <pre id="example-datatype2" class="example" title="mapping with two datatypes">
+            <pre id="example-datatype2" class="nohighlight example" title="mapping with two datatypes">
               mappings:
                 person:
                   predicateobjects:
@@ -2178,23 +2987,70 @@
             </pre>
           </div>
           <div id="tab22-2">
-            <pre id="example-datatype2-rml" class="example" title="mapping with two datatypes">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-datatype2-rmlcore" class="example" title="mapping with two datatypes (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:string
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:anotherString
+                  ]
+                ], [
+                  rml:predicate rdfs:label ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:string
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:anotherString
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab22-3">
+            <pre id="example-datatype2-rmlio" class="example" title="mapping with two datatypes (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype ex:string
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname";
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype ex:anotherString
                   ]
-                ].
+                ], [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate rdfs:label ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
+                    rr:datatype ex:string
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal ;
+                    rr:datatype ex:anotherString
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2204,10 +3060,11 @@
         <div id="tabs-23" class="nanotabs">
           <ul>
             <li><a href="#tab23-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab23-2">RML</a></li>
+            <li><a href="#tab23-2">RML-Core</a></li>
+            <li><a href="#tab23-3">RML.io</a></li>
           </ul>
           <div id="tab23-1">
-             <pre id="example-datatype2-sc" class="example" title="mapping with two datatypes using shortcuts">
+            <pre id="example-datatype2-sc" class="nohighlight example" title="mapping with two datatypes using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2216,23 +3073,45 @@
             </pre>
           </div>
           <div id="tab23-2">
-            <pre id="example-datatype2-sc-rml" class="example" title="mapping with two datatypes using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
+            <pre id="example-datatype2-sc-rmlcore" class="example" title="mapping with two datatypes using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name, rdfs:label ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:string
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal ;
+                    rml:datatype ex:anotherString
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab23-3">
+            <pre id="example-datatype2-sc-rmlio" class="example" title="mapping with two datatypes using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name, rdfs:label ;
                   rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype ex:string
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname";
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal ;
                     rr:datatype ex:anotherString
                   ]
-                ].
+                ] .
             </pre>
           </div>
         </div>
@@ -2249,32 +3128,51 @@
         <div id="tabs-24" class="nanotabs">
           <ul>
             <li><a href="#tab24-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab24-2">RML</a></li>
+            <li><a href="#tab24-2">RML-Core</a></li>
+            <li><a href="#tab24-3">RML.io</a></li>
           </ul>
           <div id="tab24-1">
-             <pre id="example-lang" class="example" title="mapping with one language">
-                mappings:
-                  person:
-                    predicateobjects:
-                      - predicates: foaf:firstName
-                        objects:
-                          value: $(firstname)
-                          language: en
-              </pre>
+            <pre id="example-lang" class="nohighlight example" title="mapping with one language">
+              mappings:
+                person:
+                  predicateobjects:
+                    - predicates: foaf:firstName
+                      objects:
+                        value: $(firstname)
+                        language: en
+            </pre>
           </div>
           <div id="tab24-2">
-            <pre id="example-lang-rml" class="example" title="mapping with one language">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
-                    rr:language "en"
+            <pre id="example-lang-rmlcore" class="example" title="mapping with one language (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "en"
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab24-3">
+            <pre id="example-lang-rmlio" class="example" title="mapping with one language (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "en" ]
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2284,10 +3182,11 @@
         <div id="tabs-25" class="nanotabs">
           <ul>
             <li><a href="#tab25-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab25-2">RML</a></li>
+            <li><a href="#tab25-2">RML-Core</a></li>
+            <li><a href="#tab25-3">RML.io</a></li>
           </ul>
           <div id="tab25-1">
-            <pre id="example-lang-sc" class="example" title="mapping with one language using shortcuts">
+            <pre id="example-lang-sc" class="nohighlight example" title="mapping with one language using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2295,18 +3194,36 @@
             </pre>
           </div>
           <div id="tab25-2">
-            <pre id="example-lang-sc-rml" class="example" title="mapping with one language using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
-                    rr:language "en"
+            <pre id="example-lang-sc-rmlcore" class="example" title="mapping with one language using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "en"
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab25-3">
+            <pre id="example-lang-sc-rmlio" class="example" title="mapping with one language using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "en" ]
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2314,10 +3231,11 @@
         <div id="tabs-26" class="nanotabs">
           <ul>
             <li><a href="#tab26-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab26-2">RML</a></li>
+            <li><a href="#tab26-2">RML-Core</a></li>
+            <li><a href="#tab26-3">RML.io</a></li>
           </ul>
           <div id="tab26-1">
-            <pre id="example-lang2" class="example" title="mapping with two languages">
+            <pre id="example-lang2" class="nohighlight example" title="mapping with two languages">
               mappings:
                 person:
                   predicateobjects:
@@ -2330,23 +3248,45 @@
             </pre>
           </div>
           <div id="tab26-2">
-            <pre id="example-lang2-rml" class="example" title="mapping with two languages">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
-                    rr:language "en"
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname";
-                    rr:language "nl"
+            <pre id="example-lang2-rmlcore" class="example" title="mapping with two languages (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "en"
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "nl"
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab26-3">
+            <pre id="example-lang2-rmlio" class="example" title="mapping with two languages (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "en" ]
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "nl" ]
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2356,10 +3296,11 @@
         <div id="tabs-27" class="nanotabs">
           <ul>
             <li><a href="#tab27-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab27-2">RML</a></li>
+            <li><a href="#tab27-2">RML-Core</a></li>
+            <li><a href="#tab27-3">RML.io</a></li>
           </ul>
           <div id="tab27-1">
-            <pre id="example-lang2-sc" class="example" title="mapping with two languages using shortcuts">
+            <pre id="example-lang2-sc" class="nohighlight example" title="mapping with two languages using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2368,23 +3309,45 @@
             </pre>
           </div>
           <div id="tab27-2">
-            <pre id="example-lang2-sc-rml" class="example" title="mapping with two languages using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:name;
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "firstname";
-                    rr:language "en"
-                  ];
-                  rr:objectMap [
-                    a rr:ObjectMap;
-                    rml:reference "lastname";
-                    rr:language "nl"
+            <pre id="example-lang2-sc-rmlcore" class="example" title="mapping with two languages using shortcuts (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name, rdfs:label ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "en"
+                  ], [
+                    rml:reference "lastname" ;
+                    rml:termType rml:Literal ;
+                    rml:language "nl"
                   ]
-                ].
+                ] .
+            </pre>
+          </div>
+          <div id="tab27-3">
+            <pre id="example-lang2-sc-rmlio" class="example" title="mapping with two languages using shortcuts (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:name, rdfs:label ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "en" ]
+                  ], [
+                    a rr:ObjectMap ;
+                    rml:reference "lastname" ;
+                    rr:termType rr:Literal ;
+                    rml:languageMap [ rr:constant "nl" ]
+                  ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2415,10 +3378,11 @@
         <div id="tabs-28" class="nanotabs">
           <ul>
             <li><a href="#tab28-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab28-2">RML</a></li>
+            <li><a href="#tab28-2">RML-Core</a></li>
+            <li><a href="#tab28-3">RML.io</a></li>
           </ul>
           <div id="tab28-1">
-            <pre id="example-ref-map" class="example" title="interlinking two mappings">
+            <pre id="example-ref-map" class="nohighlight example" title="interlinking two mappings">
               mappings:
                 person:
                   subjects: http://example.com/person/$(ID)
@@ -2436,33 +3400,56 @@
             </pre>
           </div>
           <div id="tab28-2">
-            <pre id="example-ref-map-rml" class="example" title="interlinking two mappings">
-              <#TriplesMap> a rr:TriplesMap; #person
+            <pre id="example-ref-map-rmlcore" class="example" title="interlinking two mappings (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.com/person/{ID}" ;
+                  rml:termType rml:IRI
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ]
+                ] .
 
+              &lt;#project&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.com/project/{ID}" ;
+                  rml:termType rml:IRI
+                ] .
+            </pre>
+          </div>
+          <div id="tab28-3">
+            <pre id="example-ref-map-rmlio" class="example" title="interlinking two mappings (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
                 rr:subjectMap [
-                  a rr:SubjectMap;
+                  a rr:SubjectMap ;
                   rr:template "http://example.com/person/{ID}"
-                ]
-
+                ] ;
                 rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:worksFor;
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:worksFor ;
                   rr:objectMap [
-                    a rr:RefObjectMap;
-                    rr:parentTriplesMap <#TriplesMap2>;
+                    a rr:ObjectMap ;
+                    rr:parentTriplesMap &lt;#project&gt; ;
                     rr:joinCondition [
-                      rr:child "projectID";
+                      rr:child "projectID" ;
                       rr:parent "ID"
                     ]
                   ]
-                ].
+                ] .
 
-              <#TriplesMap2> a rr:TriplesMap; #person
-
+              &lt;#project&gt; a rr:TriplesMap ;
                 rr:subjectMap [
-                  a rr:SubjectMap;
+                  a rr:SubjectMap ;
                   rr:template "http://example.com/project/{ID}"
-                ]
+                ] .
             </pre>
           </div>
         </div>
@@ -2485,26 +3472,33 @@
           <div id="tabs-32" class="nanotabs">
             <ul>
               <li><a href="#tab32-1" class="selected">YARRRML</a></li>
-              <li><a href="#tab32-2">RML</a></li>
+              <li><a href="#tab32-2">RML-Core</a></li>
+              <li><a href="#tab32-3">RML.io</a></li>
             </ul>
             <div id="tab32-1">
-              <pre id="example-graphs-s" class="example" title="mapping with graph for all triples">
+              <pre id="example-graphs-s" class="nohighlight example" title="mapping with graph for all triples">
                 mappings:
                   person:
                     graphs: ex:myGraph
               </pre>
             </div>
             <div id="tab32-2">
-              <pre id="example-graphs-s-rml" class="example" title="mapping with graph for all triples">
-                <#TriplesMap> a rr:TriplesMap; #person
-
+              <pre id="example-graphs-s-rmlcore" class="example" title="mapping with graph for all triples (RML-Core)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:subjectMap [
+                    rml:termType rml:BlankNode ;
+                    rml:graph ex:myGraph
+                  ] .
+              </pre>
+            </div>
+            <div id="tab32-3">
+              <pre id="example-graphs-s-rmlio" class="example" title="mapping with graph for all triples (RML.io)">
+                &lt;#person&gt; a rr:TriplesMap ;
                   rr:subjectMap [
-                    a rr:SubjectMap;
-                    rr:graphMap [
-                      a rr:GraphMap;
-                      rr:constant ex:myGraph
-                    ]
-                  ].
+                    a rr:SubjectMap ;
+                    rr:termType rr:BlankNode ;
+                    rr:graph ex:myGraph
+                  ] .
               </pre>
             </div>
           </div>
@@ -2516,10 +3510,11 @@
           <div id="tabs-33" class="nanotabs">
             <ul>
               <li><a href="#tab33-1" class="selected">YARRRML</a></li>
-              <li><a href="#tab33-2">RML</a></li>
+              <li><a href="#tab33-2">RML-Core</a></li>
+              <li><a href="#tab33-3">RML.io</a></li>
             </ul>
             <div id="tab33-1">
-              <pre id="example-graphs-po" class="example" title="mapping with graph for all triples with a specific predicate and object">
+              <pre id="example-graphs-po" class="nohighlight example" title="mapping with graph for all triples with a specific predicate and object">
                 mappings:
                   person:
                     predicateobjects:
@@ -2529,21 +3524,36 @@
               </pre>
             </div>
             <div id="tab33-2">
-              <pre id="example-graphs-po-rml" class="example" title="mapping with graph for all triples with a specific predicate and object">
-                <#TriplesMap> a rr:TriplesMap; #person
-
-                  rr:predicateObjectMap [
-                    a rr:PredicateObjectMap;
-                    rr:predicate foaf:firstName;
-                    rr:objectMap [
-                      a rr:ObjectMap;
-                      rml:reference "firstname"
-                    ];
-                    rr:graphMap [
-                      a rr:GraphMap;
-                      rr:constant ex:myGraph
+              <pre id="example-graphs-po-rmlcore" class="example" title="mapping with graph for all triples with a specific predicate and object (RML-Core)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                  rml:predicateObjectMap [
+                    rml:graph ex:myGraph ;
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [
+                      rml:reference "firstname" ;
+                      rml:termType rml:Literal
                     ]
-                  ].
+                  ] .
+              </pre>
+            </div>
+            <div id="tab33-3">
+              <pre id="example-graphs-po-rmlio" class="example" title="mapping with graph for all triples with a specific predicate and object (RML.io)">
+                &lt;#person&gt; a rr:TriplesMap ;
+                  rr:subjectMap [
+                    a rr:SubjectMap ;
+                    rr:termType rr:BlankNode
+                  ] ;
+                  rr:predicateObjectMap [
+                    a rr:PredicateObjectMap ;
+                    rr:predicate foaf:firstName ;
+                    rr:objectMap [
+                      a rr:ObjectMap ;
+                      rml:reference "firstname" ;
+                      rr:termType rr:Literal
+                    ] ;
+                    rr:graph ex:myGraph
+                  ] .
               </pre>
             </div>
           </div>
@@ -2559,10 +3569,11 @@
       <div id="tabs-29" class="nanotabs">
         <ul>
           <li><a href="#tab29-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab29-2">RML</a></li>
+          <li><a href="#tab29-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab29-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab29-1">
-          <pre id="example-fn" class="example" title="mapping with function on firstname">
+          <pre id="example-fn" class="nohighlight example" title="mapping with function on firstname">
             mappings:
               person:
                 predicateobjects:
@@ -2575,29 +3586,53 @@
           </pre>
         </div>
         <div id="tab29-2">
-            <pre id="example-fn-rml" class="example" title="mapping with function on firstname">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
+          <pre id="example-fn-rmlcore" class="example" title="mapping with function on firstname (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate foaf:firstName ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:toLowerCase ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "firstname" ]
+                    ]
+                  ]
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab29-3">
+          <pre id="example-fn-rmlio" class="example" title="mapping with function on firstname (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate foaf:firstName ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toLowerCase ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:toLowerCase
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "firstname" ]
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "firstname" ;
+                        rr:termType rr:Literal
+                      ]
                     ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
 
@@ -2606,10 +3641,11 @@
       <div id="tabs-30" class="nanotabs">
         <ul>
           <li><a href="#tab30-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab30-2">RML</a></li>
+          <li><a href="#tab30-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab30-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab30-1">
-          <pre id="example-fn-sc" class="example" title="mapping with function on firstname using shortcuts">
+          <pre id="example-fn-sc" class="nohighlight example" title="mapping with function on firstname using shortcuts">
             mappings:
               person:
                 predicateobjects:
@@ -2621,29 +3657,53 @@
           </pre>
         </div>
         <div id="tab30-2">
-            <pre id="example-fn-sc-rml" class="example" title="mapping with function on firstname using shortcuts">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
+          <pre id="example-fn-sc-rmlcore" class="example" title="mapping with function on firstname using shortcuts (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate foaf:firstName ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:toLowerCase ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "firstname" ]
+                    ]
+                  ]
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab30-3">
+          <pre id="example-fn-sc-rmlio" class="example" title="mapping with function on firstname using shortcuts (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate foaf:firstName ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toLowerCase ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:toLowerCase
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "firstname" ]
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "firstname" ;
+                        rr:termType rr:Literal
+                      ]
                     ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
 
@@ -2652,10 +3712,11 @@
       <div id="tabs-36" class="nanotabs">
         <ul>
           <li><a href="#tab36-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab36-2">RML</a></li>
+          <li><a href="#tab36-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab36-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab36-1">
-          <pre id="example-fn-datatype" class="example" title="mapping with function on age and setting datatype to integer">
+          <pre id="example-fn-datatype" class="nohighlight example" title="mapping with function on age and setting datatype to integer">
             mappings:
               person:
                 predicateobjects:
@@ -2668,30 +3729,55 @@
           </pre>
         </div>
         <div id="tab36-2">
-            <pre id="example-fn-datatype-rml" class="example" title="mapping with function on age and setting datatype to integer">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate ex:age;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
-                  rr:datatype xsd:integer;
+          <pre id="example-fn-datatype-rmlcore" class="example" title="mapping with function on age and setting datatype to integer (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate ex:age ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:double ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "age" ]
+                    ]
+                  ] ;
+                  rml:datatype xsd:integer
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab36-3">
+          <pre id="example-fn-datatype-rmlio" class="example" title="mapping with function on age and setting datatype to integer (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate ex:age ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
+                  rr:datatype xsd:integer ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:double ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:double
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "age" ]
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "age" ;
+                        rr:termType rr:Literal
+                      ]
                     ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
 
@@ -2700,10 +3786,11 @@
       <div id="tabs-31" class="nanotabs">
         <ul>
           <li><a href="#tab31-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab31-2">RML</a></li>
+          <li><a href="#tab31-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab31-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab31-1">
-          <pre id="example-fn-recursive" class="example" title="mapping with multiple functions">
+          <pre id="example-fn-recursive" class="nohighlight example" title="mapping with multiple functions">
             mappings:
               person:
                 predicateobjects:
@@ -2720,48 +3807,80 @@
           </pre>
         </div>
         <div id="tab31-2">
-            <pre id="example-fn-recursive-rml" class="example" title="mapping with multiple functions">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate schema:name;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
+          <pre id="example-fn-recursive-rmlcore" class="example" title="mapping with multiple functions (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate schema:name ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:escape ;
+                    rml:input [
+                      rml:parameter ex:valueParameter ;
+                      rml:inputValueMap [
+                        rml:functionExecution [
+                          rml:function ex:toUpperCase ;
+                          rml:input [
+                            rml:parameter ex:valueParameter ;
+                            rml:inputValueMap [ rml:reference "name" ]
+                          ]
+                        ]
+                      ]
+                    ], [
+                      rml:parameter ex:modeParameter ;
+                      rml:inputValue "html"
+                    ]
+                  ]
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab31-3">
+          <pre id="example-fn-recursive-rmlio" class="example" title="mapping with multiple functions (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate schema:name ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:escape ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:escape
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:valueParameter ;
-                      rr:objectMap <#FunctionMap2>
-                    ];
-
-                    rr:predicateObjectMap [
+                      rr:objectMap [
+                        a rr:ObjectMap, fnml:FunctionTermMap ;
+                        fnml:functionValue [
+                          rr:predicateObjectMap [
+                            rr:predicate fno:executes ;
+                            rr:object ex:toUpperCase
+                          ], [
+                            a rr:PredicateObjectMap ;
+                            rr:predicate ex:valueParameter ;
+                            rr:objectMap [
+                              a rr:ObjectMap ;
+                              rml:reference "name" ;
+                              rr:termType rr:Literal
+                            ]
+                          ]
+                        ]
+                      ]
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:modeParameter ;
-                      rr:objectMap [ rr:constant "html" ]
+                      rr:object "html"
                     ]
-                  ] .
-
-                <#FunctionMap2>
-                  fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
-                    rr:predicateObjectMap [
-                      rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toUpperCase ]
-                    ] ;
-
-                    rr:predicateObjectMap [
-                      rr:predicate ex:valueParameter ;
-                      rr:objectMap [ rml:reference "name" ]
-                    ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
 
@@ -2773,10 +3892,11 @@
       <div id="tabs-34" class="nanotabs">
         <ul>
           <li><a href="#tab34-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab34-2">RML</a></li>
+          <li><a href="#tab34-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab34-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab34-1">
-          <pre id="example-fn-oneline" class="example" title="mapping with function on firstname using one line">
+          <pre id="example-fn-oneline" class="nohighlight example" title="mapping with function on firstname using one line">
             mappings:
               person:
                 predicateobjects:
@@ -2786,29 +3906,53 @@
           </pre>
         </div>
         <div id="tab34-2">
-            <pre id="example-fn-oneline-rml" class="example" title="mapping with function on firstname using one line">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
+          <pre id="example-fn-oneline-rmlcore" class="example" title="mapping with function on firstname using one line (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate foaf:firstName ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:toLowerCase ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "firstname" ]
+                    ]
+                  ]
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab34-3">
+          <pre id="example-fn-oneline-rmlio" class="example" title="mapping with function on firstname using one line (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate foaf:firstName ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toLowerCase ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:toLowerCase
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "firstname" ]
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "firstname" ;
+                        rr:termType rr:Literal
+                      ]
                     ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
 
@@ -2818,10 +3962,11 @@
       <div id="tabs-35" class="nanotabs">
         <ul>
           <li><a href="#tab35-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab35-2">RML</a></li>
+          <li><a href="#tab35-2">RML-Core (+FNML)</a></li>
+          <li><a href="#tab35-3">RML.io (FNML)</a></li>
         </ul>
         <div id="tab35-1">
-          <pre id="example-fn-oneline-no-prefix" class="example" title="mapping with function on firstname using one line without prefix">
+          <pre id="example-fn-oneline-no-prefix" class="nohighlight example" title="mapping with function on firstname using one line without prefix">
             mappings:
               person:
                 predicateobjects:
@@ -2831,29 +3976,53 @@
           </pre>
         </div>
         <div id="tab35-2">
-            <pre id="example-fn-oneline-rml-no-prefix" class="example" title="mapping with function on firstname using one line without prefix">
-              <#TriplesMap> a rr:TriplesMap; #person
-
-                rr:predicateObjectMap [
-                  a rr:PredicateObjectMap;
-                  rr:predicate foaf:firstName;
-                  rr:objectMap <#FunctionMap>
-                ].
-
-                <#FunctionMap>
+          <pre id="example-fn-oneline-no-prefix-rmlcore" class="example" title="mapping with function on firstname using one line without prefix (RML-Core (+FNML))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:termType rml:BlankNode ] ;
+              rml:predicateObjectMap [
+                rml:predicate foaf:firstName ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function ex:toLowerCase ;
+                    rml:input [
+                      rml:parameter ex:input ;
+                      rml:inputValueMap [ rml:reference "firstname" ]
+                    ]
+                  ]
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab35-3">
+          <pre id="example-fn-oneline-no-prefix-rmlio" class="example" title="mapping with function on firstname using one line without prefix (RML.io (FNML))">
+            &lt;#person&gt; a rr:TriplesMap ;
+              rr:subjectMap [
+                a rr:SubjectMap ;
+                rr:termType rr:BlankNode
+              ] ;
+              rr:predicateObjectMap [
+                a rr:PredicateObjectMap ;
+                rr:predicate foaf:firstName ;
+                rr:objectMap [
+                  a fnml:FunctionTermMap ;
+                  rr:termType rr:Literal ;
                   fnml:functionValue [
-                    rml:logicalSource <#LogicalSource> ;
                     rr:predicateObjectMap [
                       rr:predicate fno:executes ;
-                      rr:objectMap [ rr:constant ex:toLowerCase ]
-                    ] ;
-
-                    rr:predicateObjectMap [
+                      rr:object ex:toLowerCase
+                    ], [
+                      a rr:PredicateObjectMap ;
                       rr:predicate ex:input ;
-                      rr:objectMap [ rml:reference "firstname" ]
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rml:reference "firstname" ;
+                        rr:termType rr:Literal
+                      ]
                     ]
-                  ] .
-            </pre>
+                  ]
+                ]
+              ] .
+          </pre>
         </div>
       </div>
     </section>
@@ -2866,32 +4035,207 @@
         In the following example, the predicate-object is only generated when the <code>firstname</code> is valid.
       </p>
 
-        <pre id="example-cond" class="example" title="mapping with condition on predicate object">
-          mappings:
-            person:
-              predicateobjects:
-               - predicates: foaf:firstName
-                 objects: $(firstname)
-                 condition:
-                  function: ex:isValid
-                  parameters:
-                   - [ex:input, $(firstname)]
-        </pre>
+        <div id="tabs-103" class="nanotabs">
+          <ul>
+            <li><a href="#tab103-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab103-2">RML-Core (+FNML)</a></li>
+            <li><a href="#tab103-3">RML.io (FNML)</a></li>
+          </ul>
+          <div id="tab103-1">
+            <pre id="example-cond" class="nohighlight example" title="mapping with condition on predicate object">
+              mappings:
+                person:
+                  predicateobjects:
+                   - predicates: foaf:firstName
+                     objects: $(firstname)
+                     condition:
+                      function: ex:isValid
+                      parameters:
+                       - [ex:input, $(firstname)]
+            </pre>
+          </div>
+          <div id="tab103-2">
+            <pre id="example-cond-rmlcore" class="example" title="mapping with condition on predicate object (RML-Core (+FNML))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:functionExecution [
+                      rml:function idlab-fn:trueCondition ;
+                      rml:input [
+                        rml:parameter idlab-fn:strBoolean ;
+                        rml:inputValueMap [
+                          rml:functionExecution [
+                            rml:function ex:isValid ;
+                            rml:input [
+                              rml:parameter ex:input ;
+                              rml:inputValueMap [ rml:reference "firstname" ]
+                            ]
+                          ]
+                        ]
+                      ], [
+                        rml:parameter idlab-fn:str ;
+                        rml:inputValueMap [ rml:reference "firstname" ]
+                      ]
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab103-3">
+            <pre id="example-cond-rmlio" class="example" title="mapping with condition on predicate object (RML.io (FNML))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap ;
+                  rr:termType rr:BlankNode
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a fnml:FunctionTermMap ;
+                    rr:termType rr:Literal ;
+                    fnml:functionValue [
+                      rr:predicateObjectMap [
+                        rr:predicate fno:executes ;
+                        rr:object idlab-fn:trueCondition
+                      ], [
+                        a rr:PredicateObjectMap ;
+                        rr:predicate idlab-fn:strBoolean ;
+                        rr:objectMap [
+                          a rr:ObjectMap, fnml:FunctionTermMap ;
+                          fnml:functionValue [
+                            rr:predicateObjectMap [
+                              rr:predicate fno:executes ;
+                              rr:object ex:isValid
+                            ], [
+                              a rr:PredicateObjectMap ;
+                              rr:predicate ex:input ;
+                              rr:objectMap [
+                                a rr:ObjectMap ;
+                                rml:reference "firstname" ;
+                                rr:termType rr:Literal
+                              ]
+                            ]
+                          ]
+                        ]
+                      ], [
+                        a rr:PredicateObjectMap ;
+                        rr:predicate idlab-fn:str ;
+                        rr:objectMap [
+                          a rr:ObjectMap ;
+                          rml:reference "firstname" ;
+                          rr:termType rr:Literal
+                        ]
+                      ]
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
 
         In the following example, the mapping is only executed for every record that has set its <code>ID</code>.
 
-        <pre id="example-cond2" class="example" title="mapping with condition">
-          mappings:
-            person:
-              subjects: http://example.com/$(ID)
-              condition:
-                  function: ex:isSet
-                  parameters:
-                   - [ex:input, $(ID)]
-              predicateobjects:
-               - predicates: foaf:firstName
-                 objects: $(firstname)
-        </pre>
+        <div id="tabs-104" class="nanotabs">
+          <ul>
+            <li><a href="#tab104-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab104-2">RML-Core (+FNML)</a></li>
+            <li><a href="#tab104-3">RML.io (FNML)</a></li>
+          </ul>
+          <div id="tab104-1">
+            <pre id="example-cond2" class="nohighlight example" title="mapping with condition">
+              mappings:
+                person:
+                  subjects: http://example.com/$(ID)
+                  condition:
+                      function: ex:isSet
+                      parameters:
+                       - [ex:input, $(ID)]
+                  predicateobjects:
+                   - predicates: foaf:firstName
+                     objects: $(firstname)
+            </pre>
+          </div>
+          <div id="tab104-2">
+            <pre id="example-cond2-rmlcore" class="example" title="mapping with condition (RML-Core (+FNML))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.com/{ID}" ;
+                  rml:termType rml:IRI ;
+                  rml:condition [
+                    rml:functionExecution [
+                      rml:function ex:isSet ;
+                      rml:input [
+                        rml:parameter ex:input ;
+                        rml:inputValueMap [ rml:reference "ID" ]
+                      ]
+                    ]
+                  ]
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [
+                    rml:reference "firstname" ;
+                    rml:termType rml:Literal
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab104-3">
+            <pre id="example-cond2-rmlio" class="example" title="mapping with condition (RML.io (FNML))">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [
+                  a rr:SubjectMap, fnml:FunctionTermMap ;
+                  rr:termType rr:IRI ;
+                  fnml:functionValue [
+                    rr:predicateObjectMap [
+                      rr:predicate fno:executes ;
+                      rr:object idlab-fn:trueCondition
+                    ], [
+                      a rr:PredicateObjectMap ;
+                      rr:predicate idlab-fn:strBoolean ;
+                      rr:objectMap [
+                        a rr:ObjectMap, fnml:FunctionTermMap ;
+                        fnml:functionValue [
+                          rr:predicateObjectMap [
+                            rr:predicate fno:executes ;
+                            rr:object ex:isSet
+                          ], [
+                            a rr:PredicateObjectMap ;
+                            rr:predicate ex:input ;
+                            rr:objectMap [
+                              a rr:ObjectMap ;
+                              rml:reference "ID" ;
+                              rr:termType rr:Literal
+                            ]
+                          ]
+                        ]
+                      ]
+                    ], [
+                      a rr:PredicateObjectMap ;
+                      rr:predicate idlab-fn:str ;
+                      rr:objectMap [
+                        a rr:ObjectMap ;
+                        rr:template "http://example.com/{ID}" ;
+                        rr:termType rr:IRI
+                      ]
+                    ]
+                  ]
+                ] ;
+                rr:predicateObjectMap [
+                  a rr:PredicateObjectMap ;
+                  rr:predicate foaf:firstName ;
+                  rr:objectMap [
+                    a rr:ObjectMap ;
+                    rml:reference "firstname" ;
+                    rr:termType rr:Literal
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
     </section>
 
     <section>

@@ -7,6 +7,7 @@ a human readable text-based representation for declarative generation rules.
 
 - edit `dev.html`
 - Make sure all your local assets are in the `resources` folder, and the links in your `dev.html` file are relative (important because the publishing script creates multiple nested paths)
+- run `node tools/generate-examples.js` to generate the rules in the tabs of the examples with [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) (expected next to this repository, or pass its path); this also writes every example as a test case of the parser in its `test/spec-examples`
 - save as snapshot to `index.html` [using the respec functionality](https://respec.org/docs/#using-browser)
 - run `npm install` to install package dependencies
 - run `node publish.js index.html` to get the index.html + archived version in the `dist` folder
