@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), the values of `encoding`, CSVW for another delimiter, the reference formulations `css3`, `sparqlcsv`, and `sql2008table`, the short forms without iterator, and `security: none`.
 - Targets on every term, and the defaults of the short form of a target.
 - Sections on collections and containers (RML-CC), logical views (RML-LV), a base IRI per mapping, and several documents (informative).
+- An overview of core YARRRML and its extensions, with what YARRRML-Parser implements.
+- HTTP request access: the short form of headers. Dynamic targets: `sources`, and dynamic targets on predicates, objects, and in lists of targets. IncRML: the LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
 
 ### Changed

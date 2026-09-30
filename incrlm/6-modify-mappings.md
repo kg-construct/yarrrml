@@ -229,3 +229,20 @@ This is what can be done with `mappingAdd` and `mappingRemove`:
 * Remove/add data types from/to PO mappings.
 * Add/remove inverse predicates
 * Remove sub-keys of targets, e.g. `compression`.
+
+## How the modifications are applied
+
+For every operation, the original mapping is copied, and then modified:
+
+* `mappingRemove` is applied first, then `mappingAdd`.
+* In `mappingRemove`, the empty list `[]` removes all values of that key (all sources, all subjects, ...);
+  the name of a source or graph removes that source or graph;
+  and the name of a key (such as `compression`) removes that key from every source or graph.
+  A subject collection with only `targets` (`subjects: [{targets: ...}]`) removes the targets of all subjects.
+* In `mappingAdd`, a collection without an identifier (without `value`, `function`, or `access`)
+  is merged into every source, subject, or graph of the mapping, such as `sources: [{compression: gzip}]`;
+  anything else is added.
+* A `delete` operation without predicate-object mappings in `mappingAdd` keeps only the predicate-object mappings with `rdf:type`
+  of the original mapping.
+
+The mappings that inverse predicates add (see the YARRRML specification) do not get the change detection of their mapping.

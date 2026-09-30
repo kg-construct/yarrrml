@@ -23,6 +23,7 @@ targets:
       timestampPath: dcterms:created     # optional, default = dcterms:created.
       versionOfPath: dcterms:isVersionOf # optional, default = dcterms: isVersionOf.
       generateImmutableIRI: false        # optional, default = false. If true, turn the member subject IRI into a unique one.
+      shape: https://my-ldes.org/shape   # optional. The SHACL shape of the members (tree:shape).
 
 mapping:
   general-mapping:

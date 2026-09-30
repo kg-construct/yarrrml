@@ -50,6 +50,9 @@ This key's value describes one or more headers, as a collection or sequence of c
   </dd>
 </dl>
 
+The headers can also be written in short, as a collection of header names and their values: `headers: {Accept: application/json}` is the same as `headers: {name: Accept, value: application/json}`.
+A header that is named `name` or `value` is written in the long form.
+
 ### Default values for HTTP requests as data source
 
 If unspecified, the value of the key [=methodName=] is by default `"GET"`.
