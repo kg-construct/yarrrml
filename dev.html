@@ -262,6 +262,11 @@
         <li>RMLT: applies the semantics specified by RML Target [[RMLT]].</li>
         <li>RMLAHT: applies the semantics specified by RML Access HTTP Request [[RMLAHT]].</li>
         <li>RMLTDT: applies the semantics specified by RML Dynamic Target [[RMLTDT]].</li>
+        <li>RML-Core: applies the semantics specified by <a href="https://w3id.org/rml/core/spec">RML Core</a>, with its modules:
+          RML-IO for sources and targets (<a href="https://w3id.org/rml/io/spec">RML-IO</a>),
+          RML-FNML for functions (<a href="https://w3id.org/rml/fnml/spec">RML-FNML</a>),
+          RML-CC for collections and containers (<a href="https://w3id.org/rml/cc/spec">RML-CC</a>),
+          and RML-LV for logical views (<a href="https://w3id.org/rml/lv/spec">RML-LV</a>).</li>
       </ul>
 
       <p class="note">
@@ -305,6 +310,43 @@
       <pre id="example-base-iri" class="nohighlight example" title="base IRI">
         base: http://mybaseiri.com#
       </pre>
+
+      <p>
+        A mapping can have its own key <code>base</code>: the base IRI for the relative IRIs that the mapping generates (it needs RML Core).
+        In the following example the subjects are relative IRIs, resolved against <code>http://example.org/people/</code>.
+      </p>
+
+      <div id="tabs-116" class="nanotabs">
+        <ul>
+          <li><a href="#tab116-1" class="selected">YARRRML</a></li>
+          <li><a href="#tab116-2">RML-Core (+IO)</a></li>
+        </ul>
+        <div id="tab116-1">
+          <pre id="example-base-mapping" class="nohighlight example" title="mapping with its own base IRI">
+            mappings:
+              person:
+                base: http://example.org/people/
+                sources: [data/person.json~jsonpath, $]
+                subjects: $(id)
+          </pre>
+        </div>
+        <div id="tab116-2">
+          <pre id="example-base-mapping-rmlcore" class="example" title="mapping with its own base IRI (RML-Core (+IO))">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:logicalSource [
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$"
+              ] ;
+              rml:baseIRI &lt;http://example.org/people/&gt; ;
+              rml:subjectMap [ rml:reference "id" ] .
+          </pre>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -606,19 +648,19 @@
         <dl>
           <dt><dfn>type</dfn></dt>
           <dd>Type of the data source.<br />
-            Required profiles: RML. <br />
+            Required profiles: RML or RML-IO. <br />
             Datatype: string.
           </dd>
 
           <dt><dfn>access</dfn></dt>
           <dd>Local or remote location of the data source. <br />
-            Required profiles: RML. <br />
+            Required profiles: RML or RML-IO. <br />
             Datatype: string.
           </dd>
 
           <dt><dfn>credentials</dfn></dt>
           <dd>Credentials required to access the data source.<br />
-            Required profiles: RML. <br />
+            Required profiles: RML or RML-IO. <br />
             Datatype: collection.
           </dd>
 
@@ -636,13 +678,13 @@
 
           <dt><dfn>encoding</dfn></dt>
           <dd>Encoding used by the data. <br />
-            Required profiles: RML and CSVW. <br />
+            Required profiles: RML-IO. <br />
             Datatype: string.
           </dd>
 
           <dt><dfn>delimiter</dfn></dt>
           <dd>Delimiter to separate fields in a record. <br />
-            Required profiles: RML and CSVW. <br />
+            Required profiles: RML or RML-IO, and CSVW. <br />
             Datatype: string.
           </dd>
 
@@ -660,13 +702,31 @@
 
           <dt><dfn>referenceFormulation</dfn></dt>
           <dd>Reference formulation used to access the data retrieved from the data source. <br />
-            Required profiles: RML. <br />
+            Required profiles: RML or RML-IO. <br />
             Datatype: string.
           </dd>
 
           <dt><dfn>iterator</dfn></dt>
           <dd>Path to the records over which to iterate. <br />
-            Required profiles: RML. <br />
+            Required profiles: RML or RML-IO. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>compression</dfn></dt>
+          <dd>Compression of the file. <br />
+            Required profiles: RML-IO. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>null</dfn></dt>
+          <dd>Values in the data that are treated as missing. <br />
+            Required profiles: RML-IO. <br />
+            Datatype: string or sequence of strings.
+          </dd>
+
+          <dt><dfn>root</dfn></dt>
+          <dd>What a relative path of a file is relative to. <br />
+            Required profiles: RML-IO. <br />
             Datatype: string.
           </dd>
         </dl>
@@ -687,22 +747,22 @@
 
         <table>
           <tr><th>Data source type</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td><a href="https://www.oracle.com/database/technologies/">Oracle Database</a></td><td>oracle</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.mysql.com/">MySQL</a></td><td>mysql</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="http://hsqldb.org/">HSQLDB</a></td><td>hsql</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.postgresql.org/">PostgreSQL</a></td><td>postgresql</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.ibm.com/products/db2-database">IBM DB2</a></td><td>db2</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.ibm.com/products/informix">IBM Informix</a></td><td>informix</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.actian.com/data-management/actian-x-hybrid-rdbms/">Ingres</a></td><td>ingres</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise (formerly Sybase ASE)</a></td><td>sybasease</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere (formerly Sybase SQL Anywhere)</a></td><td>sybasesqlanywhere</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://firebirdsql.org/">Firebird</a></td><td>firebird</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>mssql</td><td>RML and D2RQ</td></tr>
-          <tr><td><a href="https://virtuoso.openlinksw.com/">Virtuoso</a></td><td>virtuoso</td><td>RML and D2RQ</td></tr>
+          <tr><td><a href="https://www.oracle.com/database/technologies/">Oracle Database</a></td><td>oracle</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.mysql.com/">MySQL</a></td><td>mysql</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="http://hsqldb.org/">HSQLDB</a></td><td>hsql</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.postgresql.org/">PostgreSQL</a></td><td>postgresql</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.ibm.com/products/db2-database">IBM DB2</a></td><td>db2</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.ibm.com/products/informix">IBM Informix</a></td><td>informix</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.actian.com/data-management/actian-x-hybrid-rdbms/">Ingres</a></td><td>ingres</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise (formerly Sybase ASE)</a></td><td>sybasease</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere (formerly Sybase SQL Anywhere)</a></td><td>sybasesqlanywhere</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://firebirdsql.org/">Firebird</a></td><td>firebird</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>mssql</td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><a href="https://virtuoso.openlinksw.com/">Virtuoso</a></td><td>virtuoso</td><td>RML or RML-IO, and D2RQ</td></tr>
           <tr><td><a href="https://www.w3.org/WoT/">Web of Things</a></td><td>wot</td><td>RML and WOT</td></tr>
           <tr><td>SPARQL endpoint</td><td>sparql</td><td>RML and SD</td></tr>
-          <tr><td>Local file</td><td>localfile</td><td>RML</td></tr>
-          <tr><td>Remote file</td><td>remotefile</td><td>RML</td></tr>
+          <tr><td>Local file</td><td>localfile</td><td>RML or RML-IO</td></tr>
+          <tr><td>Remote file</td><td>remotefile</td><td>RML or RML-IO</td></tr>
         </table>
 
         <div class="note">
@@ -720,6 +780,8 @@
         <p>
           This key's value describes where the data source can be accessed.
           Examples are <code>file.json</code> and <code>http://example.org/my/db</code>.
+          The value can also be a list: the mapping is then applied to every value, with the other keys the same,
+          as if the source were written once per value.
         </p>
       </section>
 
@@ -770,10 +832,13 @@
 
         <table>
           <tr><th>Reference formulation</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td>CSV (tables with columns and rows)</td><td>csv</td><td>RML</td></tr>
-          <tr><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td><td>jsonpath</td><td>RML</td></tr>
-          <tr><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td><td>xpath</td><td>RML</td></tr>
+          <tr><td>CSV (tables with columns and rows)</td><td>csv</td><td>RML or RML-IO</td></tr>
+          <tr><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td><td>jsonpath</td><td>RML or RML-IO</td></tr>
+          <tr><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td><td>xpath</td><td>RML or RML-IO</td></tr>
           <tr><td><a href="https://www.w3.org/TR/xquery/">XQuery</a></td><td>xquery</td><td>RML</td></tr>
+          <tr><td><a href="https://www.w3.org/TR/selectors-3/">CSS3 selectors</a></td><td>css3</td><td>RML or RML-IO</td></tr>
+          <tr><td>SPARQL results in CSV, with the iterator as SPARQL query</td><td>sparqlcsv</td><td>RML-IO</td></tr>
+          <tr><td>An SQL table, named by the iterator</td><td>sql2008table</td><td>RML-IO</td></tr>
         </table>
       </section>
 
@@ -813,6 +878,7 @@
         <p>
           This key's value defines the delimiter when working with CSV files.
           The default is <code>,</code>.
+          Another delimiter makes the source a CSVW table with that delimiter in its dialect, in RML as in RML-IO.
         </p>
       </section>
 
@@ -820,8 +886,40 @@
         <h2>Encoding</h2>
 
         <p>
-          This key's value defines the encoding of the retrieved data.
-          The default is <code>utf-8</code>.
+          This key's value defines the encoding of the retrieved data:
+          <code>utf-8</code> (the default) or <code>utf-16</code>.
+          It needs RML-IO.
+        </p>
+      </section>
+
+      <section>
+        <h2>Compression</h2>
+
+        <p>
+          This key's value defines the compression of a file:
+          <code>gzip</code>, <code>zip</code>, <code>tarxz</code>, or <code>targz</code>.
+          By default, the file is not compressed.
+          It needs RML-IO.
+        </p>
+      </section>
+
+      <section>
+        <h2>Null values</h2>
+
+        <p>
+          This key's value is a value, or a list of values, that are treated as missing in the data,
+          such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
+          It needs RML-IO.
+        </p>
+      </section>
+
+      <section>
+        <h2>Root</h2>
+
+        <p>
+          This key's value defines what a relative path of a file is relative to:
+          <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
+          It needs RML-IO.
         </p>
       </section>
 
@@ -873,7 +971,13 @@
         <table>
           <tr><th>Security</th><th>Value</th><th>Web of Things Security scheme</th></tr>
           <tr><td>Security through API key</td><td><code>apikey</code></td><td><code>wotsec:APISecurityScheme</code></td></tr>
+          <tr><td>No security</td><td><code>none</code></td><td><code>wotsec:NoSecurityScheme</code></td></tr>
         </table>
+
+        <p>
+          The key <code>security</code> has as value a list of security descriptions;
+          <code>security: none</code> is short for <code>security: [{type: none}]</code>.
+        </p>
 
         <dl>
           <dt><dfn>type</dfn></dt>
@@ -1016,6 +1120,8 @@
           The collection is replaced with an array where
           the first element contains the value for <code>access</code> appended with the <code>~</code> and the value for <code>referenceFormulation</code>, and
           the second element contains the iterator.
+          The iterator can be left out when the reference formulation has none, such as <code>csv</code>: <code>[data/person.csv~csv]</code>,
+          which can also be written without the array, as <code>data/person.csv~csv</code>.
 
         </p>
 
@@ -1085,6 +1191,140 @@
                   rml:referenceFormulation ql:CSV
                 ] ;
                 rr:subjectMap [ rr:termType rr:BlankNode ] .
+            </pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Logical views</h2>
+
+        <p>
+          A source in the <code>sources</code> collection with the key <code>viewOn</code> is a logical view on another source or view (it needs RML-LV).
+          The key <code>fields</code> lists its fields:
+          <code>[name, value]</code> for a field with a value (a reference or template on the source),
+          or a collection with <code>name</code> and <code>fields</code>, and optionally <code>iterator</code> and <code>referenceFormulation</code>,
+          for a field that iterates over nested data.
+          A field of a nested field is referred to with a dot, such as <code>$(item.type)</code>.
+          The key <code>extend</code> joins the view with other views:
+          every join has a <code>parent</code> (a view), a <code>condition</code> (<code>[child, parent]</code>, or a list of them),
+          the <code>fields</code> of the parent to add, and a <code>jointype</code> (<code>left</code>, the default, or <code>inner</code>).
+          Mappings use a view as a source, by its name.
+          In the following example the view on the CSV file gets the item types of the people in the JSON file.
+        </p>
+
+        <div id="tabs-115" class="nanotabs">
+          <ul>
+            <li><a href="#tab115-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab115-2">RML-Core (+IO/LV)</a></li>
+          </ul>
+          <div id="tab115-1">
+            <pre id="example-logical-views" class="nohighlight example" title="mapping with a logical view that joins two sources">
+              sources:
+                people-json: [people.json~jsonpath, "$.people[*]"]
+                people-csv: [people.csv~csv]
+                json-view:
+                  viewOn: people-json
+                  fields:
+                    - [name, $($.name)]
+                    - name: item
+                      iterator: $.items[*]
+                      fields:
+                        - [type, $($.type)]
+                csv-view:
+                  viewOn: people-csv
+                  fields:
+                    - [name, $(name)]
+                    - [birthyear, $(birthyear)]
+                  extend:
+                    - jointype: inner
+                      parent: json-view
+                      condition: [$(name), $(name)]
+                      fields:
+                        - [item_type, $(item.type)]
+
+              mappings:
+                person:
+                  sources: csv-view
+                  subjects: http://example.org/person/$(name)
+                  predicateobjects:
+                    - [ex:birthYear, $(birthyear), xsd:gYear]
+                    - [ex:itemType, $(item_type)]
+            </pre>
+          </div>
+          <div id="tab115-2">
+            <pre id="example-logical-views-rmlcore" class="example" title="mapping with a logical view that joins two sources (RML-Core (+IO/LV))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalView ;
+                  rml:viewOn [
+                    a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "people.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "name" ;
+                    rml:reference "name"
+                  ], [
+                    a rml:ExpressionField ;
+                    rml:fieldName "birthyear" ;
+                    rml:reference "birthyear"
+                  ] ;
+                  rml:innerJoin [
+                    rml:parentLogicalView [
+                      a rml:LogicalView ;
+                      rml:viewOn [
+                        a rml:LogicalSource ;
+                        rml:source [
+                          a rml:FilePath ;
+                          rml:path "people.json" ;
+                          rml:root rml:MappingDirectory
+                        ] ;
+                        rml:referenceFormulation rml:JSONPath ;
+                        rml:iterator "$.people[*]"
+                      ] ;
+                      rml:field [
+                        a rml:ExpressionField ;
+                        rml:fieldName "name" ;
+                        rml:reference "$.name"
+                      ], [
+                        a rml:IterableField ;
+                        rml:fieldName "item" ;
+                        rml:iterator "$.items[*]" ;
+                        rml:field [
+                          a rml:ExpressionField ;
+                          rml:fieldName "type" ;
+                          rml:reference "$.type"
+                        ]
+                      ]
+                    ] ;
+                    rml:joinCondition [
+                      rml:child "name" ;
+                      rml:parent "name"
+                    ] ;
+                    rml:field [
+                      a rml:ExpressionField ;
+                      rml:fieldName "item_type" ;
+                      rml:reference "item.type"
+                    ]
+                  ]
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{name}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:birthYear ;
+                  rml:objectMap [
+                    rml:reference "birthyear" ;
+                    rml:datatype xsd:gYear
+                  ]
+                ], [
+                  rml:predicate ex:itemType ;
+                  rml:objectMap [ rml:reference "item_type" ]
+                ] .
             </pre>
           </div>
         </div>
@@ -1284,7 +1524,9 @@
         for access appended with the <code>~</code> and the value for <code>type</code>, the
         second element contains serialization format, and the third element contains the
         compression algorithm. The serialization format and compression algorithm are not required.
-        By default N-Quads is used a serialization format and no compression is applied.</p>
+        By default N-Quads is used a serialization format and no compression is applied,
+        and without <code>~</code> and a type, the target is a local file.
+        A target can also be written as a string: <code>person-target: data/dump.nq</code> is a local file.</p>
 
         <p>The following mapping access a SPARQL endpoint as target using SPARQL UPDATE queries:</p>
 
@@ -1804,11 +2046,13 @@
       <section>
         <h2>Targets</h2>
 
-        <p>Besides defining targets at the root of the document, targets can also be defined inside a
-        mapping via the collection <code>targets</code>. However, no unique key is specified for a target,
-        and, thus, it cannot be referred to from other mappings. The key-value to add to a target are the
-        same when defining targets at the root of the document. In the following example the mapping
-        <code>person</code> has one target.</p>
+        <p>The key <code>targets</code> (or <code>target</code>, <code>t</code>) of a term
+        exports the triples that the term generates to those targets.
+        It can be added to subjects, predicates, objects, graphs, datatypes, and languages.
+        Its value is the name of a target in the <code>targets</code> collection at the root of the document,
+        a target itself (as a collection or in the short form), or a list of these.
+        A target that is written in a mapping has no unique key, so it cannot be referred to from other mappings.
+        In the following example the subjects of the mapping <code>person</code> have one target.</p>
 
         <div id="tabs-40" class="nanotabs">
           <ul>
@@ -3582,6 +3826,78 @@
           </div>
         </section>
       </section>
+
+      <section>
+        <h2>Collections and containers</h2>
+
+        <p>
+          An object or a subject can be an RDF collection or container, written with one of the keys
+          <code>list</code>, <code>bag</code>, <code>seq</code>, or <code>alt</code> (it needs RML-CC).
+          Its value is a member or a list of members, written like objects:
+          templates, references, constants, functions, other collections, or objects that refer to other mappings.
+          The members are objects, so a member is a literal by default, and an IRI with <code>~iri</code> or <code>type: iri</code>;
+          this differs from RML-CC, where a constant or template member is an IRI by default.
+          The key <code>strategy</code> is <code>append</code> (the default: the values of all members, one after the other)
+          or <code>cartesianProduct</code> (one collection for every combination of the values of the members),
+          and <code>allowEmpty: true</code> also generates a collection without members.
+          The collection is a blank node by default; with a <code>value</code>, it is an IRI,
+          or a blank node generated from that value with <code>type: blank</code>.
+          In the following example the names of a person are an RDF list, and the friends an RDF bag of IRIs.
+        </p>
+
+        <div id="tabs-114" class="nanotabs">
+          <ul>
+            <li><a href="#tab114-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab114-2">RML-Core (+IO/CC)</a></li>
+          </ul>
+          <div id="tab114-1">
+            <pre id="example-collections" class="nohighlight example" title="mapping with an RDF list and an RDF bag">
+              mappings:
+                person:
+                  sources: [data/person.json~jsonpath, "$.people[*]"]
+                  subjects: http://example.org/$(id)
+                  predicateobjects:
+                    - predicates: ex:names
+                      objects:
+                        list: [$(firstname), $(lastname)]
+                    - predicates: ex:knows
+                      objects:
+                        bag: $(friends[*])~iri
+            </pre>
+          </div>
+          <div id="tab114-2">
+            <pre id="example-collections-rmlcore" class="example" title="mapping with an RDF list and an RDF bag (RML-Core (+IO/CC))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.people[*]"
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:names ;
+                  rml:objectMap [
+                    rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+                    rml:gatherAs rdf:List
+                  ]
+                ], [
+                  rml:predicate ex:knows ;
+                  rml:objectMap [
+                    rml:gather ( [
+                      rml:reference "friends[*]" ;
+                      rml:termType rml:IRI
+                    ] ) ;
+                    rml:gatherAs rdf:Bag
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section>
@@ -4408,7 +4724,18 @@
       </section>
     </section>
 
-    <section>
+    <section class="informative">
+      <h2>Several documents</h2>
+
+      <p>
+        A processor MAY convert several YARRRML documents together.
+        They share their prefixes, sources, targets, authentications, mappings, and external references,
+        so a mapping in one document can use a source of another document or refer to a mapping in it.
+        When a name is defined in more than one document, the first definition is used, and a processor should warn about it.
+      </p>
+    </section>
+
+    <section class="informative">
       <h2>Conformance and errors</h2>
 
       <p>

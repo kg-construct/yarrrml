@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Datatypes and language tags from the data.
 - External references from outside the document.
 - A section on conformance and errors.
+- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), the values of `encoding`, CSVW for another delimiter, the reference formulations `css3`, `sparqlcsv`, and `sql2008table`, the short forms without iterator, and `security: none`.
+- Targets on every term, and the defaults of the short form of a target.
+- Sections on collections and containers (RML-CC), logical views (RML-LV), a base IRI per mapping, and several documents (informative).
+- The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
 
 ### Changed
 
