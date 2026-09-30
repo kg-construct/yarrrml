@@ -129,47 +129,24 @@ function focusOn(quads, type) {
 }
 
 /**
- * The quads as the spec shows them, which is only a matter of presentation:
- * the labels of the rules are left out (they only name the rules), generated rules that are referred to once are
- * blank nodes, so that the printer nests them, and the other generated rules get the name of their mapping or source.
+ * The quads as the spec shows them: the readable form that the parser writes (compact), without the labels of the rules,
+ * which only repeat their names, and with the names of the rules relative to the spec.
  */
-function forSpec({ quads, labels, baseIRI }, focus) {
-  const { namedNode, blankNode, quad } = N3.DataFactory;
-  const labelOf = new Map(labels);
+function forSpec({ generator, quads, baseIRI }, focus) {
+  const { namedNode, quad } = N3.DataFactory;
   const named = new Set(quads.filter(q => q.predicate.value === RDF + 'type' && /(TriplesMap|LogicalSource|LogicalTarget)$/.test(q.object.value))
     .map(q => termKey(q.subject)));
+  // The labels of the rules only repeat their names, which the spec shows as <#name>.
   quads = quads.filter(q => !(q.predicate.value === RDFS_LABEL && named.has(termKey(q.subject))));
+  // The part of the rules to show is selected on the explicit rules, whose classes compact leaves out.
   if (focus) {
     quads = focusOn(quads, focus);
   }
+  quads = generator.compact(quads);
 
-  const references = new Map();
-  quads.forEach(q => references.set(termKey(q.object), (references.get(termKey(q.object)) || 0) + 1));
-  const subjects = new Set(quads.map(q => termKey(q.subject)));
-  const isTriplesMap = t => quads.some(q => q.subject.equals(t) && q.predicate.value === RDF + 'type' && /TriplesMap$/.test(q.object.value));
-
-  const renamed = new Map();
-  const used = new Set();
-  const rename = t => {
-    if (t.termType !== 'NamedNode' || !t.value.startsWith(baseIRI)) {
-      return t;
-    }
-    if (!renamed.has(termKey(t))) {
-      if (!isTriplesMap(t) && references.get(termKey(t)) === 1 && subjects.has(termKey(t))) {
-        renamed.set(termKey(t), blankNode());
-      } else {
-        const label = labelOf.get(termKey(t)) || t.value.slice(baseIRI.length).replace(/^map_/, '').replace(/_\d{3}$/, '') || 'rules';
-        let name = label;
-        for (let i = 2; used.has(name); i++) {
-          name = `${label}-${i}`;
-        }
-        used.add(name);
-        renamed.set(termKey(t), namedNode(`${SPEC_BASE}#${name}`));
-      }
-    }
-    return renamed.get(termKey(t));
-  };
-
+  // The generators name the rules; the spec shows those names relative to the spec (<#person>).
+  const rename = t => (t.termType === 'NamedNode' && t.value.startsWith(baseIRI) ?
+    namedNode(`${SPEC_BASE}#${t.value.slice(baseIRI.length)}`) : t);
   return quads.map(q => quad(rename(q.subject), q.predicate, rename(q.object), q.graph));
 }
 
@@ -181,7 +158,7 @@ function specTurtle(result, { focus, prefixes }) {
   const quads = forSpec(result, focus);
   const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
   const ordered = [...quads.filter(isTriplesMapQuad), ...quads.filter(q => !isTriplesMapQuad(q))];
-  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, declarations: false }).trim();
+  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated: `${SPEC_BASE}#`, declarations: false }).trim();
 }
 
 /* Generation */
@@ -189,9 +166,10 @@ function specTurtle(result, { focus, prefixes }) {
 function convert(Generator, yarrrml, includeMetadata) {
   const generator = new Generator({ includeMetadata });
   const quads = generator.convert(yarrrml);
-  const labels = quads.filter(q => q.predicate.value === RDFS_LABEL).map(q => [termKey(q.subject), q.object.value]);
   const warnings = Logger.getAll().filter(l => l.level === 'WARN').map(l => l.message);
-  return { generator, quads, labels, baseIRI: generator.getBaseIRI(), warnings };
+  // The parser warns, with the name of the format, about what the format does not define: such an example has no tab for it.
+  const unsupported = warnings.filter(w => w.startsWith(`${Generator.formatName}:`));
+  return { generator, quads, baseIRI: generator.getBaseIRI(), warnings, unsupported };
 }
 
 // The test case files are written as the parser writes its output.
@@ -251,6 +229,10 @@ async function main() {
     }
     const coreTurtle = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES });
     const rmlioTurtle = specTurtle(rmlio, { focus, prefixes: RMLIO_PREFIXES });
+    if (!coreTurtle || !rmlioTurtle) {
+      report.failed.push(`${exampleID}: the generated rules to show are empty`);
+      continue;
+    }
 
     // The test case of the parser.
     const fixture = path.join(FIXTURES, exampleID.replace(/^example-/, '').replace(/-y+a?r+m+l(?=-|$)/, ''));
@@ -266,27 +248,27 @@ async function main() {
     const pre = (id, cls, t, body) => `${i2}<pre id="${id}" class="${cls}" title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
     const coreLabel = rmlCoreProfiles(coreTurtle);
     const rmlioLabel = rmlioProfiles(rmlioTurtle);
+    const tabs = [
+      { label: 'YARRRML', id: exampleID, cls: 'nohighlight example', title, body: yarrrml },
+      !core.unsupported.length && { label: coreLabel, id: `${exampleID}-rmlcore`, cls: 'example', title: `${title} (${coreLabel})`, body: coreTurtle },
+      !rmlio.unsupported.length && { label: rmlioLabel, id: `${exampleID}-rmlio`, cls: 'example', title: `${title} (${rmlioLabel})`, body: rmlioTurtle },
+    ].filter(Boolean);
     const replacement = [
       `<div id="${tabsID}" class="nanotabs">`,
       `${i1}<ul>`,
-      `${i1}  <li><a href="#${base}-1" class="selected">YARRRML</a></li>`,
-      `${i1}  <li><a href="#${base}-2">${coreLabel}</a></li>`,
-      `${i1}  <li><a href="#${base}-3">${rmlioLabel}</a></li>`,
+      ...tabs.map((tab, i) => `${i1}  <li><a href="#${base}-${i + 1}"${i === 0 ? ' class="selected"' : ''}>${tab.label}</a></li>`),
       `${i1}</ul>`,
-      `${i1}<div id="${base}-1">`,
-      pre(exampleID, 'nohighlight example', title, yarrrml),
-      `${i1}</div>`,
-      `${i1}<div id="${base}-2">`,
-      pre(`${exampleID}-rmlcore`, 'example', `${title} (${coreLabel})`, coreTurtle),
-      `${i1}</div>`,
-      `${i1}<div id="${base}-3">`,
-      pre(`${exampleID}-rmlio`, 'example', `${title} (${rmlioLabel})`, rmlioTurtle),
-      `${i1}</div>`,
+      ...tabs.flatMap((tab, i) => [`${i1}<div id="${base}-${i + 1}">`, pre(tab.id, tab.cls, tab.title, tab.body), `${i1}</div>`]),
       `${indent}</div>`,
     ].join('\n');
 
     replacements.push([block, replacement]);
-    report.generated.push({ exampleID, core: coreLabel, rmlio: rmlioLabel, warnings: [...new Set([...core.warnings, ...rmlio.warnings])] });
+    report.generated.push({
+      exampleID,
+      core: core.unsupported.length ? 'no RML-Core tab' : coreLabel,
+      rmlio: rmlio.unsupported.length ? 'no RML.io tab' : rmlioLabel,
+      warnings: [...new Set([...core.warnings, ...rmlio.warnings])],
+    });
   }
 
   replacements.forEach(([block, replacement]) => {

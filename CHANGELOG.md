@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Target types `void`, `dcat`, and `sd` in the table of target types.
 - An example of a function on a subject, and text for the sections Datatypes, Languages, and Graphs.
+- Where prefixed names are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\\`.
+- The default term types of subjects and objects (objects are literals, the objects of `rdf:type` are IRIs), blank nodes with `type: blank`, numbers and booleans.
+- What inverse predicates generate.
+- The complete table of short keys, and what happens when a key and its short key are both used.
+- The forms of joins and their conditions (`from`), conditions on mappings, predicate-object combinations, and objects, functions on every term, `~iri` on parameters, the rules of the one-line syntax, and `return`.
+- Datatypes and language tags from the data.
+- External references from outside the document.
+- A section on conformance and errors.
 
 ### Changed
 
