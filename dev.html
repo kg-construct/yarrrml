@@ -1191,7 +1191,7 @@
           the second element contains the iterator.
           The iterator can be left out when the reference formulation has none, such as <code>csv</code>: <code>[data/person.csv~csv]</code>,
           which can also be written without the array, as <code>data/person.csv~csv</code>.
-
+          The last <code>~</code> separates the access from the reference formulation, so the access may contain <code>~</code> itself.
         </p>
 
         <p>
@@ -1685,6 +1685,7 @@
         compression algorithm. The serialization format and compression algorithm are not required.
         By default N-Quads is used a serialization format and no compression is applied,
         and without <code>~</code> and a type, the target is a local file.
+        The last <code>~</code> separates the access from the type, unless what follows it is part of a path (it has a <code>/</code> or a <code>.</code>), so the access may contain <code>~</code> itself.
         A target can also be written as a string: <code>person-target: data/dump.nq</code> is a local file.</p>
 
         <p>The following mapping access a SPARQL endpoint as target using SPARQL UPDATE queries:</p>
@@ -3895,17 +3896,19 @@
         <p>
           The key <code>mapping</code> has as value the name of a mapping, or a list of names;
           a list is the same as one object per mapping, with the same conditions.
-          Without a condition, both mappings are joined as RML joins them without a join condition:
-          with the same source, the object is the subject that the other mapping generates for the same record,
-          and with another source, every subject of this mapping is linked to every subject of the other mapping.
+          Without a condition, both mappings are joined as RML joins them without a join condition, a natural join:
+          the object is the subject that the other mapping generates for the same record.
           The key <code>condition</code> (or <code>conditions</code>) has as value one function or a list of functions, which all have to hold.
           A parameter of a condition is written as <code>[parameter, value]</code> or <code>[parameter, value, from]</code>,
           or as a collection with the keys <code>parameter</code>, <code>value</code>, and <code>from</code>.
           The value of <code>from</code> is <code>s</code> (or <code>subject</code>) for the data of this mapping,
           and <code>o</code> (or <code>object</code>) for the data of the other mapping.
           It is <code>s</code> by default, except for the parameter <code>str2</code> of <code>equal</code>, which is <code>o</code> by default.
-          A condition <code>equal</code> on two references gives a join condition with <code>child</code> and <code>parent</code>;
-          any other condition gives a join condition with a function, in RML Core (RML-FNML) as in RML of rml.io (FnML).
+          A condition <code>equal</code> gives a join condition with a child and a parent, which may use a function;
+          any other condition needs the FnML of the RMLMapper (RML of rml.io), which has join conditions with a function.
+          RML Core has no functions on a join (the functions of RML-FNML transform values, also after a join):
+          such a mapping can be written with a logical view that adds the field of the other mapping without a join condition,
+          and a condition on that field.
         </p>
       </section>
 
@@ -4948,12 +4951,8 @@
           <p>
             Inside a mapping, <code>s</code> is <code>subjects</code>.
             A key and its short keys are the same key, so a collection should use only one of them.
-            When it uses several, their values are combined:
-            the values of <code>subjects</code>, <code>predicates</code>, <code>inversepredicates</code>, <code>objects</code>, <code>predicateobjects</code>,
-            <code>parameters</code>, <code>sources</code>, <code>targets</code>, <code>conditions</code>, and <code>graphs</code> are joined in one list,
-            and the mappings of <code>mappings</code> are joined in one collection;
-            for <code>value</code>, <code>function</code>, and <code>parameter</code>, which have one value, the value of the long key is used.
-            A processor should warn when it combines keys.
+            When it uses several, the one written last is used, as for any key that YAML repeats,
+            and a processor should warn about it.
           </p>
       </section>
 

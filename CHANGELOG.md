@@ -9,59 +9,44 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 
-- Release instructions
-- Reference to YARRRML-Parser and tests
-
-### Changed
-
-- The target types `void` and `dcat` are deprecated: a local file (`localfile`, the default) is a VoID data dump in RML and a file path in RML-IO; the note says that the `dcat:dataDump` of a `dcat` target in RML is not a DCAT term.
-- Author and editor list
-- Respec fixes
-
-### Added
-
-- The target type `sd` (the same as `sparql`) in the table of target types.
-- An example of a function on a subject, and text for the sections Datatypes, Languages, and Graphs.
-- Where prefixed names are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\\`.
-- The default term types of subjects and objects (objects are literals, the objects of `rdf:type` are IRIs), blank nodes with `type: blank`, numbers and booleans.
-- What inverse predicates generate.
+- Release instructions.
+- Prefixed names: where they are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\`.
+- Term types: the default by position (objects are literals, the objects of `rdf:type` are IRIs, also for functions and graphs), blank nodes with `type: blank`, the suffixes `~blank` and `~literal`, and what a number or a boolean in YAML gives (the value that YAML reads: without a datatype in the short form, with `xsd:integer` or `xsd:double` in the long form).
+- Text for the sections Datatypes, Languages, and Graphs, with datatypes and language tags from the data.
 - The complete table of short keys, and what happens when a key and its short key are both used.
-- The forms of joins and their conditions (`from`), conditions on mappings, predicate-object combinations, and objects, functions on every term, `~iri` on parameters, the rules of the one-line syntax, and `return`.
-- Datatypes and language tags from the data.
+- What inverse predicates generate.
+- Joins and conditions: the forms of joins and their conditions (`from`), a join without a condition (a natural join), and conditions on mappings, predicate-object combinations, and objects. A join with a condition other than `equal` needs the FnML of the RMLMapper; RML Core has no functions on a join, so such a mapping is written with a logical view.
+- Functions: on every term (with an example of a function on a subject), `~iri` on parameters, the rules of the one-line syntax with nested functions, and `return`.
 - External references from outside the document.
 - A section on conformance and errors.
-- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), the values of `encoding`, CSVW for another delimiter, the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, and `security: none`.
-- Targets on every term, and the defaults of the short form of a target.
-- Sections on collections and containers (RML-CC), logical views (RML-LV), a base IRI per mapping, and several documents (informative).
-- An overview of core YARRRML and its extensions, with what YARRRML-Parser implements.
-- HTTP request access: the short form of headers. Dynamic targets: `sources`, and dynamic targets on predicates, objects, and in lists of targets. IncRML: the LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied.
+- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), what a null value is without `null`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, and `security: none`. Databases: the key `table`, how RML-IO writes a table and a query (`rml:SQL2008Table`, `rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for. An example of a Web API source described with the Web of Things.
+- Targets on every term, the defaults of the short form of a target, and the target type `sd` (the same as `sparql`).
+- The last `~` of a compact source or target separates the access from the reference formulation or type.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
-- Collections and containers in the long form of YARRRML-CC (`gather`, `gatherAs`, `empty`), with `list`, `bag`, `seq`, and `alt` as its shortcut.
-- The suffixes `~blank` and `~literal` on objects, and the default term type by position (also for functions and graphs).
-- The source key `table`, and how a table and a query of a database are written in RML-IO (`rml:SQL2008Table`, `rml:SQL2008Query`).
-- What is a null value without the key `null`.
-- The SQL version identifiers of R2RML that the query formulations stand for.
-- Nested functions in the one-line function syntax.
-- `root` does not apply to a CSV file with another delimiter (a CSVW table).
-- What a number in YAML gives: the value that YAML reads, without a datatype in the short form, and with `xsd:integer` or `xsd:double` in the long form.
-- An example of a Web API source described with the Web of Things.
-- In the overview: in-memory sources, proposed by Yatter, as a feature at risk.
-- Editors David Chaves-Fraga and Ana Iglesias-Molina; authors Christophe Debruyne, Souail Jaadari, and David Chaves-Fraga.
+- Sections on collections and containers (RML-CC, in the long form of YARRRML-CC: `gather`, `gatherAs`, and `empty`, with `list`, `bag`, `seq`, and `alt` as its shortcut), logical views (RML-LV), a base IRI per mapping, and several documents (informative; the last definition of a name is used).
+- An overview of core YARRRML and its extensions, with what YARRRML-Parser implements, and in-memory sources (proposed by Yatter) as a feature at risk.
+- Extensions: the short form of HTTP request headers; dynamic targets with `sources`, on predicates and objects, and in lists of targets; the IncRML LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied.
 
 ### Changed
 
+- Editors David Chaves-Fraga and Ana Iglesias-Molina; authors Christophe Debruyne, Souail Jaadari, and David Chaves-Fraga.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
-- "Reference implementation" is now "Implementations", with Yatter and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
+- "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
 - The rules of every example are generated by YARRRML-Parser (`tools/generate-examples.js`), in two tabs: RML Core and RML of rml.io, each named after the profiles it uses; the examples are test cases of the parser.
+
+### Deprecated
+
+- The target types `void` and `dcat`: a local file (`localfile`, the default) is a VoID data dump in RML and a file path in RML-IO. A note says that the `dcat:dataDump` of a `dcat` target in RML is not a DCAT term.
 
 ### Fixed
 
-- Generic headers instead of accept and content-type for access/httprequest
+- HTTP request access uses generic headers instead of `accept` and `contentType`.
 - The examples of targets leave out the target type (a local file), as their RML in 1.4.0 was a VoID data dump.
 - Examples use `mappings` instead of `mapping`, with a note that `mapping` and `m` are short keys.
 - The compression `targzip` is called `targz`, as in RML-IO and YARRRML-Parser, which never supported `targzip`.
-- Typos.
+- The database types `mssqlserver`, `sapase`, and `sapsqlanywhere` are called `mssql`, `sybasease`, and `sybasesqlanywhere`, as in YARRRML-Parser, which never supported the old names.
+- ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26
 
