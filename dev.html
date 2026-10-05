@@ -18,13 +18,6 @@
             publisher: "IOS Press, Linking Meaning: Semantic Technologies Shaping the Future of AI (SEMANTiCS 2025)",
             date: "2025",
           },
-          "DCAT": {
-            title: "Data Catalog Vocabulary (DCAT) - Version 2",
-            href: "https://www.w3.org/TR/vocab-dcat/",
-            status: "W3C Recommendation",
-            publisher: "W3C",
-            date: "22 February 2020",
-          },
           "SD": {
             title: "SPARQL 1.1 Service Description",
             href: "https://www.w3.org/TR/sparql11-service-description/",
@@ -314,7 +307,6 @@
         <li>COMP: applies the semantics specified by the <a href="http://semweb.mmlab.be/ns/rml-compression#">Compression namespace</a>.</li>
         <li>VOID: applies the semantics specified by [[VoID]];</li>
         <li>FnO: applies the semantics specified by [[FnO]];</li>
-        <li>DCAT: applies the semantics specified by [[DCAT]];</li>
         <li>D2RQ: applies the semantics specified by [[D2RQ]];</li>
         <li>SD: applies the semantics specified by SD ([[sparql11-service-description]]); and</li>
         <li>CSVW: applies the semantics specified by CSVW ([[csv2rdf]]).</li>
@@ -912,7 +904,6 @@
           <tr><td><a href="https://www.w3.org/TR/xquery/">XQuery</a></td><td>xquery</td><td>RML</td></tr>
           <tr><td><a href="https://www.w3.org/TR/selectors-3/">CSS3 selectors</a></td><td>css3</td><td>RML or RML-IO</td></tr>
           <tr><td>SPARQL results in CSV, with the iterator as SPARQL query</td><td>sparqlcsv</td><td>RML-IO</td></tr>
-          <tr><td>An SQL table, named by the iterator</td><td>sql2008table</td><td>RML-IO</td></tr>
         </table>
       </section>
 
@@ -997,6 +988,7 @@
           This key's value defines what a relative path of a file is relative to:
           <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
           It needs RML-IO.
+          It does not apply to a CSV file with another delimiter, which is a CSVW table (see "Delimiter"): a CSVW table has no root.
         </p>
       </section>
 
@@ -1209,7 +1201,7 @@
         <div id="tabs-3" class="nanotabs">
           <ul>
             <li><a href="#tab3-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab3-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab3-2">RML-Core (+IO) and D2RQ</a></li>
             <li><a href="#tab3-3">RML.io (D2RQ)</a></li>
           </ul>
           <div id="tab3-1">
@@ -1231,7 +1223,7 @@
             </pre>
           </div>
           <div id="tab3-2">
-            <pre id="example-db-yarrrrml-rmlcore" class="example" title="mapping with database as source (RML-Core (+IO))">
+            <pre id="example-db-yarrrrml-rmlcore" class="example" title="mapping with database as source (RML-Core (+IO) and D2RQ)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -1279,7 +1271,7 @@
         <div id="tabs-3w" class="nanotabs">
           <ul>
             <li><a href="#tab3w-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab3w-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab3w-2">RML-Core (+IO) and WOT</a></li>
             <li><a href="#tab3w-3">RML.io (WOT)</a></li>
           </ul>
           <div id="tab3w-1">
@@ -1300,7 +1292,7 @@
             </pre>
           </div>
           <div id="tab3w-2">
-            <pre id="example-wot-rmlcore" class="example" title="mapping with a Web API as source (WoT) (RML-Core (+IO))">
+            <pre id="example-wot-rmlcore" class="example" title="mapping with a Web API as source (WoT) (RML-Core (+IO) and WOT)">
               &lt;#station&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source &lt;#propertyAffordance_000&gt; ;
@@ -1527,15 +1519,23 @@
         <p>This key's value describes what type of target is used, so that the correct way
         of accessing to the target can be determined. By default a local file is assumed
         when the <code>access</code> value is a path such as file.nq. The value of type is
-        then implicitly <code>localfile</code>. The following values are supported:</p>
+        then implicitly <code>localfile</code>.
+        RML describes a local file as a VoID data dump (<code>void:dataDump</code>), and RML-IO as a file path (<code>rml:FilePath</code>).
+        The following values are supported:</p>
 
         <table>
           <tr><th>Target type</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td>Local file (default)</td><td><code>localfile</code></td><td>RML and RMLT</td></tr>
-          <tr><td>Local file, described as a VoID data dump</td><td><code>void</code></td><td>RML, RMLT and VOID</td></tr>
-          <tr><td>Local file, described as a DCAT data dump</td><td><code>dcat</code></td><td>RML, RMLT and DCAT</td></tr>
+          <tr><td>Local file (default)</td><td><code>localfile</code></td><td>RML, RMLT and VOID, or RML-IO</td></tr>
           <tr><td>SPARQL endpoint, updated with SPARQL Update</td><td><code>sparql</code> or <code>sd</code></td><td>RML, RMLT and SD</td></tr>
         </table>
+
+        <p class="note" title="Deprecated">
+          The target types <code>void</code> and <code>dcat</code> are deprecated, and a processor should warn about them.
+          <code>void</code> is the same as <code>localfile</code>.
+          <code>dcat</code> is a local file too in RML-IO; in RML, it is a DCAT dataset with the data dump
+          (<code>dcat:Dataset</code> with <code>dcat:dataDump</code>), as the RMLMapper reads it,
+          although <code>dcat:dataDump</code> is not a term of DCAT.
+        </p>
       </section>
 
       <section>
@@ -1611,7 +1611,6 @@
               targets:
                 person-target:
                   access: data/dump.ttl.gz
-                  type: void
                   serialization: turtle
                   compression: gzip
             </pre>
@@ -1652,7 +1651,7 @@
           <div id="tab38-1">
             <pre id="example-st-shortcut-yarrrrml" class="nohighlight example" title="one target using shortcuts">
               targets:
-                person-target: [data/dump.ttl.gz~void, turtle, gzip]
+                person-target: [data/dump.ttl.gz, turtle, gzip]
             </pre>
           </div>
           <div id="tab38-2">
@@ -2228,7 +2227,6 @@
                     - value: "http://example.org/$(id)"
                       targets:
                         access: data/dump.ttl.gz
-                        type: void
                         serialization: turtle
                         compression: gzip
             </pre>
@@ -2285,7 +2283,7 @@
                   subjects:
                     - value: "http://example.org/$(id)"
                       targets:
-                        - ["data/dump.ttl.gz~void", "turtle", "gzip"]
+                        - ["data/dump.ttl.gz", "turtle", "gzip"]
             </pre>
           </div>
           <div id="tab41-2">
@@ -2343,9 +2341,7 @@
                     - value: "http://example.org/$(id)"
                       targets:
                         - access: data/dump1.nq
-                          type: void
                         - access: data/dump2.nq
-                          type: void
             </pre>
           </div>
           <div id="tab42-2">
@@ -2413,8 +2409,8 @@
                   subjects:
                     - value: "http://example.org/$(id)"
                       targets:
-                        - ["data/dump1.nq~void"]
-                        - ["data/dump2.nq~void"]
+                        - [data/dump1.nq]
+                        - [data/dump2.nq]
             </pre>
           </div>
           <div id="tab43-2">
@@ -2478,7 +2474,7 @@
           <div id="tab44-1">
             <pre id="example-oto-yarrrrml" class="nohighlight example" title="mapping with one target for subject">
               targets:
-                person-target: [data/dump.jsonld.gz~dcat, jsonld, gzip]
+                person-target: [data/dump.jsonld.gz, jsonld, gzip]
 
               mappings:
                 person:
@@ -2497,8 +2493,9 @@
                     rml:serialization formats:JSON-LD ;
                     rml:compression rml:gzip ;
                     rml:target [
-                      a dcat:Dataset ;
-                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump.jsonld.gz"
                     ]
                   ]
                 ] .
@@ -2514,8 +2511,8 @@
                     rmlt:serialization formats:JSON-LD ;
                     rmlt:compression comp:gzip ;
                     rmlt:target [
-                      a dcat:Dataset ;
-                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump.jsonld.gz&gt;
                     ]
                   ]
                 ] .
@@ -2534,8 +2531,8 @@
           <div id="tab45-1">
             <pre id="example-otts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
               targets:
-                person-target1: [data/dump.jsonld.gz~dcat, jsonld, gzip]
-                person-target2: [data/dump2.rdf~void, rdfxml]
+                person-target1: [data/dump.jsonld.gz, jsonld, gzip]
+                person-target2: [data/dump2.rdf, rdfxml]
 
               mappings:
                 person:
@@ -2556,8 +2553,9 @@
                     rml:serialization formats:JSON-LD ;
                     rml:compression rml:gzip ;
                     rml:target [
-                      a dcat:Dataset ;
-                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                      a rml:FilePath ;
+                      rml:root rml:CurrentWorkingDirectory ;
+                      rml:path "data/dump.jsonld.gz"
                     ]
                   ], [
                     a rml:LogicalTarget ;
@@ -2581,8 +2579,8 @@
                     rmlt:serialization formats:JSON-LD ;
                     rmlt:compression comp:gzip ;
                     rmlt:target [
-                      a dcat:Dataset ;
-                      dcat:dataDump &lt;file://data/dump.jsonld.gz&gt;
+                      a void:Dataset ;
+                      void:dataDump &lt;file://data/dump.jsonld.gz&gt;
                     ]
                   ], [
                     a rmlt:LogicalTarget ;
@@ -3125,7 +3123,10 @@
           An object is an IRI with <code>type: iri</code> or the suffix <code>~iri</code>,
           a blank node with <code>type: blank</code> or the suffix <code>~blank</code>, with or without a <code>value</code>, as for subjects,
           and a literal with <code>type: literal</code> or the suffix <code>~literal</code>, also as the object of <code>rdf:type</code>.
-          A number or a boolean in YAML is a literal: a number keeps its text, and a boolean gets the datatype <code>xsd:boolean</code>.
+          A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5:
+          in the short form, a number is a literal without a datatype, and in the long form (<code>value</code>),
+          it gets the datatype <code>xsd:integer</code> or <code>xsd:double</code>; a boolean gets the datatype <code>xsd:boolean</code>.
+          To keep the text of a number, quote it (<code>"1.50"</code>).
           The suffixes <code>~iri</code>, <code>~blank</code>, <code>~literal</code>, and <code>~lang</code> only apply to objects.
           The default term type depends on the position of the term, not on how its value is written
           (a reference, a template, a constant, or a function):
@@ -4557,6 +4558,9 @@
         In the one-line syntax, a value between double quotes may contain commas and equal signs, and the quotes are removed,
         as in <code>grel:string_split(p_string_sep = ",", s = $(list))</code>.
         Every parameter has an equal sign.
+        A value that is itself a call of a function, a prefixed name or IRI followed by its parameters in parentheses,
+        is a nested function, as in <code>grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))</code>;
+        put the value between double quotes to keep it as text.
       </p>
 
       <p>

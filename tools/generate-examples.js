@@ -182,16 +182,24 @@ function rmlCoreProfiles(turtle) {
   if (/rml:(functionExecution|function)\b/.test(turtle)) modules.push('FNML');
   if (/rml:(gather|gatherAs)\b/.test(turtle)) modules.push('CC');
   if (/rml:(LogicalView|viewOn)\b/.test(turtle)) modules.push('LV');
-  return modules.length ? `RML-Core (+${modules.join('/')})` : 'RML-Core';
+  const label = modules.length ? `RML-Core (+${modules.join('/')})` : 'RML-Core';
+  return [label, ...sourceProfiles(turtle)].join(' and ');
 }
 
 function rmlioProfiles(turtle) {
   const extra = [];
   if (/fnml:/.test(turtle)) extra.push('FNML');
   if (/rmlt:/.test(turtle)) extra.push('RMLT');
-  if (/d2rq:/.test(turtle)) extra.push('D2RQ');
-  if (/td:|wotsec:|hctl:/.test(turtle)) extra.push('WOT');
+  extra.push(...sourceProfiles(turtle));
   return extra.length ? `RML.io (${extra.join('/')})` : 'RML.io';
+}
+
+// The vocabularies that both formats use to describe sources: D2RQ for databases, and the Web of Things.
+function sourceProfiles(turtle) {
+  const profiles = [];
+  if (/d2rq:/.test(turtle)) profiles.push('D2RQ');
+  if (/td:|wotsec:|hctl:/.test(turtle)) profiles.push('WOT');
+  return profiles;
 }
 
 const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">\s*<pre[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;

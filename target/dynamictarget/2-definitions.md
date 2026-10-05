@@ -17,7 +17,7 @@ To describe a [=dynamic target=], [[YARRRML]] is extended with following keys fo
 </dl>
 
 Every target with the key `source` (or `sources`, with one source) is a *[=dynamic target=]*. 
-A [=dynamic target=] can be used on subjects, predicates, and objects, also in a list of targets of a term; its type can be any target type, such as `localfile`, `void`, or `dcat`. 
+A [=dynamic target=] can be used on subjects, predicates, and objects, also in a list of targets of a term; its type can be any target type, such as `localfile` (the default) or `sparql`. 
 The value of the other keys of [=dynamic target=] are (dynamic) [templates](https://w3id.org/imec/rml/yarrrml/spec/#template) instead of (static) strings. 
 These [templates](https://w3id.org/imec/rml/yarrrml/spec/#template) MAY contain references to data in the [=source=] of the mapping where the [=dynamic target=] is used. 
 The [mapping](https://w3id.org/imec/rml/yarrrml/spec/#mappings) exporting its triples to the [=generated targets=], refers to these [=generated targets=] by the [`id`](#dfn-id) of those [=generated targets=]. For this purposing, this specification allows [templates](https://w3id.org/imec/rml/yarrrml/spec/#template) as values for the `targets` key within a [mapping](https://w3id.org/imec/rml/yarrrml/spec/#mappings). 

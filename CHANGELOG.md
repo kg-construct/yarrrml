@@ -14,12 +14,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 
+- The target types `void` and `dcat` are deprecated: a local file (`localfile`, the default) is a VoID data dump in RML and a file path in RML-IO; the note says that the `dcat:dataDump` of a `dcat` target in RML is not a DCAT term.
 - Author and editor list
 - Respec fixes
 
 ### Added
 
-- Target types `void`, `dcat`, and `sd` in the table of target types.
+- The target type `sd` (the same as `sparql`) in the table of target types.
 - An example of a function on a subject, and text for the sections Datatypes, Languages, and Graphs.
 - Where prefixed names are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\\`.
 - The default term types of subjects and objects (objects are literals, the objects of `rdf:type` are IRIs), blank nodes with `type: blank`, numbers and booleans.
@@ -29,7 +30,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Datatypes and language tags from the data.
 - External references from outside the document.
 - A section on conformance and errors.
-- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), the values of `encoding`, CSVW for another delimiter, the reference formulations `css3`, `sparqlcsv`, and `sql2008table`, the short forms without iterator, and `security: none`.
+- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), the values of `encoding`, CSVW for another delimiter, the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, and `security: none`.
 - Targets on every term, and the defaults of the short form of a target.
 - Sections on collections and containers (RML-CC), logical views (RML-LV), a base IRI per mapping, and several documents (informative).
 - An overview of core YARRRML and its extensions, with what YARRRML-Parser implements.
@@ -40,6 +41,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The source key `table`, and how a table and a query of a database are written in RML-IO (`rml:SQL2008Table`, `rml:SQL2008Query`).
 - What is a null value without the key `null`.
 - The SQL version identifiers of R2RML that the query formulations stand for.
+- Nested functions in the one-line function syntax.
+- `root` does not apply to a CSV file with another delimiter (a CSVW table).
+- What a number in YAML gives: the value that YAML reads, without a datatype in the short form, and with `xsd:integer` or `xsd:double` in the long form.
 - An example of a Web API source described with the Web of Things.
 - In the overview: in-memory sources, proposed by Yatter, as a feature at risk.
 - Editors David Chaves-Fraga and Ana Iglesias-Molina; authors Christophe Debruyne, Souail Jaadari, and David Chaves-Fraga.
@@ -54,6 +58,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 - Generic headers instead of accept and content-type for access/httprequest
+- The examples of targets leave out the target type (a local file), as their RML in 1.4.0 was a VoID data dump.
 - Examples use `mappings` instead of `mapping`, with a note that `mapping` and `m` are short keys.
 - The compression `targzip` is called `targz`, as in RML-IO and YARRRML-Parser, which never supported `targzip`.
 - Typos.
