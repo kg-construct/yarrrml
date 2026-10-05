@@ -7,6 +7,17 @@
     <script class='remove'>
       var respecConfig = {
         localBiblio: {
+          "YARRRML-CC": {
+            title: "Declarative Generation of RDF Collections and Containers from Heterogeneous Data",
+            href: "https://doi.org/10.3233/SSW250007",
+            authors: [
+              "Christophe Debruyne",
+              "Souail Jaadari",
+              "David Chaves-Fraga"
+            ],
+            publisher: "IOS Press, Linking Meaning: Semantic Technologies Shaping the Future of AI (SEMANTiCS 2025)",
+            date: "2025",
+          },
           "DCAT": {
             title: "Data Catalog Vocabulary (DCAT) - Version 2",
             href: "https://www.w3.org/TR/vocab-dcat/",
@@ -109,6 +120,12 @@
           url: "https://ben.de-meester.org/#me",
           orcid: "0000-0003-0248-0987",
           companyURL: "https://knows.idlab.ugent.be/"
+        }, {
+          name: "David Chaves-Fraga",
+          url: "https://davidchavesfraga.com",
+          company: "CiTIUS &ndash; Universidade de Santiago de Compostela"
+        }, {
+          name: "Ana Iglesias-Molina"
         }],
         formerEditors: [{
           name: "Dylan Van Assche",
@@ -157,6 +174,16 @@
           company: "KU Leuven",
           orcid: "0000-0003-2138-7972",
           companyURL: "https://dtai.cs.kuleuven.be/"
+        }, {
+          name: "Christophe Debruyne",
+          company: "Montefiore Institute &ndash; University of Li&egrave;ge"
+        }, {
+          name: "Souail Jaadari",
+          company: "Montefiore Institute &ndash; University of Li&egrave;ge"
+        }, {
+          name: "David Chaves-Fraga",
+          url: "https://davidchavesfraga.com",
+          company: "CiTIUS &ndash; Universidade de Santiago de Compostela"
         }],
         // edDraftURI: "http://some.github.repo",
         shortName: "yarrrml",
@@ -309,7 +336,13 @@
         <tr><td>HTTP request access</td><td><a href="https://w3id.org/imec/rml/yarrrml/spec/access/httprequest/">YARRRML HTTP Request Access</a></td><td>RMLAHT</td><td>targets: implemented (since 1.8.0); sources: not implemented yet</td></tr>
         <tr><td>Dynamic targets</td><td><a href="https://w3id.org/imec/rml/yarrrml/spec/target/dynamictarget/">YARRRML Dynamic Targets</a></td><td>RMLTDT</td><td>implemented (since 1.8.0)</td></tr>
         <tr><td>Change detection (IncRML) and LDES targets</td><td><a href="https://rml.io/yarrrml/spec/incrml/">YARRRML IncRML</a></td><td>RML, RMLT</td><td>implemented (LDES since 1.5.0, IncRML since 1.7.0)</td></tr>
+        <tr><td>In-memory sources (dataframes and dictionaries)</td><td>proposed by Yatter (<a href="https://github.com/citiususc/yatter/tree/main/test/rml-in-memory">test cases</a>), no specification yet</td><td>&ndash;</td><td>not implemented</td></tr>
       </table>
+
+      <p class="note" title="Feature at risk">
+        In-memory sources, such as a Pandas dataframe or a Python dictionary of the program that runs the processor,
+        are a proposal of Yatter without a specification. They may change or be dropped.
+      </p>
     </section>
 
     <section>
@@ -693,6 +726,12 @@
             Datatype: string.
           </dd>
 
+          <dt><dfn>table</dfn></dt>
+          <dd>Table of the database to retrieve the data from. <br />
+            Required profiles: R2RML, RML, or RML-IO. <br />
+            Datatype: string.
+          </dd>
+
           <dt><dfn>encoding</dfn></dt>
           <dd>Encoding used by the data. <br />
             Required profiles: RML-IO. <br />
@@ -817,6 +856,12 @@
           the query formulation is by default <code>sparql11</code>: the data sources are queried
           via a <a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a>.
         </p>
+        <p>
+          In R2RML and RML, the query formulation of a database is an SQL version identifier (<code>rr:sqlVersion</code>):
+          <code>rr:SQL2008</code> for <code>sql2008</code>, and for the database types the identifiers that R2RML lists,
+          such as <code>rr:MySQL</code> for <code>mysql</code> and <code>rr:MSSQLServer</code> for <code>mssql</code>.
+          RML-IO has no SQL versions: a query is an SQL query (<code>rml:SQL2008Query</code>).
+        </p>
 
         <table>
           <tr><th>Query formulation</th><th>Value</th><th>Required profiles</th></tr>
@@ -834,6 +879,18 @@
           This key's value is a query that conforms the selected query formulation.
           For example, if the query formulation is <code>mysql</code>, then
           the value of <code>query</code> needs to be a valid MySQL query.
+          In RML-IO, the query is the iterator of an SQL query (<code>rml:SQL2008Query</code>), and a reference formulation is not needed.
+        </p>
+      </section>
+
+      <section>
+        <h2>Table</h2>
+
+        <p>
+          This key's value is the name of a table of the database, instead of a query: all its rows are the records.
+          It needs no reference formulation.
+          In R2RML, it is the table name of a logical table (<code>rr:tableName</code>), and in RML too;
+          in RML-IO, it is the iterator of an SQL table (<code>rml:SQL2008Table</code>).
         </p>
       </section>
 
@@ -927,6 +984,9 @@
           This key's value is a value, or a list of values, that are treated as missing in the data,
           such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
           It needs RML-IO.
+          Without it, only the missing value of the data format itself is missing,
+          such as <code>null</code> in JSON and <code>NULL</code> in a database;
+          CSV has none, so an empty value in CSV is the empty string.
         </p>
       </section>
 
@@ -1181,11 +1241,10 @@
                     d2rq:username "root" ;
                     d2rq:password "root"
                   ] ;
-                  rml:query """SELECT DEPTNO, DNAME, LOC,
+                  rml:referenceFormulation rml:SQL2008Query ;
+                  rml:iterator """SELECT DEPTNO, DNAME, LOC,
               (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
-              FROM DEPT;""" ;
-                  rr:sqlVersion rr:SQL2008 ;
-                  rml:referenceFormulation rml:CSV
+              FROM DEPT;"""
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
             </pre>
@@ -1208,6 +1267,90 @@
                   rml:referenceFormulation ql:CSV
                 ] ;
                 rr:subjectMap [ rr:termType rr:BlankNode ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          The following mapping reads the stations of a Web API, described with the Web of Things (WoT):
+          the API is read (<code>operationType: read</code>), it returns JSON, and it needs no security.
+        </p>
+
+        <div id="tabs-3w" class="nanotabs">
+          <ul>
+            <li><a href="#tab3w-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab3w-2">RML-Core (+IO)</a></li>
+            <li><a href="#tab3w-3">RML.io (WOT)</a></li>
+          </ul>
+          <div id="tab3w-1">
+            <pre id="example-wot" class="nohighlight example" title="mapping with a Web API as source (WoT)">
+              mappings:
+                station:
+                  sources:
+                    access: http://api.irail.be/stations?format=json
+                    type: wot
+                    contentType: application/json
+                    operationType: read
+                    security: none
+                    referenceFormulation: jsonpath
+                    iterator: $.station[*]
+                  subjects: http://example.org/station/$(id)
+                  predicateobjects:
+                    - [schema:name, $(name)]
+            </pre>
+          </div>
+          <div id="tab3w-2">
+            <pre id="example-wot-rmlcore" class="example" title="mapping with a Web API as source (WoT) (RML-Core (+IO))">
+              &lt;#station&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source &lt;#propertyAffordance_000&gt; ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.station[*]"
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/station/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate schema:name ;
+                  rml:objectMap [ rml:reference "name" ]
+                ] .
+
+              &lt;#wot_000&gt; a td:Thing ;
+                td:hasPropertyAffordance &lt;#propertyAffordance_000&gt; ;
+                td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
+
+              &lt;#propertyAffordance_000&gt; a td:PropertyAffordance ;
+                td:hasForm [
+                  a td:Form ;
+                  hctl:hasTarget "http://api.irail.be/stations?format=json" ;
+                  hctl:forContentType "application/json" ;
+                  hctl:hasOperationType td:readproperty
+                ] .
+            </pre>
+          </div>
+          <div id="tab3w-3">
+            <pre id="example-wot-rmlio" class="example" title="mapping with a Web API as source (WoT) (RML.io (WOT))">
+              &lt;#station&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  rml:source &lt;#propertyAffordance_000&gt; ;
+                  rml:referenceFormulation ql:JSONPath ;
+                  rml:iterator "$.station[*]"
+                ] ;
+                rr:subjectMap [ rr:template "http://example.org/station/{id}" ] ;
+                rr:predicateObjectMap [
+                  rr:predicate schema:name ;
+                  rr:objectMap [ rml:reference "name" ]
+                ] .
+
+              &lt;#wot_000&gt; a td:Thing ;
+                td:hasPropertyAffordance &lt;#propertyAffordance_000&gt; ;
+                td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
+
+              &lt;#propertyAffordance_000&gt; a td:PropertyAffordance ;
+                td:hasForm [
+                  a td:Form ;
+                  hctl:hasTarget "http://api.irail.be/stations?format=json" ;
+                  hctl:forContentType "application/json" ;
+                  hctl:hasOperationType td:readproperty
+                ] .
             </pre>
           </div>
         </div>
@@ -2569,6 +2712,8 @@
 
           It is also possible to specify multiple subjects.
           In this case an array of templates is used.
+          Each subject gives its own triples map, with the same predicates and objects,
+          because a triples map has exactly one subject map.
           In the following example the mapping <code>person</code> generate subjects based on the templates <code>http://www.example.com/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
@@ -2587,14 +2732,20 @@
           </div>
           <div id="tab13-2">
             <pre id="example-subject2-rmlcore" class="example" title="mapping with two subjects (RML-Core)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [ rml:template "http://www.example.com/person/{id}" ], [ rml:template "http://www.test.com/{firstname}" ] .
+              &lt;#person_0&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://www.example.com/person/{id}" ] .
+
+              &lt;#person_1&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://www.test.com/{firstname}" ] .
             </pre>
           </div>
           <div id="tab13-3">
             <pre id="example-subject2-rmlio" class="example" title="mapping with two subjects (RML.io)">
-              &lt;#person&gt; a rr:TriplesMap ;
-                rr:subjectMap [ rr:template "http://www.example.com/person/{id}" ], [ rr:template "http://www.test.com/{firstname}" ] .
+              &lt;#person_0&gt; a rr:TriplesMap ;
+                rr:subjectMap [ rr:template "http://www.example.com/person/{id}" ] .
+
+              &lt;#person_1&gt; a rr:TriplesMap ;
+                rr:subjectMap [ rr:template "http://www.test.com/{firstname}" ] .
             </pre>
           </div>
         </div>
@@ -2758,6 +2909,8 @@
         </div>
 
         A shortcut version of this example looks as follows.
+        Such a short form is a YAML sequence whose positions have a meaning (the predicates, then the objects, then a datatype or language),
+        not a list of items of the same kind.
 
         <div id="tabs-15" class="nanotabs">
           <ul>
@@ -2970,9 +3123,13 @@
           The objects of <code>rdf:type</code> are IRIs by default,
           whether the predicate is written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI.
           An object is an IRI with <code>type: iri</code> or the suffix <code>~iri</code>,
-          and a blank node with <code>type: blank</code>, with or without a <code>value</code>, as for subjects.
+          a blank node with <code>type: blank</code> or the suffix <code>~blank</code>, with or without a <code>value</code>, as for subjects,
+          and a literal with <code>type: literal</code> or the suffix <code>~literal</code>, also as the object of <code>rdf:type</code>.
           A number or a boolean in YAML is a literal: a number keeps its text, and a boolean gets the datatype <code>xsd:boolean</code>.
-          The suffixes <code>~iri</code> and <code>~lang</code> only apply to objects.
+          The suffixes <code>~iri</code>, <code>~blank</code>, <code>~literal</code>, and <code>~lang</code> only apply to objects.
+          The default term type depends on the position of the term, not on how its value is written
+          (a reference, a template, a constant, or a function):
+          a subject is an IRI, an object is a literal (an IRI for <code>rdf:type</code>), and a predicate or a graph is an IRI.
         </p>
 
         <p>
@@ -3848,18 +4005,82 @@
         <h2>Collections and containers</h2>
 
         <p>
-          An object or a subject can be an RDF collection or container, written with one of the keys
-          <code>list</code>, <code>bag</code>, <code>seq</code>, or <code>alt</code> (it needs RML-CC).
-          Its value is a member or a list of members, written like objects:
+          An object or a subject can be an RDF collection or container (it needs RML-CC),
+          as proposed by YARRRML-CC [[YARRRML-CC]].
+          The key <code>gather</code> gives its members, and the key <code>gatherAs</code> its kind:
+          <code>list</code> (an RDF list), <code>bag</code>, <code>seq</code>, or <code>alt</code> (an RDF container).
+          The value of <code>gather</code> is a member or a list of members, written like objects:
           templates, references, constants, functions, other collections, or objects that refer to other mappings.
           The members are objects, so a member is a literal by default, and an IRI with <code>~iri</code> or <code>type: iri</code>;
           this differs from RML-CC, where a constant or template member is an IRI by default.
           The key <code>strategy</code> is <code>append</code> (the default: the values of all members, one after the other)
           or <code>cartesianProduct</code> (one collection for every combination of the values of the members),
-          and <code>allowEmpty: true</code> also generates a collection without members.
+          and <code>empty: true</code> also generates a collection without members.
           The collection is a blank node by default; with a <code>value</code>, it is an IRI,
           or a blank node generated from that value with <code>type: blank</code>.
           In the following example the names of a person are an RDF list, and the friends an RDF bag of IRIs.
+        </p>
+
+        <div id="tabs-114a" class="nanotabs">
+          <ul>
+            <li><a href="#tab114a-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab114a-2">RML-Core (+IO/CC)</a></li>
+          </ul>
+          <div id="tab114a-1">
+            <pre id="example-collections-long" class="nohighlight example" title="mapping with an RDF list and an RDF bag (long form)">
+              mappings:
+                person:
+                  sources: [data/person.json~jsonpath, "$.people[*]"]
+                  subjects: http://example.org/$(id)
+                  predicateobjects:
+                    - predicates: ex:names
+                      objects:
+                        gather: [$(firstname), $(lastname)]
+                        gatherAs: list
+                    - predicates: ex:knows
+                      objects:
+                        gather: $(friends[*])~iri
+                        gatherAs: bag
+            </pre>
+          </div>
+          <div id="tab114a-2">
+            <pre id="example-collections-long-rmlcore" class="example" title="mapping with an RDF list and an RDF bag (long form) (RML-Core (+IO/CC))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.people[*]"
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:names ;
+                  rml:objectMap [
+                    rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+                    rml:gatherAs rdf:List
+                  ]
+                ], [
+                  rml:predicate ex:knows ;
+                  rml:objectMap [
+                    rml:gather ( [
+                      rml:reference "friends[*]" ;
+                      rml:termType rml:IRI
+                    ] ) ;
+                    rml:gatherAs rdf:Bag
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          As a shortcut, the kind is the key that holds the members:
+          <code>list: [$(firstname), $(lastname)]</code> is the same as
+          <code>gather: [$(firstname), $(lastname)]</code> with <code>gatherAs: list</code>.
+          The following example is the same as the previous one.
         </p>
 
         <div id="tabs-114" class="nanotabs">
@@ -4748,7 +4969,8 @@
         A processor MAY convert several YARRRML documents together.
         They share their prefixes, sources, targets, authentications, mappings, and external references,
         so a mapping in one document can use a source of another document or refer to a mapping in it.
-        When a name is defined in more than one document, the first definition is used, and a processor should warn about it.
+        When a name is defined in more than one document, the last definition replaces the earlier ones as a whole,
+        and a processor should warn about it.
       </p>
     </section>
 
@@ -4771,12 +4993,23 @@
     </section>
 
     <section>
-      <h2>Reference implementation</h2>
+      <h2>Implementations</h2>
 
       <p>
         The <a href="https://github.com/rmlio/yarrrml-parser">YARRRML Parser</a>
-        is a reference implementation that generates [R2]RML rules based on YARRRML.
-        The parser's code also includes tests to validate a parser's conformance to the YARRRML specification.
+        is the reference implementation: it generates R2RML, RML, and RML-Core rules based on YARRRML.
+        Every example of this specification is one of its test cases (<code>test/spec-examples</code>),
+        with the YARRRML and the expected rules, so another implementation can use them to test its conformance.
+      </p>
+      <p>
+        Other implementations are
+        <a href="https://github.com/citiususc/yatter">Yatter</a>, a Python implementation that generates [R2]RML rules based on YARRRML, and vice versa,
+        and <a href="https://github.com/morph-kgc/morph-kgc">Morph-KGC</a>, which reads YARRRML directly.
+        This specification makes no claim about their conformance.
+      </p>
+      <p>
+        A translation of rules to YARRRML, as the YARRRML Parser and Yatter also offer, must give a document with the same meaning:
+        for example, a template object that is an IRI by the default of R2RML needs <code>~iri</code> in YARRRML, where objects are literals by default.
       </p>
     </section>
   </body>

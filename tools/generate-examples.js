@@ -238,8 +238,14 @@ async function main() {
     const fixture = path.join(FIXTURES, exampleID.replace(/^example-/, '').replace(/-y+a?r+m+l(?=-|$)/, ''));
     fs.mkdirSync(fixture, { recursive: true });
     fs.writeFileSync(path.join(fixture, 'mapping.yarrrml.yml'), document);
-    fs.writeFileSync(path.join(fixture, 'mapping.ttl'), await fixtureTurtle(core));
-    fs.writeFileSync(path.join(fixture, 'mapping.rml.ttl'), await fixtureTurtle(rmlio));
+    // A format that cannot express the example has no tab, and so no expected rules.
+    for (const [file, result] of [['mapping.ttl', core], ['mapping.rml.ttl', rmlio]]) {
+      if (result.unsupported.length) {
+        fs.rmSync(path.join(fixture, file), { force: true });
+      } else {
+        fs.writeFileSync(path.join(fixture, file), await fixtureTurtle(result));
+      }
+    }
     fs.writeFileSync(path.join(fixture, 'options.json'), JSON.stringify({ includeMetadata, comparison: 'strict' }) + '\n');
 
     const base = firstTabID.replace(/-\d+$/, '');
