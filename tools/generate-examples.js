@@ -205,18 +205,48 @@ function sourceProfiles(turtle) {
 const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">\s*<pre[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
 const TAB = /<div id="([^"]+)">\s*<pre ([^>]*)>([\s\S]*?)<\/pre>\s*<\/div>/g;
 
+/**
+ * The tabbed examples of a spec: the block of each, and the YARRRML of its first tab.
+ * @returns {{block, tabsID, indent, base, exampleID, title, yarrrml}[]}
+ */
+function tabbedExamples(html) {
+  return [...html.matchAll(TABS)].map(match => {
+    const [block, tabsID] = match;
+    const [, firstTabID, firstPreAttributes, yarrrmlHTML] = [...match[3].matchAll(TAB)][0];
+    return {
+      block,
+      tabsID,
+      indent: (html.slice(0, match.index).match(/[ \t]*$/) || [''])[0],
+      base: firstTabID.replace(/-\d+$/, ''),
+      exampleID: (firstPreAttributes.match(/id="([^"]+)"/) || [])[1],
+      title: (firstPreAttributes.match(/title="([^"]*)"/) || [])[1] || '',
+      yarrrml: dedent(unescapeHTML(yarrrmlHTML)),
+    };
+  });
+}
+
+// The block of a tabbed example with the given tabs ({label, id, cls, title, body}), the first one selected.
+function renderTabs({ tabsID, base, indent }, tabs) {
+  const i1 = indent + '  ';
+  const i2 = i1 + '  ';
+  const pre = (id, cls, t, body) => `${i2}<pre id="${id}" class="${cls}" title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
+  return [
+    `<div id="${tabsID}" class="nanotabs">`,
+    `${i1}<ul>`,
+    ...tabs.map((tab, i) => `${i1}  <li><a href="#${base}-${i + 1}"${i === 0 ? ' class="selected"' : ''}>${tab.label}</a></li>`),
+    `${i1}</ul>`,
+    ...tabs.flatMap((tab, i) => [`${i1}<div id="${base}-${i + 1}">`, pre(tab.id, tab.cls, tab.title, tab.body), `${i1}</div>`]),
+    `${indent}</div>`,
+  ].join('\n');
+}
+
 async function main() {
   let html = fs.readFileSync(SPEC, 'utf8');
   const report = { generated: [], kept: [], failed: [] };
   const replacements = [];
 
-  for (const match of html.matchAll(TABS)) {
-    const [block, tabsID] = match;
-    const indent = (html.slice(0, match.index).match(/[ \t]*$/) || [''])[0];
-    const [, firstTabID, firstPreAttributes, yarrrmlHTML] = [...match[3].matchAll(TAB)][0];
-    const exampleID = (firstPreAttributes.match(/id="([^"]+)"/) || [])[1];
-    const title = (firstPreAttributes.match(/title="([^"]*)"/) || [])[1] || '';
-    const yarrrml = dedent(unescapeHTML(yarrrmlHTML));
+  for (const example of tabbedExamples(html)) {
+    const { block, tabsID, exampleID, title, yarrrml } = example;
     const completed = completeDocument(yarrrml);
 
     if (!completed || !exampleID) {
@@ -256,10 +286,6 @@ async function main() {
     }
     fs.writeFileSync(path.join(fixture, 'options.json'), JSON.stringify({ includeMetadata, comparison: 'strict' }) + '\n');
 
-    const base = firstTabID.replace(/-\d+$/, '');
-    const i1 = indent + '  ';
-    const i2 = i1 + '  ';
-    const pre = (id, cls, t, body) => `${i2}<pre id="${id}" class="${cls}" title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
     const coreLabel = rmlCoreProfiles(coreTurtle);
     const rmlioLabel = rmlioProfiles(rmlioTurtle);
     const tabs = [
@@ -267,16 +293,8 @@ async function main() {
       !core.unsupported.length && { label: coreLabel, id: `${exampleID}-rmlcore`, cls: 'example', title: `${title} (${coreLabel})`, body: coreTurtle },
       !rmlio.unsupported.length && { label: rmlioLabel, id: `${exampleID}-rmlio`, cls: 'example', title: `${title} (${rmlioLabel})`, body: rmlioTurtle },
     ].filter(Boolean);
-    const replacement = [
-      `<div id="${tabsID}" class="nanotabs">`,
-      `${i1}<ul>`,
-      ...tabs.map((tab, i) => `${i1}  <li><a href="#${base}-${i + 1}"${i === 0 ? ' class="selected"' : ''}>${tab.label}</a></li>`),
-      `${i1}</ul>`,
-      ...tabs.flatMap((tab, i) => [`${i1}<div id="${base}-${i + 1}">`, pre(tab.id, tab.cls, tab.title, tab.body), `${i1}</div>`]),
-      `${indent}</div>`,
-    ].join('\n');
 
-    replacements.push([block, replacement]);
+    replacements.push([block, renderTabs(example, tabs)]);
     report.generated.push({
       exampleID,
       core: core.unsupported.length ? 'no RML-Core tab' : coreLabel,
@@ -298,7 +316,12 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+// tools/derive-standard.js generates the examples of the standardization input with the same steps.
+module.exports = { tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES };
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
+}
