@@ -38,7 +38,7 @@ When `standard.html` has no commit yet, derive `standard.html` from the whole of
    where it compares RML versions, the derivative compares with RML only.
 3. **Purely a spec.**
    No mention of implementations (YARRRML-Parser, Yatter, Morph-KGC, the RMLMapper), and no features of a processor rather than of the language:
-   external references, several documents, the link of the authors to the triples maps (`void:exampleResource`), and the deprecated target types `void` and `dcat`.
+   external references, several documents, naming the rules after `base` when `ruleBase` is missing, the link of the authors to the triples maps (`void:exampleResource`), and the deprecated target types `void` and `dcat`.
    Respec has no links to versions of the spec at w3id.org/yarrrml/spec (`previousURI`, `canonicalURI`, "This Version", "Previous Version").
 4. **Sources and targets follow the [RML IO Registry](https://kg-construct.github.io/rml-io-registry/).**
    Everything that the registry does not mark "RML-IO-Registry Community" is in the main part: JSONPath, XPath, CSV, CSVW, SQL, logical views, D2RQ, and file paths.

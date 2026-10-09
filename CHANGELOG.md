@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
 - Collections and containers (RML-CC): `gather`, `gatherAs`, and `empty`, with `list`, `bag`, `seq`, and `alt` as its shortcut.
 - Logical views (RML-LV).
-- A base IRI per mapping.
+- `ruleBase`, the base IRI of the generated rules, and `base` on a mapping.
 - Several documents (informative): the last definition of a name is used.
 - An overview of core YARRRML and its extensions, with what YARRRML-Parser implements, and in-memory sources (proposed by Yatter) as a feature at risk.
 - Extensions: the short form of HTTP request headers; dynamic targets with `sources`, on predicates and objects, and in lists of targets; the IncRML LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied.
@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
 - "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
+- The root `base` is the base IRI of the mappings, which a mapping can override; processors name the generated rules after it when `ruleBase` is missing.
 - The section "Template" is now "Expressions": a function is an expression, so it can be used wherever an expression can, and its parameter values are expressions.
 - Editorial: examples of prefixed names, expressions, and `access` are in example boxes, and tables of values have a caption and list the value first and the default first.
 - The section Authors is shorter, with one example of the three forms of an author, and comes just before Shortcuts.

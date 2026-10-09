@@ -330,21 +330,19 @@
       <h2>Base IRI</h2>
 
       <p>
-        A base IRI can be defined.
-        This IRI will be used for the creation of the IRIs of the term maps and sources of the [R2]RML rules.
+        The key <code>base</code> at the root of the document gives the base IRI of the mappings:
+        the IRI that the relative IRIs that the mappings generate are resolved against.
+        A mapping can override it with its own key <code>base</code>.
+        The base IRI of the mappings needs RML Core.
       </p>
       <p>
-        A base IRI can be added by adding key <code>base</code> with as value the IRI itself to the root of the document.
-        In the following example the base IRI is set to <code>http://mybaseiri.com#</code>.
+        The key <code>ruleBase</code> at the root of the document gives the base IRI of the generated rules:
+        the IRIs of the triples maps, sources, and targets.
+        Earlier versions of YARRRML used <code>base</code> for this, and processors still do so when <code>ruleBase</code> is missing.
       </p>
-
-      <pre id="example-base-iri" class="nohighlight example" title="base IRI">
-        base: http://mybaseiri.com#
-      </pre>
-
       <p>
-        A mapping can have its own key <code>base</code>: the base IRI for the relative IRIs that the mapping generates (it needs RML Core).
-        In the following example the subjects are relative IRIs, resolved against <code>http://example.org/people/</code>.
+        In the following example the subjects of <code>person</code> are resolved against the base IRI of the document, <code>http://example.org/people/</code>,
+        and those of <code>project</code> against its own base IRI, <code>http://example.org/projects/</code>.
       </p>
 
       <div id="tabs-116" class="nanotabs">
@@ -353,16 +351,21 @@
           <li><a href="#tab116-2">RML-Core (+IO)</a></li>
         </ul>
         <div id="tab116-1">
-          <pre id="example-base-mapping" class="nohighlight example" title="mapping with its own base IRI">
+          <pre id="example-base-mapping" class="nohighlight example" title="base IRIs">
+            base: http://example.org/people/
+            ruleBase: http://example.org/rules/
             mappings:
               person:
-                base: http://example.org/people/
                 sources: [data/person.json~jsonpath, $]
+                subjects: $(id)
+              project:
+                base: http://example.org/projects/
+                sources: [data/project.json~jsonpath, $]
                 subjects: $(id)
           </pre>
         </div>
         <div id="tab116-2">
-          <pre id="example-base-mapping-rmlcore" class="example" title="mapping with its own base IRI (RML-Core (+IO))">
+          <pre id="example-base-mapping-rmlcore" class="example" title="base IRIs (RML-Core (+IO))">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
@@ -374,6 +377,19 @@
                 rml:iterator "$"
               ] ;
               rml:baseIRI &lt;http://example.org/people/&gt; ;
+              rml:subjectMap [ rml:reference "id" ] .
+
+            &lt;#project&gt; a rml:TriplesMap ;
+              rml:logicalSource [
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/project.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$"
+              ] ;
+              rml:baseIRI &lt;http://example.org/projects/&gt; ;
               rml:subjectMap [ rml:reference "id" ] .
           </pre>
         </div>
