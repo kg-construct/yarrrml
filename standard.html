@@ -253,7 +253,7 @@
 
       <p>
         A prefixed name <code>prefix:localName</code> is expanded to the namespace of <code>prefix</code> followed by <code>localName</code>
-        when it is at the start of a value (a constant or a template) or at the start of a reference.
+        when it is at the start of an expression or at the start of a reference.
         Only the colon that ends the prefix is special.
       </p>
 
@@ -298,24 +298,26 @@
     </section>
 
     <section>
-      <h2>Template</h2>
+      <h2>Expressions</h2>
 
       <p>
-        A template contains 0 or more constant strings and 0 or more references to data in a data source.
+        An expression gives the values of a term.
+        It contains 0 or more constant strings and 0 or more references to data in a data source.
         References are prefixed with <code>$(</code> and suffixed with <code>)</code>.
+        A function (see <a href="#functions">Functions</a>) is an expression too, so it can be used wherever an expression can.
       </p>
 
       <p>
         Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash.
-        Prefixed names in references and templates are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
+        Prefixed names in expressions, also in their references, are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
       </p>
 
-      <aside class="example" title="templates">
+      <aside class="example" title="expressions">
         <ul>
-          <li><code>foo</code> is a template with one constant string.</li>
-          <li><code>$(id)</code> is a template with one reference to <code>id</code>.</li>
-          <li><code>foo-$(id)</code> is a template with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
-          <li><code>$(\(test\))</code> is a template with one reference to <code>(test)</code>.</li>
+          <li><code>foo</code> is an expression with one constant string.</li>
+          <li><code>$(id)</code> is an expression with one reference to <code>id</code>.</li>
+          <li><code>foo-$(id)</code> is an expression with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
+          <li><code>$(\(test\))</code> is an expression with one reference to <code>(test)</code>.</li>
         </ul>
       </aside>
     </section>
@@ -1674,10 +1676,10 @@
         <p>
           For every triple is required to define whether a IRI or blank node needs to used.
           This information is added to a mapping via the collection <code>subjects</code>.
-          In the case of an IRI, this collection contains 0 or more templates that specify the IRI.
+          In the case of an IRI, this collection contains 0 or more expressions that specify the IRI.
           In the case of a blank node, this collection is set to <code>null</code> or is not specified at all.
 
-          In the following example the mapping <code>person</code> generate IRI for the subjects based on the template <code>http://www.example.com/person/$(id)</code>.
+          In the following example the mapping <code>person</code> generate IRI for the subjects based on the expression <code>http://www.example.com/person/$(id)</code>.
         </p>
 
         <div id="tabs-12" class="nanotabs">
@@ -1701,10 +1703,10 @@
         </div>
 
           It is also possible to specify multiple subjects.
-          In this case an array of templates is used.
+          In this case an array of expressions is used.
           Each subject gives its own triples map, with the same predicates and objects,
           because a triples map has exactly one subject map.
-          In the following example the mapping <code>person</code> generate subjects based on the templates <code>http://www.example.com/person/$(id)</code>
+          In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://www.example.com/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
         <div id="tabs-13" class="nanotabs">
@@ -1773,42 +1775,6 @@
             </pre>
           </div>
         </div>
-
-        <p>
-          A function can also generate the subject (see <a href="#functions">Functions</a>).
-          In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
-        </p>
-
-        <div id="tabs-101" class="nanotabs">
-          <ul>
-            <li><a href="#tab101-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab101-2">RML</a></li>
-          </ul>
-          <div id="tab101-1">
-            <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
-              mappings:
-                person:
-                  subjects:
-                    function: ex:toIRI
-                    parameters:
-                      - [ex:input, $(id)]
-            </pre>
-          </div>
-          <div id="tab101-2">
-            <pre id="example-subject-fn-rml" class="example" title="mapping with a function on the subject (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:functionExecution [
-                    rml:function ex:toIRI ;
-                    rml:input [
-                      rml:parameter ex:input ;
-                      rml:inputValueMap [ rml:reference "id" ]
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
       </section>
 
       <section>
@@ -1873,7 +1839,7 @@
         </div>
 
         It is possible to specify multiple predicates and objects.
-        In this case an array of templates is used.
+        In this case an array of expressions is used.
         Every predicate is combined with every object (a cross product),
         so the following example gives four triples per person: a name and a label with the first name, and a name and a label with the last name.
 
@@ -1993,12 +1959,12 @@
 
         <p>
           The default term type of a term depends on its position.
-          An object is a literal by default, also when it is a constant or a template.
+          An object is a literal by default, whatever its expression.
           It differs from RML, where a constant or template object map (or member) is an IRI by default,
           so for those cases, the RML rules have the term type Literal explicitly.
         </p>
 
-        <table>
+        <table id="term-types">
           <caption>Term types</caption>
           <tr><th>Position</th><th>Default term type</th><th>Other term types</th></tr>
           <tr><td>Subject</td><td>IRI; a blank node when <code>subjects</code> is <code>null</code> or left out</td><td>blank node: <code>type: blank</code></td></tr>
@@ -2007,6 +1973,7 @@
           <tr><td>Object of <code>rdf:type</code>, written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI</td><td>IRI</td><td>literal: <code>~literal</code> or <code>type: literal</code>; blank node as for other objects</td></tr>
           <tr><td>Graph</td><td>IRI</td><td>&ndash;</td></tr>
           <tr><td>Member of a collection (see <a href="#collections-and-containers">Collections and containers</a>)</td><td>literal</td><td>as for objects</td></tr>
+          <tr><td>Parameter value of a function</td><td>literal</td><td>as for objects</td></tr>
         </table>
 
         <p>
@@ -2014,7 +1981,6 @@
           in the short form, a number is a literal without a datatype, and in the long form (<code>value</code>),
           it gets the datatype <code>xsd:integer</code> or <code>xsd:double</code>; a boolean gets the datatype <code>xsd:boolean</code>.
           To keep the text of a number, quote it (<code>"1.50"</code>).
-          The suffixes <code>~iri</code>, <code>~blank</code>, <code>~literal</code>, and <code>~lang</code> only apply to objects.
         </p>
 
         <p>
@@ -2140,7 +2106,7 @@
 
         <p>
           The key <code>datatype</code> of an object gives the datatype of the literals that the object generates.
-          It can be a constant, a template, a reference, or a function, so that the datatype comes from the data (<code>datatype: xsd:$(type)</code>).
+          It can be any expression, so that the datatype comes from the data (<code>datatype: xsd:$(type)</code>).
           In the short form, the third element of a predicate-object combination, or the second element of an object, is the datatype.
           In the following example the first names are literals with the datatype <code>xsd:string</code>.
         </p>
@@ -2432,7 +2398,7 @@
         </div>
 
         <p>
-          The key <code>language</code> can also be a template, a reference, or a function, so that the language tag comes from the data.
+          The key <code>language</code> can also be any expression, so that the language tag comes from the data.
           In the short form, a language is written with the suffix <code>~lang</code>.
           <code>datatype: rdf:langString</code> together with a language is the same as the language alone.
           In the following example, the language tag of every name is the value of <code>lang</code>.
@@ -2553,7 +2519,7 @@
           the object is the subject that the other mapping generates for the same record.
           The key <code>condition</code> (or <code>conditions</code>) has as value one condition or a list of conditions, which all have to hold.
           A condition is always <code>equal</code>, with the parameters <code>str1</code> and <code>str2</code>,
-          whose values are references or templates.
+          whose values are expressions other than functions.
           A parameter of a condition is written as <code>[parameter, value]</code> or <code>[parameter, value, from]</code>,
           or as a collection with the keys <code>parameter</code>, <code>value</code>, and <code>from</code>.
           The value of <code>from</code> is <code>s</code> (or <code>subject</code>) for the data of this mapping,
@@ -2570,7 +2536,7 @@
           The key <code>graphs</code> (or <code>graph</code>, <code>g</code>) gives the named graphs of the generated triples.
           On a mapping, it applies to all triples of the mapping;
           on a predicate-object combination, it applies to the triples of that combination.
-          Its value is a template, or a list of templates for several graphs.
+          Its value is an expression, or a list of expressions for several graphs.
           The examples use the prefix <code>ex</code> for <code>http://example.org/</code>.
         </p>
 
@@ -2642,7 +2608,7 @@
           The key <code>gather</code> gives its members, and the key <code>gatherAs</code> its kind:
           <code>list</code> (an RDF list), <code>bag</code>, <code>seq</code>, or <code>alt</code> (an RDF container).
           The value of <code>gather</code> is a member or a list of members, written like objects:
-          templates, references, constants, functions, other collections, or objects that refer to other mappings.
+          expressions, other collections, or objects that refer to other mappings.
           The members are objects, so a member is a literal by default, and an IRI with <code>~iri</code> or <code>type: iri</code>;
           this differs from RML, where a constant or template member is an IRI by default.
           The key <code>strategy</code> is <code>append</code> (the default: the values of all members, one after the other)
@@ -2774,10 +2740,8 @@
       <h2>Functions</h2>
 
       <p>
-        A function can generate a subject, a predicate, an object, a graph, a datatype, or a language tag:
-        a collection with <code>function</code> and <code>parameters</code> takes the place of the value.
-        A parameter value is a literal by default; the suffix <code>~iri</code> makes it an IRI (<code>[ex:input, $(url)~iri]</code>),
-        and a parameter value can be another function.
+        A function is an expression (see <a href="#expressions">Expressions</a>): a collection with <code>function</code> and <code>parameters</code>.
+        Its parameter values are expressions too.
         In the following example, the first name is written in lower case.
       </p>
 
@@ -2893,6 +2857,42 @@
                     ]
                   ] ;
                   rml:datatype xsd:integer
+                ]
+              ] .
+          </pre>
+        </div>
+      </div>
+
+      <p>
+        A function can also generate the subject.
+        In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
+      </p>
+
+      <div id="tabs-101" class="nanotabs">
+        <ul>
+          <li><a href="#tab101-1" class="selected">YARRRML</a></li>
+          <li><a href="#tab101-2">RML</a></li>
+        </ul>
+        <div id="tab101-1">
+          <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
+            mappings:
+              person:
+                subjects:
+                  function: ex:toIRI
+                  parameters:
+                    - [ex:input, $(id)]
+          </pre>
+        </div>
+        <div id="tab101-2">
+          <pre id="example-subject-fn-rml" class="example" title="mapping with a function on the subject (RML)">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [
+                rml:functionExecution [
+                  rml:function ex:toIRI ;
+                  rml:input [
+                    rml:parameter ex:input ;
+                    rml:inputValueMap [ rml:reference "id" ]
+                  ]
                 ]
               ] .
           </pre>
