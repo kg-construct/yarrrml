@@ -43,6 +43,7 @@ When `standard.html` has no commit yet, derive `standard.html` from the whole of
 4. **Sources and targets follow the [RML IO Registry](https://kg-construct.github.io/rml-io-registry/).**
    Everything that the registry does not mark "RML-IO-Registry Community" is in the main part: JSONPath, XPath, CSV, CSVW, SQL, logical views, D2RQ, and file paths.
    Everything else is in the appendix "Extensions", at the end: remote files, SPARQL endpoints (sources and targets), the Web of Things, the reference formulations `css3` and `sparqlcsv`, and the extensions with their own specifications (HTTP request access, dynamic targets, IncRML and LDES targets).
+   The authors (`authors`) are in the appendix "Extensions" too, as its last section before the extensions with their own specifications (decided by Ben).
 5. **No short key `s` for `sources`.**
    `s` is only the short key of `subjects`.
 6. **Left out because they do not help a standard** (decided by Ben):

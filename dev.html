@@ -7,17 +7,6 @@
     <script class='remove'>
       var respecConfig = {
         localBiblio: {
-          "YARRRML-CC": {
-            title: "Declarative Generation of RDF Collections and Containers from Heterogeneous Data",
-            href: "https://doi.org/10.3233/SSW250007",
-            authors: [
-              "Christophe Debruyne",
-              "Souail Jaadari",
-              "David Chaves-Fraga"
-            ],
-            publisher: "IOS Press, Linking Meaning: Semantic Technologies Shaping the Future of AI (SEMANTiCS 2025)",
-            date: "2025",
-          },
           "SD": {
             title: "SPARQL 1.1 Service Description",
             href: "https://www.w3.org/TR/sparql11-service-description/",
@@ -222,6 +211,10 @@
       .nanotabs li a:hover { background:#EEE; color:#000; }
       .nanotabs li a.selected { background:#555; color:#FFF; }
       /*.nanotabs div {clear:left; display:none; background:#EEE; border-top:1px solid #555; border-bottom:1px solid #888; padding:8px; *padding-top:4px; letter-spacing:1px; }*/
+      table.values { border-collapse:collapse; border-left:4px solid rgba(128,128,128,.6); margin:1em 0; }
+      table.values caption { caption-side:top; text-align:left; font-weight:bold; padding:0 0 4px; }
+      table.values th, table.values td { border:1px solid rgba(128,128,128,.35); padding:2px 8px; text-align:left; }
+      table.values th { background:rgba(128,128,128,.15); }
     </style>
   </head>
   <body>
@@ -292,8 +285,6 @@
         in two profiles: RML Core with the RML modules it needs (such as <code>RML-Core (+IO/FNML)</code>),
         and RML of rml.io (such as <code>RML.io (FNML)</code>).
         An example that a profile cannot express has no rules for that profile.
-        The prefix <code>ex</code> is <code>http://example.org/</code> when an example does not declare it,
-        and prefix declarations are left out of the generated rules.
       </p>
 
       <p>
@@ -413,264 +404,71 @@
       <p>
         A prefixed name <code>prefix:localName</code> is expanded to the namespace of <code>prefix</code> followed by <code>localName</code>
         when it is at the start of a value (a constant or a template) or at the start of a reference.
-        Only the colon that ends the prefix is special:
-        <code>ex:a:b</code> expands to <code>http://www.example.com/a:b</code>,
-        <code>ex:$(id)</code> to the template <code>http://www.example.com/{id}</code>,
-        <code>$(ex:name)</code> to the reference <code>http://www.example.com/name</code>,
-        and <code>x-$(ex:name)</code> to the template <code>x-{http://www.example.com/name}</code>.
+        Only the colon that ends the prefix is special.
       </p>
 
       <p>
-        A name whose prefix is neither declared in <code>prefixes</code> nor predefined is not a prefixed name, and the value is kept as it is:
-        <code>urn:isbn:$(id)</code> is the template <code>urn:isbn:{id}</code> when <code>urn</code> is not declared.
-        A colon followed by a space (<code>sp: $(name)</code>) never ends a prefix,
+        A name whose prefix is neither declared in <code>prefixes</code> nor predefined is not a prefixed name, and the value is kept as it is.
+        A colon followed by a space never ends a prefix,
         and a value that starts with <code>http://</code>, <code>https://</code>, or <code>file://</code> is an absolute IRI.
       </p>
 
       <p>
         A colon preceded by a backslash (<code>\:</code>) is never the end of a prefix: the backslash is removed and the colon is kept.
         This keeps a colon that is not part of a prefixed name, such as a namespaced XPath step or literal text.
-        The backslash is part of the value, so it is written as is in plain and single-quoted YAML strings (<code>$(simres\:LibraryName)</code>);
-        in a double-quoted YAML string, YAML itself needs the backslash escaped (<code>"$(simres\\:LibraryName)"</code>).
+        The backslash is part of the value, so it is written as is in plain and single-quoted YAML strings;
+        in a double-quoted YAML string, YAML itself needs the backslash escaped.
       </p>
 
-      <p>
-        With the prefixes <code>ex: http://www.example.com/</code> and <code>simres: http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/</code>:
-      </p>
+      <aside class="example" title="prefixed names">
+        <p>
+          With the prefixes <code>ex: http://www.example.com/</code> and <code>simres: http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/</code>:
+        </p>
 
-      <table>
-        <tr><th>YARRRML value</th><th>Meaning</th></tr>
-        <tr><td><code>ex:$(id)</code></td><td>template <code>http://www.example.com/{id}</code></td></tr>
-        <tr><td><code>ex:$(id)/test\:hello</code></td><td>template <code>http://www.example.com/{id}/test:hello</code></td></tr>
-        <tr><td><code>$(id)\:\:number</code></td><td>template <code>{id}::number</code></td></tr>
-        <tr><td><code>$(simres:SimModelType)</code></td><td>reference <code>http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType</code></td></tr>
-        <tr><td><code>$(simres\:LibraryName)</code></td><td>reference <code>simres:LibraryName</code></td></tr>
-        <tr><td><code>x-$(simres:SimModelType)</code></td><td>template <code>x-{http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType}</code></td></tr>
-        <tr><td><code>ex:a:b</code></td><td>constant <code>http://www.example.com/a:b</code></td></tr>
-        <tr><td><code>urn:isbn:$(id)</code></td><td>template <code>urn:isbn:{id}</code> (<code>urn</code> is not declared)</td></tr>
-        <tr><td><code>http://www.example.com/ex:a</code></td><td>constant <code>http://www.example.com/ex:a</code> (an absolute IRI)</td></tr>
-      </table>
-    </section>
-
-    <section>
-      <h2>Authors</h2>
-
-      <p>
-        The authors of the YARRRML rules can be added via the key <code>authors</code>.
-        The value is an array with an object for each author.
-        Each author can have the following keys:
-      </p>
-
-      <dl>
-        <dt><dfn>name</dfn></dt>
-        <dd>the name of the author</dd>
-
-        <dt><dfn>email</dfn></dt>
-        <dd>the email of the author</dd>
-
-        <dt><dfn>website</dfn></dt>
-        <dd>the website of the author</dd>
-      </dl>
-
-      <p>
-        In the following example two authors are defined.
-      </p>
+        <table>
+          <tr><th>YARRRML value</th><th>Meaning</th></tr>
+          <tr><td><code>ex:$(id)</code></td><td>template <code>http://www.example.com/{id}</code></td></tr>
+          <tr><td><code>ex:$(id)/test\:hello</code></td><td>template <code>http://www.example.com/{id}/test:hello</code></td></tr>
+          <tr><td><code>$(id)\:\:number</code></td><td>template <code>{id}::number</code></td></tr>
+          <tr><td><code>$(simres:SimModelType)</code></td><td>reference <code>http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType</code></td></tr>
+          <tr><td><code>$(simres\:LibraryName)</code></td><td>reference <code>simres:LibraryName</code></td></tr>
+          <tr><td><code>"$(simres\\:LibraryName)"</code> (a double-quoted YAML string)</td><td>reference <code>simres:LibraryName</code></td></tr>
+          <tr><td><code>x-$(simres:SimModelType)</code></td><td>template <code>x-{http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType}</code></td></tr>
+          <tr><td><code>ex:a:b</code></td><td>constant <code>http://www.example.com/a:b</code></td></tr>
+          <tr><td><code>urn:isbn:$(id)</code></td><td>template <code>urn:isbn:{id}</code> (<code>urn</code> is not declared)</td></tr>
+          <tr><td><code>sp: $(name)</code></td><td>template <code>sp: {name}</code> (a colon followed by a space)</td></tr>
+          <tr><td><code>http://www.example.com/ex:a</code></td><td>constant <code>http://www.example.com/ex:a</code> (an absolute IRI)</td></tr>
+        </table>
+      </aside>
 
       <p class="note">
-        The authors describe the rules as a whole: the generated rules are a <code>void:Dataset</code> with the authors as contributors.
-        The reference implementation also links that dataset to the triples maps it contains with <code>void:exampleResource</code>,
-        as the generated rules below show.
-        This link is a choice of YARRRML-Parser, not a requirement of YARRRML.
+        In the examples of this specification, the prefix <code>ex</code> is <code>http://example.org/</code> when an example does not declare it,
+        and the generated rules are shown without their prefix declarations.
       </p>
-
-      <div id="tabs-author" class="nanotabs">
-        <ul>
-          <li><a href="#tab-author-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-2">RML-Core</a></li>
-          <li><a href="#tab-author-3">RML.io</a></li>
-        </ul>
-        <div id="tab-author-1">
-          <pre id="example-author-yarrrml" class="nohighlight example" title="mapping with multiple authors">
-            authors:
-              - name: John Doe
-                email: john@doe.com
-              - name: Jane Doe
-                website: https://janedoe.com
-          </pre>
-        </div>
-        <div id="tab-author-2">
-          <pre id="example-author-yarrrml-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ], [
-                a foaf:Person ;
-                rdfs:label "Jane Doe" ;
-                foaf:homepage &lt;https://janedoe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-        <div id="tab-author-3">
-          <pre id="example-author-yarrrml-rmlio" class="example" title="mapping with multiple authors (RML.io)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ], [
-                a foaf:Person ;
-                rdfs:label "Jane Doe" ;
-                foaf:homepage &lt;https://janedoe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-      </div>
-
-      <p>
-        A string template exists that provides a shortcut version: <code>name &lt;email&gt; (website)</code>.
-        In the following example the same two authors are defined.
-      </p>
-
-      <div id="tabs-author-sc" class="nanotabs">
-        <ul>
-          <li><a href="#tab-author-sc-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-sc-2">RML-Core</a></li>
-          <li><a href="#tab-author-sc-3">RML.io</a></li>
-        </ul>
-        <div id="tab-author-sc-1">
-          <pre id="example-author-yarrrml-sc" class="nohighlight example" title="mapping with multiple authors">
-            authors:
-              - John Doe &lt;john@doe.com&gt;
-              - Jane Doe (https://janedoe.com)
-          </pre>
-        </div>
-        <div id="tab-author-sc-2">
-          <pre id="example-author-yarrrml-sc-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ], [
-                a foaf:Person ;
-                rdfs:label "Jane Doe" ;
-                foaf:homepage &lt;https://janedoe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-        <div id="tab-author-sc-3">
-          <pre id="example-author-yarrrml-sc-rmlio" class="example" title="mapping with multiple authors (RML.io)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ], [
-                a foaf:Person ;
-                rdfs:label "Jane Doe" ;
-                foaf:homepage &lt;https://janedoe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-      </div>
-
-      <p>
-        In the case that authors have a WebID, it can be used instead of providing the name, email and so on.
-        In the following example the same two authors are added via their WebIDs.
-      </p>
-
-      <div id="tabs-author-webid" class="nanotabs">
-        <ul>
-          <li><a href="#tab-author-webid-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-webid-2">RML-Core</a></li>
-          <li><a href="#tab-author-webid-3">RML.io</a></li>
-        </ul>
-        <div id="tab-author-webid-1">
-          <pre id="example-author-yarrrml-webid" class="nohighlight example" title="mapping with multiple authors">
-            authors:
-              - http://johndoe.com/#me
-              - http://janedoe.com/#me
-          </pre>
-        </div>
-        <div id="tab-author-webid-2">
-          <pre id="example-author-yarrrml-webid-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor &lt;http://johndoe.com/#me&gt;, &lt;http://janedoe.com/#me&gt; ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-        <div id="tab-author-webid-3">
-          <pre id="example-author-yarrrml-webid-rmlio" class="example" title="mapping with multiple authors (RML.io)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor &lt;http://johndoe.com/#me&gt;, &lt;http://janedoe.com/#me&gt; ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-      </div>
-
-      <p>
-        In all the above cases when there is only author, an array is not needed.
-        In the following example one author is defined.
-      </p>
-
-      <div id="tabs-author-sc-single" class="nanotabs">
-        <ul>
-          <li><a href="#tab-author-sc-single-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab-author-sc-single-2">RML-Core</a></li>
-          <li><a href="#tab-author-sc-single-3">RML.io</a></li>
-        </ul>
-        <div id="tab-author-sc-single-1">
-          <pre id="example-author-yarrrml-sc-single" class="nohighlight example" title="mapping with multiple authors">
-            authors: John Doe &lt;john@doe.com&gt;
-          </pre>
-        </div>
-        <div id="tab-author-sc-single-2">
-          <pre id="example-author-yarrrml-sc-single-rmlcore" class="example" title="mapping with multiple authors (RML-Core)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-        <div id="tab-author-sc-single-3">
-          <pre id="example-author-yarrrml-sc-single-rmlio" class="example" title="mapping with multiple authors (RML.io)">
-            &lt;#rules&gt; a void:Dataset ;
-              dc:contributor [
-                a foaf:Person ;
-                rdfs:label "John Doe" ;
-                foaf:mbox &lt;mailto:john@doe.com&gt;
-              ] ;
-              void:exampleResource &lt;#person&gt; .
-          </pre>
-        </div>
-      </div>
     </section>
+
 
     <section>
       <h2>Template</h2>
 
       <p>
-        A template contains 0 or more constant strings and 0 or more references to data in a data.
+        A template contains 0 or more constant strings and 0 or more references to data in a data source.
         References are prefixed with <code>$(</code> and suffixed with <code>)</code>.
-        For example, <code>foo</code> is a template with one constant string.
-        <code>$(id)</code> is a template with one reference to <code>id</code>.
-        <code>foo-$(id)</code> is a template with one constant string <code>foo-</code> and one reference to <code>id</code>.
       </p>
 
       <p>
-        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash:
-        <code>$(\(test\))</code> is the reference <code>(test)</code>.
+        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash.
         Prefixed names in references and templates are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
       </p>
+
+      <aside class="example" title="templates">
+        <ul>
+          <li><code>foo</code> is a template with one constant string.</li>
+          <li><code>$(id)</code> is a template with one reference to <code>id</code>.</li>
+          <li><code>foo-$(id)</code> is a template with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
+          <li><code>$(\(test\))</code> is a template with one reference to <code>(test)</code>.</li>
+        </ul>
+      </aside>
     </section>
 
     <section>
@@ -784,32 +582,36 @@
         <p>
           This key's value describes what type of data source is used,
           so that the correct way of connecting to the data source can be determined.
-          By default a local file is assumed when the <code>access</code> value is a path such as <code>file.json</code>.
-          The value of type is then implicitly <code>localfile</code>.
-          By default a remote file is assumed and retrieved via an HTTP GET when a URL is given such as <code>http://example.org/file.json</code>.
-          The value of type is then implicitly <code>remotefile</code>.
           The following values are supported:
         </p>
 
-        <table>
-          <tr><th>Data source type</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td><a href="https://www.oracle.com/database/technologies/">Oracle Database</a></td><td>oracle</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.mysql.com/">MySQL</a></td><td>mysql</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="http://hsqldb.org/">HSQLDB</a></td><td>hsql</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.postgresql.org/">PostgreSQL</a></td><td>postgresql</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.ibm.com/products/db2-database">IBM DB2</a></td><td>db2</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.ibm.com/products/informix">IBM Informix</a></td><td>informix</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.actian.com/data-management/actian-x-hybrid-rdbms/">Ingres</a></td><td>ingres</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise (formerly Sybase ASE)</a></td><td>sybasease</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere (formerly Sybase SQL Anywhere)</a></td><td>sybasesqlanywhere</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://firebirdsql.org/">Firebird</a></td><td>firebird</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>mssql</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://virtuoso.openlinksw.com/">Virtuoso</a></td><td>virtuoso</td><td>RML or RML-IO, and D2RQ</td></tr>
-          <tr><td><a href="https://www.w3.org/WoT/">Web of Things</a></td><td>wot</td><td>RML and WOT</td></tr>
-          <tr><td>SPARQL endpoint</td><td>sparql</td><td>RML and SD</td></tr>
-          <tr><td>Local file</td><td>localfile</td><td>RML or RML-IO</td></tr>
-          <tr><td>Remote file</td><td>remotefile</td><td>RML or RML-IO</td></tr>
+        <table class="values">
+          <caption>Values of <code>type</code> (data sources)</caption>
+          <tr><th>Value</th><th>Data source type</th><th>Required profiles</th></tr>
+          <tr><td><code>localfile</code></td><td>Local file (default for a path)</td><td>RML or RML-IO</td></tr>
+          <tr><td><code>remotefile</code></td><td>Remote file (default for a URL)</td><td>RML or RML-IO</td></tr>
+          <tr><td><code>oracle</code></td><td><a href="https://www.oracle.com/database/technologies/">Oracle Database</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>mysql</code></td><td><a href="https://www.mysql.com/">MySQL</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>hsql</code></td><td><a href="http://hsqldb.org/">HSQLDB</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>postgresql</code></td><td><a href="https://www.postgresql.org/">PostgreSQL</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>db2</code></td><td><a href="https://www.ibm.com/products/db2-database">IBM DB2</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>informix</code></td><td><a href="https://www.ibm.com/products/informix">IBM Informix</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>ingres</code></td><td><a href="https://www.actian.com/data-management/actian-x-hybrid-rdbms/">Ingres</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>sybasease</code></td><td><a href="https://www.sap.com/products/sybase-ase.html">SAP Adaptive Server Enterprise (formerly Sybase ASE)</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>sybasesqlanywhere</code></td><td><a href="https://www.sap.com/products/sql-anywhere.html">SAP SQL Anywhere (formerly Sybase SQL Anywhere)</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>firebird</code></td><td><a href="https://firebirdsql.org/">Firebird</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>mssql</code></td><td><a href="https://www.microsoft.com/en-gb/sql-server/sql-server-2019">Microsoft SQL Server</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>virtuoso</code></td><td><a href="https://virtuoso.openlinksw.com/">Virtuoso</a></td><td>RML or RML-IO, and D2RQ</td></tr>
+          <tr><td><code>wot</code></td><td><a href="https://www.w3.org/WoT/">Web of Things</a></td><td>RML and WOT</td></tr>
+          <tr><td><code>sparql</code></td><td>SPARQL endpoint</td><td>RML and SD</td></tr>
         </table>
+
+        <p>
+          Without <code>type</code>, a local file is assumed when the <code>access</code> value is a path such as <code>file.json</code>:
+          the type is then implicitly <code>localfile</code>.
+          A remote file, retrieved via an HTTP GET, is assumed when the <code>access</code> value is a URL such as <code>http://example.org/file.json</code>:
+          the type is then implicitly <code>remotefile</code>.
+        </p>
 
         <div class="note">
           <p>
@@ -825,10 +627,17 @@
 
         <p>
           This key's value describes where the data source can be accessed.
-          Examples are <code>file.json</code> and <code>http://example.org/my/db</code>.
           The value can also be a list: the mapping is then applied to every value, with the other keys the same,
           as if the source were written once per value.
         </p>
+
+        <aside class="example" title="values of access">
+          <ul>
+            <li><code>file.json</code>: a local file.</li>
+            <li><code>http://example.org/my/db</code>: a remote file, or a database when <code>type</code> says so.</li>
+            <li><code>[people-1.json, people-2.json]</code>: two local files, each mapped with the same keys.</li>
+          </ul>
+        </aside>
       </section>
 
       <section>
@@ -853,12 +662,13 @@
           RML-IO has no SQL versions: a query is an SQL query (<code>rml:SQL2008Query</code>).
         </p>
 
-        <table>
-          <tr><th>Query formulation</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td><a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a> (default for SPARQL endpoint)</td><td>sparql11</td><td>RML and SD</td></tr>
-          <tr><td><a href="https://en.wikipedia.org/wiki/SQL:2008">SQL:2008</a></td><td>sql2008</td><td>RML and D2RQ, or R2RML</td></tr>
-          <tr><td><a href="https://en.wikipedia.org/wiki/SQL:2011">SQL:2011</a></td><td>sql2011</td><td>RML and D2RQ, or R2RML</td></tr>
-          <tr><td><a href="https://en.wikipedia.org/wiki/SQL:2016">SQL:2016</a></td><td>sql2016</td><td>RML and D2RQ, or R2RML</td></tr>
+        <table class="values">
+          <caption>Values of <code>queryFormulation</code></caption>
+          <tr><th>Value</th><th>Query formulation</th><th>Required profiles</th></tr>
+          <tr><td><code>sparql11</code></td><td><a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a> (default for SPARQL endpoint)</td><td>RML and SD</td></tr>
+          <tr><td><code>sql2008</code></td><td><a href="https://en.wikipedia.org/wiki/SQL:2008">SQL:2008</a></td><td>RML and D2RQ, or R2RML</td></tr>
+          <tr><td><code>sql2011</code></td><td><a href="https://en.wikipedia.org/wiki/SQL:2011">SQL:2011</a></td><td>RML and D2RQ, or R2RML</td></tr>
+          <tr><td><code>sql2016</code></td><td><a href="https://en.wikipedia.org/wiki/SQL:2016">SQL:2016</a></td><td>RML and D2RQ, or R2RML</td></tr>
         </table>
       </section>
 
@@ -894,14 +704,15 @@
           This key's supported values are.
         </p>
 
-        <table>
-          <tr><th>Reference formulation</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td>CSV (tables with columns and rows)</td><td>csv</td><td>RML or RML-IO</td></tr>
-          <tr><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td><td>jsonpath</td><td>RML or RML-IO</td></tr>
-          <tr><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td><td>xpath</td><td>RML or RML-IO</td></tr>
-          <tr><td><a href="https://www.w3.org/TR/xquery/">XQuery</a></td><td>xquery</td><td>RML</td></tr>
-          <tr><td><a href="https://www.w3.org/TR/selectors-3/">CSS3 selectors</a></td><td>css3</td><td>RML or RML-IO</td></tr>
-          <tr><td>SPARQL results in CSV, with the iterator as SPARQL query</td><td>sparqlcsv</td><td>RML-IO</td></tr>
+        <table class="values">
+          <caption>Values of <code>referenceFormulation</code></caption>
+          <tr><th>Value</th><th>Reference formulation</th><th>Required profiles</th></tr>
+          <tr><td><code>csv</code></td><td>CSV (tables with columns and rows)</td><td>RML or RML-IO</td></tr>
+          <tr><td><code>jsonpath</code></td><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td><td>RML or RML-IO</td></tr>
+          <tr><td><code>xpath</code></td><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td><td>RML or RML-IO</td></tr>
+          <tr><td><code>xquery</code></td><td><a href="https://www.w3.org/TR/xquery/">XQuery</a></td><td>RML</td></tr>
+          <tr><td><code>css3</code></td><td><a href="https://www.w3.org/TR/selectors-3/">CSS3 selectors</a></td><td>RML or RML-IO</td></tr>
+          <tr><td><code>sparqlcsv</code></td><td>SPARQL results in CSV, with the iterator as SPARQL query</td><td>RML-IO</td></tr>
         </table>
       </section>
 
@@ -1022,10 +833,11 @@
 
         <p>This key's value defines the operation type for the Web of Things description.</p>
 
-        <table>
-          <tr><th>Operation</th><th>Value</th><th>Operation type</th></tr>
-          <tr><td>Retrieve data from Web API or stream</td><td><code>read</code></td><td><code>td:readproperty</code></td></tr>
-          <tr><td>Push data to Web API or stream</td><td><code>write</code></td><td><code>td:writeproperty</code></td></tr>
+        <table class="values">
+          <caption>Values of <code>operationType</code></caption>
+          <tr><th>Value</th><th>Operation</th><th>Operation type</th></tr>
+          <tr><td><code>read</code></td><td>Retrieve data from Web API or stream</td><td><code>td:readproperty</code></td></tr>
+          <tr><td><code>write</code></td><td>Push data to Web API or stream</td><td><code>td:writeproperty</code></td></tr>
         </table>
       </section>
 
@@ -1035,10 +847,11 @@
         <p>Web of Things Security description to describe how authentication
         should be performed againast a Web API or stream when accessing its data.</p>
 
-        <table>
-          <tr><th>Security</th><th>Value</th><th>Web of Things Security scheme</th></tr>
-          <tr><td>Security through API key</td><td><code>apikey</code></td><td><code>wotsec:APISecurityScheme</code></td></tr>
-          <tr><td>No security</td><td><code>none</code></td><td><code>wotsec:NoSecurityScheme</code></td></tr>
+        <table class="values">
+          <caption>Values of <code>type</code> (security)</caption>
+          <tr><th>Value</th><th>Security</th><th>Web of Things Security scheme</th></tr>
+          <tr><td><code>apikey</code></td><td>Security through API key</td><td><code>wotsec:APISecurityScheme</code></td></tr>
+          <tr><td><code>none</code></td><td>No security</td><td><code>wotsec:NoSecurityScheme</code></td></tr>
         </table>
 
         <p>
@@ -1521,10 +1334,11 @@
         RML describes a local file as a VoID data dump (<code>void:dataDump</code>), and RML-IO as a file path (<code>rml:FilePath</code>).
         The following values are supported:</p>
 
-        <table>
-          <tr><th>Target type</th><th>Value</th><th>Required profiles</th></tr>
-          <tr><td>Local file (default)</td><td><code>localfile</code></td><td>RML, RMLT and VOID, or RML-IO</td></tr>
-          <tr><td>SPARQL endpoint, updated with SPARQL Update</td><td><code>sparql</code> or <code>sd</code></td><td>RML, RMLT and SD</td></tr>
+        <table class="values">
+          <caption>Values of <code>type</code> (targets)</caption>
+          <tr><th>Value</th><th>Target type</th><th>Required profiles</th></tr>
+          <tr><td><code>localfile</code></td><td>Local file (default)</td><td>RML, RMLT and VOID, or RML-IO</td></tr>
+          <tr><td><code>sparql</code> or <code>sd</code></td><td>SPARQL endpoint, updated with SPARQL Update</td><td>RML, RMLT and SD</td></tr>
         </table>
 
         <p class="note" title="Deprecated">
@@ -1549,31 +1363,32 @@
         [[DataIO]]. The supported serialization formats are listed by the
         <a href="http://w3.org/ns/formats">W3C Formats namespace</a>. </p>
 
-        <table>
-          <tr><th>Serialization format</th><th>Value</th></tr>
-          <tr><td>JSON-LD</td><td>jsonld</td></tr>
-          <tr><td>N3</td><td>n3</td></tr>
-          <tr><td>N-Triples</td><td>ntriples</td></tr>
-          <tr><td>N-Quads</td><td>nquads</td></tr>
-          <tr><td>LD Patch</td><td>ldpatch</td></tr>
-          <tr><td>microdata</td><td>microdata</td></tr>
-          <tr><td>OWL XML Serialization</td><td>owlxml</td></tr>
-          <tr><td>OWL Functional Syntax</td><td>owlfunctional</td></tr>
-          <tr><td>OWL Manchester Syntax</td><td>owlmanchester</td></tr>
-          <tr><td>POWDER</td><td>powder</td></tr>
-          <tr><td>POWDER-S</td><td>powder-s</td></tr>
-          <tr><td>PROV-N</td><td>prov-n</td></tr>
-          <tr><td>PROV-XML</td><td>prov-xml</td></tr>
-          <tr><td>RDFa</td><td>rdfa</td></tr>
-          <tr><td>RDF/JSON</td><td>rdfjson</td></tr>
-          <tr><td>RDF/XML</td><td>rdfxml</td></tr>
-          <tr><td>RIF XML Syntax</td><td>rifxml</td></tr>
-          <tr><td>SPARQL Results in XML</td><td>sparqlxml</td></tr>
-          <tr><td>SPARQL Results in JSON</td><td>sparqljson</td></tr>
-          <tr><td>SPARQL Results in CSV</td><td>sparqlcsv</td></tr>
-          <tr><td>SPARQL Results in TSV</td><td>sparqltsv</td></tr>
-          <tr><td>Turtle</td><td>turtle</td></tr>
-          <tr><td>TriG</td><td>trig</td></tr>
+        <table class="values">
+          <caption>Values of <code>serialization</code></caption>
+          <tr><th>Value</th><th>Serialization format</th></tr>
+          <tr><td><code>nquads</code></td><td>N-Quads (default)</td></tr>
+          <tr><td><code>jsonld</code></td><td>JSON-LD</td></tr>
+          <tr><td><code>n3</code></td><td>N3</td></tr>
+          <tr><td><code>ntriples</code></td><td>N-Triples</td></tr>
+          <tr><td><code>ldpatch</code></td><td>LD Patch</td></tr>
+          <tr><td><code>microdata</code></td><td>microdata</td></tr>
+          <tr><td><code>owlxml</code></td><td>OWL XML Serialization</td></tr>
+          <tr><td><code>owlfunctional</code></td><td>OWL Functional Syntax</td></tr>
+          <tr><td><code>owlmanchester</code></td><td>OWL Manchester Syntax</td></tr>
+          <tr><td><code>powder</code></td><td>POWDER</td></tr>
+          <tr><td><code>powder-s</code></td><td>POWDER-S</td></tr>
+          <tr><td><code>prov-n</code></td><td>PROV-N</td></tr>
+          <tr><td><code>prov-xml</code></td><td>PROV-XML</td></tr>
+          <tr><td><code>rdfa</code></td><td>RDFa</td></tr>
+          <tr><td><code>rdfjson</code></td><td>RDF/JSON</td></tr>
+          <tr><td><code>rdfxml</code></td><td>RDF/XML</td></tr>
+          <tr><td><code>rifxml</code></td><td>RIF XML Syntax</td></tr>
+          <tr><td><code>sparqlxml</code></td><td>SPARQL Results in XML</td></tr>
+          <tr><td><code>sparqljson</code></td><td>SPARQL Results in JSON</td></tr>
+          <tr><td><code>sparqlcsv</code></td><td>SPARQL Results in CSV</td></tr>
+          <tr><td><code>sparqltsv</code></td><td>SPARQL Results in TSV</td></tr>
+          <tr><td><code>turtle</code></td><td>Turtle</td></tr>
+          <tr><td><code>trig</code></td><td>TriG</td></tr>
         </table>
       </section>
 
@@ -1584,12 +1399,14 @@
         compression algorithms are listed by the <a href="http://semweb.mmlab.be/ns/rml-compression#">
         Compression namespace</a>. </p>
 
-        <table>
-          <tr><th>Compression algorithm</th><th>Value</th></tr>
-          <tr><td>GZip</td><td>gzip</td></tr>
-          <tr><td>Zip</td><td>zip</td></tr>
-          <tr><td>TarGZip</td><td>targz</td></tr>
-          <tr><td>TarXz</td><td>tarxz</td></tr>
+        <table class="values">
+          <caption>Values of <code>compression</code> (targets)</caption>
+          <tr><th>Value</th><th>Compression algorithm</th></tr>
+          <tr><td>&ndash;</td><td>None (default)</td></tr>
+          <tr><td><code>gzip</code></td><td>GZip</td></tr>
+          <tr><td><code>zip</code></td><td>Zip</td></tr>
+          <tr><td><code>targz</code></td><td>TarGZip</td></tr>
+          <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
         </table>
       </section>
 
@@ -2947,6 +2764,8 @@
 
         It is possible to specify multiple predicates and objects.
         In this case an array of templates is used.
+        Every predicate is combined with every object (a cross product),
+        so the following example gives four triples per person: a name and a label with the first name, and a name and a label with the last name.
 
         <div id="tabs-16" class="nanotabs">
           <ul>
@@ -3113,23 +2932,29 @@
         </div>
 
         <p>
+          The default term type of a term depends on its position.
           An object is a literal by default, also when it is a constant or a template.
-          This also holds for the members of a collection (see RML-CC).
           It differs from R2RML, RML, and RML-CC, where a constant or template object map (or member) is an IRI by default,
-          so a processor that generates those rules writes the term type Literal explicitly.
-          The objects of <code>rdf:type</code> are IRIs by default,
-          whether the predicate is written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI.
-          An object is an IRI with <code>type: iri</code> or the suffix <code>~iri</code>,
-          a blank node with <code>type: blank</code> or the suffix <code>~blank</code>, with or without a <code>value</code>, as for subjects,
-          and a literal with <code>type: literal</code> or the suffix <code>~literal</code>, also as the object of <code>rdf:type</code>.
+          so for those cases, a processor that generates those rules writes the term type Literal explicitly.
+        </p>
+
+        <table>
+          <caption>Term types</caption>
+          <tr><th>Position</th><th>Default term type</th><th>Other term types</th></tr>
+          <tr><td>Subject</td><td>IRI; a blank node when <code>subjects</code> is <code>null</code> or left out</td><td>blank node: <code>type: blank</code></td></tr>
+          <tr><td>Predicate</td><td>IRI</td><td>&ndash;</td></tr>
+          <tr><td>Object</td><td>literal</td><td>IRI: <code>~iri</code> or <code>type: iri</code>; blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code>, as for subjects</td></tr>
+          <tr><td>Object of <code>rdf:type</code>, written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI</td><td>IRI</td><td>literal: <code>~literal</code> or <code>type: literal</code>; blank node as for other objects</td></tr>
+          <tr><td>Graph</td><td>IRI</td><td>&ndash;</td></tr>
+          <tr><td>Member of a collection (see RML-CC)</td><td>literal</td><td>as for objects</td></tr>
+        </table>
+
+        <p>
           A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5:
           in the short form, a number is a literal without a datatype, and in the long form (<code>value</code>),
           it gets the datatype <code>xsd:integer</code> or <code>xsd:double</code>; a boolean gets the datatype <code>xsd:boolean</code>.
           To keep the text of a number, quote it (<code>"1.50"</code>).
           The suffixes <code>~iri</code>, <code>~blank</code>, <code>~literal</code>, and <code>~lang</code> only apply to objects.
-          The default term type depends on the position of the term, not on how its value is written
-          (a reference, a template, a constant, or a function):
-          a subject is an IRI, an object is a literal (an IRI for <code>rdf:type</code>), and a predicate or a graph is an IRI.
         </p>
 
         <p>
@@ -4007,8 +3832,7 @@
         <h2>Collections and containers</h2>
 
         <p>
-          An object or a subject can be an RDF collection or container (it needs RML-CC),
-          as proposed by YARRRML-CC [[YARRRML-CC]].
+          An object or a subject can be an RDF collection or container (it needs RML-CC).
           The key <code>gather</code> gives its members, and the key <code>gatherAs</code> its kind:
           <code>list</code> (an RDF list), <code>bag</code>, <code>seq</code>, or <code>alt</code> (an RDF container).
           The value of <code>gather</code> is a member or a list of members, written like objects:
@@ -4922,6 +4746,73 @@
     </section>
 
     <section>
+      <h2>Authors</h2>
+
+      <p>
+        The key <code>authors</code> at the root of the document gives the authors of the YARRRML rules:
+        a list of authors, or one author without a list.
+        An author is a collection with the keys <code>name</code>, <code>email</code>, and <code>website</code>;
+        a string <code>name &lt;email&gt; (website)</code>, the short form of that collection;
+        or the WebID of the author.
+        In the following example, the three authors use these three forms.
+      </p>
+
+      <p class="note">
+        The authors describe the rules as a whole: the generated rules are a <code>void:Dataset</code> with the authors as contributors.
+        The reference implementation also links that dataset to the triples maps it contains with <code>void:exampleResource</code>,
+        as the generated rules below show.
+        This link is a choice of YARRRML-Parser, not a requirement of YARRRML.
+      </p>
+
+      <div id="tabs-author" class="nanotabs">
+        <ul>
+          <li><a href="#tab-author-1" class="selected">YARRRML</a></li>
+          <li><a href="#tab-author-2">RML-Core</a></li>
+          <li><a href="#tab-author-3">RML.io</a></li>
+        </ul>
+        <div id="tab-author-1">
+          <pre id="example-author-yarrrml" class="nohighlight example" title="authors">
+            authors:
+              - name: John Doe
+                email: john@doe.com
+              - Jane Doe (https://janedoe.com)
+              - http://example.org/alice#me
+          </pre>
+        </div>
+        <div id="tab-author-2">
+          <pre id="example-author-yarrrml-rmlcore" class="example" title="authors (RML-Core)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ], &lt;http://example.org/alice#me&gt; ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+        <div id="tab-author-3">
+          <pre id="example-author-yarrrml-rmlio" class="example" title="authors (RML.io)">
+            &lt;#rules&gt; a void:Dataset ;
+              dc:contributor [
+                a foaf:Person ;
+                rdfs:label "John Doe" ;
+                foaf:mbox &lt;mailto:john@doe.com&gt;
+              ], [
+                a foaf:Person ;
+                rdfs:label "Jane Doe" ;
+                foaf:homepage &lt;https://janedoe.com&gt;
+              ], &lt;http://example.org/alice#me&gt; ;
+              void:exampleResource &lt;#person&gt; .
+          </pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
       <h2>Shortcuts</h2>
 
       <section>
@@ -4948,18 +4839,17 @@
 
           <p>
             Inside a mapping, <code>s</code> is <code>subjects</code>.
-            A key and its short keys are the same key, so a collection should use only one of them.
-            When it uses several, the one written last is used, as for any key that YAML repeats,
-            and a processor should warn about it.
+            A key and its short keys are the same key, so a collection MUST NOT use more than one of them.
           </p>
       </section>
 
       <section>
         <h2>Predicates</h2>
 
-          <ul>
-            <li>http://www.w3.org/1999/02/22-rdf-syntax-ns#type: a</li>
-          </ul>
+          <table>
+            <tr><th>Predicate</th><th>Short form</th></tr>
+            <tr><td><code>rdf:type</code></td><td><code>a</code></td></tr>
+          </table>
       </section>
     </section>
 
@@ -4983,13 +4873,14 @@
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
         an unknown compression or authentication type, an inverse predicate with a literal object,
+        a rule that uses a key together with its short key,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 
       <p>
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source, an external reference without a value,
-        a key next to its short key, or a feature that the generated rules cannot express.
+        or a feature that the generated rules cannot express.
       </p>
     </section>
 
