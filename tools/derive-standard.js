@@ -4,15 +4,13 @@
  * - generates the RML rules of every example with YARRRML-Parser (the RML Core output), as tools/generate-examples.js does;
  * - leaves out the references that standard.html does not cite;
  * - fails when standard.html mentions what the rules leave out, when an example cannot be expressed in RML,
- *   or when its elements are not balanced;
- * - records the commit of dev.html that standard.html is derived from, for the next derivation.
+ *   or when its elements are not balanced.
  *
  * Usage: node tools/derive-standard.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
  */
 
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
 const { tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES } = require('./generate-examples.js');
 
 const SPEC_DIR = path.resolve(__dirname, '..');
@@ -21,7 +19,6 @@ const STANDARD = path.join(SPEC_DIR, 'standard.html');
 // What standard.html must not mention: profiles, modules, other versions of RML, and implementations.
 const FORBIDDEN = /\b(profiles?|R2RML|\[R2\]RML|RML[- ]Core|RML-IO|RML-FNML|RML-CC|RML-LV|RMLT|RML\.io|RMLMapper|FnML|DataIO|YARRRML[- ]Parser|reference implementation|Yatter|Morph-KGC|external references?)\b/gi;
 const BALANCED = ['section', 'div', 'pre', 'table', 'dl', 'ul', 'p'];
-const BASE = /<!-- Derived from dev\.html of commit (\w+)\. -->/;
 
 // The RML rules of an example, without the link of the authors to the triples maps (a choice of YARRRML-Parser).
 function rulesOf(result) {
@@ -73,16 +70,6 @@ function check(html, problems) {
   });
 }
 
-// The last commit of dev.html, which standard.html is now derived from.
-function withBase(html) {
-  const git = (...args) => execFileSync('git', args, { cwd: SPEC_DIR, encoding: 'utf8' }).trim();
-  if (git('status', '--porcelain', '--', 'dev.html')) {
-    console.warn('dev.html has uncommitted changes: the recorded base is its last commit, so the next derivation shows those changes again.');
-  }
-  const comment = `<!-- Derived from dev.html of commit ${git('log', '-1', '--format=%H', '--', 'dev.html')}. -->`;
-  return BASE.test(html) ? html.replace(BASE, comment) : html.replace(/^(<!DOCTYPE html>\r?\n)/i, `$1${comment}\n`);
-}
-
 function main() {
   const problems = [];
   let html = withRMLExamples(withoutUncited(fs.readFileSync(STANDARD, 'utf8')), problems);
@@ -92,9 +79,8 @@ function main() {
     process.exit(1);
   }
 
-  html = withBase(html);
   fs.writeFileSync(STANDARD, html);
-  console.log(`standard.html completed, derived from dev.html of commit ${html.match(BASE)[1]}.`);
+  console.log('standard.html completed.');
 }
 
 main();

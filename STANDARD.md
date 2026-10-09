@@ -6,8 +6,9 @@ It is derived from the spec (`dev.html`) with the rules below, by an agent (or a
 
 ## How to derive
 
-1. Find the base: the first lines of `standard.html` hold `<!-- Derived from dev.html of commit <hash>. -->`.
-2. Show what changed since: `git diff <hash> -- dev.html` (and the uncommitted changes of `dev.html`, if any).
+1. Find the base: the last commit of `standard.html`, `git log -1 --format=%H -- standard.html`.
+   Commit `dev.html` and `standard.html` together, so that this commit holds the `dev.html` that `standard.html` is derived from.
+2. Show what changed since: `git diff <hash> -- dev.html` (this includes the uncommitted changes of `dev.html`).
    Nothing changed: stop.
 3. Apply those changes to `standard.html`, following the rules below:
    carry a change over as it is, change it as the rules say, leave it out, or move it to the appendix "Extensions".
@@ -16,12 +17,12 @@ It is derived from the spec (`dev.html`) with the rules below, by an agent (or a
    A new example is a `div.nanotabs` with a YARRRML tab, as in `dev.html`; its other tabs may be left as they are.
 4. Run `node tools/derive-standard.js [path to yarrrml-parser]` in the spec folder.
    It writes the RML tab of every example with YARRRML-Parser (the RML Core output, as `tools/generate-examples.js` does),
-   leaves out the references that are no longer cited, and records the commit of `dev.html` as the new base.
+   and leaves out the references that are no longer cited.
    It writes nothing when `standard.html` mentions what rules 2 and 3 leave out, when an example cannot be expressed in RML,
    or when its elements are not balanced: fix `standard.html` and run it again.
 5. Report what was carried over, changed, left out, or moved, and every change of `dev.html` that no rule covers.
 
-When there is no base yet, derive `standard.html` from the whole of `dev.html` the same way.
+When `standard.html` has no commit yet, derive `standard.html` from the whole of `dev.html` the same way.
 
 ## Rules
 

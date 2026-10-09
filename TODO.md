@@ -1,5 +1,10 @@
 # TODO
 
+## Now
+
+- Handle the ELS review of standard.html (`standard-els.html`) with the plan in `../els-review-plan.md`: do the topics T0–T23 in order, one commit per topic per repository.
+
+
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
@@ -7,7 +12,10 @@
 
 ## Later
 
-- I would expect the yarrrml core vs extensions overview to be a separate page, so the spec itself remains pure.
+- A primer: extend the getting-started tutorial with databases and how a processor runs, and move there the section "Query formulation vs reference formulation" and the overview "Core YARRRML and its extensions", so the spec itself remains pure. Nothing leaves `dev.html` until the primer exists.
+- A long form of a join condition, ready for functions, once RML Core supports functions on joins (`../yarrrml-parser/TODO.md`, "Later", has the related item).
+- How the extensions relate to the RML IO Registry and to older versions of RML.
+- RML-IO features that YARRRML cannot express: `rml:root` as an absolute path (a literal), XPath namespaces (`rml:namespace`), CSVW properties other than the delimiter, and remote files as a DCAT distribution (YARRRML-Parser now writes a URL as a plain `rml:source` literal, which is not RML-IO).
 - WoT over MQTT and Kafka, aligned with the source examples of RML-IO (issue #10 of `kg-construct/yarrrml`), together with the parser (`../yarrrml-parser/TODO.md`, "Later").
 - Upstream, to raise separately:
   - The SQL page of `kg-construct/rml-io-registry` says the iterator "is always row-based over a table", while RML-IO says the iterator holds the SQL query or the table name. Both can be read together (the query or table gives the rows), but the registry could say so.
