@@ -19,9 +19,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Functions: an example of a function on a subject, the term type of a parameter value (as for objects), the rules of the one-line syntax with nested functions, and `return`.
 - External references from outside the document.
 - A section on conformance and errors.
-- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), what a null value is without `null`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and an example of a Web API source described with the Web of Things.
-- Databases: the key `table`, how RML-IO writes a table and a query (`rml:SQL2008Table`, `rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
-- Targets on every term, the defaults of the short form of a target, and the target type `sd` (the same as `sparql`).
+- Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), what a null value is without `null`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and examples of `encoding`, `null`, `delimiter`, `table`, and a Web API source described with the Web of Things.
+- Databases: the key `table`, the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a table and a query (`rml:SQL2008Table`, `rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
+- Targets on every term, the defaults of the short form of a target, the target type `sd` (the same as `sparql`), and `root` (RML-IO), with the same default as for sources: the folder of the YARRRML document.
 - The last `~` of a compact source or target separates the access from the reference formulation or type.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
 - Collections and containers (RML-CC): `gather`, `gatherAs`, and `empty`, with `list`, `bag`, `seq`, and `alt` as its shortcut.

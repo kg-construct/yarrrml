@@ -365,11 +365,6 @@
           </dd>
 
 
-          <dt><dfn>query</dfn></dt>
-          <dd>Query to execute on the data source to retrieve the desired data. <br />
-            Datatype: string.
-          </dd>
-
           <dt><dfn>table</dfn></dt>
           <dd>Table of the database to retrieve the data from. <br />
             Datatype: string.
@@ -455,15 +450,6 @@
 
 
       <section>
-        <h2>Query</h2>
-
-        <p>
-          This key's value is an SQL query on the database: the rows of its result are the records.
-          It needs no reference formulation.
-        </p>
-      </section>
-
-      <section>
         <h2>Table</h2>
 
         <p>
@@ -519,6 +505,12 @@
           If no iterator is provided,
           it is unclear what the records are.
         </p>
+
+        <p>
+          The iterator of a database is an SQL query: the rows of its result are the records.
+          It needs no reference formulation.
+          A table of a database needs no iterator (see "Table").
+        </p>
       </section>
 
       <section>
@@ -569,6 +561,13 @@
           This key's value defines what a relative path of a file is relative to:
           <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
           It does not apply to a CSV file with another delimiter, which is a CSVW table (see "Delimiter"): a CSVW table has no root.
+          A target has the same key.
+        </p>
+
+        <p class="note" title="Default root">
+          In RML, a path is relative to the working directory by default.
+          The default of YARRRML is the folder of the YARRRML document,
+          so the generated rules always state the root of a path.
         </p>
       </section>
 
@@ -593,28 +592,6 @@
 
 
 
-
-      <section>
-        <h2>Query formulation vs reference formulation</h2>
-
-        <img src="resources/images/query-vs-reference-formulations.jpeg" alt="Sequence diagram showing difference between query and reference formulation">
-
-        <p>
-          In the figure above, you find a sequence diagram showing at what point the query and query formulation are used and
-          a what point the iterator and reference formulation are used.
-          The component "Processor" represents the software application that executes the RML rules that the YARRRML rules give.
-          For clarity, this conversion is not included in the figure.
-          The processor gets the <code>type</code> and <code>access</code> from the YARRRML rules.
-          It uses this information to create a connection with the data source.
-          Next, the processor gets the <code>query</code>.
-          It uses this information to query the desired data from the data source,
-          making use of the earlier created connection.
-          Once the data is retrieved the connection is closed.
-          The processor gets the <code>reference formulation</code> and <code>iterator</code>.
-          It uses this information to iterate over the retrieved data.
-        </p>
-
-      </section>
 
       <section>
         <h2>Examples</h2>
@@ -689,6 +666,45 @@
         </p>
 
         <p>
+          The following source is a CSV file in UTF-16 whose fields are separated by semicolons, which makes it a CSVW table,
+          and in which an empty value and <code>NULL</code> are missing values.
+        </p>
+
+        <div id="tabs-2e" class="nanotabs">
+          <ul>
+            <li><a href="#tab2e-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab2e-2">RML</a></li>
+          </ul>
+          <div id="tab2e-1">
+            <pre id="example-csv-keys" class="nohighlight example" title="a CSV file with an encoding, a delimiter, and null values">
+              sources:
+                person-source:
+                  access: data/person.csv
+                  referenceFormulation: csv
+                  encoding: utf-16
+                  delimiter: ";"
+                  null: ["", "NULL"]
+            </pre>
+          </div>
+          <div id="tab2e-2">
+            <pre id="example-csv-keys-rml" class="example" title="a CSV file with an encoding, a delimiter, and null values (RML)">
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:Source, csvw:Table ;
+                  csvw:url "data/person.csv" ;
+                  csvw:dialect [
+                    a csvw:Dialect ;
+                    csvw:delimiter ";"
+                  ] ;
+                  rml:encoding rml:UTF-16 ;
+                  rml:null "", "NULL"
+                ] ;
+                rml:referenceFormulation rml:CSV .
+            </pre>
+          </div>
+        </div>
+
+        <p>
         The following mapping access a SQL database and select the required data via a query.
         </p>
 
@@ -707,7 +723,7 @@
                     credentials:
                       username: root
                       password: root
-                    query: |
+                    iterator: |
                       SELECT DEPTNO, DNAME, LOC,
                       (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
                       FROM DEPT;
@@ -728,6 +744,42 @@
                   rml:iterator """SELECT DEPTNO, DNAME, LOC,
               (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
               FROM DEPT;"""
+                ] ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          The following mapping reads all rows of the table <code>DEPT</code> of a database.
+        </p>
+
+        <div id="tabs-3t" class="nanotabs">
+          <ul>
+            <li><a href="#tab3t-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab3t-2">RML</a></li>
+          </ul>
+          <div id="tab3t-1">
+            <pre id="example-db-table" class="nohighlight example" title="mapping with a table of a database as source">
+              mappings:
+                person:
+                  sources:
+                    access: jdbc:mysql://localhost/example
+                    type: mysql
+                    table: DEPT
+            </pre>
+          </div>
+          <div id="tab3t-2">
+            <pre id="example-db-table-rml" class="example" title="mapping with a table of a database as source (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a d2rq:Database ;
+                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver"
+                  ] ;
+                  rml:referenceFormulation rml:SQL2008Table ;
+                  rml:iterator "DEPT"
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
             </pre>
@@ -894,6 +946,10 @@
           <dd>Compression algorithm to use when exporting to the target.<br />
             Datatype: string.
           </dd>
+          <dt><dfn>root</dfn></dt>
+          <dd>What a relative path of a file is relative to.<br />
+            Datatype: string.
+          </dd>
         </dl>
       </section>
 
@@ -955,6 +1011,16 @@
       </section>
 
       <section>
+        <h2>Root</h2>
+
+        <p>
+          This key's value defines what a relative path of a local file is relative to,
+          as for a source (see "Root" in "Data sources"):
+          <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
+        </p>
+      </section>
+
+      <section>
         <h2>Examples</h2>
 
         <p>In the following example a single target is defined <code>person-target</code>.</p>
@@ -980,8 +1046,8 @@
                 rml:compression rml:gzip ;
                 rml:target [
                   a rml:FilePath ;
-                  rml:root rml:CurrentWorkingDirectory ;
-                  rml:path "data/dump.ttl.gz"
+                  rml:path "data/dump.ttl.gz" ;
+                  rml:root rml:MappingDirectory
                 ] .
             </pre>
           </div>
@@ -1007,8 +1073,8 @@
                 rml:compression rml:gzip ;
                 rml:target [
                   a rml:FilePath ;
-                  rml:root rml:CurrentWorkingDirectory ;
-                  rml:path "data/dump.ttl.gz"
+                  rml:path "data/dump.ttl.gz" ;
+                  rml:root rml:MappingDirectory
                 ] .
             </pre>
           </div>
@@ -1407,8 +1473,8 @@
                     rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump.ttl.gz"
+                      rml:path "data/dump.ttl.gz" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1444,8 +1510,8 @@
                     rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump.ttl.gz"
+                      rml:path "data/dump.ttl.gz" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1483,16 +1549,16 @@
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump1.nq"
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ], [
                     a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump2.nq"
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1528,16 +1594,16 @@
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump1.nq"
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ], [
                     a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump2.nq"
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1575,8 +1641,8 @@
                     rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump.jsonld.gz"
+                      rml:path "data/dump.jsonld.gz" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1617,16 +1683,16 @@
                     rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump.jsonld.gz"
+                      rml:path "data/dump.jsonld.gz" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ], [
                     a rml:LogicalTarget ;
                     rml:serialization formats:RDF_XML ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump2.rdf"
+                      rml:path "data/dump2.rdf" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .
@@ -1665,16 +1731,16 @@
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump1.nq"
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ], [
                     a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
-                      rml:root rml:CurrentWorkingDirectory ;
-                      rml:path "data/dump2.nq"
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
                     ]
                   ]
                 ] .

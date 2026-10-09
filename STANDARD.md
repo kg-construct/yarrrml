@@ -32,6 +32,7 @@ When `standard.html` has no commit yet, derive `standard.html` from the whole of
    It keeps everything that this generator supports, also what RML Core itself does not define (such as conditions on mappings and objects), except where rule 7 says otherwise.
    It leaves out what the generator does not produce: XQuery, and the query formulations (SQL versions), which RML does not use.
    A key that RML ignores is also left out of the examples (such as `queryFormulation`, or `referenceFormulation` for a database).
+   The query of a database is its `iterator`, so the key `query` (an alternative for it) and the section "Query formulation vs reference formulation" are left out.
 2. **No profiles or modules.**
    No mention of profiles (R2RML, RML.io, RMLT, D2RQ as a profile, ...), modules (RML-IO, RML-FNML, RML-CC, RML-LV), or the vocabularies of other versions of RML.
    Where `dev.html` says what a feature needs ("it needs RML-IO", "Required profiles"), the derivative says nothing;
@@ -48,13 +49,8 @@ When `standard.html` has no commit yet, derive `standard.html` from the whole of
    `s` is only the short key of `subjects`.
 6. **Left out because they do not help a standard** (decided by Ben):
    the list of database systems (one row says that the type of a database is its system, such as `mysql`),
-   the worked SPARQL example of the diagram "Query formulation vs reference formulation" (the general diagram stays),
    and the serialization formats other than JSON-LD, N-Triples, N-Quads, RDF/XML, Turtle, and TriG.
 7. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).
 
 When a description seems irrelevant for a standardization effort, but no rule covers it, ask Ben before leaving it out, and add the decision to the rules.
-
-## Open
-
-- The general diagram (`resources/images/query-vs-reference-formulations.jpeg`) still shows the query formulation, which the text and RML no longer have.
