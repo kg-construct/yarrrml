@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Functions: an example of a function on a subject, the term type of a parameter value (as for objects), the rules of the one-line syntax with nested functions, and `return`.
 - External references from outside the document.
 - A section on conformance and errors.
+- Mappings without a source, when all their terms are constants or blank nodes without a value (as in RML Core); the examples leave out sources that are not their topic.
 - Sources: `access` as a list, `compression`, `null`, and `root` (RML-IO), what a null value is without `null`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and examples of `encoding`, `null`, `delimiter`, `table`, and a Web API source described with the Web of Things.
 - Databases: the key `table`, the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a table and a query (`rml:SQL2008Table`, `rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
 - Targets on every term, the defaults of the short form of a target, the target type `sd` (the same as `sparql`), and `root`, `encoding`, and `mode` (RML-IO), with an example of `encoding` and `mode`; `root` has the same default as for sources: the folder of the YARRRML document.

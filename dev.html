@@ -460,6 +460,7 @@
       <p class="note">
         In the examples of this specification, the prefix <code>ex</code> is <code>http://example.org/</code> when an example does not declare it,
         and the generated rules are shown without their prefix declarations.
+        An example leaves out the sources of a mapping when they are not its topic.
       </p>
     </section>
 
@@ -2041,6 +2042,57 @@
             <pre id="example-mappings-rml" class="example" title="two mappings">
               &lt;#TriplesMap&gt; a rr:TriplesMap. #person
               &lt;#TriplesMap2&gt; a rr:TriplesMap. #project
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          A mapping can leave out its sources when none of its terms needs data, as in RML Core:
+          all its terms are constants, or blank nodes without a value.
+          Such a mapping generates its triples once.
+          In the following example, the mapping <code>dataset</code> describes the dataset itself.
+        </p>
+
+        <div id="tabs-nosource" class="nanotabs">
+          <ul>
+            <li><a href="#tabnosource-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabnosource-2">RML-Core</a></li>
+            <li><a href="#tabnosource-3">RML.io</a></li>
+          </ul>
+          <div id="tabnosource-1">
+            <pre id="example-mapping-without-source" class="nohighlight example" title="mapping without a source">
+              mappings:
+                dataset:
+                  subjects: ex:persons
+                  predicateobjects:
+                    - [a, ex:Dataset]
+                    - [ex:title, Persons]
+            </pre>
+          </div>
+          <div id="tabnosource-2">
+            <pre id="example-mapping-without-source-rmlcore" class="example" title="mapping without a source (RML-Core)">
+              &lt;#dataset&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:constant ex:persons ;
+                  rml:class ex:Dataset
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:title ;
+                  rml:object "Persons"
+                ] .
+            </pre>
+          </div>
+          <div id="tabnosource-3">
+            <pre id="example-mapping-without-source-rmlio" class="example" title="mapping without a source (RML.io)">
+              &lt;#dataset&gt; a rr:TriplesMap ;
+                rr:subject ex:persons ;
+                rr:predicateObjectMap [
+                  rr:predicate rdf:type ;
+                  rr:object ex:Dataset
+                ], [
+                  rr:predicate ex:title ;
+                  rr:object "Persons"
+                ] .
             </pre>
           </div>
         </div>
@@ -5438,7 +5490,7 @@
 
       <p>
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
-        a document without <code>mappings</code>, a mapping without a source, an external reference without a value,
+        a document without <code>mappings</code>, a mapping without a source that uses references, an external reference without a value,
         a field name that is not alphanumeric, or a feature that the generated rules cannot express.
       </p>
     </section>
