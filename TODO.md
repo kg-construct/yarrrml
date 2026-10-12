@@ -1,10 +1,5 @@
 # TODO
 
-## Now
-
-- Handle the ELS review of standard.html (`standard-els.html`) with the plan in `../els-review-plan.md`: do the topics T0–T23 in order, one commit per topic per repository.
-
-
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
@@ -20,3 +15,4 @@
 - Upstream, to raise separately:
   - The SQL page of `kg-construct/rml-io-registry` says the iterator "is always row-based over a table", while RML-IO says the iterator holds the SQL query or the table name. Both can be read together (the query or table gives the rows), but the registry could say so.
   - The database example of `kg-construct/rml-io` (`spec/section/source-vocabulary.md`) uses the JDBC driver `com.mysql.jdbc.Driver`. With JDBC 4 the example could drop `d2rq:jdbcDriver`, or use `com.mysql.cj.jdbc.Driver`, which replaced the old class in Connector/J 8.
+  - The text of `kg-construct/rml-io` gives `rml:compression`, `rml:encoding`, and `rml:mode` the domain `rml:Target`, while its test cases (RMLTTC0005a/b) put the compression and the encoding on the `rml:LogicalTarget`, as YARRRML-Parser does.

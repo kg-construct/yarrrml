@@ -3761,14 +3761,14 @@
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
         an unknown compression, a join condition other than <code>equal</code>, an inverse predicate with a literal object,
-        a rule that uses a key together with its short key,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 
       <p>
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source that uses references,
-        a field name that is not alphanumeric, or a feature that the generated rules cannot express.
+        a field name that is not alphanumeric, a rule that uses a key together with its short key (the last one is used),
+        or a feature that the generated rules cannot express.
       </p>
     </section>
 
