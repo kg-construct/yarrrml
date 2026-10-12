@@ -3527,8 +3527,6 @@
 
         <p>
           The key <code>datatype</code> of an object gives the datatype of the literals that the object generates.
-          It can be any expression, so that the datatype comes from the data (<code>datatype: xsd:$(type)</code>);
-          a datatype that is not a constant needs RML Core (a datatype map), because R2RML and RML of rml.io only have constant datatypes.
           In the short form, the third element of a predicate-object combination, or the second element of an object, is the datatype.
           In the following example the first names are literals with the datatype <code>xsd:string</code>.
         </p>
@@ -3622,6 +3620,10 @@
           </div>
         </div>
 
+        <p>
+          In the following example, the predicate has two objects, each with its own datatype.
+        </p>
+
         <div id="tabs-22" class="nanotabs">
           <ul>
             <li><a href="#tab22-1" class="selected">YARRRML</a></li>
@@ -3634,12 +3636,6 @@
                 person:
                   predicateobjects:
                     - predicates: foaf:name
-                      objects:
-                        - value: $(firstname)
-                          datatype: ex:string
-                        - value: $(lastname)
-                          datatype: ex:anotherString
-                    - predicates: rdfs:label
                       objects:
                         - value: $(firstname)
                           datatype: ex:string
@@ -3660,15 +3656,6 @@
                     rml:reference "lastname" ;
                     rml:datatype ex:anotherString
                   ]
-                ], [
-                  rml:predicate rdfs:label ;
-                  rml:objectMap [
-                    rml:reference "firstname" ;
-                    rml:datatype ex:string
-                  ], [
-                    rml:reference "lastname" ;
-                    rml:datatype ex:anotherString
-                  ]
                 ] .
             </pre>
           </div>
@@ -3678,15 +3665,6 @@
                 rr:subjectMap [ rr:termType rr:BlankNode ] ;
                 rr:predicateObjectMap [
                   rr:predicate foaf:name ;
-                  rr:objectMap [
-                    rml:reference "firstname" ;
-                    rr:datatype ex:string
-                  ], [
-                    rml:reference "lastname" ;
-                    rr:datatype ex:anotherString
-                  ]
-                ], [
-                  rr:predicate rdfs:label ;
                   rr:objectMap [
                     rml:reference "firstname" ;
                     rr:datatype ex:string
@@ -3712,7 +3690,7 @@
               mappings:
                 person:
                   predicateobjects:
-                    - predicates: [foaf:name, rdfs:label]
+                    - predicates: foaf:name
                       objects: [[$(firstname), ex:string], [$(lastname), ex:anotherString]]
             </pre>
           </div>
@@ -3721,7 +3699,7 @@
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
-                  rml:predicate foaf:name, rdfs:label ;
+                  rml:predicate foaf:name ;
                   rml:objectMap [
                     rml:reference "firstname" ;
                     rml:datatype ex:string
@@ -3737,13 +3715,49 @@
               &lt;#person&gt; a rr:TriplesMap ;
                 rr:subjectMap [ rr:termType rr:BlankNode ] ;
                 rr:predicateObjectMap [
-                  rr:predicate foaf:name, rdfs:label ;
+                  rr:predicate foaf:name ;
                   rr:objectMap [
                     rml:reference "firstname" ;
                     rr:datatype ex:string
                   ], [
                     rml:reference "lastname" ;
                     rr:datatype ex:anotherString
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+        <p>
+          The key <code>datatype</code> can also be any expression, so that the datatype comes from the data;
+          a datatype that is not a constant needs RML Core (a datatype map), because R2RML and RML of rml.io only have constant datatypes.
+          In the following example, the datatype of every value is the XML Schema datatype named in <code>type</code>, such as <code>integer</code> or <code>decimal</code>.
+        </p>
+
+        <div id="tabs-dtmap" class="nanotabs">
+          <ul>
+            <li><a href="#tabdtmap-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabdtmap-2">RML-Core</a></li>
+          </ul>
+          <div id="tabdtmap-1">
+            <pre id="example-datatype-map" class="nohighlight example" title="mapping with the datatype from the data">
+              mappings:
+                measurement:
+                  predicateobjects:
+                    - predicates: ex:value
+                      objects:
+                        value: $(value)
+                        datatype: xsd:$(type)
+            </pre>
+          </div>
+          <div id="tabdtmap-2">
+            <pre id="example-datatype-map-rmlcore" class="example" title="mapping with the datatype from the data (RML-Core)">
+              &lt;#measurement&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:value ;
+                  rml:objectMap [
+                    rml:reference "value" ;
+                    rml:datatypeMap [ rml:template "http://www.w3.org/2001/XMLSchema#{type}" ]
                   ]
                 ] .
             </pre>
@@ -3914,7 +3928,7 @@
               mappings:
                 person:
                   predicateobjects:
-                    - predicates: [foaf:name, rdfs:label]
+                    - predicates: foaf:name
                       objects: [[$(firstname), en~lang], [$(lastname), nl~lang]]
             </pre>
           </div>
@@ -3923,7 +3937,7 @@
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
-                  rml:predicate foaf:name, rdfs:label ;
+                  rml:predicate foaf:name ;
                   rml:objectMap [
                     rml:reference "firstname" ;
                     rml:language "en"
@@ -3939,7 +3953,7 @@
               &lt;#person&gt; a rr:TriplesMap ;
                 rr:subjectMap [ rr:termType rr:BlankNode ] ;
                 rr:predicateObjectMap [
-                  rr:predicate foaf:name, rdfs:label ;
+                  rr:predicate foaf:name ;
                   rr:objectMap [
                     rml:reference "firstname" ;
                     rml:languageMap [ rr:constant "en" ]
@@ -4125,6 +4139,106 @@
           such a mapping can be written with a logical view that adds the field of the other mapping without a join condition,
           and a condition on that field.
         </p>
+
+        <p>
+          A predicate-object combination that refers to another mapping can also have inverse predicates (see <a href="#predicates-and-objects">Predicates and objects</a>).
+          In the following example, every project is also linked to the persons that work on it, with the predicate <code>ex:hasMember</code>.
+          The inverse triples need a join too: the triples map for the inverse predicate has the subjects of the projects,
+          and refers to the persons with the child and parent of the join condition swapped.
+        </p>
+
+        <div id="tabs-refinv" class="nanotabs">
+          <ul>
+            <li><a href="#tabrefinv-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabrefinv-2">RML-Core</a></li>
+            <li><a href="#tabrefinv-3">RML.io</a></li>
+          </ul>
+          <div id="tabrefinv-1">
+            <pre id="example-ref-map-inverse" class="nohighlight example" title="interlinking two mappings in both directions">
+              mappings:
+                person:
+                  subjects: http://example.com/person/$(ID)
+                  predicateobjects:
+                    - predicates: foaf:worksFor
+                      inversepredicates: ex:hasMember
+                      objects:
+                        mapping: project
+                        condition:
+                          function: equal
+                          parameters:
+                            - [str1, $(projectID), s]
+                            - [str2, $(ID), o]
+                project:
+                  subjects: http://example.com/project/$(ID)
+            </pre>
+          </div>
+          <div id="tabrefinv-2">
+            <pre id="example-ref-map-inverse-rmlcore" class="example" title="interlinking two mappings in both directions (RML-Core)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ]
+                ] .
+
+              &lt;#project&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
+
+              &lt;#person_inverse_0&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:hasMember ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#person&gt; ;
+                    rml:joinCondition [
+                      rml:parent "projectID" ;
+                      rml:child "ID"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tabrefinv-3">
+            <pre id="example-ref-map-inverse-rmlio" class="example" title="interlinking two mappings in both directions (RML.io)">
+              &lt;#person&gt; a rr:TriplesMap ;
+                rr:subjectMap [ rr:template "http://example.com/person/{ID}" ] ;
+                rr:predicateObjectMap [
+                  rr:predicate foaf:worksFor ;
+                  rr:objectMap [
+                    rr:parentTriplesMap &lt;#project&gt; ;
+                    rr:joinCondition [
+                      rr:child "projectID" ;
+                      rr:parent "ID"
+                    ]
+                  ]
+                ] .
+
+              &lt;#project&gt; a rr:TriplesMap ;
+                rr:subjectMap [ rr:template "http://example.com/project/{ID}" ] .
+
+              &lt;#person_inverse_0&gt; a rr:TriplesMap ;
+                rr:subjectMap [ rr:template "http://example.com/project/{ID}" ] ;
+                rr:predicateObjectMap [
+                  rr:predicate ex:hasMember ;
+                  rr:objectMap [
+                    rr:parentTriplesMap &lt;#person&gt; ;
+                    rr:joinCondition [
+                      rr:parent "projectID" ;
+                      rr:child "ID"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
       </section>
 
       <section>
