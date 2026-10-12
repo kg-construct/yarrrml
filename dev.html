@@ -1681,6 +1681,16 @@
             Required profiles: RMLT and COMP. <br />
             Datatype: string.
           </dd>
+          <dt><dfn>encoding</dfn></dt>
+          <dd>Encoding to use when exporting to the target.<br />
+            Required profiles: RML-IO. <br />
+            Datatype: string.
+          </dd>
+          <dt><dfn>mode</dfn></dt>
+          <dd>How the target is opened, such as overwritten or appended to.<br />
+            Required profiles: RML-IO. <br />
+            Datatype: string.
+          </dd>
           <dt><dfn>root</dfn></dt>
           <dd>What a relative path of a file is relative to.<br />
             Required profiles: RML-IO. <br />
@@ -1772,6 +1782,36 @@
           <tr><td><code>zip</code></td><td>Zip</td></tr>
           <tr><td><code>targz</code></td><td>TarGZip</td></tr>
           <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Encoding</h2>
+
+        <p>
+          This key's value defines the encoding of the exported RDF:
+          <code>utf-8</code> (the default) or <code>utf-16</code>.
+          It needs RML-IO.
+        </p>
+      </section>
+
+      <section>
+        <h2>Mode</h2>
+
+        <p>
+          This key's value defines how the target is opened when exporting to it.
+          It needs RML-IO, which defines the modes.
+        </p>
+
+        <table class="values">
+          <caption>Values of <code>mode</code></caption>
+          <tr><th>Value</th><th>Mode</th></tr>
+          <tr><td><code>write</code></td><td>The target is created, or emptied when it exists, and the RDF is written to it (default).</td></tr>
+          <tr><td><code>append</code></td><td>The RDF is added at the end of the target, which is created when it does not exist.</td></tr>
+          <tr><td><code>read</code></td><td>The target is only read, so no RDF is exported; the target must exist.</td></tr>
+          <tr><td><code>readwrite</code></td><td>The RDF is written from the start of the target, without emptying it; the target must exist.</td></tr>
+          <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
+          <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
         </table>
       </section>
 
@@ -1878,6 +1918,37 @@
         and without <code>~</code> and a type, the target is a local file.
         The last <code>~</code> separates the access from the type, unless what follows it is part of a path (it has a <code>/</code> or a <code>.</code>), so the access may contain <code>~</code> itself.
         A target can also be written as a string: <code>person-target: data/dump.nq</code> is a local file.</p>
+
+        <p>The following target adds UTF-16 encoded RDF to the end of a file.</p>
+
+        <div id="tabs-37e" class="nanotabs">
+          <ul>
+            <li><a href="#tab37e-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab37e-2">RML-Core (+IO)</a></li>
+          </ul>
+          <div id="tab37e-1">
+            <pre id="example-target-encoding-mode" class="nohighlight example" title="target with an encoding and a mode">
+              targets:
+                person-target:
+                  access: data/dump.nq
+                  encoding: utf-16
+                  mode: append
+            </pre>
+          </div>
+          <div id="tab37e-2">
+            <pre id="example-target-encoding-mode-rmlcore" class="example" title="target with an encoding and a mode (RML-Core (+IO))">
+              &lt;#person-target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:N-Quads ;
+                rml:encoding rml:UTF-16 ;
+                rml:mode rml:Append ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump.nq" ;
+                  rml:root rml:MappingDirectory
+                ] .
+            </pre>
+          </div>
+        </div>
 
         <p>The following mapping access a SPARQL endpoint as target using SPARQL UPDATE queries:</p>
 
