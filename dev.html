@@ -1286,14 +1286,107 @@
         <p>
           A source in the <code>sources</code> collection with the key <code>viewOn</code> is a logical view on another source or view (it needs RML-LV).
           The key <code>fields</code> lists its fields:
-          <code>[name, value]</code> for a field with a value (a reference or template on the source),
+          <code>[name, value]</code> for a field with a value (an <a href="#expressions">expression</a> on the source),
           or a collection with <code>name</code> and <code>fields</code>, and optionally <code>iterator</code> and <code>referenceFormulation</code>,
           for a field that iterates over nested data.
-          A field of a nested field is referred to with a dot, such as <code>$(item.type)</code>.
-          The key <code>extend</code> joins the view with other views:
-          every join has a <code>parent</code> (a view), a <code>condition</code> (<code>[child, parent]</code>, or a list of them),
-          the <code>fields</code> of the parent to add, and a <code>jointype</code> (<code>left</code>, the default, or <code>inner</code>).
+          A field name is alphanumeric, so that a field of a nested field is referred to with a dot, such as <code>$(item.type)</code>.
+          The keys <code>leftJoin</code> and <code>innerJoin</code> join the view with other views, in a left join or an inner join:
+          each lists joins, and every join has a <code>parent</code> (a view), a <code>condition</code> (<code>[child, parent]</code>, or a list of them),
+          and the <code>fields</code> of the parent to add.
           Mappings use a view as a source, by its name.
+        </p>
+
+        <p>
+          A logical view has the following keys.
+        </p>
+
+        <dl>
+          <dt><dfn>viewOn</dfn></dt>
+          <dd>The source or the view that the view is on.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>fields</dfn></dt>
+          <dd>The fields of the view.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list.
+          </dd>
+
+          <dt><dfn>leftJoin</dfn></dt>
+          <dd>The views to join with in a left join.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list of collections.
+          </dd>
+
+          <dt><dfn>innerJoin</dfn></dt>
+          <dd>The views to join with in an inner join.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list of collections.
+          </dd>
+        </dl>
+
+        <p>
+          A field has the following keys, or is a list <code>[name, value]</code>.
+        </p>
+
+        <dl>
+          <dt><dfn>name</dfn></dt>
+          <dd>The name of the field, an alphanumeric string.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>value</dfn></dt>
+          <dd>The expression that gives the values of the field; a field without a value iterates over nested data.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string or collection.
+          </dd>
+
+          <dt><dfn>fields</dfn></dt>
+          <dd>The nested fields.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list.
+          </dd>
+
+          <dt><dfn>iterator</dfn></dt>
+          <dd>The iterator of a field without a value.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>referenceFormulation</dfn></dt>
+          <dd>The reference formulation of a field without a value.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string.
+          </dd>
+        </dl>
+
+        <p>
+          A join has the following keys.
+        </p>
+
+        <dl>
+          <dt><dfn>parent</dfn></dt>
+          <dd>The view to join with.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>condition</dfn></dt>
+          <dd>The join condition: <code>[child, parent]</code>, or a list of them.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list.
+          </dd>
+
+          <dt><dfn>fields</dfn></dt>
+          <dd>The fields of the parent to add.<br />
+            Required profiles: RML-LV. <br />
+            Datatype: list.
+          </dd>
+        </dl>
+
+        <p>
           In the following example the view on the CSV file gets the item types of the people in the JSON file.
         </p>
 
@@ -1320,12 +1413,11 @@
                   fields:
                     - [name, $(name)]
                     - [birthyear, $(birthyear)]
-                  extend:
-                    - jointype: inner
-                      parent: json-view
+                  innerJoin:
+                    - parent: json-view
                       condition: [$(name), $(name)]
                       fields:
-                        - [item_type, $(item.type)]
+                        - [itemType, $(item.type)]
 
               mappings:
                 person:
@@ -1333,7 +1425,7 @@
                   subjects: http://example.org/person/$(name)
                   predicateobjects:
                     - [ex:birthYear, $(birthyear), xsd:gYear]
-                    - [ex:itemType, $(item_type)]
+                    - [ex:itemType, $(itemType)]
             </pre>
           </div>
           <div id="tab115-2">
@@ -1393,7 +1485,7 @@
                     ] ;
                     rml:field [
                       a rml:ExpressionField ;
-                      rml:fieldName "item_type" ;
+                      rml:fieldName "itemType" ;
                       rml:reference "item.type"
                     ]
                   ]
@@ -1407,7 +1499,154 @@
                   ]
                 ], [
                   rml:predicate ex:itemType ;
-                  rml:objectMap [ rml:reference "item_type" ]
+                  rml:objectMap [ rml:reference "itemType" ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          A field with a value has a long form: a collection with <code>name</code> and <code>value</code>,
+          which can have <code>fields</code> that iterate over the value, such as a CSV text in a JSON file, with their own <code>referenceFormulation</code>.
+          In the following example every person in the JSON file has the CSV text of their items, with a column <code>type</code>.
+        </p>
+
+        <div id="tabs-lvnest" class="nanotabs">
+          <ul>
+            <li><a href="#tablvnest-1" class="selected">YARRRML</a></li>
+            <li><a href="#tablvnest-2">RML-Core (+IO/LV)</a></li>
+          </ul>
+          <div id="tablvnest-1">
+            <pre id="example-logical-views-nested" class="nohighlight example" title="mapping with a logical view with CSV in a JSON file">
+              sources:
+                people-json: [people.json~jsonpath, "$.people[*]"]
+                people-view:
+                  viewOn: people-json
+                  fields:
+                    - [name, $($.name)]
+                    - name: items
+                      value: $($.items)
+                      fields:
+                        - name: item
+                          referenceFormulation: csv
+                          fields:
+                            - [type, $(type)]
+
+              mappings:
+                person:
+                  sources: people-view
+                  subjects: http://example.org/person/$(name)
+                  predicateobjects:
+                    - [ex:itemType, $(items.item.type)]
+            </pre>
+          </div>
+          <div id="tablvnest-2">
+            <pre id="example-logical-views-nested-rmlcore" class="example" title="mapping with a logical view with CSV in a JSON file (RML-Core (+IO/LV))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalView ;
+                  rml:viewOn [
+                    a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "people.json" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:JSONPath ;
+                    rml:iterator "$.people[*]"
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "name" ;
+                    rml:reference "$.name"
+                  ], [
+                    a rml:ExpressionField ;
+                    rml:fieldName "items" ;
+                    rml:reference "$.items" ;
+                    rml:field [
+                      a rml:IterableField ;
+                      rml:fieldName "item" ;
+                      rml:referenceFormulation rml:CSV ;
+                      rml:field [
+                        a rml:ExpressionField ;
+                        rml:fieldName "type" ;
+                        rml:reference "type"
+                      ]
+                    ]
+                  ]
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{name}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:itemType ;
+                  rml:objectMap [ rml:reference "items.item.type" ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          In the following example a field of the view is the name of a person in upper case, given by a function.
+        </p>
+
+        <div id="tabs-lvfn" class="nanotabs">
+          <ul>
+            <li><a href="#tablvfn-1" class="selected">YARRRML</a></li>
+            <li><a href="#tablvfn-2">RML-Core (+IO/FNML/LV)</a></li>
+          </ul>
+          <div id="tablvfn-1">
+            <pre id="example-logical-views-function" class="nohighlight example" title="mapping with a logical view with a function in a field">
+              sources:
+                people-csv: [people.csv~csv]
+                people-view:
+                  viewOn: people-csv
+                  fields:
+                    - [name, $(name)]
+                    - name: upperName
+                      value:
+                        function: ex:toUpperCase(ex:input = $(name))
+
+              mappings:
+                person:
+                  sources: people-view
+                  subjects: http://example.org/person/$(name)
+                  predicateobjects:
+                    - [ex:name, $(upperName)]
+            </pre>
+          </div>
+          <div id="tablvfn-2">
+            <pre id="example-logical-views-function-rmlcore" class="example" title="mapping with a logical view with a function in a field (RML-Core (+IO/FNML/LV))">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalView ;
+                  rml:viewOn [
+                    a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "people.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "name" ;
+                    rml:reference "name"
+                  ], [
+                    a rml:ExpressionField ;
+                    rml:fieldName "upperName" ;
+                    rml:functionExecution [
+                      rml:function ex:toUpperCase ;
+                      rml:input [
+                        rml:parameter ex:input ;
+                        rml:inputValueMap [ rml:reference "name" ]
+                      ]
+                    ]
+                  ]
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{name}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:name ;
+                  rml:objectMap [ rml:reference "upperName" ]
                 ] .
             </pre>
           </div>
@@ -5015,7 +5254,7 @@
       <p>
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source, an external reference without a value,
-        or a feature that the generated rules cannot express.
+        a field name that is not alphanumeric, or a feature that the generated rules cannot express.
       </p>
     </section>
 

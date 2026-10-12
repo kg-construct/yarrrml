@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The last `~` of a compact source or target separates the access from the reference formulation or type.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
 - Collections and containers (RML-CC): `gather`, `gatherAs`, and `empty`, with `list`, `bag`, `seq`, and `alt` as its shortcut.
-- Logical views (RML-LV).
+- Logical views (RML-LV): fields with an expression and nested fields, alphanumeric field names, `leftJoin`, and `innerJoin`.
 - `ruleBase`, the base IRI of the generated rules, and `base` on a mapping.
 - Several documents (informative): the last definition of a name is used.
 - An overview of core YARRRML and its extensions, with what YARRRML-Parser implements, and in-memory sources (proposed by Yatter) as a feature at risk.
