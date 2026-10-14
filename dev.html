@@ -1852,11 +1852,11 @@
             <pre id="example-singletarget-yarrrrml-rmlcore" class="example" title="one target (RML-Core (+IO))">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:Turtle ;
-                rml:compression rml:gzip ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.ttl.gz" ;
-                  rml:root rml:MappingDirectory
+                  rml:root rml:MappingDirectory ;
+                  rml:compression rml:gzip
                 ] .
             </pre>
           </div>
@@ -1891,11 +1891,11 @@
             <pre id="example-st-shortcut-yarrrrml-rmlcore" class="example" title="one target using shortcuts (RML-Core (+IO))">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:Turtle ;
-                rml:compression rml:gzip ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.ttl.gz" ;
-                  rml:root rml:MappingDirectory
+                  rml:root rml:MappingDirectory ;
+                  rml:compression rml:gzip
                 ] .
             </pre>
           </div>
@@ -1941,12 +1941,12 @@
             <pre id="example-target-encoding-mode-rmlcore" class="example" title="target with an encoding and a mode (RML-Core (+IO))">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:N-Quads ;
-                rml:encoding rml:UTF-16 ;
-                rml:mode rml:Append ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.nq" ;
-                  rml:root rml:MappingDirectory
+                  rml:root rml:MappingDirectory ;
+                  rml:encoding rml:UTF-16 ;
+                  rml:mode rml:Append
                 ] .
             </pre>
           </div>
@@ -2555,11 +2555,11 @@
                   rml:logicalTarget [
                     a rml:LogicalTarget ;
                     rml:serialization formats:Turtle ;
-                    rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
                       rml:path "data/dump.ttl.gz" ;
-                      rml:root rml:MappingDirectory
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
                     ]
                   ]
                 ] .
@@ -2610,11 +2610,11 @@
                   rml:logicalTarget [
                     a rml:LogicalTarget ;
                     rml:serialization formats:Turtle ;
-                    rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
                       rml:path "data/dump.ttl.gz" ;
-                      rml:root rml:MappingDirectory
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
                     ]
                   ]
                 ] .
@@ -2807,11 +2807,11 @@
                   rml:logicalTarget [
                     a rml:LogicalTarget ;
                     rml:serialization formats:JSON-LD ;
-                    rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
                       rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
                     ]
                   ]
                 ] .
@@ -2867,11 +2867,11 @@
                   rml:logicalTarget [
                     a rml:LogicalTarget ;
                     rml:serialization formats:JSON-LD ;
-                    rml:compression rml:gzip ;
                     rml:target [
                       a rml:FilePath ;
                       rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
                     ]
                   ], [
                     a rml:LogicalTarget ;

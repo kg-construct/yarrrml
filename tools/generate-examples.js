@@ -23,7 +23,7 @@ const RMLGenerator = require(path.join(PARSER, 'lib', 'rml-generator.js'));
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
 const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();
 const Logger = require(path.join(PARSER, 'lib', 'logger.js'));
-const { prettyTurtle } = require(path.join(PARSER, 'lib', 'tools.js'));
+const { prettyTurtle } = require(path.join(PARSER, 'lib', 'pretty-turtle.js'));
 const N3 = require(path.join(PARSER, 'node_modules', 'n3'));
 const YAML = require(path.join(PARSER, 'node_modules', 'yaml'));
 
