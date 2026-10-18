@@ -144,7 +144,11 @@ function forSpec({ generator, quads, baseIRI }, focus) {
   }
   quads = generator.compact(quads);
 
-  // The generators name the rules; the spec shows those names relative to the spec (<#person>).
+  // The generators name the rules; the spec shows those names relative to the spec (<#person>),
+  // unless the example names them itself (ruleBase).
+  if (namesItsRules({ generator, baseIRI })) {
+    return quads;
+  }
   const rename = t => (t.termType === 'NamedNode' && t.value.startsWith(baseIRI) ?
     namedNode(`${SPEC_BASE}#${t.value.slice(baseIRI.length)}`) : t);
   return quads.map(q => quad(rename(q.subject), q.predicate, rename(q.object), q.graph));
@@ -152,13 +156,15 @@ function forSpec({ generator, quads, baseIRI }, focus) {
 
 // The rules of the spec are relative to the spec (<#person>).
 const SPEC_BASE = 'http://example.com/spec';
+const namesItsRules = ({ generator, baseIRI }) => baseIRI !== generator.constructor.defaultBaseIRI;
 
 function specTurtle(result, { focus, prefixes }) {
   // Triples maps first, then the rest, in the order of the parser.
   const quads = forSpec(result, focus);
   const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
   const ordered = [...quads.filter(isTriplesMapQuad), ...quads.filter(q => !isTriplesMapQuad(q))];
-  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated: `${SPEC_BASE}#`, declarations: false }).trim();
+  const generated = namesItsRules(result) ? result.baseIRI : `${SPEC_BASE}#`;
+  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, declarations: false }).trim();
 }
 
 /* Generation */
