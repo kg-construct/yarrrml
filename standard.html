@@ -177,6 +177,31 @@
 
 
     <section>
+      <h2>Expressions</h2>
+
+      <p>
+        An expression gives the values of a term.
+        It contains 0 or more constant strings and 0 or more references to data in a data source.
+        References are prefixed with <code>$(</code> and suffixed with <code>)</code>.
+        A function (see <a href="#functions">Functions</a>) is an expression too, so it can be used wherever an expression can.
+      </p>
+
+      <p>
+        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash.
+        Prefixed names in expressions, also in their references, are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
+      </p>
+
+      <aside class="example" title="expressions">
+        <ul>
+          <li><code>foo</code> is an expression with one constant string.</li>
+          <li><code>$(id)</code> is an expression with one reference to <code>id</code>.</li>
+          <li><code>foo-$(id)</code> is an expression with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
+          <li><code>$(\(test\))</code> is an expression with one reference to <code>(test)</code>.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section>
       <h2>Base IRI</h2>
 
       <p>
@@ -192,7 +217,6 @@
         In the following example the subjects of <code>person</code> are resolved against the base IRI of the document, <code>http://example.org/people/</code>,
         and those of <code>project</code> against its own base IRI, <code>http://example.org/projects/</code>.
       </p>
-
       <div id="tabs-116" class="nanotabs">
         <ul>
           <li><a href="#tab116-1" class="selected">YARRRML</a></li>
@@ -214,7 +238,7 @@
         </div>
         <div id="tab116-2">
           <pre id="example-base-mapping-rml" class="example" title="base IRIs (RML)">
-            &lt;#person&gt; a rml:TriplesMap ;
+            &lt;http://example.org/rules/person&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
                   a rml:FilePath ;
@@ -227,7 +251,7 @@
               rml:baseIRI &lt;http://example.org/people/&gt; ;
               rml:subjectMap [ rml:reference "id" ] .
 
-            &lt;#project&gt; a rml:TriplesMap ;
+            &lt;http://example.org/rules/project&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
                   a rml:FilePath ;
@@ -276,7 +300,6 @@
         A colon followed by a space never ends a prefix,
         and a value that starts with <code>http://</code>, <code>https://</code>, or <code>file://</code> is an absolute IRI.
       </p>
-
       <p>
         A colon preceded by a backslash (<code>\:</code>) is never the end of a prefix: the backslash is removed and the colon is kept.
         This keeps a colon that is not part of a prefixed name, such as a namespaced XPath step or literal text.
@@ -290,18 +313,29 @@
         </p>
 
         <table>
-          <tr><th>YARRRML value</th><th>Meaning</th></tr>
-          <tr><td><code>ex:$(id)</code></td><td>template <code>http://www.example.com/{id}</code></td></tr>
-          <tr><td><code>ex:$(id)/test\:hello</code></td><td>template <code>http://www.example.com/{id}/test:hello</code></td></tr>
-          <tr><td><code>$(id)\:\:number</code></td><td>template <code>{id}::number</code></td></tr>
-          <tr><td><code>$(simres:SimModelType)</code></td><td>reference <code>http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType</code></td></tr>
-          <tr><td><code>$(simres\:LibraryName)</code></td><td>reference <code>simres:LibraryName</code></td></tr>
-          <tr><td><code>"$(simres\\:LibraryName)"</code> (a double-quoted YAML string)</td><td>reference <code>simres:LibraryName</code></td></tr>
-          <tr><td><code>x-$(simres:SimModelType)</code></td><td>template <code>x-{http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType}</code></td></tr>
-          <tr><td><code>ex:a:b</code></td><td>constant <code>http://www.example.com/a:b</code></td></tr>
-          <tr><td><code>urn:isbn:$(id)</code></td><td>template <code>urn:isbn:{id}</code> (<code>urn</code> is not declared)</td></tr>
-          <tr><td><code>sp: $(name)</code></td><td>template <code>sp: {name}</code> (a colon followed by a space)</td></tr>
-          <tr><td><code>http://www.example.com/ex:a</code></td><td>constant <code>http://www.example.com/ex:a</code> (an absolute IRI)</td></tr>
+          <tr><th>YARRRML value</th><th>RML value</th></tr>
+          <tr><td colspan="2">Prefix at the start of an expression:</td></tr>
+          <tr><td><code>ex:$(id)</code></td><td><code>rml:template "http://www.example.com/{id}"</code></td></tr>
+          <tr><td colspan="2">Escaped colon:</td></tr>
+          <tr><td><code>ex:$(id)/test\:hello</code></td><td><code>rml:template "http://www.example.com/{id}/test:hello"</code></td></tr>
+          <tr><td colspan="2">Escaped colons:</td></tr>
+          <tr><td><code>$(id)\:\:number</code></td><td><code>rml:template "{id}::number"</code></td></tr>
+          <tr><td colspan="2">Prefix at the start of a reference:</td></tr>
+          <tr><td><code>$(simres:SimModelType)</code></td><td><code>rml:reference "http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType"</code></td></tr>
+          <tr><td colspan="2">Escaped colon in a reference:</td></tr>
+          <tr><td><code>$(simres\:LibraryName)</code></td><td><code>rml:reference "simres:LibraryName"</code></td></tr>
+          <tr><td colspan="2">Escaped colon in a double-quoted YAML string:</td></tr>
+          <tr><td><code>"$(simres\\:LibraryName)"</code></td><td><code>rml:reference "simres:LibraryName"</code></td></tr>
+          <tr><td colspan="2">Prefix at the start of a reference after a constant:</td></tr>
+          <tr><td><code>x-$(simres:SimModelType)</code></td><td><code>rml:template "x-{http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType}"</code></td></tr>
+          <tr><td colspan="2">Only the first colon ends the prefix:</td></tr>
+          <tr><td><code>ex:a:b</code></td><td><code>rml:constant "http://www.example.com/a:b"</code></td></tr>
+          <tr><td colspan="2">Undeclared prefix:</td></tr>
+          <tr><td><code>urn:isbn:$(id)</code></td><td><code>rml:template "urn:isbn:{id}"</code></td></tr>
+          <tr><td colspan="2">Colon followed by a space:</td></tr>
+          <tr><td><code>sp: $(name)</code></td><td><code>rml:template "sp: {name}"</code></td></tr>
+          <tr><td colspan="2">Absolute IRI:</td></tr>
+          <tr><td><code>http://www.example.com/ex:a</code></td><td><code>rml:constant "http://www.example.com/ex:a"</code></td></tr>
         </table>
       </aside>
 
@@ -310,31 +344,6 @@
         and the RML rules are shown without their prefix declarations.
         An example leaves out the sources of a mapping when they are not its topic.
       </p>
-    </section>
-
-    <section>
-      <h2>Expressions</h2>
-
-      <p>
-        An expression gives the values of a term.
-        It contains 0 or more constant strings and 0 or more references to data in a data source.
-        References are prefixed with <code>$(</code> and suffixed with <code>)</code>.
-        A function (see <a href="#functions">Functions</a>) is an expression too, so it can be used wherever an expression can.
-      </p>
-
-      <p>
-        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash.
-        Prefixed names in expressions, also in their references, are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
-      </p>
-
-      <aside class="example" title="expressions">
-        <ul>
-          <li><code>foo</code> is an expression with one constant string.</li>
-          <li><code>$(id)</code> is an expression with one reference to <code>id</code>.</li>
-          <li><code>foo-$(id)</code> is an expression with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
-          <li><code>$(\(test\))</code> is an expression with one reference to <code>(test)</code>.</li>
-        </ul>
-      </aside>
     </section>
 
     <section>
@@ -361,7 +370,8 @@
           </dd>
 
           <dt><dfn>credentials</dfn></dt>
-          <dd>Credentials required to access the data source.<br />
+          <!-- Ben: it's currently only applicable to database sources, but may be extended to other types in the future, so no need to specify here -->
+          <dd>Credentials required to access a database.<br />
             Datatype: collection.
           </dd>
 
@@ -562,7 +572,7 @@
           This key's value defines what a relative path of a file is relative to:
           <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
           It does not apply to a CSV file with another delimiter, which is a CSVW table (see "Delimiter"): a CSVW table has no root.
-          A target has the same key.
+          A target has the same key (see "Root" in "Targets").
         </p>
 
         <p class="note" title="Default root">
@@ -576,7 +586,7 @@
         <h2>Credentials</h2>
 
         <p>
-          Credentials are provided when accessing a data source requires authentication.
+          Credentials are provided when accessing a database requires authentication.
           This key's value is a collection with the keys described below.
         </p>
 
@@ -790,23 +800,31 @@
       </section>
 
       <section>
-        <h2>Logical views</h2>
+        <h2>Views</h2>
 
         <p>
-          A source in the <code>sources</code> collection with the key <code>viewOn</code> is a logical view on another source or view.
-          The key <code>fields</code> lists its fields:
-          <code>[name, value]</code> for a field with a value (an <a href="#expressions">expression</a> on the source),
-          or a collection with <code>name</code> and <code>fields</code>, and optionally <code>iterator</code> and <code>referenceFormulation</code>,
-          for a field that iterates over nested data.
-          A field name is alphanumeric, so that a field of a nested field is referred to with a dot, such as <code>$(item.type)</code>.
-          The keys <code>leftJoin</code> and <code>innerJoin</code> join the view with other views, in a left join or an inner join:
-          each lists joins, and every join has a <code>parent</code> (a view), a <code>condition</code> (<code>[child, parent]</code>, or a list of them),
-          and the <code>fields</code> of the parent to add.
-          Mappings use a view as a source, by its name.
+          A source in the <code>sources</code> collection with the key <code>viewOn</code> is a view on another source or view.
+          The key <code>fields</code> lists its fields.
+          A field is a collection with an alphanumeric <code>name</code>,
+          a <code>value</code> (an <a href="#expressions">expression</a> on its source)
+          or an optional <code>iterator</code> and <code>referenceFormulation</code>,
+          and an optional <code>fields</code> key for its nested fields.
+          A field with only a <code>name</code> and a <code>value</code> has the following shortcut version: [<code>name</code>, <code>value</code>].
+          The keys <code>leftJoin</code> and <code>innerJoin</code> join the view with other views, in a left join or an inner join.
+          Each lists joins, and every join has a <code>parent</code> (a view), a <code>condition</code> (<code>[child, parent]</code>, or a list of them),
+          and the <code>fields</code> with values referencing the parent view and without nested fields.
+          Mappings use a view as a source by its name, and reference a field's values by its name
+          (for a nested field, preceded by its parent fields' names, separated by dots) and its index (the zero-based position in its iteration or values),
+          by appending <code>.#</code> to this name.
+          The key <code>annotations</code> lists the structural annotations of the view:
+          information about the data of the view's fields, such as which fields identify a record,
+          that a processor can use to optimize the generation of the RDF.
+          Annotations never change the generated RDF: the rules with and without them give the same RDF.
+          A processor can ignore them, so it is up to the author to make sure they hold for the data.
         </p>
 
         <p>
-          A logical view has the following keys.
+          A view has the following keys.
         </p>
 
         <dl>
@@ -827,6 +845,11 @@
 
           <dt><dfn>innerJoin</dfn></dt>
           <dd>The views to join with in an inner join.<br />
+            Datatype: list of collections.
+          </dd>
+
+          <dt><dfn>annotations</dfn></dt>
+          <dd>The structural annotations of the view.<br />
             Datatype: list of collections.
           </dd>
         </dl>
@@ -880,6 +903,60 @@
           <dt><dfn>fields</dfn></dt>
           <dd>The fields of the parent to add.<br />
             Datatype: list.
+          </dd>
+        </dl>
+
+        <p>
+          An annotation is a collection with exactly one of the following annotation keys.
+          Its value is the name of the field, or the list of names of the fields, of the view that the annotation is on.
+        </p>
+
+        <dl>
+          <dt><dfn>iriSafe</dfn></dt>
+          <dd>The values of the fields are IRI safe: they only have characters of the <code>iunreserved</code> production of [[RFC3987]].<br />
+            Datatype: string or list of strings.
+          </dd>
+
+          <dt><dfn>notNull</dfn></dt>
+          <dd>The fields have no missing values.<br />
+            Datatype: string or list of strings.
+          </dd>
+
+          <dt><dfn>unique</dfn></dt>
+          <dd>No two records have the same values for the fields.<br />
+            Datatype: string or list of strings.
+          </dd>
+
+          <dt><dfn>primaryKey</dfn></dt>
+          <dd>The fields are <code>unique</code> and <code>notNull</code>. A view has at most one primary key.<br />
+            Datatype: string or list of strings.
+          </dd>
+
+          <dt><dfn>inclusion</dfn></dt>
+          <dd>Every combination of values of the fields without a missing value is also a combination of values of the target fields in the target view.<br />
+            Datatype: string or list of strings.
+          </dd>
+
+          <dt><dfn>foreignKey</dfn></dt>
+          <dd>An <code>inclusion</code> whose target fields are <code>unique</code> (or <code>primaryKey</code>) in the target view.<br />
+            Datatype: string or list of strings.
+          </dd>
+        </dl>
+
+        <p>
+          The annotations <code>foreignKey</code> and <code>inclusion</code> also have the following keys.
+          The target view is in the generated rules even when no mapping uses it.
+        </p>
+
+        <dl>
+          <dt><dfn>targetView</dfn></dt>
+          <dd>The view that the fields refer to.<br />
+            Datatype: string.
+          </dd>
+
+          <dt><dfn>targetFields</dfn></dt>
+          <dd>The names of the fields of the target view, in the same order as the fields of the annotation.<br />
+            Datatype: string or list of strings.
           </dd>
         </dl>
 
@@ -1148,6 +1225,145 @@
             </pre>
           </div>
         </div>
+
+        <p>
+          In the following example, a person is identified by their name and birth year: these fields are the primary key of <code>people-view</code>.
+          Names and birth years are safe to use in IRIs.
+          No two items have the same id, and every item has an owner and owner's birth year.
+          These are the name and birth year of a person in <code>people-view</code>: they are a foreign key to that view.
+        </p>
+
+        <div id="tabs-lvann" class="nanotabs">
+          <ul>
+            <li><a href="#tablvann-1" class="selected">YARRRML</a></li>
+            <li><a href="#tablvann-2">RML</a></li>
+          </ul>
+          <div id="tablvann-1">
+            <pre id="example-logical-views-annotations" class="nohighlight example" title="views with annotations">
+              sources:
+                people-csv: [people.csv~csv]
+                items-csv: [items.csv~csv]
+                people-view:
+                  viewOn: people-csv
+                  fields:
+                    - [name, $(name)]
+                    - [birthyear, $(birthyear)]
+                  annotations:
+                    - primaryKey: [name, birthyear]
+                    - iriSafe: [name, birthyear]
+                items-view:
+                  viewOn: items-csv
+                  fields:
+                    - [id, $(id)]
+                    - [owner, $(owner)]
+                    - [ownerBirthyear, $(ownerBirthyear)]
+                  annotations:
+                    - unique: id
+                    - notNull: [owner, ownerBirthyear]
+                    - foreignKey: [owner, ownerBirthyear]
+                      targetView: people-view
+                      targetFields: [name, birthyear]
+
+              mappings:
+                person:
+                  sources: people-view
+                  subjects: http://example.org/person/$(name)-$(birthyear)
+                  predicateobjects:
+                    - [ex:birthYear, $(birthyear), xsd:gYear]
+                item:
+                  sources: items-view
+                  subjects: http://example.org/item/$(id)
+                  predicateobjects:
+                    - [ex:owner, http://example.org/person/$(owner)-$(ownerBirthyear)~iri]
+            </pre>
+          </div>
+          <div id="tablvann-2">
+            <pre id="example-logical-views-annotations-rml" class="example" title="views with annotations (RML)">
+              &lt;#people-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "name" ;
+                  rml:reference "name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "birthyear" ;
+                  rml:reference "birthyear"
+                ] ;
+                rml:structuralAnnotation [
+                  a rml:PrimaryKeyAnnotation ;
+                  rml:onFields ( "name" "birthyear" )
+                ], [
+                  a rml:IriSafeAnnotation ;
+                  rml:onFields ( "name" "birthyear" )
+                ] .
+
+              &lt;#items-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "items.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "id" ;
+                  rml:reference "id"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "owner" ;
+                  rml:reference "owner"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "ownerBirthyear" ;
+                  rml:reference "ownerBirthyear"
+                ] ;
+                rml:structuralAnnotation [
+                  a rml:UniqueAnnotation ;
+                  rml:onFields ( "id" )
+                ], [
+                  a rml:NotNullAnnotation ;
+                  rml:onFields ( "owner" "ownerBirthyear" )
+                ], [
+                  a rml:ForeignKeyAnnotation ;
+                  rml:onFields ( "owner" "ownerBirthyear" ) ;
+                  rml:targetView &lt;#people-view&gt; ;
+                  rml:targetFields ( "name" "birthyear" )
+                ] .
+
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource &lt;#people-view&gt; ;
+                rml:subjectMap [ rml:template "http://example.org/person/{name}-{birthyear}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:birthYear ;
+                  rml:objectMap [
+                    rml:reference "birthyear" ;
+                    rml:datatype xsd:gYear
+                  ]
+                ] .
+
+              &lt;#item&gt; a rml:TriplesMap ;
+                rml:logicalSource &lt;#items-view&gt; ;
+                rml:subjectMap [ rml:template "http://example.org/item/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:owner ;
+                  rml:objectMap [ rml:template "http://example.org/person/{owner}-{ownerBirthyear}" ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
       </section>
     </section>
 
@@ -1426,9 +1642,8 @@
         </div>
 
         <p>
-          A mapping can leave out its sources when none of its terms needs data, as in RML:
+          A mapping can leave out its sources when none of its terms needs data:
           all its terms are constants, or blank nodes without a value.
-          Such a mapping generates its triples once.
           In the following example, the mapping <code>dataset</code> describes the dataset itself.
         </p>
 
@@ -1467,10 +1682,10 @@
 
         <p>
           Besides defining data sources at the root of the document,
-          data sources can also be defined inside a mapping via the collection <code>sources</code>.
-          However, no unique key is specified for a source, and, thus, it cannot be referred to from other mappings.
-          The key-value to add to a source are the same when defining sources at the root of the document.
-
+          data sources can also be defined inside a mapping via the collection <code>sources</code>
+          using the same key-value pairs as defining sources at the root of the document.
+          However, such sources cannot be referred to from other mappings.
+          
           In the following example the mapping <code>person</code> has one source.
         </p>
 
@@ -1767,331 +1982,13 @@
       </section>
 
       <section>
-        <h2>Targets</h2>
-
-        <p>The key <code>targets</code> (or <code>target</code>, <code>t</code>) of a term
-        exports the triples that the term generates to those targets.
-        It can be added to subjects, predicates, objects, graphs, datatypes, and languages.
-        Its value is the name of a target in the <code>targets</code> collection at the root of the document,
-        a target itself (as a collection or in the short form), or a list of these.
-        A target that is written in a mapping has no unique key, so it cannot be referred to from other mappings.
-        In the following example the subjects of the mapping <code>person</code> have one target.</p>
-
-        <div id="tabs-40" class="nanotabs">
-          <ul>
-            <li><a href="#tab40-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab40-2">RML</a></li>
-          </ul>
-          <div id="tab40-1">
-            <pre id="example-t-yarrrrml" class="nohighlight example" title="mapping with one target">
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        access: data/dump.ttl.gz
-                        serialization: turtle
-                        compression: gzip
-            </pre>
-          </div>
-          <div id="tab40-2">
-            <pre id="example-t-yarrrrml-rml" class="example" title="mapping with one target (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:Turtle ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.ttl.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>A shortcut version of this example looks as follows.</p>
-
-        <div id="tabs-41" class="nanotabs">
-          <ul>
-            <li><a href="#tab41-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab41-2">RML</a></li>
-          </ul>
-          <div id="tab41-1">
-            <pre id="example-ts-yarrrrml" class="nohighlight example" title="mapping with one target using shortcuts">
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        - ["data/dump.ttl.gz", "turtle", "gzip"]
-            </pre>
-          </div>
-          <div id="tab41-2">
-            <pre id="example-ts-yarrrrml-rml" class="example" title="mapping with one target using shortcuts (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:Turtle ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.ttl.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>In case the output of a mapping needs to be exported to multiple targets, multiple targets
-        can be added to the targets collection. In the following example the <code>person</code> mapping
-        has two targets. </p>
-
-        <div id="tabs-42" class="nanotabs">
-          <ul>
-            <li><a href="#tab42-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab42-2">RML</a></li>
-          </ul>
-          <div id="tab42-1">
-            <pre id="example-tt-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        - access: data/dump1.nq
-                        - access: data/dump2.nq
-            </pre>
-          </div>
-          <div id="tab42-2">
-            <pre id="example-tt-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump1.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ], [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump2.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>A shortcut version of this example looks as follows.</p>
-
-        <div id="tabs-43" class="nanotabs">
-          <ul>
-            <li><a href="#tab43-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab43-2">RML</a></li>
-          </ul>
-          <div id="tab43-1">
-            <pre id="example-tts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject using shortcuts">
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        - [data/dump1.nq]
-                        - [data/dump2.nq]
-            </pre>
-          </div>
-          <div id="tab43-2">
-            <pre id="example-tts-yarrrrml-rml" class="example" title="mapping with two targets for subject using shortcuts (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump1.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ], [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump2.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>If you describe a target outside of the mappings, you can include via their unique key.</p>
-
-        <div id="tabs-44" class="nanotabs">
-          <ul>
-            <li><a href="#tab44-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab44-2">RML</a></li>
-          </ul>
-          <div id="tab44-1">
-            <pre id="example-oto-yarrrrml" class="nohighlight example" title="mapping with one target for subject">
-              targets:
-                person-target: [data/dump.jsonld.gz, jsonld, gzip]
-
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets: person-target
-            </pre>
-          </div>
-          <div id="tab44-2">
-            <pre id="example-oto-yarrrrml-rml" class="example" title="mapping with one target for subject (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:JSON-LD ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>Multiple targets can be used by using an array of target keys as value for the key <code>targets</code>. </p>
-
-        <div id="tabs-45" class="nanotabs">
-          <ul>
-            <li><a href="#tab45-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab45-2">RML</a></li>
-          </ul>
-          <div id="tab45-1">
-            <pre id="example-otts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
-              targets:
-                person-target1: [data/dump.jsonld.gz, jsonld, gzip]
-                person-target2: [data/dump2.rdf, rdfxml]
-
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        - person-target1
-                        - person-target2
-            </pre>
-          </div>
-          <div id="tab45-2">
-            <pre id="example-otts-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:JSON-LD ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ], [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:RDF_XML ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump2.rdf" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>A combination of both targets defined outside and inside a mapping is possible.</p>
-
-        <div id="tabs-46" class="nanotabs">
-          <ul>
-            <li><a href="#tab46-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab46-2">RML</a></li>
-          </ul>
-          <div id="tab46-1">
-            <pre id="example-otc-yarrrrml" class="nohighlight example" title=" mapping with two targets for subject">
-              targets:
-                person-target: data/dump1.nq
-
-              mappings:
-                person:
-                  subjects:
-                    - value: "http://example.org/$(id)"
-                      targets:
-                        - person-target
-                        - [data/dump2.nq]
-            </pre>
-          </div>
-          <div id="tab46-2">
-            <pre id="example-otc-yarrrrml-rml" class="example" title=" mapping with two targets for subject (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump1.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ], [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump2.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ]
-                ] .
-            </pre>
-          </div>
-        </div>
-
-      </section>
-
-      <section>
         <h2>Subjects</h2>
 
         <p>
-          For every triple is required to define whether a IRI or blank node needs to used.
-          This information is added to a mapping via the collection <code>subjects</code>.
-          In the case of an IRI, this collection contains 0 or more expressions that specify the IRI.
-          In the case of a blank node, this collection is set to <code>null</code> or is not specified at all.
-
-          In the following example the mapping <code>person</code> generate IRI for the subjects based on the expression <code>http://www.example.com/person/$(id)</code>.
+          The subjects of a triples map are defined in the collection <code>subjects</code>:
+          one or more expressions, or collections with a <code>value</code> and a <code>type</code>.
+          Without <code>subjects</code>, or with <code>subjects: null</code>, the subjects are blank nodes (see the <a href="#term-types">term types</a>).
+          In the following example the mapping <code>person</code> generates IRIs for the subjects based on the expression <code>http://www.example.com/person/$(id)</code>.
         </p>
 
         <div id="tabs-12" class="nanotabs">
@@ -2115,7 +2012,7 @@
         </div>
 
           It is also possible to specify multiple subjects.
-          In this case an array of expressions is used.
+          In this case an array of expressions or collections is used.
           Each subject gives its own triples map, with the same predicates and objects,
           because a triples map has exactly one subject map.
           In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://www.example.com/person/$(id)</code>
@@ -2370,14 +2267,11 @@
         </div>
 
         <p>
-          The default term type of a term depends on its position.
-          An object is a literal by default, whatever its expression.
-          It differs from RML, where a constant or template object map (or member) is an IRI by default,
-          so for those cases, the RML rules have the term type Literal explicitly.
+          The default term type of a term depends on its position and is specified in the table below.
         </p>
 
+
         <table id="term-types">
-          <caption>Term types</caption>
           <tr><th>Position</th><th>Default term type</th><th>Other term types</th></tr>
           <tr><td>Subject</td><td>IRI; a blank node when <code>subjects</code> is <code>null</code> or left out</td><td>blank node: <code>type: blank</code></td></tr>
           <tr><td>Predicate</td><td>IRI</td><td>&ndash;</td></tr>
@@ -2388,6 +2282,10 @@
           <tr><td>Parameter value of a function</td><td>literal</td><td>as for objects</td></tr>
         </table>
 
+        <p class="note">
+           The default term type of an object in YARRRML differs from RML, where a constant or template object map (or member) is an IRI by default,
+          so for those cases, the RML rules have the term type Literal explicitly.
+        </p>
         <p>
           A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5:
           in the short form, a number is a literal without a datatype, and in the long form (<code>value</code>),
@@ -2469,9 +2367,6 @@
           The objects must be IRIs or blank nodes, and a blank-node subject needs a <code>value</code>, so that the same blank node is generated for both triples.
           When the object refers to another mapping (see <a href="#referring-to-other-mappings">Referring to other mappings</a>),
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
-          RML has no inverse predicates, so a processor that generates RML adds a triples map for them,
-          whose subject is the object of the predicate-object combination,
-          as the following example shows.
         </p>
 
         <div id="tabs-102" class="nanotabs">
@@ -2511,6 +2406,12 @@
             </pre>
           </div>
         </div>
+
+        <p class="note">
+          RML has no inverse predicates, so a processor that generates RML adds a triples map for them,
+          whose subject is the object of the predicate-object combination,
+          as the example above shows.
+        </p>
       </section>
 
       <section>
@@ -2963,7 +2864,7 @@
           It is <code>s</code> by default for <code>str1</code>, and <code>o</code> for <code>str2</code>.
           A condition gives a join condition with a child and a parent.
         </p>
-
+<!-- Els: I would expect a shortcut condition like proposed in views -->
         <p>
           A predicate-object combination that refers to another mapping can also have inverse predicates (see <a href="#predicates-and-objects">Predicates and objects</a>).
           In the following example, every project is also linked to the persons that work on it, with the predicate <code>ex:hasMember</code>.
@@ -3236,6 +3137,322 @@
             </pre>
           </div>
         </div>
+      </section>
+
+      <section>
+        <h2>Targets</h2>
+
+        <p>The key <code>targets</code> (or <code>target</code>, <code>t</code>) of a term
+        exports the triples that the term generates to those targets.
+        It can be added to subjects, predicates, objects, graphs, datatypes, and languages.
+        Its value is the name of a target in the <code>targets</code> collection at the root of the document,
+        a target itself (as a collection or in the short form), or a list of these.
+        A target that is written in a mapping has no unique key, so it cannot be referred to from other mappings.
+        In the following example the subjects of the mapping <code>person</code> have one target.</p>
+
+        <div id="tabs-40" class="nanotabs">
+          <ul>
+            <li><a href="#tab40-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab40-2">RML</a></li>
+          </ul>
+          <div id="tab40-1">
+            <pre id="example-t-yarrrrml" class="nohighlight example" title="mapping with one target">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        access: data/dump.ttl.gz
+                        serialization: turtle
+                        compression: gzip
+            </pre>
+          </div>
+          <div id="tab40-2">
+            <pre id="example-t-yarrrrml-rml" class="example" title="mapping with one target (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:Turtle ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump.ttl.gz" ;
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>A shortcut version of this example looks as follows.</p>
+
+        <div id="tabs-41" class="nanotabs">
+          <ul>
+            <li><a href="#tab41-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab41-2">RML</a></li>
+          </ul>
+          <div id="tab41-1">
+            <pre id="example-ts-yarrrrml" class="nohighlight example" title="mapping with one target using shortcuts">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - ["data/dump.ttl.gz", "turtle", "gzip"]
+            </pre>
+          </div>
+          <div id="tab41-2">
+            <pre id="example-ts-yarrrrml-rml" class="example" title="mapping with one target using shortcuts (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:Turtle ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump.ttl.gz" ;
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>In case the output of a mapping needs to be exported to multiple targets, multiple targets
+        can be added to the targets collection. In the following example the <code>person</code> mapping
+        has two targets. </p>
+
+        <div id="tabs-42" class="nanotabs">
+          <ul>
+            <li><a href="#tab42-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab42-2">RML</a></li>
+          </ul>
+          <div id="tab42-1">
+            <pre id="example-tt-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - access: data/dump1.nq
+                        - access: data/dump2.nq
+            </pre>
+          </div>
+          <div id="tab42-2">
+            <pre id="example-tt-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>A shortcut version of this example looks as follows.</p>
+
+        <div id="tabs-43" class="nanotabs">
+          <ul>
+            <li><a href="#tab43-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab43-2">RML</a></li>
+          </ul>
+          <div id="tab43-1">
+            <pre id="example-tts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject using shortcuts">
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - [data/dump1.nq]
+                        - [data/dump2.nq]
+            </pre>
+          </div>
+          <div id="tab43-2">
+            <pre id="example-tts-yarrrrml-rml" class="example" title="mapping with two targets for subject using shortcuts (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>If you describe a target outside of the mappings, you can include it via its unique key.</p>
+
+        <div id="tabs-44" class="nanotabs">
+          <ul>
+            <li><a href="#tab44-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab44-2">RML</a></li>
+          </ul>
+          <div id="tab44-1">
+            <pre id="example-oto-yarrrrml" class="nohighlight example" title="mapping with one target for subject">
+              targets:
+                person-target: [data/dump.jsonld.gz, jsonld, gzip]
+
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets: person-target
+            </pre>
+          </div>
+          <div id="tab44-2">
+            <pre id="example-oto-yarrrrml-rml" class="example" title="mapping with one target for subject (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:JSON-LD ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump.jsonld.gz" ;
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>Multiple targets can be used by using an array of target keys as value for the key <code>targets</code>. </p>
+
+        <div id="tabs-45" class="nanotabs">
+          <ul>
+            <li><a href="#tab45-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab45-2">RML</a></li>
+          </ul>
+          <div id="tab45-1">
+            <pre id="example-otts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+              targets:
+                person-target1: [data/dump.jsonld.gz, jsonld, gzip]
+                person-target2: [data/dump2.rdf, rdfxml]
+
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - person-target1
+                        - person-target2
+            </pre>
+          </div>
+          <div id="tab45-2">
+            <pre id="example-otts-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:JSON-LD ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump.jsonld.gz" ;
+                      rml:root rml:MappingDirectory ;
+                      rml:compression rml:gzip
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:RDF_XML ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump2.rdf" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>A combination of both targets defined outside and inside a mapping is possible.</p>
+
+        <div id="tabs-46" class="nanotabs">
+          <ul>
+            <li><a href="#tab46-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab46-2">RML</a></li>
+          </ul>
+          <div id="tab46-1">
+            <pre id="example-otc-yarrrrml" class="nohighlight example" title=" mapping with two targets for subject">
+              targets:
+                person-target: data/dump1.nq
+
+              mappings:
+                person:
+                  subjects:
+                    - value: "http://example.org/$(id)"
+                      targets:
+                        - person-target
+                        - [data/dump2.nq]
+            </pre>
+          </div>
+          <div id="tab46-2">
+            <pre id="example-otc-yarrrrml-rml" class="example" title=" mapping with two targets for subject (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{id}" ;
+                  rml:logicalTarget [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump1.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ], [
+                    a rml:LogicalTarget ;
+                    rml:serialization formats:N-Quads ;
+                    rml:target [
+                      a rml:FilePath ;
+                      rml:path "data/dump2.nq" ;
+                      rml:root rml:MappingDirectory
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
       </section>
     </section>
 
@@ -3761,6 +3978,11 @@
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
         an unknown compression, a join condition other than <code>equal</code>, an inverse predicate with a literal object,
+        an annotation with no annotation key or more than one,
+        an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
+        target fields that the target view does not have, or not as many as the fields of the annotation,
+        a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
+        more than one <code>primaryKey</code> annotation on a view, a field of a join without a value or with nested fields,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 
