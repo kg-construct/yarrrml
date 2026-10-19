@@ -970,7 +970,7 @@
             <li><a href="#tab115-2">RML</a></li>
           </ul>
           <div id="tab115-1">
-            <pre id="example-logical-views" class="nohighlight example" title="mapping with a logical view that joins two sources">
+            <pre id="example-logical-views" class="nohighlight example" title="mapping with a view that joins two sources">
               sources:
                 people-json: [people.json~jsonpath, "$.people[*]"]
                 people-csv: [people.csv~csv]
@@ -1003,7 +1003,7 @@
             </pre>
           </div>
           <div id="tab115-2">
-            <pre id="example-logical-views-rml" class="example" title="mapping with a logical view that joins two sources (RML)">
+            <pre id="example-logical-views-rml" class="example" title="mapping with a view that joins two sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1091,7 +1091,7 @@
             <li><a href="#tablvnest-2">RML</a></li>
           </ul>
           <div id="tablvnest-1">
-            <pre id="example-logical-views-nested" class="nohighlight example" title="mapping with a logical view with CSV in a JSON file">
+            <pre id="example-logical-views-nested" class="nohighlight example" title="mapping with a view with CSV in a JSON file">
               sources:
                 people-json: [people.json~jsonpath, "$.people[*]"]
                 people-view:
@@ -1115,7 +1115,7 @@
             </pre>
           </div>
           <div id="tablvnest-2">
-            <pre id="example-logical-views-nested-rml" class="example" title="mapping with a logical view with CSV in a JSON file (RML)">
+            <pre id="example-logical-views-nested-rml" class="example" title="mapping with a view with CSV in a JSON file (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1168,7 +1168,7 @@
             <li><a href="#tablvfn-2">RML</a></li>
           </ul>
           <div id="tablvfn-1">
-            <pre id="example-logical-views-function" class="nohighlight example" title="mapping with a logical view with a function in a field">
+            <pre id="example-logical-views-function" class="nohighlight example" title="mapping with a view with a function in a field">
               sources:
                 people-csv: [people.csv~csv]
                 people-view:
@@ -1188,7 +1188,7 @@
             </pre>
           </div>
           <div id="tablvfn-2">
-            <pre id="example-logical-views-function-rml" class="example" title="mapping with a logical view with a function in a field (RML)">
+            <pre id="example-logical-views-function-rml" class="example" title="mapping with a view with a function in a field (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1221,6 +1221,77 @@
                 rml:predicateObjectMap [
                   rml:predicate ex:name ;
                   rml:objectMap [ rml:reference "upperName" ]
+                ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          In the following example every item of a person gets an IRI with its index: its position among the items of that person.
+        </p>
+
+        <div id="tabs-lvindex" class="nanotabs">
+          <ul>
+            <li><a href="#tablvindex-1" class="selected">YARRRML</a></li>
+            <li><a href="#tablvindex-2">RML</a></li>
+          </ul>
+          <div id="tablvindex-1">
+            <pre id="example-logical-views-index" class="nohighlight example" title="mapping with the index of a field">
+              sources:
+                people-json: [people.json~jsonpath, "$.people[*]"]
+                people-view:
+                  viewOn: people-json
+                  fields:
+                    - [name, $($.name)]
+                    - name: item
+                      iterator: $.items[*]
+                      fields:
+                        - [type, $($.type)]
+
+              mappings:
+                item:
+                  sources: people-view
+                  subjects: http://example.org/person/$(name)/item/$(item.#)
+                  predicateobjects:
+                    - [ex:type, $(item.type)]
+            </pre>
+          </div>
+          <div id="tablvindex-2">
+            <pre id="example-logical-views-index-rml" class="example" title="mapping with the index of a field (RML)">
+              &lt;#item&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalView ;
+                  rml:viewOn [
+                    a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "people.json" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:JSONPath ;
+                    rml:iterator "$.people[*]"
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "name" ;
+                    rml:reference "$.name"
+                  ], [
+                    a rml:IterableField ;
+                    rml:fieldName "item" ;
+                    rml:iterator "$.items[*]" ;
+                    rml:field [
+                      a rml:ExpressionField ;
+                      rml:fieldName "type" ;
+                      rml:reference "$.type"
+                    ]
+                  ]
+                ] ;
+                rml:subjectMap [
+                  rml:template "http://example.org/person/{name}/item/{item.#}"
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:type ;
+                  rml:objectMap [ rml:reference "item.type" ]
                 ] .
             </pre>
           </div>
@@ -1279,6 +1350,63 @@
           </div>
           <div id="tablvann-2">
             <pre id="example-logical-views-annotations-rml" class="example" title="views with annotations (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource &lt;#people-view&gt; ;
+                rml:subjectMap [ rml:template "http://example.org/person/{name}-{birthyear}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:birthYear ;
+                  rml:objectMap [
+                    rml:reference "birthyear" ;
+                    rml:datatype xsd:gYear
+                  ]
+                ] .
+
+              &lt;#item&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  a rml:LogicalView ;
+                  rml:viewOn [
+                    a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "items.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "id" ;
+                    rml:reference "id"
+                  ], [
+                    a rml:ExpressionField ;
+                    rml:fieldName "owner" ;
+                    rml:reference "owner"
+                  ], [
+                    a rml:ExpressionField ;
+                    rml:fieldName "ownerBirthyear" ;
+                    rml:reference "ownerBirthyear"
+                  ] ;
+                  rml:structuralAnnotation [
+                    a rml:UniqueAnnotation ;
+                    rml:onFields ( "id" )
+                  ], [
+                    a rml:NotNullAnnotation ;
+                    rml:onFields ( "owner" "ownerBirthyear" )
+                  ], [
+                    a rml:ForeignKeyAnnotation ;
+                    rml:onFields ( "owner" "ownerBirthyear" ) ;
+                    rml:targetView &lt;#people-view&gt; ;
+                    rml:targetFields ( "name" "birthyear" )
+                  ]
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/item/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:owner ;
+                  rml:objectMap [
+                    rml:template "http://example.org/person/{owner}-{ownerBirthyear}"
+                  ]
+                ] .
+
               &lt;#people-view&gt; a rml:LogicalView ;
                 rml:viewOn [
                   a rml:LogicalSource ;
@@ -1304,61 +1432,6 @@
                 ], [
                   a rml:IriSafeAnnotation ;
                   rml:onFields ( "name" "birthyear" )
-                ] .
-
-              &lt;#items-view&gt; a rml:LogicalView ;
-                rml:viewOn [
-                  a rml:LogicalSource ;
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "items.csv" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:CSV
-                ] ;
-                rml:field [
-                  a rml:ExpressionField ;
-                  rml:fieldName "id" ;
-                  rml:reference "id"
-                ], [
-                  a rml:ExpressionField ;
-                  rml:fieldName "owner" ;
-                  rml:reference "owner"
-                ], [
-                  a rml:ExpressionField ;
-                  rml:fieldName "ownerBirthyear" ;
-                  rml:reference "ownerBirthyear"
-                ] ;
-                rml:structuralAnnotation [
-                  a rml:UniqueAnnotation ;
-                  rml:onFields ( "id" )
-                ], [
-                  a rml:NotNullAnnotation ;
-                  rml:onFields ( "owner" "ownerBirthyear" )
-                ], [
-                  a rml:ForeignKeyAnnotation ;
-                  rml:onFields ( "owner" "ownerBirthyear" ) ;
-                  rml:targetView &lt;#people-view&gt; ;
-                  rml:targetFields ( "name" "birthyear" )
-                ] .
-
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource &lt;#people-view&gt; ;
-                rml:subjectMap [ rml:template "http://example.org/person/{name}-{birthyear}" ] ;
-                rml:predicateObjectMap [
-                  rml:predicate ex:birthYear ;
-                  rml:objectMap [
-                    rml:reference "birthyear" ;
-                    rml:datatype xsd:gYear
-                  ]
-                ] .
-
-              &lt;#item&gt; a rml:TriplesMap ;
-                rml:logicalSource &lt;#items-view&gt; ;
-                rml:subjectMap [ rml:template "http://example.org/item/{id}" ] ;
-                rml:predicateObjectMap [
-                  rml:predicate ex:owner ;
-                  rml:objectMap [ rml:template "http://example.org/person/{owner}-{ownerBirthyear}" ]
                 ] .
             </pre>
           </div>
@@ -1848,7 +1921,7 @@
           </div>
         </div>
 
-          If you describe a data source outside of the mappings, you can include via their unique key.
+          If you describe a data source outside of the mappings, you can include it via its unique key.
 
         <div id="tabs-9" class="nanotabs">
           <ul>
@@ -2012,8 +2085,6 @@
 
           It is also possible to specify multiple subjects.
           In this case an array of expressions or collections is used.
-          Each subject gives its own triples map, with the same predicates and objects,
-          because a triples map has exactly one subject map.
           In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://www.example.com/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
@@ -2039,6 +2110,12 @@
             </pre>
           </div>
         </div>
+
+        <p class="note">
+          A triples map has exactly one subject map,
+          so a processor that generates RML generates a triples map for each subject, with the same predicates and objects,
+          as the example above shows.
+        </p>
 
         <p>
           A subject is an IRI by default.
@@ -2267,6 +2344,7 @@
 
         <p>
           The default term type of a term depends on its position and is specified in the table below.
+          In RML, the term types IRI, blank node, and literal are <code>rml:IRI</code>, <code>rml:BlankNode</code>, and <code>rml:Literal</code>.
         </p>
 
 
@@ -2862,8 +2940,53 @@
           and <code>o</code> (or <code>object</code>) for the data of the other mapping.
           It is <code>s</code> by default for <code>str1</code>, and <code>o</code> for <code>str2</code>.
           A condition gives a join condition with a child and a parent.
+          The key <code>join</code> is the shortcut of <code>equal</code> conditions: one <code>[child, parent]</code> pair, or a list of them, as the <code>condition</code> of a join of views,
+          with the child an expression on the data of this mapping, and the parent an expression on the data of the other mapping.
+          An object can have both <code>join</code> and <code>condition</code>.
+          A shortcut version of the example above looks as follows.
         </p>
-<!-- Els: I would expect a shortcut condition like proposed in views -->
+
+        <div id="tabs-refjoin" class="nanotabs">
+          <ul>
+            <li><a href="#tabrefjoin-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabrefjoin-2">RML</a></li>
+          </ul>
+          <div id="tabrefjoin-1">
+            <pre id="example-ref-map-join" class="nohighlight example" title="interlinking two mappings with join">
+              mappings:
+                person:
+                  subjects: http://example.com/person/$(ID)
+                  predicateobjects:
+                    - predicates: foaf:worksFor
+                      objects:
+                      - mapping: project
+                        join: [$(projectID), $(ID)]
+                project:
+                  subjects: http://example.com/project/$(ID)
+            </pre>
+          </div>
+          <div id="tabrefjoin-2">
+            <pre id="example-ref-map-join-rml" class="example" title="interlinking two mappings with join (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ]
+                ] .
+
+              &lt;#project&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
+            </pre>
+          </div>
+        </div>
+
         <p>
           A predicate-object combination that refers to another mapping can also have inverse predicates (see <a href="#predicates-and-objects">Predicates and objects</a>).
           In the following example, every project is also linked to the persons that work on it, with the predicate <code>ex:hasMember</code>.
@@ -3012,8 +3135,7 @@
           <code>list</code> (an RDF list), <code>bag</code>, <code>seq</code>, or <code>alt</code> (an RDF container).
           The value of <code>gather</code> is a member or a list of members, written like objects:
           expressions, other collections, or objects that refer to other mappings.
-          The members are objects, so a member is a literal by default, and an IRI with <code>~iri</code> or <code>type: iri</code>;
-          this differs from RML, where a constant or template member is an IRI by default.
+          The members are objects, so a member is a literal by default, and an IRI with <code>~iri</code> or <code>type: iri</code>.
           The key <code>strategy</code> is <code>append</code> (the default: the values of all members, one after the other)
           or <code>cartesianProduct</code> (one collection for every combination of the values of the members),
           and <code>empty: true</code> also generates a collection without members.
@@ -3982,6 +4104,7 @@
         target fields that the target view does not have, or not as many as the fields of the annotation,
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a field of a join without a value or with nested fields,
+        a <code>join</code> on an object that does not refer to another mapping,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 

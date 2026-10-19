@@ -24,6 +24,9 @@ It is derived from the spec (`dev.html`) with the rules below, by an agent (or a
 
 When `standard.html` has no commit yet, derive `standard.html` from the whole of `dev.html` the same way.
 
+An edit made directly in `standard.html`, such as one from a review, also goes into `dev.html` when it holds for YARRRML in general, with the same wording; the next derive then finds it in the diff of `dev.html` and already in `standard.html`.
+Commit `standard.html` only after a derive: when a commit changes `standard.html` without one, take as base the last commit whose `standard.html` was derived from its `dev.html`.
+
 ## Rules
 
 1. **Only RML.**
