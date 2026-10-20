@@ -9,7 +9,8 @@
  * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
  * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
  * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
- * and its tabs show only the rules of those sources, targets, or authors.
+ * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
+ * and shows the views.
  */
 
 const fs = require('fs');
@@ -77,9 +78,11 @@ function completeDocument(yarrrml) {
   let hiddenMapping = '';
   if (!['mappings', 'mapping', 'm'].some(key => parsed[key] && typeof parsed[key] === 'object')) {
     if (parsed.sources && typeof parsed.sources === 'object') {
-      focus = 'LogicalSource';
+      const names = Object.keys(parsed.sources);
+      const onlyViews = names.every(name => parsed.sources[name] && parsed.sources[name].viewOn !== undefined);
+      focus = onlyViews ? 'LogicalView' : 'LogicalSource';
       hiddenMapping = [
-        'mappings:', '  person:', `    sources: ${Object.keys(parsed.sources)[0]}`, '    subjects: http://example.org/$(id)',
+        'mappings:', '  person:', `    sources: ${onlyViews ? `[${names.join(', ')}]` : names[0]}`, '    subjects: http://example.org/$(id)',
       ].join('\n');
     } else if (parsed.targets && typeof parsed.targets === 'object') {
       focus = 'LogicalTarget';
@@ -164,7 +167,9 @@ function specTurtle(result, { focus, prefixes }) {
   const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
   const ordered = [...quads.filter(isTriplesMapQuad), ...quads.filter(q => !isTriplesMapQuad(q))];
   const generated = namesItsRules(result) ? result.baseIRI : `${SPEC_BASE}#`;
-  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, declarations: false }).trim();
+  // The views that an example with only views shows are each written on their own, as triples maps are.
+  const keep = focus === 'LogicalView' ? /(TriplesMap|LogicalView)$/ : undefined;
+  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, keep, declarations: false }).trim();
 }
 
 /* Generation */
@@ -273,7 +278,7 @@ async function main() {
     }
     const coreTurtle = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES });
     const rmlioTurtle = specTurtle(rmlio, { focus, prefixes: RMLIO_PREFIXES });
-    if (!coreTurtle || !rmlioTurtle) {
+    if ([[core, coreTurtle], [rmlio, rmlioTurtle]].some(([result, turtle]) => !turtle && !result.unsupported.length)) {
       report.failed.push(`${exampleID}: the generated rules to show are empty`);
       continue;
     }
