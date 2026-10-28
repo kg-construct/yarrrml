@@ -119,7 +119,7 @@
     </script>
 
     <style>
-      .nanotabs { text-align:left; width:500px; margin:20px auto 0; }
+      .nanotabs { text-align:left; width:100%; margin:20px auto 0; }
       .nanotabs { margin:20px 0 60px; }
       .nanotabs li { float:left; list-style:none; }
       .nanotabs li a { display:block; padding:4px 6px; background:#DDD; color:#333; font:bold 11pt Verdana; text-decoration:none; }
@@ -2800,7 +2800,6 @@
           The value of this key refers to the mapping that provides the IRIs that will serve as object for the predicate-object combination.
           Furthermore, a condition is added, so that only persons and projects are linked when they are actually related, based on the <code>projectID</code>
           of the person and the <code>ID</code> of the project.
-          Note that a condition is not required.
           A parameter of the condition can get an extra value, <code>s</code> or <code>o</code>:
           <code>s</code> means that the value of the parameter is coming from the subject of the relationship, while
           <code>o</code> means that the value is coming from the object of the relationship.
@@ -2816,6 +2815,7 @@
             <pre id="example-ref-map" class="nohighlight example" title="interlinking two mappings">
               mappings:
                 person:
+                  sources: data/person.csv~csv
                   subjects: http://example.com/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
@@ -2827,12 +2827,21 @@
                             - [str1, $(projectID), s]
                             - [str2, $(ID), o]
                 project:
+                  sources: data/project.csv~csv
                   subjects: http://example.com/project/$(ID)
             </pre>
           </div>
           <div id="tab28-2">
             <pre id="example-ref-map-rml" class="example" title="interlinking two mappings (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
@@ -2847,16 +2856,20 @@
                 ] .
 
               &lt;#project&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
             </pre>
           </div>
         </div>
 
         <p>
-          The key <code>mapping</code> has as value the name of a mapping, or a list of names;
-          a list is the same as one object per mapping, with the same conditions.
-          Without a condition, both mappings are joined as RML joins them without a join condition, a natural join:
-          the object is the subject that the other mapping generates for the same record.
           The key <code>condition</code> (or <code>conditions</code>) has as value one condition or a list of conditions, which all have to hold.
           A condition is always <code>equal</code>, with the parameters <code>str1</code> and <code>str2</code>,
           whose values are expressions other than functions.
@@ -2865,50 +2878,162 @@
           The value of <code>from</code> is <code>s</code> (or <code>subject</code>) for the data of this mapping,
           and <code>o</code> (or <code>object</code>) for the data of the other mapping.
           It is <code>s</code> by default for <code>str1</code>, and <code>o</code> for <code>str2</code>.
-          A condition gives a join condition with a child and a parent.
-          The key <code>join</code> is the shortcut of <code>equal</code> conditions: one <code>[child, parent]</code> pair, or a list of them, as the <code>condition</code> of a join of views,
-          with the child an expression on the data of this mapping, and the parent an expression on the data of the other mapping.
-          An object can have both <code>join</code> and <code>condition</code>.
-          A shortcut version of the example above looks as follows.
+          The shortcut of an <code>equal</code> condition is a <code>[subject expression, object expression]</code> pair,
+          with the subject expression on the data of this mapping, and the object expression on the data of the other mapping,
+          as <code>s</code> and <code>o</code> in the long form.
+          A list of conditions can have both forms.
+          The key <code>mapping</code> has as value the name of a mapping, or a list of names;
+          a list is the same as one object per mapping, with the same conditions.
+          In the following example, with short conditions, a person works for the internal or partner project
+          whose <code>ID</code> is the <code>projectID</code> of the person, and whose <code>organisationID</code> is the <code>organisationID</code> of the person.
         </p>
 
-        <div id="tabs-refjoin" class="nanotabs">
+        <div id="tabs-reflist" class="nanotabs">
           <ul>
-            <li><a href="#tabrefjoin-1" class="selected">YARRRML</a></li>
-            <li><a href="#tabrefjoin-2">RML</a></li>
+            <li><a href="#tabreflist-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabreflist-2">RML</a></li>
           </ul>
-          <div id="tabrefjoin-1">
-            <pre id="example-ref-map-join" class="nohighlight example" title="interlinking two mappings with join">
+          <div id="tabreflist-1">
+            <pre id="example-ref-map-list" class="nohighlight example" title="interlinking with a list of mappings and short conditions">
               mappings:
                 person:
+                  sources: data/person.csv~csv
                   subjects: http://example.com/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
                       objects:
-                      - mapping: project
-                        join: [$(projectID), $(ID)]
-                project:
-                  subjects: http://example.com/project/$(ID)
+                      - mapping: [internalProject, partnerProject]
+                        conditions:
+                          - [$(projectID), $(ID)]
+                          - [$(organisationID), $(organisationID)]
+                internalProject:
+                  sources: data/internal-project.csv~csv
+                  subjects: http://example.com/project/$(organisationID)/$(ID)
+                partnerProject:
+                  sources: data/partner-project.csv~csv
+                  subjects: http://example.com/project/$(organisationID)/$(ID)
             </pre>
           </div>
-          <div id="tabrefjoin-2">
-            <pre id="example-ref-map-join-rml" class="example" title="interlinking two mappings with join (RML)">
+          <div id="tabreflist-2">
+            <pre id="example-ref-map-list-rml" class="example" title="interlinking with a list of mappings and short conditions (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
                   rml:objectMap [
                     a rml:RefObjectMap ;
-                    rml:parentTriplesMap &lt;#project&gt; ;
+                    rml:parentTriplesMap &lt;#internalProject&gt; ;
                     rml:joinCondition [
                       rml:child "projectID" ;
                       rml:parent "ID"
+                    ] , [
+                      rml:child "organisationID" ;
+                      rml:parent "organisationID"
+                    ]
+                  ] , [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#partnerProject&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ] , [
+                      rml:child "organisationID" ;
+                      rml:parent "organisationID"
                     ]
                   ]
                 ] .
 
+              &lt;#internalProject&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/internal-project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.com/project/{organisationID}/{ID}" ] .
+
+              &lt;#partnerProject&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/partner-project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.com/project/{organisationID}/{ID}" ] .
+            </pre>
+          </div>
+        </div>
+
+        <p>
+          Without a condition, both mappings are joined in a natural join:
+          the object is the subject that the other mapping generates for the same record.
+          This is only allowed when both mappings have identical sources.
+          In the following example, every row of <code>data/person.csv</code> has the <code>ID</code> of a person
+          and the <code>projectID</code> of their project, and both mappings use this file.
+        </p>
+
+        <div id="tabs-refnat" class="nanotabs">
+          <ul>
+            <li><a href="#tabrefnat-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabrefnat-2">RML</a></li>
+          </ul>
+          <div id="tabrefnat-1">
+            <pre id="example-ref-map-natural" class="nohighlight example" title="interlinking two mappings with the same sources">
+              mappings:
+                person:
+                  sources: data/person.csv~csv
+                  subjects: http://example.com/person/$(ID)
+                  predicateobjects:
+                    - predicates: foaf:worksFor
+                      objects:
+                      - mapping: project
+                project:
+                  sources: data/person.csv~csv
+                  subjects: http://example.com/project/$(projectID)
+            </pre>
+          </div>
+          <div id="tabrefnat-2">
+            <pre id="example-ref-map-natural-rml" class="example" title="interlinking two mappings with the same sources (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project&gt;
+                  ]
+                ] .
+
               &lt;#project&gt; a rml:TriplesMap ;
-                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.com/project/{projectID}" ] .
             </pre>
           </div>
         </div>
@@ -2929,6 +3054,7 @@
             <pre id="example-ref-map-inverse" class="nohighlight example" title="interlinking two mappings in both directions">
               mappings:
                 person:
+                  sources: data/person.csv~csv
                   subjects: http://example.com/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
@@ -2941,12 +3067,21 @@
                             - [str1, $(projectID), s]
                             - [str2, $(ID), o]
                 project:
+                  sources: data/project.csv~csv
                   subjects: http://example.com/project/$(ID)
             </pre>
           </div>
           <div id="tabrefinv-2">
             <pre id="example-ref-map-inverse-rml" class="example" title="interlinking two mappings in both directions (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
@@ -2961,9 +3096,25 @@
                 ] .
 
               &lt;#project&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
 
               &lt;#person_inverse_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
                 rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:hasMember ;
@@ -4032,7 +4183,7 @@
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
-        a <code>join</code> on an object that does not refer to another mapping,
+        a <code>[subject expression, object expression]</code> condition on an object that does not refer to another mapping,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 
