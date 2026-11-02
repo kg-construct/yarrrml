@@ -2975,15 +2975,17 @@
             </pre>
           </div>
         </div>
-
+        <!-- TODO: Do we want to have the natural join of semantically equivalent sources in YARRRML? 
+        It might be quite confusing and not really needed as it can be rewritten using explicit join conditions.  
+        If not, we can remove below description and example. -->
         <p>
           Without a condition, both mappings are joined in a natural join:
           the object is the subject that the other mapping generates for the same record.
-          This is only allowed when both mappings have identical sources.
+          This is only allowed when both mappings have semantically equivalent sources.
           In the following example, every row of <code>data/person.csv</code> has the <code>ID</code> of a person
           and the <code>projectID</code> of their project, and both mappings use this file.
         </p>
-
+        
         <div id="tabs-refnat" class="nanotabs">
           <ul>
             <li><a href="#tabrefnat-1" class="selected">YARRRML</a></li>
