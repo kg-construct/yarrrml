@@ -2934,17 +2934,17 @@
                     rml:joinCondition [
                       rml:child "projectID" ;
                       rml:parent "ID"
-                    ] , [
+                    ], [
                       rml:child "organisationID" ;
                       rml:parent "organisationID"
                     ]
-                  ] , [
+                  ], [
                     a rml:RefObjectMap ;
                     rml:parentTriplesMap &lt;#partnerProject&gt; ;
                     rml:joinCondition [
                       rml:child "projectID" ;
                       rml:parent "ID"
-                    ] , [
+                    ], [
                       rml:child "organisationID" ;
                       rml:parent "organisationID"
                     ]
@@ -2960,7 +2960,9 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{organisationID}/{ID}" ] .
+                rml:subjectMap [
+                  rml:template "http://example.com/project/{organisationID}/{ID}"
+                ] .
 
               &lt;#partnerProject&gt; a rml:TriplesMap ;
                 rml:logicalSource [
@@ -2971,7 +2973,9 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{organisationID}/{ID}" ] .
+                rml:subjectMap [
+                  rml:template "http://example.com/project/{organisationID}/{ID}"
+                ] .
             </pre>
           </div>
         </div>

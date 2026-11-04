@@ -1,5 +1,9 @@
 # TODO
 
+## Now
+
+- simplify language: `triples maps` are RML-specific concepts (and there are more like that) --> the text should only use yarrrml-specific concepts (in this case it would be `mappings`), and relevant RML-specific stuff should move to a note
+
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
@@ -16,4 +20,3 @@
   - The structural annotations of `kg-construct/rml-lv` have two sets of class names: the spec text (`spec/section/annotations.md`) has `rml:IriSafeAnnotation`, `rml:NotNullAnnotation`, and `rml:InclusionAnnotation`, the ontology has `rml:IRISafeAnnotation`, `rml:NonNullableAnnotation`, and `rml:InclusionDependencyAnnotation`, and the shapes only define `rml:InclusionAnnotation`. YARRRML and YARRRML-Parser follow the spec text. There are no test cases for annotations upstream yet; YARRRML-Parser has `YARRRMLTC-LV-0002-StructuralAnnotations`.
   - The SQL page of `kg-construct/rml-io-registry` says the iterator "is always row-based over a table", while RML-IO says the iterator holds the SQL query or the table name. Both can be read together (the query or table gives the rows), but the registry could say so.
   - The database example of `kg-construct/rml-io` (`spec/section/source-vocabulary.md`) uses the JDBC driver `com.mysql.jdbc.Driver`. With JDBC 4 the example could drop `d2rq:jdbcDriver`, or use `com.mysql.cj.jdbc.Driver`, which replaced the old class in Connector/J 8.
-  - The test cases RMLTTC0005a/b (encoding) and RMLTTC0006b-e (compression) of `kg-construct/rml-io` put these terms on the `rml:LogicalTarget`. Since kg-construct/rml-io#44 they belong on the `rml:Target`, as the text, the ontology, the shapes, and the examples of RML-IO have them. Suggest moving them in the test cases: YARRRML-Parser has corrected versions of RMLTTC0005a/b in `test/pending-rml-kgc/rml-io/test-cases`.
