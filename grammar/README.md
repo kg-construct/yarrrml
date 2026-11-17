@@ -159,7 +159,7 @@ YarrrmlExpressionParser.TermValueContext term = expressions.termValue();
 
 ## Testing
 
-The test generates the grammars and parses every YARRRML example in the specification.
+The test generates the parsers from the grammars (in `build/`) and parses every YARRRML example in the specification.
 It needs Python 3 too.
 
 ```sh

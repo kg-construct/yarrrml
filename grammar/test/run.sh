@@ -1,5 +1,5 @@
 #!/bin/sh
-# Generates the grammars, then parses every YARRRML example of the specification.
+# Generates the parsers from the grammars (in build/), then parses every YARRRML example of the specification.
 # Usage: ANTLR_JAR=path/to/antlr-4.13.2-complete.jar test/run.sh [spec.html [-v]]
 # -v prints the tokens of a document that fails, and the parse trees of the value cases.
 set -e
