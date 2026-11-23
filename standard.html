@@ -389,10 +389,6 @@
           </dd>
 
 
-          <dt><dfn>table</dfn></dt>
-          <dd>Table of the database to retrieve the data from. <br />
-            Datatype: string.
-          </dd>
 
           <dt><dfn>encoding</dfn></dt>
           <dd>Encoding used by the data. <br />
@@ -474,15 +470,6 @@
 
 
       <section>
-        <h2>Table</h2>
-
-        <p>
-          This key's value is the name of a table of the database, instead of a query: all its rows are the records.
-          It needs no reference formulation.
-        </p>
-      </section>
-
-      <section>
         <h2>Reference formulation</h2>
         <p>
           Reference formulations define how to access the data retrieved from the data source.
@@ -533,7 +520,6 @@
         <p>
           The iterator of a database is an SQL query: the rows of its result are the records.
           It needs no reference formulation.
-          A table of a database needs no iterator (see "Table").
         </p>
       </section>
 
@@ -767,42 +753,6 @@
                   rml:iterator """SELECT DEPTNO, DNAME, LOC,
               (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
               FROM DEPT;"""
-                ] ;
-                rml:subjectMap [ rml:termType rml:BlankNode ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>
-          The following mapping reads all rows of the table <code>DEPT</code> of a database.
-        </p>
-
-        <div id="tabs-3t" class="nanotabs">
-          <ul>
-            <li><a href="#tab3t-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab3t-2">RML</a></li>
-          </ul>
-          <div id="tab3t-1">
-            <pre id="example-db-table" class="nohighlight example" title="mapping with a table of a database as source">
-              mappings:
-                person:
-                  sources:
-                    access: jdbc:mysql://localhost/example
-                    type: mysql
-                    table: DEPT
-            </pre>
-          </div>
-          <div id="tab3t-2">
-            <pre id="example-db-table-rml" class="example" title="mapping with a table of a database as source (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a d2rq:Database ;
-                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
-                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver"
-                  ] ;
-                  rml:referenceFormulation rml:SQL2008Table ;
-                  rml:iterator "DEPT"
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
             </pre>
@@ -4253,7 +4203,7 @@
 
         <p>
           A data source with the type <code>sparql</code> is a SPARQL endpoint,
-          queried via a <a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a>, the value of <code>query</code>.
+          queried via a <a href="https://www.w3.org/TR/sparql11-query/">SPARQL 1.1 query</a>, the value of <code>iterator</code>.
           A target with the type <code>sparql</code> or <code>sd</code> is a SPARQL endpoint, updated with SPARQL Update.
         </p>
 

@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A section on conformance and errors.
 - Mappings without a source, when all their terms are constants or blank nodes without a value; the examples leave out sources that are not their topic.
 - Sources: `access` as a list, `compression`, `nullValues`, and `root` (RML-IO), what a null value is without `nullValues`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and examples of `encoding`, `null`, `delimiter`, `table`, and a Web API source described with the Web of Things.
-- Databases: the key `table`, the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a table and a query (`rml:SQL2008Table`, `rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
+- Databases: the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a query (`rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
 - Targets on every term, the defaults of the short form of a target, the target type `sd` (the same as `sparql`), and `root`, `encoding`, and `mode` (RML-IO), with an example of `encoding` and `mode`; `root` has the same default as for sources: the folder of the YARRRML document.
 - The last `~` of a compact source or target separates the access from the reference formulation or type.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
 - "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
+- The key `table` of a database source is left out (issue 12): `iterator: SELECT * FROM t` gives the same rows, and YARRRML 1.4 had no such key.
 - A number in YAML gets the datatype `xsd:integer` or `xsd:double` also in the short form, where the text said it had no datatype (issue 10); a note says why a number with a fraction is an `xsd:double` and not an `xsd:decimal`.
 - A prefixed name is only expanded at the start of an expression, never in a reference (issue 9): `$(dc:title)` is the namespaced XPath step or the column `dc:title` of the data, also when `dc` is a declared or predefined prefix; `\:` in a reference is still a colon, but a colon there needs no escape.
 - The key for the values that are treated as missing is `nullValues`, with the short key `nullValue` (issue 8): YAML reads an unquoted key `null` as the null value, not as the text "null".

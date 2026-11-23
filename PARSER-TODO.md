@@ -1,11 +1,11 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed four things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed five things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
 
-The same four changes probably apply to Yatter and Morph-KGC; their code has not been checked.
+The same changes probably apply to Yatter and Morph-KGC; their code has not been checked.
 
 ## 1. View fields are a YAML mapping keyed by field name (issue 6)
 
@@ -77,9 +77,26 @@ A quoted number (`"1.50"`) is a string.
 - [ ] Give numbers their datatype in both forms, as `lib/rmlkgc-generator.js:473` does for booleans.
 - [ ] Add tests: an integer, a double, and a quoted number.
 
+## 5. The key `table` is not in the spec (issue 12)
+
+The spec no longer has the key `table` for a database source; the records of a database are the rows of the SQL query in `iterator`.
+YARRRML 1.4 had no such key either, but YARRRML-Parser has read it since 2019 (commit `ab6c47e`).
+
+```yaml
+sources:
+  access: jdbc:mysql://localhost/example
+  type: mysql
+  iterator: SELECT * FROM DEPT   # instead of table: DEPT
+```
+
+- [ ] Decide whether the parser drops `table` too (an error, or a deprecation warning), or keeps it as an undocumented extension.
+  It is read in `lib/logical-sources-and-targets.js:338` and `:424` (`rml:SQL2008Table`, `rr:tableName`) and in `lib/r2rml-generator.js:12` and `:67`.
+- [ ] If it is dropped: update the test inputs with `table:`, such as `YARRRMLTC-IO-0001-DatabaseTable`, `test/rmlio/metadata/r2rml`, and `test/rmlio/example5/r2rml`.
+- [ ] Remove `test/spec-examples/db-table`, which `tools/generate-examples.js` wrote from the spec example that is now gone.
+
 ## After the changes
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them.
-- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers) in the CHANGELOG of YARRRML-Parser.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.

@@ -556,11 +556,6 @@
             Datatype: string.
           </dd>
 
-          <dt><dfn>table</dfn></dt>
-          <dd>Table of the database to retrieve the data from. <br />
-            Required profiles: R2RML, RML, or RML-IO. <br />
-            Datatype: string.
-          </dd>
 
           <dt><dfn>encoding</dfn></dt>
           <dd>Encoding used by the data. <br />
@@ -727,17 +722,6 @@
       </section>
 
       <section>
-        <h2>Table</h2>
-
-        <p>
-          This key's value is the name of a table of the database, instead of a query: all its rows are the records.
-          It needs no reference formulation.
-          In R2RML, it is the table name of a logical table (<code>rr:tableName</code>), and in RML too;
-          in RML-IO, it is the iterator of an SQL table (<code>rml:SQL2008Table</code>).
-        </p>
-      </section>
-
-      <section>
         <h2>Reference formulation</h2>
         <p>
           Reference formulations define how to access the data retrieved from the data source.
@@ -790,7 +774,6 @@
 
         <p>
           The iterator of a database is an SQL query: its rows are the records.
-          A table of a database needs no iterator (see "Table").
         </p>
       </section>
 
@@ -1161,58 +1144,6 @@
               FROM DEPT;""" ;
                   rr:sqlVersion rr:SQL2008 ;
                   rml:referenceFormulation ql:CSV
-                ] ;
-                rr:subjectMap [ rr:termType rr:BlankNode ] .
-            </pre>
-          </div>
-        </div>
-
-        <p>
-          The following mapping reads all rows of the table <code>DEPT</code> of a database.
-        </p>
-
-        <div id="tabs-3t" class="nanotabs">
-          <ul>
-            <li><a href="#tab3t-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab3t-2">RML-Core (+IO) and D2RQ</a></li>
-            <li><a href="#tab3t-3">RML.io (D2RQ)</a></li>
-          </ul>
-          <div id="tab3t-1">
-            <pre id="example-db-table" class="nohighlight example" title="mapping with a table of a database as source">
-              mappings:
-                person:
-                  sources:
-                    access: jdbc:mysql://localhost/example
-                    type: mysql
-                    table: DEPT
-            </pre>
-          </div>
-          <div id="tab3t-2">
-            <pre id="example-db-table-rmlcore" class="example" title="mapping with a table of a database as source (RML-Core (+IO) and D2RQ)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a d2rq:Database ;
-                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
-                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver"
-                  ] ;
-                  rml:referenceFormulation rml:SQL2008Table ;
-                  rml:iterator "DEPT"
-                ] ;
-                rml:subjectMap [ rml:termType rml:BlankNode ] .
-            </pre>
-          </div>
-          <div id="tab3t-3">
-            <pre id="example-db-table-rmlio" class="example" title="mapping with a table of a database as source (RML.io (D2RQ))">
-              &lt;#person&gt; a rr:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a d2rq:Database ;
-                    d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
-                    d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver"
-                  ] ;
-                  rr:tableName "DEPT" ;
-                  rr:sqlVersion rr:MySQL
                 ] ;
                 rr:subjectMap [ rr:termType rr:BlankNode ] .
             </pre>
