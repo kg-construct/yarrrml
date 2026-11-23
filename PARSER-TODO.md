@@ -1,0 +1,85 @@
+# TODO for YARRRML-Parser
+
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed four things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+Each item below gives the spec change, where the parser does it now, and what to change.
+The code references are to YARRRML-Parser at commit `0efae17`.
+Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
+
+The same four changes probably apply to Yatter and Morph-KGC; their code has not been checked.
+
+## 1. View fields are a YAML mapping keyed by field name (issue 6)
+
+The `fields` of a view, of a nested field, and of a join are a YAML mapping whose keys are the field names.
+A field has no `name` key, and `name: value` replaces the shortcut `[name, value]`; the value of the shortcut is a string or a function.
+
+```yaml
+fields:
+  name: $($.name)
+  item:
+    iterator: $.items[*]
+    fields:
+      type: $($.type)
+```
+
+- [ ] Accept `fields` as a YAML mapping in `expandFields` (`lib/expander/sources-and-targets.js:224`), which now only accepts a YAML sequence of `[name, value]` pairs or of YAML mappings with a `name` key.
+- [ ] Accept a function (`function` and `parameters`) as the shortcut value of a field.
+- [ ] Decide on the old YAML sequence form: an error, or a deprecation warning.
+- [ ] Update the test inputs with `fields:` (47 files, including the `mapping.yarrrml.yml` inputs of RML-LV).
+
+## 2. The source key `null` is `nullValues` (issue 8)
+
+YAML reads an unquoted key `null` as the null value, not as the text "null".
+The key is now `nullValues`, with the short key `nullValue`; it still gives `rml:null`.
+
+```yaml
+sources:
+  person-source:
+    access: data/person.csv
+    referenceFormulation: csv
+    nullValues: ["", "NULL"]
+```
+
+- [ ] Read `nullValues` and `nullValue` instead of `null` in `lib/rmlkgc-generator.js:120` and `lib/rr-generator.js:46`.
+  The parser works today because `js-yaml` reads the key `null` as the string `"null"`; other YAML libraries, such as the ones of Python, do not.
+- [ ] Decide on the old key `null`: an error, or a deprecation warning.
+- [ ] Update the test inputs with `null:` (3 files).
+
+## 3. Prefixes are not expanded inside references (issue 9)
+
+A prefixed name is only expanded at the start of an expression, never in a reference.
+`$(dc:title)` is the XPath step or the column `dc:title`, also when `dc` is a declared or predefined prefix.
+`\:` in a reference is still a colon, but a colon there needs no escape.
+
+| YARRRML | RML |
+|---|---|
+| `$(simres:SimModelType)` | `rml:reference "simres:SimModelType"` |
+| `x-$(simres:SimModelType)` | `rml:template "x-{simres:SimModelType}"` |
+| `ex:$(id)` | `rml:template "http://www.example.com/{id}"` (unchanged) |
+
+- [ ] Stop expanding the prefix of every reference in `lib/abstract-generator.js:582` (`parseTemplate` calls `expandPrefix(reference)`); keep the expansion at the start of the expression.
+- [ ] Check a value with only a reference (`rml:reference`) as well as a template.
+- [ ] Keep `\:` in a reference as a colon.
+- [ ] Check the test inputs with `$(prefix:…)` (12 places) and update their expected output.
+
+## 4. Numbers get a datatype in the short form too (issue 10)
+
+A number in YAML gets `xsd:integer` (an integer) or `xsd:double` (a number with a fraction or an exponent), in the short form and in the long form alike, as a boolean gets `xsd:boolean`.
+A number with a fraction is an `xsd:double`, as in JSON, and not an `xsd:decimal` as in Turtle.
+A quoted number (`"1.50"`) is a string.
+
+| YARRRML | RML |
+|---|---|
+| `[ex:age, 42]` | `rml:object "42"^^xsd:integer` |
+| `[ex:height, 1.80]` | `rml:object "1.8"^^xsd:double` |
+| `[ex:code, "1.50"]` | `rml:object "1.50"` |
+
+- [ ] Stop turning a number of the short form into a string in `lib/expander/mappings.js:133` (`'' + po.objects`), which now gives `"42"` without a datatype.
+- [ ] Give numbers their datatype in both forms, as `lib/rmlkgc-generator.js:473` does for booleans.
+- [ ] Add tests: an integer, a double, and a quoted number.
+
+## After the changes
+
+- [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
+- [ ] In the spec folder, run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers) in the CHANGELOG of YARRRML-Parser.
+  Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.
