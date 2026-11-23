@@ -82,7 +82,7 @@ sourceEntry
     | REFERENCE_FORMULATION COLON scalar
     | ITERATOR COLON scalar
     | COMPRESSION COLON scalar
-    | NULL COLON scalarOrList
+    | nullValuesKey COLON scalarOrList
     | ROOT COLON scalar
     // extensions: SPARQL endpoints and Web of Things
     | QUERY COLON scalar
@@ -452,6 +452,7 @@ inversePredicatesKey : INVERSEPREDICATES | INVERSEPREDICATE | I ;
 objectsKey           : OBJECTS | OBJECT | O ;
 graphsKey            : GRAPHS | GRAPH | G ;
 conditionsKey        : CONDITIONS | CONDITION | C ;
+nullValuesKey        : NULL_VALUES | NULL_VALUE ;
 functionKey          : FUNCTION | FN | F ;
 parametersKey        : PARAMETERS | PMS ;
 parameterKey         : PARAMETER | PM ;
@@ -483,7 +484,7 @@ keyword
     : BASE | RULE_BASE | PREFIXES | MAPPINGS | MAPPING | M | SOURCES | SOURCE | TARGETS | TARGET | T
     | AUTHORS | AUTHOR | A
     | TYPE | ACCESS | CREDENTIALS | USERNAME | PASSWORD | TABLE | ENCODING | DELIMITER
-    | REFERENCE_FORMULATION | ITERATOR | COMPRESSION | NULL | ROOT | QUERY | CONTENT_TYPE
+    | REFERENCE_FORMULATION | ITERATOR | COMPRESSION | NULL_VALUES | NULL_VALUE | ROOT | QUERY | CONTENT_TYPE
     | OPERATION_TYPE | SECURITY | IN | NAME
     | VIEW_ON | FIELDS | LEFT_JOIN | INNER_JOIN | PARENT | ANNOTATIONS | IRI_SAFE | NOT_NULL
     | UNIQUE | PRIMARY_KEY | INCLUSION | FOREIGN_KEY | TARGET_VIEW | TARGET_FIELDS

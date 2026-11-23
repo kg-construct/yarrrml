@@ -603,7 +603,7 @@
             Datatype: string.
           </dd>
 
-          <dt><dfn>null</dfn></dt>
+          <dt><dfn>nullValues</dfn></dt>
           <dd>Values in the data that are treated as missing. <br />
             Required profiles: RML-IO. <br />
             Datatype: string or YAML sequence of strings.
@@ -828,7 +828,7 @@
         <h2>Null values</h2>
 
         <p>
-          This key's value is a value, or a YAML sequence of values, that are treated as missing in the data,
+          The key <code>nullValues</code> (or <code>nullValue</code>) has as value a value, or a YAML sequence of values, that are treated as missing in the data,
           such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
           It needs RML-IO.
           Without it, only the missing value of the data format itself is missing,
@@ -1076,7 +1076,7 @@
                   referenceFormulation: csv
                   encoding: utf-16
                   delimiter: ";"
-                  null: ["", "NULL"]
+                  nullValues: ["", "NULL"]
             </pre>
           </div>
           <div id="tab2e-2">
@@ -5981,6 +5981,7 @@
             <tr><td><code>authors</code></td><td><code>author</code>, <code>a</code></td></tr>
             <tr><td><code>sources</code></td><td><code>source</code>, and <code>s</code> at the root of the document</td></tr>
             <tr><td><code>targets</code></td><td><code>target</code>, <code>t</code></td></tr>
+            <tr><td><code>nullValues</code></td><td><code>nullValue</code></td></tr>
             <tr><td><code>conditions</code></td><td><code>condition</code>, <code>c</code></td></tr>
             <tr><td><code>graphs</code></td><td><code>graph</code>, <code>g</code></td></tr>
           </table>
