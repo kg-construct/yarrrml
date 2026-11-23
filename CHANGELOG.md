@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
 - "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
+- The `fields` of a view and of a join are a collection whose keys are the field names (issue 6), as are sources, targets, mappings, and prefixes: field names are unique by construction, a field has no `name` key, and `name: value` replaces the shortcut `[name, value]`.
 - The root `base` is the base IRI of the mappings, which a mapping can override; processors name the generated rules after it when `ruleBase` is missing.
 - The section "Template" is now "Expressions": a function is an expression, so it can be used wherever an expression can, and its parameter values are expressions.
 - Editorial: examples of prefixed names, expressions, and `access` are in example boxes, the examples with two datatypes or two languages have one predicate, and tables of values have a caption and list the value first and the default first.

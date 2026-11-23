@@ -815,7 +815,7 @@
 
           <dt><dfn>fields</dfn></dt>
           <dd>The fields of the view (see <a href="#view-fields">Fields</a>).<br />
-            Datatype: list.
+            Datatype: collection.
           </dd>
 
           <dt><dfn>leftJoin</dfn></dt>
@@ -840,20 +840,17 @@
         <p>
           The fields of a view define how data from the view's source is extracted and transformed,
           and how these values can be referenced in mappings.
-          A field is a collection with an alphanumeric <code>name</code>,
-          a <code>value</code> (an <a href="#expressions">expression</a> on its source)
+          The key <code>fields</code> is a collection whose keys are the alphanumeric names of the fields,
+          so the names of the fields of a view are unique by construction.
+          The value of a name describes its field:
+          a collection with a <code>value</code> (an <a href="#expressions">expression</a> on its source)
           or an optional <code>iterator</code> and <code>referenceFormulation</code>,
           and an optional <code>fields</code> key for its nested fields.
-          A field with only a <code>name</code> and a <code>value</code> has the following shortcut version: [<code>name</code>, <code>value</code>].
-          A field has the following keys, of which <code>name</code> is required and the others optional.
+          A field with only a <code>value</code> has the following shortcut version: the <code>value</code> itself.
+          A field has the following keys, which are all optional.
         </p>
 
         <dl>
-          <dt><dfn>name</dfn></dt>
-          <dd>The name of the field, an alphanumeric string.<br />
-            Datatype: string.
-          </dd>
-
           <dt><dfn>value</dfn></dt>
           <dd>The expression that gives the values of the field; a field without a value iterates over nested data.<br />
             Datatype: string or collection.
@@ -871,7 +868,7 @@
 
           <dt><dfn>fields</dfn></dt>
           <dd>The nested fields.<br />
-            Datatype: list.
+            Datatype: collection.
           </dd>
         </dl>
 
@@ -900,18 +897,18 @@
                 people-view:
                   viewOn: people-json
                   fields:
-                    - [name, $($.name)]
-                    - name: item
+                    name: $($.name)
+                    item:
                       iterator: $.items[*]
                       fields:
-                        - [type, $($.type)]
-                    - name: pets
+                        type: $($.type)
+                    pets:
                       value: $($.pets)
                       fields:
-                        - name: pet
+                        pet:
                           referenceFormulation: csv
                           fields:
-                            - [species, $(species)]
+                            species: $(species)
 
               mappings:
                 person:
@@ -994,11 +991,11 @@
                 people-view:
                   viewOn: people-json
                   fields:
-                    - [name, $($.name)]
-                    - name: item
+                    name: $($.name)
+                    item:
                       iterator: $.items[*]
                       fields:
-                        - [type, $($.type)]
+                        type: $($.type)
 
               mappings:
                 item:
@@ -1076,7 +1073,7 @@
 
           <dt><dfn>fields</dfn></dt>
           <dd>The fields that are added to the child view by the join.<br />
-            Datatype: list.
+            Datatype: collection.
           </dd>
         </dl>
 
@@ -1097,18 +1094,18 @@
                 json-view:
                   viewOn: [people.json~jsonpath, "$.people[*]"]
                   fields:
-                    - [nameJson, $($.name)]
-                    - [email, $($.email)]
+                    nameJson: $($.name)
+                    email: $($.email)
                 csv-view:
                   viewOn: [people.csv~csv]
                   fields:
-                    - [nameCsv, $(name)]
-                    - [birthyear, $(birthyear)]
+                    nameCsv: $(name)
+                    birthyear: $(birthyear)
                   leftJoin:
                     - parent: json-view
                       condition: [$(nameCsv), $(nameJson)]
                       fields:
-                        - [email, $(email)]
+                        email: $(email)
 
               mappings:
                 person:
@@ -1276,17 +1273,17 @@
                 people-view:
                   viewOn: [people.csv~csv]
                   fields:
-                    - [name, $(name)]
-                    - [birthyear, $(birthyear)]
+                    name: $(name)
+                    birthyear: $(birthyear)
                   annotations:
                     - primaryKey: [name, birthyear]
                     - iriSafe: [name, birthyear]
                 items-view:
                   viewOn: [items.csv~csv]
                   fields:
-                    - [id, $(id)]
-                    - [owner, $(owner)]
-                    - [ownerBirthyear, $(ownerBirthyear)]
+                    id: $(id)
+                    owner: $(owner)
+                    ownerBirthyear: $(ownerBirthyear)
                   annotations:
                     - unique: id
                     - notNull: [owner, ownerBirthyear]

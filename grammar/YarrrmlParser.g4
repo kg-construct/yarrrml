@@ -126,21 +126,31 @@ securityEntry
 
 // ---------------------------------------------------------------- views
 
+// A collection whose keys are the names of the fields.
 fields
-    : LBRACK ( field ( COMMA field )* COMMA? )? RBRACK
+    : LBRACE ( namedField ( COMMA namedField )* COMMA? )? RBRACE
     ;
 
+namedField
+    : name COLON field
+    ;
+
+// name: value is short for name: {value: value}; the value is a string or a function.
+// A function ({function: ..., parameters: ...}) is parsed as a field description with function keys.
 field
-    : LBRACK scalar COMMA expression COMMA? RBRACK      // [name, value]
+    : scalar
     | LBRACE fieldEntry ( COMMA fieldEntry )* COMMA? RBRACE
     ;
 
 fieldEntry
-    : NAME COLON scalar
-    | valueKey COLON expression
+    : valueKey COLON expression
     | ITERATOR COLON scalar
     | REFERENCE_FORMULATION COLON scalar
     | FIELDS COLON fields
+    // the shortcut of a field whose value is a function
+    | functionKey COLON functionReference
+    | parametersKey COLON parameters
+    | RETURN COLON scalar
     ;
 
 joins
