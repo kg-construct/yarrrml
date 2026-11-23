@@ -46,7 +46,7 @@ authorValue
 // ================================================================ expressions
 
 // 0 or more constant strings and 0 or more references.
-// A prefixed name is expanded when it is at the start of an expression or of a reference.
+// A prefixed name is expanded when it is at the start of an expression; a reference is never expanded.
 expression
     : prefix? expressionPart*
     ;
@@ -61,18 +61,13 @@ expressionPart
     ;
 
 reference
-    : REF_OPEN referencePrefix? referencePart* REF_CLOSE
-    ;
-
-referencePrefix
-    : REF_PNAME_NS
+    : REF_OPEN referencePart* REF_CLOSE
     ;
 
 referencePart
     : REF_TEXT
     | REF_ESCAPE          // \( \) \: \\
     | REF_COLON
-    | REF_PNAME_NS
     | REF_BACKSLASH
     ;
 

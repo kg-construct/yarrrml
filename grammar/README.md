@@ -73,7 +73,7 @@ that fits where the scalar is in the document:
 | `authorValue` | an author in the short form, or a WebID | `John Doe <john@doe.com> (https://johndoe.com)` |
 
 This grammar covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
-a candidate prefix at the start of an expression or a reference,
+a candidate prefix at the start of an expression (a reference is never expanded),
 absolute IRIs (`http://`, `https://`, `file://`), the suffix after the last `~`,
 one-line functions with quoted and nested parameter values, and the author short form.
 

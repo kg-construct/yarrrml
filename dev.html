@@ -349,8 +349,9 @@
       </p>
 
       <p>
-        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, and <code>\</code> is a backslash.
-        Prefixed names in expressions, also in their references, are expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
+        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, <code>\:</code> is a colon, and <code>\</code> is a backslash.
+        A prefixed name at the start of an expression is expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>;
+        a reference is never expanded, so <code>$(dc:title)</code> refers to <code>dc:title</code> in the data.
       </p>
 
       <aside class="example" title="expressions">
@@ -456,8 +457,10 @@
 
       <p>
         A prefixed name <code>prefix:localName</code> is expanded to the namespace of <code>prefix</code> followed by <code>localName</code>
-        when it is at the start of an expression or at the start of a reference.
+        when it is at the start of an expression.
         Only the colon that ends the prefix is special.
+        A reference is never expanded, also not when it starts with a declared or predefined prefix:
+        its text is what the data source gets, such as a namespaced XPath step <code>$(dc:title)</code> or a CSV column <code>$(foaf:name)</code>.
       </p>
 
       <p>
@@ -468,7 +471,7 @@
 
       <p>
         A colon preceded by a backslash (<code>\:</code>) is never the end of a prefix: the backslash is removed and the colon is kept.
-        This keeps a colon that is not part of a prefixed name, such as a namespaced XPath step or literal text.
+        This keeps a colon in the text of an expression that is not part of a prefixed name; a colon in a reference needs no escape.
         The backslash is part of the value, so it is written as is in plain and single-quoted YAML strings;
         in a double-quoted YAML string, YAML itself needs the backslash escaped.
       </p>
@@ -486,14 +489,12 @@
           <tr><td><code>ex:$(id)/test\:hello</code></td><td><code>rml:template "http://www.example.com/{id}/test:hello"</code></td></tr>
           <tr><td colspan="2">Escaped colons:</td></tr>
           <tr><td><code>$(id)\:\:number</code></td><td><code>rml:template "{id}::number"</code></td></tr>
-          <tr><td colspan="2">Prefix at the start of a reference:</td></tr>
-          <tr><td><code>$(simres:SimModelType)</code></td><td><code>rml:reference "http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType"</code></td></tr>
-          <tr><td colspan="2">Escaped colon in a reference:</td></tr>
-          <tr><td><code>$(simres\:LibraryName)</code></td><td><code>rml:reference "simres:LibraryName"</code></td></tr>
           <tr><td colspan="2">Escaped colon in a double-quoted YAML string:</td></tr>
-          <tr><td><code>"$(simres\\:LibraryName)"</code></td><td><code>rml:reference "simres:LibraryName"</code></td></tr>
-          <tr><td colspan="2">Prefix at the start of a reference after a constant:</td></tr>
-          <tr><td><code>x-$(simres:SimModelType)</code></td><td><code>rml:template "x-{http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/SimModelType}"</code></td></tr>
+          <tr><td><code>"ex:$(id)/test\\:hello"</code></td><td><code>rml:template "http://www.example.com/{id}/test:hello"</code></td></tr>
+          <tr><td colspan="2">A reference is not expanded, also with a declared prefix:</td></tr>
+          <tr><td><code>$(simres:SimModelType)</code></td><td><code>rml:reference "simres:SimModelType"</code></td></tr>
+          <tr><td colspan="2">A reference after a constant is not expanded either:</td></tr>
+          <tr><td><code>x-$(simres:SimModelType)</code></td><td><code>rml:template "x-{simres:SimModelType}"</code></td></tr>
           <tr><td colspan="2">Only the first colon ends the prefix:</td></tr>
           <tr><td><code>ex:a:b</code></td><td><code>rml:constant "http://www.example.com/a:b"</code></td></tr>
           <tr><td colspan="2">Undeclared prefix:</td></tr>

@@ -47,7 +47,6 @@ mode REFERENCE;
 REF_CLOSE     : ')' -> popMode ;
 REF_ESCAPE    : '\\' [():\\] ;
 REF_BACKSLASH : '\\' ;
-REF_PNAME_NS  : PN_PREFIX ':' ;
 REF_COLON     : ':' ;
 REF_TEXT      : ~[()\\:]+ ;
 REF_LPAREN    : '(' ;  // not allowed: write \( for a ( in a reference
