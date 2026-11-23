@@ -3165,10 +3165,17 @@
         </p>
 
         <p>
-          A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5:
-          in the short form, a number is a literal without a datatype, and in the long form (<code>value</code>),
-          it gets the datatype <code>xsd:integer</code> or <code>xsd:double</code>; a boolean gets the datatype <code>xsd:boolean</code>.
+          A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5.
+          In the short form and in the long form (<code>value</code>) alike,
+          an integer gets the datatype <code>xsd:integer</code>, a number with a fraction or an exponent the datatype <code>xsd:double</code>,
+          and a boolean the datatype <code>xsd:boolean</code>.
           To keep the text of a number, quote it (<code>"1.50"</code>).
+        </p>
+
+        <p class="note">
+          A number with a fraction, such as <code>1.5</code>, is a floating-point number in YAML, as in JSON,
+          so it gets the datatype <code>xsd:double</code>, and not <code>xsd:decimal</code> as the same number would in Turtle.
+          For an <code>xsd:decimal</code>, quote the number and give the datatype: <code>value: "1.5"</code> with <code>datatype: xsd:decimal</code>.
         </p>
 
         <p>

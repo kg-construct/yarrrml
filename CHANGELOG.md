@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Release instructions.
 - Prefixed names: where they are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\`.
-- Term types: the default by position (objects are literals, the objects of `rdf:type` are IRIs, also for functions and graphs), blank nodes with `type: blank`, the suffixes `~blank` and `~literal`, and what a number or a boolean in YAML gives (the value that YAML reads: without a datatype in the short form, with `xsd:integer` or `xsd:double` in the long form).
+- Term types: the default by position (objects are literals, the objects of `rdf:type` are IRIs, also for functions and graphs), blank nodes with `type: blank`, the suffixes `~blank` and `~literal`, and what a number or a boolean in YAML gives (the value that YAML reads, with `xsd:integer`, `xsd:double`, or `xsd:boolean`, in the short and the long form alike; a number with a fraction is an `xsd:double`, not an `xsd:decimal` as in Turtle).
 - Text for the sections Datatypes, Languages, and Graphs, with examples of datatypes and language tags from the data.
 - The complete table of short keys; a YAML mapping must not use a key together with its short key.
 - What inverse predicates generate, with an example of inverse predicates on a join.
@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
 - "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
+- A number in YAML gets the datatype `xsd:integer` or `xsd:double` also in the short form, where the text said it had no datatype (issue 10); a note says why a number with a fraction is an `xsd:double` and not an `xsd:decimal`.
 - A prefixed name is only expanded at the start of an expression, never in a reference (issue 9): `$(dc:title)` is the namespaced XPath step or the column `dc:title` of the data, also when `dc` is a declared or predefined prefix; `\:` in a reference is still a colon, but a colon there needs no escape.
 - The key for the values that are treated as missing is `nullValues`, with the short key `nullValue` (issue 8): YAML reads an unquoted key `null` as the null value, not as the text "null".
 - Terminology (issue 7): the spec uses the terms of YAML, defined in the section Terminology: a YAML mapping (before: a collection) is a set of key-value pairs, a YAML sequence (before: an array, a list, or a sequence) is an ordered list of values, also in the datatypes of keys; the spec says RDF collection or RDF container where it means those. A key is named as "the key `sources` (at the root of the document)", and what it holds as "under the key `sources`"; the several sources of a mapping are a YAML sequence, not a YAML mapping.
