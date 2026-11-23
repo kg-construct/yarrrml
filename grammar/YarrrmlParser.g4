@@ -126,7 +126,7 @@ securityEntry
 
 // ---------------------------------------------------------------- views
 
-// A collection whose keys are the names of the fields.
+// A YAML mapping whose keys are the names of the fields.
 fields
     : LBRACE ( namedField ( COMMA namedField )* COMMA? )? RBRACE
     ;
@@ -167,7 +167,7 @@ joinEntry
     | FIELDS COLON fields
     ;
 
-// [child expression, parent expression], or a list of these
+// [child expression, parent expression], or a YAML sequence of these
 joinConditions
     : expressionPair
     | LBRACK expressionPair ( COMMA expressionPair )* COMMA? RBRACK
@@ -231,9 +231,9 @@ targetEntry
     | ROOT COLON scalar
     ;
 
-// The targets of a term: a name, a target, or a list of these.
-// A list of scalars ([a, b, c]) is either a list of target names or one target in the short form:
-// that depends on the names in the targets collection, so it is parsed as a list.
+// The targets of a term: a name, a target, or a YAML sequence of these.
+// A YAML sequence of scalars ([a, b, c]) is either a YAML sequence of target names or one target in the short form:
+// that depends on the names in the targets YAML mapping, so it is parsed as a YAML sequence.
 targetsValue
     : scalar
     | targetDescription
@@ -271,10 +271,10 @@ mappingEntry
     | conditionsKey COLON conditions
     ;
 
-// The sources of a mapping (and the viewOn of a view): a name, a source, or a list of these.
-// A list of scalars is either a list of source names or one source in the short form
-// ([access~referenceFormulation, iterator]): that depends on the names in the sources collection,
-// so it is parsed as a list.
+// The sources of a mapping (and the viewOn of a view): a name, a source, or a YAML sequence of these.
+// A YAML sequence of scalars is either a YAML sequence of source names or one source in the short form
+// ([access~referenceFormulation, iterator]): that depends on the names in the sources YAML mapping,
+// so it is parsed as a YAML sequence.
 sourcesValue
     : scalar
     | sourceDescription
@@ -289,7 +289,7 @@ sourcesItem
 
 // ---------------------------------------------------------------- terms
 // Subjects, predicates, inverse predicates, objects, graphs, datatypes, languages,
-// members of collections, and values of parameters are all terms.
+// members of RDF collections and containers, and values of parameters are all terms.
 // Which keys of a term map are allowed depends on the position (see the specification).
 
 terms
@@ -319,7 +319,7 @@ termEntry
     // an object that refers to other mappings
     | MAPPING COLON scalarOrList
     | conditionsKey COLON conditions
-    // collections and containers
+    // RDF collections and containers
     | GATHER COLON objects
     | GATHER_AS COLON scalar                  // list, bag, seq, alt
     | STRATEGY COLON scalar                   // append, cartesianProduct
@@ -353,7 +353,7 @@ predicateObjectEntry
     | conditionsKey COLON conditions
     ;
 
-// One object, or a list of objects. In a list, an object can be written as [value, datatype or language~lang].
+// One object, or a YAML sequence of objects. In a YAML sequence, an object can be written as [value, datatype or language~lang].
 objects
     : term
     | LBRACK ( objectItem ( COMMA objectItem )* COMMA? )? RBRACK
@@ -395,7 +395,7 @@ parameterEntry
 
 // ================================================================ conditions
 
-// One condition or a list of conditions, which all have to hold.
+// One condition or a YAML sequence of conditions, which all have to hold.
 // A condition is a function, or the short form [subject expression, object expression] of an equal condition.
 conditions
     : condition

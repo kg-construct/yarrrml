@@ -51,7 +51,7 @@ mappings:
 Thanks to this, the parser describes every YARRRML construct once, in the flow form,
 and its rules follow the sections of the specification:
 base IRI, prefixes, data sources (with credentials, views, fields, joins, annotations, and Web of Things security),
-targets, mappings, subjects, predicates and objects, graphs, datatypes, languages, collections and containers,
+targets, mappings, subjects, predicates and objects, graphs, datatypes, languages, RDF collections and containers,
 functions, parameters, conditions, and authors.
 
 Every key of YARRRML is a keyword token, and its short keys are separate tokens
@@ -81,7 +81,7 @@ one-line functions with quoted and nested parameter values, and the author short
 
 - **Ambiguous short forms.** Some short forms can only be told apart with the names declared in the document,
   which a grammar does not know. For example, `sources: [a, b]` is either two source names
-  or one source `[access~referenceFormulation, iterator]`. The same holds for lists of targets.
+  or one source `[access~referenceFormulation, iterator]`. The same holds for YAML sequences of targets.
   The parser reads these as lists; the processor decides which one is meant.
 - **Prefix expansion.** The grammar marks a candidate prefix (`ex:` in `ex:$(id)`).
   Whether it is expanded depends on the declared and predefined prefixes, so the processor decides.
