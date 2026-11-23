@@ -215,6 +215,7 @@
       table.values caption { caption-side:top; text-align:left; font-weight:bold; padding:0 0 4px; }
       table.values th, table.values td { border:1px solid rgba(128,128,128,.35); padding:2px 8px; text-align:left; }
       table.values th { background:rgba(128,128,128,.15); }
+      details:not([open]) > summary .when-open, details[open] > summary .when-closed { display:none; }
     </style>
   </head>
   <body>
@@ -438,13 +439,70 @@
       <h2>Prefixes and namespaces</h2>
 
       <p>
-        A set of prefixes and namespaces are predefined by default in every YARRRML document.
-        There are the same as the predefined prefixes for <a href="https://www.w3.org/2011/rdfa-context/rdfa-1.1">RDFa</a>.
+        The prefixes in <a href="#predefined-prefixes">Predefined prefixes</a> are predefined in every YARRRML document.
+        They are the prefixes of the <a href="https://www.w3.org/2011/rdfa-context/rdfa-1.1">initial context of RDFa 1.1</a> as published on 23 November 2026;
+        a later change of that context does not change them.
       </p>
+
+      <details id="predefined-prefixes">
+        <summary><span class="when-closed">Show</span><span class="when-open">Hide</span> the table with predefined prefixes</summary>
+
+        <table class="values">
+          <caption>Predefined prefixes (46)</caption>
+          <tr><th>Prefix</th><th>Namespace</th></tr>
+          <tr><td><code>as</code></td><td><code>https://www.w3.org/ns/activitystreams#</code></td></tr>
+          <tr><td><code>cc</code></td><td><code>http://creativecommons.org/ns#</code></td></tr>
+          <tr><td><code>csvw</code></td><td><code>http://www.w3.org/ns/csvw#</code></td></tr>
+          <tr><td><code>ctag</code></td><td><code>http://commontag.org/ns#</code></td></tr>
+          <tr><td><code>dc</code></td><td><code>http://purl.org/dc/terms/</code></td></tr>
+          <tr><td><code>dc11</code></td><td><code>http://purl.org/dc/elements/1.1/</code></td></tr>
+          <tr><td><code>dcat</code></td><td><code>http://www.w3.org/ns/dcat#</code></td></tr>
+          <tr><td><code>dcterms</code></td><td><code>http://purl.org/dc/terms/</code></td></tr>
+          <tr><td><code>dqv</code></td><td><code>http://www.w3.org/ns/dqv#</code></td></tr>
+          <tr><td><code>duv</code></td><td><code>https://www.w3.org/ns/duv#</code></td></tr>
+          <tr><td><code>foaf</code></td><td><code>http://xmlns.com/foaf/0.1/</code></td></tr>
+          <tr><td><code>gr</code></td><td><code>http://purl.org/goodrelations/v1#</code></td></tr>
+          <tr><td><code>grddl</code></td><td><code>http://www.w3.org/2003/g/data-view#</code></td></tr>
+          <tr><td><code>ical</code></td><td><code>http://www.w3.org/2002/12/cal/icaltzd#</code></td></tr>
+          <tr><td><code>jsonld</code></td><td><code>http://www.w3.org/ns/json-ld#</code></td></tr>
+          <tr><td><code>ldp</code></td><td><code>http://www.w3.org/ns/ldp#</code></td></tr>
+          <tr><td><code>ma</code></td><td><code>http://www.w3.org/ns/ma-ont#</code></td></tr>
+          <tr><td><code>oa</code></td><td><code>http://www.w3.org/ns/oa#</code></td></tr>
+          <tr><td><code>odrl</code></td><td><code>http://www.w3.org/ns/odrl/2/</code></td></tr>
+          <tr><td><code>og</code></td><td><code>http://ogp.me/ns#</code></td></tr>
+          <tr><td><code>org</code></td><td><code>http://www.w3.org/ns/org#</code></td></tr>
+          <tr><td><code>owl</code></td><td><code>http://www.w3.org/2002/07/owl#</code></td></tr>
+          <tr><td><code>prov</code></td><td><code>http://www.w3.org/ns/prov#</code></td></tr>
+          <tr><td><code>qb</code></td><td><code>http://purl.org/linked-data/cube#</code></td></tr>
+          <tr><td><code>rdf</code></td><td><code>http://www.w3.org/1999/02/22-rdf-syntax-ns#</code></td></tr>
+          <tr><td><code>rdfa</code></td><td><code>http://www.w3.org/ns/rdfa#</code></td></tr>
+          <tr><td><code>rdfs</code></td><td><code>http://www.w3.org/2000/01/rdf-schema#</code></td></tr>
+          <tr><td><code>rev</code></td><td><code>http://purl.org/stuff/rev#</code></td></tr>
+          <tr><td><code>rif</code></td><td><code>http://www.w3.org/2007/rif#</code></td></tr>
+          <tr><td><code>rr</code></td><td><code>http://www.w3.org/ns/r2rml#</code></td></tr>
+          <tr><td><code>schema</code></td><td><code>http://schema.org/</code></td></tr>
+          <tr><td><code>sd</code></td><td><code>http://www.w3.org/ns/sparql-service-description#</code></td></tr>
+          <tr><td><code>sioc</code></td><td><code>http://rdfs.org/sioc/ns#</code></td></tr>
+          <tr><td><code>skos</code></td><td><code>http://www.w3.org/2004/02/skos/core#</code></td></tr>
+          <tr><td><code>skosxl</code></td><td><code>http://www.w3.org/2008/05/skos-xl#</code></td></tr>
+          <tr><td><code>sosa</code></td><td><code>http://www.w3.org/ns/sosa/</code></td></tr>
+          <tr><td><code>ssn</code></td><td><code>http://www.w3.org/ns/ssn/</code></td></tr>
+          <tr><td><code>time</code></td><td><code>http://www.w3.org/2006/time#</code></td></tr>
+          <tr><td><code>v</code></td><td><code>http://rdf.data-vocabulary.org/#</code></td></tr>
+          <tr><td><code>vcard</code></td><td><code>http://www.w3.org/2006/vcard/ns#</code></td></tr>
+          <tr><td><code>void</code></td><td><code>http://rdfs.org/ns/void#</code></td></tr>
+          <tr><td><code>wdr</code></td><td><code>http://www.w3.org/2007/05/powder#</code></td></tr>
+          <tr><td><code>wdrs</code></td><td><code>http://www.w3.org/2007/05/powder-s#</code></td></tr>
+          <tr><td><code>xhv</code></td><td><code>http://www.w3.org/1999/xhtml/vocab#</code></td></tr>
+          <tr><td><code>xml</code></td><td><code>http://www.w3.org/XML/1998/namespace</code></td></tr>
+          <tr><td><code>xsd</code></td><td><code>http://www.w3.org/2001/XMLSchema#</code></td></tr>
+        </table>
+      </details>
 
       <p>
         Custom prefixes are given by the key <code>prefixes</code> at the root of the document.
         Its value is a YAML mapping with a key-value pair for each combination of a prefix and namespace.
+        A custom prefix overrides a predefined prefix with the same name: in that document, the prefix has the namespace of <code>prefixes</code>.
 
         In the following example two prefixes are defined: <code>ex</code> and <code>test</code>.
       </p>

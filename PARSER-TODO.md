@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed five things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed six things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -94,9 +94,26 @@ sources:
 - [ ] If it is dropped: update the test inputs with `table:`, such as `YARRRMLTC-IO-0001-DatabaseTable`, `test/rmlio/metadata/r2rml`, and `test/rmlio/example5/r2rml`.
 - [ ] Remove `test/spec-examples/db-table`, which `tools/generate-examples.js` wrote from the spec example that is now gone.
 
+## 6. The predefined prefixes are listed in the spec (issue 13)
+
+The spec now lists its predefined prefixes in "Prefixes and namespaces": the 46 prefixes of the initial context of RDFa 1.1 as published on 23 November 2026.
+YARRRML-Parser predefines the context of 2018 (`lib/rdfa-context.json`).
+A custom prefix overrides a predefined prefix with the same name, as the parser already does (`{...rdfaVocs, ...prefixes}`).
+
+| Change | Prefixes |
+|---|---|
+| Added | `csvw` (`http://www.w3.org/ns/csvw#`), `jsonld` (`http://www.w3.org/ns/json-ld#`), `odrl` (`http://www.w3.org/ns/odrl/2/`) |
+| No longer predefined | `cat`, `cnt`, `earl`, `gldp`, `ht`, `ptr` |
+| New namespace | `duv`: `https://www.w3.org/ns/duv#` (was `https://www.w3.org/TR/vocab-duv#`) |
+| Not prefixes (RDFa terms) | `describedby`, `license`, `role` |
+
+- [ ] Replace `lib/rdfa-context.json` with the list of the spec (the table "Predefined prefixes").
+- [ ] Remove the RDFa terms `describedby`, `license`, and `role`, which the parser now treats as prefixes.
+- [ ] Check the tests that use a removed prefix without declaring it, and the output prefixes of the generated rules (`lib/abstract-generator.js:46`, `lib/yarrrml-generator.js:20`).
+
 ## After the changes
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them.
-- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.
