@@ -220,12 +220,16 @@
 
       <p>
         The key <code>base</code> at the root of the document gives the base IRI of the mappings:
-        the IRI that the relative IRIs that the mappings generate are resolved against.
+        the IRI that a relative IRI that the mappings generate is combined with.
         A mapping can override it with its own key <code>base</code>.
+        Its value is an absolute IRI.
+        Without <code>base</code>, <code>http://example.org/</code> is used as the default base IRI.
       </p>
       <p>
         The key <code>ruleBase</code> at the root of the document gives the base IRI of the generated rules:
         the IRIs of the triples maps, sources, and targets.
+        Its value is an absolute IRI.
+        Without <code>ruleBase</code>, the IRIs of the generated rules are relative IRIs, such as <code>&lt;#person&gt;</code>.
       </p>
       <p>
         In the following example the subjects of <code>person</code> are resolved against the base IRI of the document, <code>http://example.org/people/</code>,

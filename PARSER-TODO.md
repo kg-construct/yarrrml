@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed six things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed seven things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -111,9 +111,19 @@ A custom prefix overrides a predefined prefix with the same name, as the parser 
 - [ ] Remove the RDFa terms `describedby`, `license`, and `role`, which the parser now treats as prefixes.
 - [ ] Check the tests that use a removed prefix without declaring it, and the output prefixes of the generated rules (`lib/abstract-generator.js:46`, `lib/yarrrml-generator.js:20`).
 
+## 7. Without `ruleBase`, the rules have relative IRIs (issue 14)
+
+Without `ruleBase`, the IRIs of the generated rules are relative IRIs, such as `<#person>`.
+Without `base`, the base IRI is `http://example.org/`, the default of RML Core.
+YARRRML-Parser names the rules after `base` when `ruleBase` is missing, with a warning, and otherwise after a default IRI (`lib/abstract-generator.js:126-130`; the defaults are `http://mapping.example.com/` in `lib/abstract-generator.js:20` and `http://example.com/base/` in `lib/rmlkgc-generator.js:180`).
+
+- [ ] Without `ruleBase`, write relative IRIs for the rules (`<#person>`), not IRIs under `base` or a default.
+- [ ] Without `base`, use `http://example.org/` as the base IRI of the mappings (writing no `rml:baseIRI` gives the same in RML Core).
+- [ ] Update the tests whose expected output names the rules after `base` or a default IRI.
+
 ## After the changes
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them.
-- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.
