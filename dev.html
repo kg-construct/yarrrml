@@ -2236,7 +2236,7 @@
           The key <code>mappings</code> at the root of the document gives all the mappings of the document.
           Its value is a YAML mapping with a key-value pair for each mapping.
           The key is unique for each mapping.
-          The value is a YAML mapping containing rules to generate the subjects, predicates, and objects.
+          The value is a YAML mapping containing rules to generate the subjects, predicates, objects, and graphs (see <a href="#mapping-keys">Keys</a>).
 
           In the following example two mappings are defined: <code>person</code> and <code>project</code>.
         </p>
@@ -2268,6 +2268,7 @@
         <p>
           A mapping can leave out its sources when none of its terms needs data:
           all its terms are constants, or blank nodes without a value.
+          Such a mapping has no records: its triples are generated once, not once per record of a source.
           In the following example, the mapping <code>dataset</code> describes the dataset itself.
         </p>
 
@@ -2315,7 +2316,84 @@
           </div>
         </div>
 
-      <section>
+      <section id="mapping-keys">
+        <h2>Keys</h2>
+
+        <p>
+          A mapping is a YAML mapping with the keys described below.
+          All keys are optional.
+        </p>
+
+        <dl>
+          <dt><dfn>sources</dfn></dt>
+          <dd>Data sources of the mapping. <br />
+            Short key: <code>source</code>. <br />
+            Datatype: string, YAML mapping, or YAML sequence.
+            <p>
+              This key's value is the name of a source under the key <code>sources</code> at the root of the document,
+              a source itself (as a YAML mapping or in the short form), or a YAML sequence of these.
+              Without it, the mapping has no source (see above).
+              See <a href="#mapping-sources">Data sources</a>.
+            </p>
+          </dd>
+
+          <dt><dfn>subjects</dfn></dt>
+          <dd>Subjects of the generated triples. <br />
+            Short keys: <code>subject</code>, <code>s</code>. <br />
+            Datatype: string, YAML mapping, or YAML sequence.
+            <p>
+              This key's value is an expression, a YAML mapping with a <code>value</code> (or a function) and a <code>type</code>,
+              or a YAML sequence of these.
+              Without it, every record gets a new blank node as subject.
+              See <a href="#subjects">Subjects</a>.
+            </p>
+          </dd>
+
+          <dt><dfn>predicateobjects</dfn></dt>
+          <dd>Predicates and objects of the generated triples. <br />
+            Short keys: <code>predicateobject</code>, <code>po</code>. <br />
+            Datatype: YAML sequence.
+            <p>
+              This key's value is a YAML sequence of predicate-object combinations,
+              each a YAML mapping or a short form such as <code>[predicate, object]</code>.
+              See <a href="#predicates-and-objects">Predicates and objects</a>.
+            </p>
+          </dd>
+
+          <dt><dfn>graphs</dfn></dt>
+          <dd>Named graphs of all triples of the mapping. <br />
+            Short keys: <code>graph</code>, <code>g</code>. <br />
+            Datatype: string, YAML mapping, or YAML sequence.
+            <p>
+              This key's value is an expression, a function, the keyword <code>defaultGraph</code>, or a YAML sequence of these.
+              Without it, the triples are in the default graph.
+              See <a href="#graphs">Graphs</a>.
+            </p>
+          </dd>
+
+          <dt><dfn>conditions</dfn></dt>
+          <dd>Conditions on the records of the mapping. <br />
+            Short keys: <code>condition</code>, <code>c</code>. <br />
+            Datatype: YAML mapping or YAML sequence.
+            <p>
+              This key's value is a function that returns a boolean, or a YAML sequence of such functions:
+              no triples are generated for a record for which a condition is false.
+              See <a href="#conditions">Conditions</a>.
+            </p>
+          </dd>
+
+          <dt><dfn>base</dfn></dt>
+          <dd>Base IRI of the mapping. <br />
+            Datatype: string.
+            <p>
+              This key's value is an absolute IRI, which replaces the base IRI of the document for this mapping.
+              See <a href="#base-iri">Base IRI</a>.
+            </p>
+          </dd>
+        </dl>
+      </section>
+
+      <section id="mapping-sources">
         <h2>Data sources</h2>
 
         <p>
@@ -2820,8 +2898,9 @@
           A subject with <code>type: blank</code> is a blank node.
           With a <code>value</code>, the blank node is generated from that value, so the same value gives the same blank node;
           without a value, every record gets a new blank node.
-          A mapping without <code>subjects</code>, or with <code>subjects: null</code>, has one blank-node subject without a value.
-          In the following example every person is a blank node generated from its <code>id</code>.
+          A mapping without <code>subjects</code>, or with <code>subjects: null</code>, has blank-node subjects without a value:
+          every record gets a new blank node, not one blank node for all records.
+          In the following example, every person is a blank node generated from its <code>id</code>.
         </p>
 
         <div id="tabs-110" class="nanotabs">
@@ -3859,9 +3938,9 @@
           For example, in the following example we have two mappings: persons and projects.
           In the existing data there is for every person a field <code>projectID</code> referring to the project
           on which the person is working.
-          Therefore, we want to generate triples between every person and his/her project.
+          Therefore, we want to generate triples between every person and their project.
           The key <code>objects</code> has an object with the key <code>mapping</code>.
-          The value of this key refers to the mapping that provides the IRIs that will serve as object for the predicate-object combination.
+          The value of this key refers to the mapping whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
           Furthermore, a condition is added, so that only persons and projects are linked when they are actually related, based on the <code>projectID</code>
           of the person and the <code>ID</code> of the project.
           When a condition is used, an extra value can be given to a parameter of a function.
@@ -4353,6 +4432,178 @@
             </pre>
           </div>
         </div>
+
+        <p>
+          A mapping with several sources or several subjects gives several triples maps (see <a href="#mapping-sources">Data sources</a> and <a href="#subjects">Subjects</a>).
+          When such mappings refer to each other, every triples map of the mapping refers to every triples map of the other mapping, with the same conditions:
+          the join is the Cartesian product of their triples maps.
+          So a record of any source of the mapping is linked to the matching records of every source of the other mapping.
+          In the following example, the mappings <code>person</code> and <code>project</code> each have two sources,
+          which gives two triples maps for the persons, each with two referencing object maps: four in total.
+        </p>
+
+        <div id="tabs-refmulti" class="nanotabs">
+          <ul>
+            <li><a href="#tabrefmulti-1" class="selected">YARRRML</a></li>
+            <li><a href="#tabrefmulti-2">RML-Core (+IO)</a></li>
+            <li><a href="#tabrefmulti-3">RML.io</a></li>
+          </ul>
+          <div id="tabrefmulti-1">
+            <pre id="example-ref-map-sources" class="nohighlight example" title="interlinking two mappings with several sources">
+              mappings:
+                person:
+                  sources:
+                    - data/person.csv~csv
+                    - data/person2.csv~csv
+                  subjects: http://example.org/person/$(ID)
+                  predicateobjects:
+                    - predicates: foaf:worksFor
+                      objects:
+                        mapping: project
+                        conditions:
+                          - [$(projectID), $(ID)]
+                project:
+                  sources:
+                    - data/project.csv~csv
+                    - data/project2.csv~csv
+                  subjects: http://example.org/project/$(ID)
+            </pre>
+          </div>
+          <div id="tabrefmulti-2">
+            <pre id="example-ref-map-sources-rmlcore" class="example" title="interlinking two mappings with several sources (RML-Core (+IO))">
+              &lt;#person_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_0&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ], [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_1&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ]
+                ] .
+
+              &lt;#person_1&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person2.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:worksFor ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_0&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ], [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_1&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "ID"
+                    ]
+                  ]
+                ] .
+
+              &lt;#project_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+
+              &lt;#project_1&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project2.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+            </pre>
+          </div>
+          <div id="tabrefmulti-3">
+            <pre id="example-ref-map-sources-rmlio" class="example" title="interlinking two mappings with several sources (RML.io)">
+              &lt;#person_0&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  rml:source "data/person.csv" ;
+                  rml:referenceFormulation ql:CSV
+                ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
+                rr:predicateObjectMap [
+                  rr:predicate foaf:worksFor ;
+                  rr:objectMap [
+                    rr:parentTriplesMap &lt;#project_0&gt; ;
+                    rr:joinCondition [ rr:child "projectID" ; rr:parent "ID" ]
+                  ], [
+                    rr:parentTriplesMap &lt;#project_1&gt; ;
+                    rr:joinCondition [ rr:child "projectID" ; rr:parent "ID" ]
+                  ]
+                ] .
+
+              &lt;#person_1&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  rml:source "data/person2.csv" ;
+                  rml:referenceFormulation ql:CSV
+                ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
+                rr:predicateObjectMap [
+                  rr:predicate foaf:worksFor ;
+                  rr:objectMap [
+                    rr:parentTriplesMap &lt;#project_0&gt; ;
+                    rr:joinCondition [ rr:child "projectID" ; rr:parent "ID" ]
+                  ], [
+                    rr:parentTriplesMap &lt;#project_1&gt; ;
+                    rr:joinCondition [ rr:child "projectID" ; rr:parent "ID" ]
+                  ]
+                ] .
+
+              &lt;#project_0&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  rml:source "data/project.csv" ;
+                  rml:referenceFormulation ql:CSV
+                ] ;
+                rr:subjectMap [ rr:template "http://example.org/project/{ID}" ] .
+
+              &lt;#project_1&gt; a rr:TriplesMap ;
+                rml:logicalSource [
+                  rml:source "data/project2.csv" ;
+                  rml:referenceFormulation ql:CSV
+                ] ;
+                rr:subjectMap [ rr:template "http://example.org/project/{ID}" ] .
+            </pre>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -4362,8 +4613,18 @@
           The key <code>graphs</code> (or <code>graph</code>, <code>g</code>) gives the named graphs of the generated triples.
           On a mapping, it applies to all triples of the mapping;
           on a predicate-object combination, it applies to the triples of that combination.
+          The triples of a predicate-object combination are in the graphs of the mapping and in the graphs of the combination.
           Its value is an expression, or a YAML sequence of expressions for several graphs.
+          Without graphs, the triples are in the default graph.
           The examples use the prefix <code>ex</code> for <code>http://example.org/</code>.
+        </p>
+
+        <p>
+          The keyword <code>defaultGraph</code> is the default graph (<code>rml:defaultGraph</code> in RML Core, <code>rr:defaultGraph</code> in R2RML and RML).
+          It is needed when triples are in the default graph and in named graphs.
+          <code>defaultGraph</code> is a keyword, not an expression:
+          a graph with the relative IRI <code>defaultGraph</code> is written as an absolute IRI.
+          <code>graphs: null</code> is not the default graph.
         </p>
 
         <section>
@@ -4441,6 +4702,68 @@
                     rr:predicate foaf:firstName ;
                     rr:objectMap [ rml:reference "firstname" ] ;
                     rr:graph ex:myGraph
+                  ] .
+              </pre>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>The default graph and named graphs</h3>
+
+          <p>
+            In the following example, all triples of the mapping <code>person</code> are in the default graph,
+            and the triples with the predicate <code>foaf:firstName</code> are also in the named graph <code>ex:names</code>.
+            Without <code>graphs: defaultGraph</code> on the mapping, the triples with <code>foaf:firstName</code> would only be in <code>ex:names</code>.
+          </p>
+
+          <div id="tabs-graphdefault" class="nanotabs">
+            <ul>
+              <li><a href="#tabgraphdefault-1" class="selected">YARRRML</a></li>
+              <li><a href="#tabgraphdefault-2">RML-Core</a></li>
+              <li><a href="#tabgraphdefault-3">RML.io</a></li>
+            </ul>
+            <div id="tabgraphdefault-1">
+              <pre id="example-graphs-default" class="nohighlight example" title="mapping with triples in the default graph and a named graph">
+                mappings:
+                  person:
+                    graphs: defaultGraph
+                    predicateobjects:
+                     - [a, foaf:Person]
+                     - predicates: foaf:firstName
+                       objects: $(firstname)
+                       graphs: ex:names
+              </pre>
+            </div>
+            <div id="tabgraphdefault-2">
+              <pre id="example-graphs-default-rmlcore" class="example" title="mapping with triples in the default graph and a named graph (RML-Core)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:subjectMap [
+                    rml:termType rml:BlankNode ;
+                    rml:class foaf:Person ;
+                    rml:graph rml:defaultGraph
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:graph ex:names ;
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
+                  ] .
+              </pre>
+            </div>
+            <div id="tabgraphdefault-3">
+              <pre id="example-graphs-default-rmlio" class="example" title="mapping with triples in the default graph and a named graph (RML.io)">
+                &lt;#person&gt; a rr:TriplesMap ;
+                  rr:subjectMap [
+                    rr:termType rr:BlankNode ;
+                    rr:graph rr:defaultGraph
+                  ] ;
+                  rr:predicateObjectMap [
+                    rr:predicate rdf:type ;
+                    rr:object foaf:Person
+                  ], [
+                    rr:predicate foaf:firstName ;
+                    rr:objectMap [ rml:reference "firstname" ] ;
+                    rr:graph ex:names
                   ] .
               </pre>
             </div>
