@@ -50,9 +50,9 @@ Commit `standard.html` only after a derive: when a commit changes `standard.html
    The authors (`authors`) are in the appendix "Extensions" too, as its last section before the extensions with their own specifications (decided by Ben).
 5. **No short key `s` for `sources`.**
    `s` is only the short key of `subjects`.
-6. **Left out because they do not help a standard** (decided by Ben):
-   the list of database systems (one row says that the type of a database is its system, such as `mysql`),
-   and the serialization formats other than JSON-LD, N-Triples, N-Quads, RDF/XML, Turtle, and TriG.
+6. **Left out because it does not help a standard** (decided by Ben):
+   the list of database systems (one row says that the type of a database is its system, such as `mysql`).
+   The serialization formats are all kept, as in `dev.html` (issue 17).
 7. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).
 

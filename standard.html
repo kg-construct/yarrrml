@@ -654,10 +654,20 @@
         <h2>Compression</h2>
 
         <p>
-          This key's value defines the compression of a file:
-          <code>gzip</code>, <code>zip</code>, <code>tarxz</code>, or <code>targz</code>.
+          This key's value defines the compression of a file.
           By default, the file is not compressed.
+          The supported compression algorithms are the following.
         </p>
+
+        <table class="values">
+          <caption>Values of <code>compression</code> (data sources)</caption>
+          <tr><th>Value</th><th>Compression algorithm</th></tr>
+          <tr><td>&ndash;</td><td>None (default)</td></tr>
+          <tr><td><code>gzip</code></td><td>GZip</td></tr>
+          <tr><td><code>zip</code></td><td>Zip</td></tr>
+          <tr><td><code>targz</code></td><td>TarGZip</td></tr>
+          <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
+        </table>
       </section>
 
       <section>
@@ -1520,16 +1530,33 @@
 
         <p>This key's value is the serialization format that should be used to serialize
         the RDF when exporting to the target. By default, the serialization format is N-Quads.
-        The supported serialization formats are listed by the
-        <a href="http://w3.org/ns/formats">W3C Formats namespace</a>. </p>
+        The values are the serialization formats of the
+        <a href="http://w3.org/ns/formats">W3C Formats namespace</a>, all listed below.</p>
 
         <table class="values">
           <caption>Values of <code>serialization</code></caption>
           <tr><th>Value</th><th>Serialization format</th></tr>
           <tr><td><code>nquads</code></td><td>N-Quads (default)</td></tr>
           <tr><td><code>jsonld</code></td><td>JSON-LD</td></tr>
+          <tr><td><code>n3</code></td><td>N3</td></tr>
           <tr><td><code>ntriples</code></td><td>N-Triples</td></tr>
+          <tr><td><code>ldpatch</code></td><td>LD Patch</td></tr>
+          <tr><td><code>microdata</code></td><td>microdata</td></tr>
+          <tr><td><code>owlxml</code></td><td>OWL XML Serialization</td></tr>
+          <tr><td><code>owlfunctional</code></td><td>OWL Functional Syntax</td></tr>
+          <tr><td><code>owlmanchester</code></td><td>OWL Manchester Syntax</td></tr>
+          <tr><td><code>powder</code></td><td>POWDER</td></tr>
+          <tr><td><code>powder-s</code></td><td>POWDER-S</td></tr>
+          <tr><td><code>prov-n</code></td><td>PROV-N</td></tr>
+          <tr><td><code>prov-xml</code></td><td>PROV-XML</td></tr>
+          <tr><td><code>rdfa</code></td><td>RDFa</td></tr>
+          <tr><td><code>rdfjson</code></td><td>RDF/JSON</td></tr>
           <tr><td><code>rdfxml</code></td><td>RDF/XML</td></tr>
+          <tr><td><code>rifxml</code></td><td>RIF XML Syntax</td></tr>
+          <tr><td><code>sparqlxml</code></td><td>SPARQL Results in XML</td></tr>
+          <tr><td><code>sparqljson</code></td><td>SPARQL Results in JSON</td></tr>
+          <tr><td><code>sparqlcsv</code></td><td>SPARQL Results in CSV</td></tr>
+          <tr><td><code>sparqltsv</code></td><td>SPARQL Results in TSV</td></tr>
           <tr><td><code>turtle</code></td><td>Turtle</td></tr>
           <tr><td><code>trig</code></td><td>TriG</td></tr>
         </table>

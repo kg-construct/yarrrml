@@ -916,11 +916,21 @@
         <h2>Compression</h2>
 
         <p>
-          This key's value defines the compression of a file:
-          <code>gzip</code>, <code>zip</code>, <code>tarxz</code>, or <code>targz</code>.
+          This key's value defines the compression of a file.
           By default, the file is not compressed.
           It needs RML-IO.
+          The supported compression algorithms are the following.
         </p>
+
+        <table class="values">
+          <caption>Values of <code>compression</code> (data sources)</caption>
+          <tr><th>Value</th><th>Compression algorithm</th></tr>
+          <tr><td>&ndash;</td><td>None (default)</td></tr>
+          <tr><td><code>gzip</code></td><td>GZip</td></tr>
+          <tr><td><code>zip</code></td><td>Zip</td></tr>
+          <tr><td><code>targz</code></td><td>TarGZip</td></tr>
+          <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
+        </table>
       </section>
 
       <section>
@@ -2038,8 +2048,8 @@
 
         <p>This key's value is the serialization format that should be used to serialize
         the RDF when exporting to the target. By default, the serialization format is N-Quads
-        [[DataIO]]. The supported serialization formats are listed by the
-        <a href="http://w3.org/ns/formats">W3C Formats namespace</a>. </p>
+        [[DataIO]]. The values are the serialization formats of the
+        <a href="http://w3.org/ns/formats">W3C Formats namespace</a>, all listed below.</p>
 
         <table class="values">
           <caption>Values of <code>serialization</code></caption>
