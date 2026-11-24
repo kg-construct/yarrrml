@@ -444,6 +444,10 @@
         Its value is a YAML mapping with a key-value pair for each source.
         The key has to be unique for every source.
         The value is a YAML mapping with the keys described below.
+        A source always needs <code>access</code> as key, and a database needs <code>type</code> (its system, such as <code>mysql</code>).
+        It needs <code>referenceFormulation</code> unless the reference formulation follows from the source (see the key <a href="#reference-formulation"><code>referenceFormulation</code></a>),
+        and <code>iterator</code> unless the reference formulation has none, such as <code>csv</code>.
+        The other keys are optional.
       </p>
 
       <section>
@@ -452,164 +456,101 @@
           <dt><dfn>type</dfn></dt>
           <dd>Type of the data source.<br />
             Datatype: string.
+            <p>
+              This key's value describes what type of data source is used,
+              so that the correct way of connecting to the data source can be determined.
+              The following values are supported:
+            </p>
+
+            <table class="values">
+              <caption>Values of <code>type</code> (data sources)</caption>
+              <tr><th>Value</th><th>Data source type</th></tr>
+              <tr><td><code>localfile</code></td><td>Local file (default)</td></tr>
+              <tr><td>the database system, such as <code>mysql</code> or <code>postgresql</code></td><td>Relational database, described with D2RQ [[D2RQ]]</td></tr>
+            </table>
+
+            <p>
+              Without <code>type</code>, a local file is assumed when the <code>access</code> value is a path such as <code>file.json</code>:
+              the type is then implicitly <code>localfile</code>.
+            </p>
           </dd>
 
           <dt><dfn>access</dfn></dt>
           <dd>Local or remote location of the data source. <br />
             Datatype: string.
+            <p>
+              This key's value describes where the data source can be accessed.
+              The value can also be a YAML sequence: the mapping is then applied to every value, with the other keys the same,
+              as if the source were written once per value.
+            </p>
+
+            <aside class="example" title="values of access">
+              <ul>
+                <li><code>file.json</code>: a local file.</li>
+                <li><code>jdbc:mysql://localhost/example</code>: a database, whose <code>type</code> is its system, such as <code>mysql</code>.</li>
+                <li><code>[people-1.json, people-2.json]</code>: two local files, each mapped with the same keys.</li>
+              </ul>
+            </aside>
           </dd>
 
-          <dt><dfn>credentials</dfn></dt>
-          <!-- Ben: it's currently only applicable to database sources, but may be extended to other types in the future, so no need to specify here -->
-          <dd>Credentials required to access a database.<br />
-            Datatype: YAML mapping.
-          </dd>
-
-
-
-          <dt><dfn>encoding</dfn></dt>
-          <dd>Encoding used by the data. <br />
-            Datatype: string.
-          </dd>
-
-          <dt><dfn>delimiter</dfn></dt>
-          <dd>Delimiter to separate fields in a record. <br />
-            Datatype: string.
-          </dd>
-
-
-          <dt><dfn>referenceFormulation</dfn></dt>
+          <dt id="reference-formulation"><dfn>referenceFormulation</dfn></dt>
           <dd>Reference formulation used to access the data retrieved from the data source. <br />
             Datatype: string.
+            <p>
+              Reference formulations define how to access the data retrieved from the data source.
+              For example, this retrieved data can be query results coming from a database or
+              a JSON file on the local file system.
+              The value of this key is a string.
+              This key's supported values are:
+            </p>
+
+            <table class="values">
+              <caption>Values of <code>referenceFormulation</code></caption>
+              <tr><th>Value</th><th>Reference formulation</th></tr>
+              <tr><td><code>csv</code></td><td>CSV (tables with columns and rows)</td></tr>
+              <tr><td><code>jsonpath</code></td><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td></tr>
+              <tr><td><code>xpath</code></td><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td></tr>
+              <tr><td><code>sql2008query</code></td><td>SQL query: the iterator is an SQL query, and the rows of its result are the records</td></tr>
+              <tr><td><code>sql2008table</code></td><td>SQL table: the iterator is the name of a table, and its rows are the records</td></tr>
+            </table>
+
+            <p>
+              Without <code>referenceFormulation</code>, the reference formulation follows from the source, as in the table below.
+              For a file, only the extension at the end of the path in <code>access</code> counts, so this default is brittle:
+              a file whose extension does not match its content, a file with another extension, and a compressed file such as <code>data.json.gz</code>
+              need <code>referenceFormulation</code>.
+              A source whose reference formulation is neither given nor follows from the table is an error.
+            </p>
+
+            <table class="values">
+              <caption>Default reference formulation</caption>
+              <tr><th>Source</th><th>Default</th></tr>
+              <tr><td>a file with the extension <code>.csv</code></td><td><code>csv</code></td></tr>
+              <tr><td>a file with the extension <code>.json</code></td><td><code>jsonpath</code></td></tr>
+              <tr><td>a file with the extension <code>.xml</code></td><td><code>xpath</code></td></tr>
+              <tr><td>a database</td><td><code>sql2008query</code></td></tr>
+            </table>
+
+            <p>
+              The values of a YAML sequence in <code>access</code> share the other keys, also the iterator,
+              so they MUST have the same reference formulation: <code>[people-1.json, people-2.xml]</code> without <code>referenceFormulation</code> is an error.
+            </p>
           </dd>
 
           <dt><dfn>iterator</dfn></dt>
           <dd>Path to the records over which to iterate. <br />
             Datatype: string.
-          </dd>
+            <p>
+              This key's value defines what records are processed.
+              It has to conform to the selected reference formulation.
+            </p>
 
-          <dt><dfn>compression</dfn></dt>
-          <dd>Compression of the file. <br />
-            Datatype: string.
-          </dd>
+            <p>
+              Consider the following JSON example with an array of two people.
+              One person is one record.
+            </p>
 
-          <dt><dfn>nullValues</dfn></dt>
-          <dd>Values in the data that are treated as missing. <br />
-            Datatype: string or YAML sequence of strings.
-          </dd>
-
-          <dt><dfn>root</dfn></dt>
-          <dd>What a relative path of a file is relative to. <br />
-            Datatype: string.
-          </dd>
-        </dl>
-
-        <p>
-          A source always needs <code>access</code> as key, and a database needs <code>type</code> (its system, such as <code>mysql</code>).
-          It needs <code>referenceFormulation</code> unless the reference formulation follows from the source (see <a href="#reference-formulation">Reference formulation</a>),
-          and <code>iterator</code> unless the reference formulation has none, such as <code>csv</code>.
-          The other keys are optional.
-        </p>
-      </section>
-
-      <section>
-        <h2>Type</h2>
-
-        <p>
-          This key's value describes what type of data source is used,
-          so that the correct way of connecting to the data source can be determined.
-          The following values are supported:
-        </p>
-
-        <table class="values">
-          <caption>Values of <code>type</code> (data sources)</caption>
-          <tr><th>Value</th><th>Data source type</th></tr>
-          <tr><td><code>localfile</code></td><td>Local file (default)</td></tr>
-          <tr><td>the database system, such as <code>mysql</code> or <code>postgresql</code></td><td>Relational database, described with D2RQ [[D2RQ]]</td></tr>
-        </table>
-
-        <p>
-          Without <code>type</code>, a local file is assumed when the <code>access</code> value is a path such as <code>file.json</code>:
-          the type is then implicitly <code>localfile</code>.
-        </p>
-      </section>
-
-      <section>
-        <h2>Access</h2>
-
-        <p>
-          This key's value describes where the data source can be accessed.
-          The value can also be a YAML sequence: the mapping is then applied to every value, with the other keys the same,
-          as if the source were written once per value.
-        </p>
-
-        <aside class="example" title="values of access">
-          <ul>
-            <li><code>file.json</code>: a local file.</li>
-            <li><code>jdbc:mysql://localhost/example</code>: a database, whose <code>type</code> is its system, such as <code>mysql</code>.</li>
-            <li><code>[people-1.json, people-2.json]</code>: two local files, each mapped with the same keys.</li>
-          </ul>
-        </aside>
-      </section>
-
-
-      <section id="reference-formulation">
-        <h2>Reference formulation</h2>
-        <p>
-          Reference formulations define how to access the data retrieved from the data source.
-          For example, this retrieved data can be query results coming from a database or
-          a JSON file on the local file system.
-          The value of this key is a string.
-          This key's supported values are:
-        </p>
-
-        <table class="values">
-          <caption>Values of <code>referenceFormulation</code></caption>
-          <tr><th>Value</th><th>Reference formulation</th></tr>
-          <tr><td><code>csv</code></td><td>CSV (tables with columns and rows)</td></tr>
-          <tr><td><code>jsonpath</code></td><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td></tr>
-          <tr><td><code>xpath</code></td><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td></tr>
-          <tr><td><code>sql2008query</code></td><td>SQL query: the iterator is an SQL query, and the rows of its result are the records</td></tr>
-          <tr><td><code>sql2008table</code></td><td>SQL table: the iterator is the name of a table, and its rows are the records</td></tr>
-        </table>
-
-        <p>
-          Without <code>referenceFormulation</code>, the reference formulation follows from the source, as in the table below.
-          For a file, only the extension at the end of the path in <code>access</code> counts, so this default is brittle:
-          a file whose extension does not match its content, a file with another extension, and a compressed file such as <code>data.json.gz</code>
-          need <code>referenceFormulation</code>.
-          A source whose reference formulation is neither given nor follows from the table is an error.
-        </p>
-
-        <table class="values">
-          <caption>Default reference formulation</caption>
-          <tr><th>Source</th><th>Default</th></tr>
-          <tr><td>a file with the extension <code>.csv</code></td><td><code>csv</code></td></tr>
-          <tr><td>a file with the extension <code>.json</code></td><td><code>jsonpath</code></td></tr>
-          <tr><td>a file with the extension <code>.xml</code></td><td><code>xpath</code></td></tr>
-          <tr><td>a database</td><td><code>sql2008query</code></td></tr>
-        </table>
-
-        <p>
-          The values of a YAML sequence in <code>access</code> share the other keys, also the iterator,
-          so they MUST have the same reference formulation: <code>[people-1.json, people-2.xml]</code> without <code>referenceFormulation</code> is an error.
-        </p>
-      </section>
-
-      <section>
-        <h2>Iterator</h2>
-
-        <p>
-          This key's value defines what records are processed.
-          It has to conform to the selected reference formulation.
-        </p>
-
-        <p>
-          Consider the following JSON example with an array of two people.
-          One person is one record.
-        </p>
-
-        <pre class="hljs javascript">
+            <pre class="hljs javascript">
 {
   "people": [
     {...},
@@ -618,124 +559,124 @@
 }
         </pre>
 
-        <p>
-          To iterate over all the people,
-          the iterator is <code>$.people[*]</code> when using <code>jsonpath</code> as a reference formulation.
-          If no iterator is provided,
-          it is unclear what the records are.
-        </p>
+            <p>
+              To iterate over all the people,
+              the iterator is <code>$.people[*]</code> when using <code>jsonpath</code> as a reference formulation.
+              If no iterator is provided,
+              it is unclear what the records are.
+            </p>
 
-        <p>
-          The iterator of a database is an SQL query with the reference formulation <code>sql2008query</code> (the default for a database),
-          or the name of a table with <code>sql2008table</code>: the rows of the result or of the table are the records.
-        </p>
-      </section>
-
-      <section>
-        <h2>Delimiter</h2>
-
-        <p>
-          This key's value defines the delimiter when working with CSV files.
-          The default is <code>,</code>.
-          Another delimiter makes the source a CSVW table with that delimiter in its dialect.
-        </p>
-      </section>
-
-      <section>
-        <h2>Encoding</h2>
-
-        <p>
-          This key's value defines the encoding of the retrieved data:
-          <code>utf-8</code> (the default) or <code>utf-16</code>.
-        </p>
-      </section>
-
-      <section>
-        <h2>Compression</h2>
-
-        <p>
-          This key's value defines the compression of a file.
-          By default, the file is not compressed.
-          The supported compression algorithms are the following.
-        </p>
-
-        <table class="values">
-          <caption>Values of <code>compression</code> (data sources)</caption>
-          <tr><th>Value</th><th>Compression algorithm</th></tr>
-          <tr><td>&ndash;</td><td>None (default)</td></tr>
-          <tr><td><code>gzip</code></td><td>GZip</td></tr>
-          <tr><td><code>zip</code></td><td>Zip</td></tr>
-          <tr><td><code>targz</code></td><td>TarGZip</td></tr>
-          <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>Null values</h2>
-
-        <p>
-          The key <code>nullValues</code> (or <code>nullValue</code>) has as value a value, or a YAML sequence of values, that are treated as missing in the data,
-          such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
-          Without it, only the missing value of the data format itself is missing,
-          such as <code>null</code> in JSON and <code>NULL</code> in a database;
-          CSV has none, so an empty value in CSV is the empty string.
-        </p>
-      </section>
-
-      <section>
-        <h2>Root</h2>
-
-        <p>
-          This key's value defines what a relative path of a file is relative to:
-          <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
-          It does not apply to a CSV file with another delimiter, which is a CSVW table (see "Delimiter"): a CSVW table has no root.
-        </p>
-
-        <p class="note" title="Default root">
-          In RML, a path is relative to the working directory by default.
-          The default of YARRRML is the folder of the YARRRML document,
-          so the generated rules always state the root of a path.
-        </p>
-
-        <aside class="example" title="root">
-          <p>
-            The YARRRML document <code>/projects/demo/mappings/people.yarrrml</code> is processed in the working directory <code>/projects/demo</code>.
-            A source with <code>access: data/people.csv</code> is then read from:
-          </p>
-          <ul>
-            <li><code>/projects/demo/mappings/data/people.csv</code>, without <code>root</code> or with <code>root: mapping</code>;</li>
-            <li><code>/projects/demo/data/people.csv</code>, with <code>root: cwd</code>.</li>
-          </ul>
-        </aside>
-      </section>
-
-      <section>
-        <h2>Credentials</h2>
-
-        <p>
-          Credentials are provided when accessing a database requires authentication.
-          This key's value is a YAML mapping with the keys described below.
-        </p>
-
-        <dl>
-          <dt><dfn>username</dfn></dt>
-          <dd>User name required to access the data source.
+            <p>
+              The iterator of a database is an SQL query with the reference formulation <code>sql2008query</code> (the default for a database),
+              or the name of a table with <code>sql2008table</code>: the rows of the result or of the table are the records.
+            </p>
           </dd>
 
-          <dt><dfn>password</dfn></dt>
-          <dd>Password required to access the data source.
+          <dt><dfn>delimiter</dfn></dt>
+          <dd>Delimiter to separate fields in a record. <br />
+            Datatype: string.
+            <p>
+              This key's value defines the delimiter when working with CSV files.
+              The default is <code>,</code>.
+              Another delimiter makes the source a CSVW table with that delimiter in its dialect.
+            </p>
+          </dd>
+
+          <dt><dfn>encoding</dfn></dt>
+          <dd>Encoding used by the data. <br />
+            Datatype: string.
+            <p>
+              This key's value defines the encoding of the retrieved data:
+              <code>utf-8</code> (the default) or <code>utf-16</code>.
+            </p>
+          </dd>
+
+          <dt><dfn>compression</dfn></dt>
+          <dd>Compression of the file. <br />
+            Datatype: string.
+            <p>
+              This key's value defines the compression of a file.
+              By default, the file is not compressed.
+              The supported compression algorithms are the following.
+            </p>
+
+            <table class="values">
+              <caption>Values of <code>compression</code> (data sources)</caption>
+              <tr><th>Value</th><th>Compression algorithm</th></tr>
+              <tr><td>&ndash;</td><td>None (default)</td></tr>
+              <tr><td><code>gzip</code></td><td>GZip</td></tr>
+              <tr><td><code>zip</code></td><td>Zip</td></tr>
+              <tr><td><code>targz</code></td><td>TarGZip</td></tr>
+              <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
+            </table>
+          </dd>
+
+          <dt><dfn>nullValues</dfn></dt>
+          <dd>Values in the data that are treated as missing. <br />
+            Datatype: string or YAML sequence of strings.
+            <p>
+              The key <code>nullValues</code> (or <code>nullValue</code>) has as value a value, or a YAML sequence of values, that are treated as missing in the data,
+              such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
+              Without it, only the missing value of the data format itself is missing,
+              such as <code>null</code> in JSON and <code>NULL</code> in a database;
+              CSV has none, so an empty value in CSV is the empty string.
+            </p>
+          </dd>
+
+          <dt><dfn>root</dfn></dt>
+          <dd>What a relative path of a file is relative to. <br />
+            Datatype: string.
+            <p>
+              This key's value defines what a relative path of a file is relative to:
+              <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
+              It does not apply to a CSV file with another delimiter, which is a CSVW table (see the key <code>delimiter</code>): a CSVW table has no root.
+            </p>
+
+            <p class="note" title="Default root">
+              In RML, a path is relative to the working directory by default.
+              The default of YARRRML is the folder of the YARRRML document,
+              so the generated rules always state the root of a path.
+            </p>
+
+            <aside class="example" title="root">
+              <p>
+                The YARRRML document <code>/projects/demo/mappings/people.yarrrml</code> is processed in the working directory <code>/projects/demo</code>.
+                A source with <code>access: data/people.csv</code> is then read from:
+              </p>
+              <ul>
+                <li><code>/projects/demo/mappings/data/people.csv</code>, without <code>root</code> or with <code>root: mapping</code>;</li>
+                <li><code>/projects/demo/data/people.csv</code>, with <code>root: cwd</code>.</li>
+              </ul>
+            </aside>
+          </dd>
+
+          <dt><dfn>credentials</dfn></dt>
+          <!-- Ben: it's currently only applicable to database sources, but may be extended to other types in the future, so no need to specify here -->
+          <dd>Credentials required to access a database.<br />
+            Datatype: YAML mapping.
+            <p>
+              Credentials are provided when accessing a database requires authentication.
+              This key's value is a YAML mapping with the keys described below.
+            </p>
+
+            <dl>
+              <dt><dfn>username</dfn></dt>
+              <dd>User name required to access the data source.
+              </dd>
+
+              <dt><dfn>password</dfn></dt>
+              <dd>Password required to access the data source.
+              </dd>
+            </dl>
+
+            <p class="note" title="Secrets">
+              A YARRRML document is often shared, for example in a version control system, so a password written in it is not secret.
+              The examples use placeholders, such as <code>&lt;password&gt;</code>.
+              How a processor gets the real credentials, for example from an environment variable or a configuration file, is not defined by this specification.
+            </p>
           </dd>
         </dl>
-
-        <p class="note" title="Secrets">
-          A YARRRML document is often shared, for example in a version control system, so a password written in it is not secret.
-          The examples use placeholders, such as <code>&lt;password&gt;</code>.
-          How a processor gets the real credentials, for example from an environment variable or a configuration file, is not defined by this specification.
-        </p>
       </section>
-
-
-
 
       <section>
         <h2>Examples</h2>
@@ -808,7 +749,7 @@
           which can also be written without the YAML sequence, as <code>data/person.csv~csv</code>.
           The last <code>~</code> separates the access from the reference formulation, so the access may contain <code>~</code> itself.
           In a source under the key <code>sources</code> at the root of the document,
-          the <code>~</code> and the reference formulation can be left out when the reference formulation follows from the source (see <a href="#reference-formulation">Reference formulation</a>),
+          the <code>~</code> and the reference formulation can be left out when the reference formulation follows from the source (see the key <a href="#reference-formulation"><code>referenceFormulation</code></a>),
           as in <code>person-source: [data/person.json, $]</code>.
           In the sources of a mapping and in <code>viewOn</code>, they cannot: there, a value without <code>~</code> is the name of a source.
         </p>
@@ -1469,6 +1410,13 @@
     <section>
       <h2>Targets</h2>
 
+      <p>
+        The key <code>targets</code> at the root of the document gives the targets: where the generated RDF is exported to.
+        Its value is a YAML mapping with a key-value pair for each target.
+        The key has to be unique for every target.
+        The value is a YAML mapping with the keys described below.
+      </p>
+
       <section>
         <h2>Keys</h2>
 
@@ -1476,144 +1424,117 @@
           <dt><dfn>type</dfn></dt>
           <dd>Type of the target.<br />
             Datatype: string.
+            <p>This key's value describes what type of target is used, so that the correct way
+            of accessing to the target can be determined. By default a local file is assumed
+            when the <code>access</code> value is a path such as file.nq. The value of type is
+            then implicitly <code>localfile</code>.
+            The following values are supported:</p>
+
+            <table class="values">
+              <caption>Values of <code>type</code> (targets)</caption>
+              <tr><th>Value</th><th>Target type</th></tr>
+              <tr><td><code>localfile</code></td><td>Local file (default)</td></tr>
+            </table>
           </dd>
+
           <dt><dfn>access</dfn></dt>
           <dd>Local or remote location of the target.<br />
             Datatype: string.
+            <p>This key's value describes where the target can be accessed. Example: <code>file.nq</code>. </p>
           </dd>
+
           <dt><dfn>serialization</dfn></dt>
           <dd>Serialization format to use when exporting to the target.<br />
             Datatype: string.
+            <p>This key's value is the serialization format that should be used to serialize
+            the RDF when exporting to the target. By default, the serialization format is N-Quads.
+            The values are the serialization formats of the
+            <a href="http://w3.org/ns/formats">W3C Formats namespace</a>, all listed below.</p>
+
+            <table class="values">
+              <caption>Values of <code>serialization</code></caption>
+              <tr><th>Value</th><th>Serialization format</th></tr>
+              <tr><td><code>nquads</code></td><td>N-Quads (default)</td></tr>
+              <tr><td><code>jsonld</code></td><td>JSON-LD</td></tr>
+              <tr><td><code>n3</code></td><td>N3</td></tr>
+              <tr><td><code>ntriples</code></td><td>N-Triples</td></tr>
+              <tr><td><code>ldpatch</code></td><td>LD Patch</td></tr>
+              <tr><td><code>microdata</code></td><td>microdata</td></tr>
+              <tr><td><code>owlxml</code></td><td>OWL XML Serialization</td></tr>
+              <tr><td><code>owlfunctional</code></td><td>OWL Functional Syntax</td></tr>
+              <tr><td><code>owlmanchester</code></td><td>OWL Manchester Syntax</td></tr>
+              <tr><td><code>powder</code></td><td>POWDER</td></tr>
+              <tr><td><code>powder-s</code></td><td>POWDER-S</td></tr>
+              <tr><td><code>prov-n</code></td><td>PROV-N</td></tr>
+              <tr><td><code>prov-xml</code></td><td>PROV-XML</td></tr>
+              <tr><td><code>rdfa</code></td><td>RDFa</td></tr>
+              <tr><td><code>rdfjson</code></td><td>RDF/JSON</td></tr>
+              <tr><td><code>rdfxml</code></td><td>RDF/XML</td></tr>
+              <tr><td><code>rifxml</code></td><td>RIF XML Syntax</td></tr>
+              <tr><td><code>sparqlxml</code></td><td>SPARQL Results in XML</td></tr>
+              <tr><td><code>sparqljson</code></td><td>SPARQL Results in JSON</td></tr>
+              <tr><td><code>sparqlcsv</code></td><td>SPARQL Results in CSV</td></tr>
+              <tr><td><code>sparqltsv</code></td><td>SPARQL Results in TSV</td></tr>
+              <tr><td><code>turtle</code></td><td>Turtle</td></tr>
+              <tr><td><code>trig</code></td><td>TriG</td></tr>
+            </table>
           </dd>
+
           <dt><dfn>compression</dfn></dt>
           <dd>Compression algorithm to use when exporting to the target.<br />
             Datatype: string.
+            <p>Compression defines which compression algorithm should be applied when exporting
+            to a target. By default, no compression algorithm is applied. The supported compression algorithms are the following.</p>
+
+            <table class="values">
+              <caption>Values of <code>compression</code> (targets)</caption>
+              <tr><th>Value</th><th>Compression algorithm</th></tr>
+              <tr><td>&ndash;</td><td>None (default)</td></tr>
+              <tr><td><code>gzip</code></td><td>GZip</td></tr>
+              <tr><td><code>zip</code></td><td>Zip</td></tr>
+              <tr><td><code>targz</code></td><td>TarGZip</td></tr>
+              <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
+            </table>
           </dd>
+
           <dt><dfn>encoding</dfn></dt>
           <dd>Encoding to use when exporting to the target.<br />
             Datatype: string.
+            <p>
+              This key's value defines the encoding of the exported RDF:
+              <code>utf-8</code> (the default) or <code>utf-16</code>.
+            </p>
           </dd>
+
           <dt><dfn>mode</dfn></dt>
           <dd>How the target is opened, such as overwritten or appended to.<br />
             Datatype: string.
+            <p>
+              This key's value defines how the target is opened when exporting to it.
+            </p>
+
+            <table class="values">
+              <caption>Values of <code>mode</code></caption>
+              <tr><th>Value</th><th>Mode</th></tr>
+              <tr><td><code>write</code></td><td>The target is created, or emptied when it exists, and the RDF is written to it (default).</td></tr>
+              <tr><td><code>append</code></td><td>The RDF is added at the end of the target, which is created when it does not exist.</td></tr>
+              <tr><td><code>read</code></td><td>The target is only read, so no RDF is exported; the target must exist.</td></tr>
+              <tr><td><code>readwrite</code></td><td>The RDF is written from the start of the target, without emptying it; the target must exist.</td></tr>
+              <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
+              <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
+            </table>
           </dd>
+
           <dt><dfn>root</dfn></dt>
           <dd>What a relative path of a file is relative to.<br />
             Datatype: string.
+            <p>
+              This key's value defines what a relative path of a local file is relative to,
+              as for a source (see the key <code>root</code> of a data source):
+              <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
+            </p>
           </dd>
         </dl>
-      </section>
-
-      <section>
-        <h2>Type</h2>
-
-        <p>This key's value describes what type of target is used, so that the correct way
-        of accessing to the target can be determined. By default a local file is assumed
-        when the <code>access</code> value is a path such as file.nq. The value of type is
-        then implicitly <code>localfile</code>.
-        The following values are supported:</p>
-
-        <table class="values">
-          <caption>Values of <code>type</code> (targets)</caption>
-          <tr><th>Value</th><th>Target type</th></tr>
-          <tr><td><code>localfile</code></td><td>Local file (default)</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>Access</h2>
-        <p>This key's value describes where the target can be accessed. Example: <code>file.nq</code>. </p>
-      </section>
-
-      <section>
-        <h2>Serialization</h2>
-
-        <p>This key's value is the serialization format that should be used to serialize
-        the RDF when exporting to the target. By default, the serialization format is N-Quads.
-        The values are the serialization formats of the
-        <a href="http://w3.org/ns/formats">W3C Formats namespace</a>, all listed below.</p>
-
-        <table class="values">
-          <caption>Values of <code>serialization</code></caption>
-          <tr><th>Value</th><th>Serialization format</th></tr>
-          <tr><td><code>nquads</code></td><td>N-Quads (default)</td></tr>
-          <tr><td><code>jsonld</code></td><td>JSON-LD</td></tr>
-          <tr><td><code>n3</code></td><td>N3</td></tr>
-          <tr><td><code>ntriples</code></td><td>N-Triples</td></tr>
-          <tr><td><code>ldpatch</code></td><td>LD Patch</td></tr>
-          <tr><td><code>microdata</code></td><td>microdata</td></tr>
-          <tr><td><code>owlxml</code></td><td>OWL XML Serialization</td></tr>
-          <tr><td><code>owlfunctional</code></td><td>OWL Functional Syntax</td></tr>
-          <tr><td><code>owlmanchester</code></td><td>OWL Manchester Syntax</td></tr>
-          <tr><td><code>powder</code></td><td>POWDER</td></tr>
-          <tr><td><code>powder-s</code></td><td>POWDER-S</td></tr>
-          <tr><td><code>prov-n</code></td><td>PROV-N</td></tr>
-          <tr><td><code>prov-xml</code></td><td>PROV-XML</td></tr>
-          <tr><td><code>rdfa</code></td><td>RDFa</td></tr>
-          <tr><td><code>rdfjson</code></td><td>RDF/JSON</td></tr>
-          <tr><td><code>rdfxml</code></td><td>RDF/XML</td></tr>
-          <tr><td><code>rifxml</code></td><td>RIF XML Syntax</td></tr>
-          <tr><td><code>sparqlxml</code></td><td>SPARQL Results in XML</td></tr>
-          <tr><td><code>sparqljson</code></td><td>SPARQL Results in JSON</td></tr>
-          <tr><td><code>sparqlcsv</code></td><td>SPARQL Results in CSV</td></tr>
-          <tr><td><code>sparqltsv</code></td><td>SPARQL Results in TSV</td></tr>
-          <tr><td><code>turtle</code></td><td>Turtle</td></tr>
-          <tr><td><code>trig</code></td><td>TriG</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>Compression</h2>
-        <p>Compression defines which compression algorithm should be applied when exporting
-        to a target. By default, no compression algorithm is applied. The supported compression algorithms are the following.</p>
-
-        <table class="values">
-          <caption>Values of <code>compression</code> (targets)</caption>
-          <tr><th>Value</th><th>Compression algorithm</th></tr>
-          <tr><td>&ndash;</td><td>None (default)</td></tr>
-          <tr><td><code>gzip</code></td><td>GZip</td></tr>
-          <tr><td><code>zip</code></td><td>Zip</td></tr>
-          <tr><td><code>targz</code></td><td>TarGZip</td></tr>
-          <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>Encoding</h2>
-
-        <p>
-          This key's value defines the encoding of the exported RDF:
-          <code>utf-8</code> (the default) or <code>utf-16</code>.
-        </p>
-      </section>
-
-      <section>
-        <h2>Mode</h2>
-
-        <p>
-          This key's value defines how the target is opened when exporting to it.
-        </p>
-
-        <table class="values">
-          <caption>Values of <code>mode</code></caption>
-          <tr><th>Value</th><th>Mode</th></tr>
-          <tr><td><code>write</code></td><td>The target is created, or emptied when it exists, and the RDF is written to it (default).</td></tr>
-          <tr><td><code>append</code></td><td>The RDF is added at the end of the target, which is created when it does not exist.</td></tr>
-          <tr><td><code>read</code></td><td>The target is only read, so no RDF is exported; the target must exist.</td></tr>
-          <tr><td><code>readwrite</code></td><td>The RDF is written from the start of the target, without emptying it; the target must exist.</td></tr>
-          <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
-          <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
-        </table>
-      </section>
-
-      <section>
-        <h2>Root</h2>
-
-        <p>
-          This key's value defines what a relative path of a local file is relative to,
-          as for a source (see "Root" in "Data sources"):
-          <code>mapping</code>, the folder of the YARRRML document (the default), or <code>cwd</code>, the working directory of the processor.
-        </p>
       </section>
 
       <section>
@@ -1715,7 +1636,6 @@
             </pre>
           </div>
         </div>
-
 
       </section>
 
