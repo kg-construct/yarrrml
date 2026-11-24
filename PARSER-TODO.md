@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed seven things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed eight things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -54,7 +54,7 @@ A prefixed name is only expanded at the start of an expression, never in a refer
 |---|---|
 | `$(simres:SimModelType)` | `rml:reference "simres:SimModelType"` |
 | `x-$(simres:SimModelType)` | `rml:template "x-{simres:SimModelType}"` |
-| `ex:$(id)` | `rml:template "http://www.example.com/{id}"` (unchanged) |
+| `ex:$(id)` | `rml:template "http://example.org/{id}"` (unchanged) |
 
 - [ ] Stop expanding the prefix of every reference in `lib/abstract-generator.js:582` (`parseTemplate` calls `expandPrefix(reference)`); keep the expansion at the start of the expression.
 - [ ] Check a value with only a reference (`rml:reference`) as well as a template.
@@ -120,6 +120,14 @@ YARRRML-Parser names the rules after `base` when `ruleBase` is missing, with a w
 - [ ] Without `ruleBase`, write relative IRIs for the rules (`<#person>`), not IRIs under `base` or a default.
 - [ ] Without `base`, use `http://example.org/` as the base IRI of the mappings (writing no `rml:baseIRI` gives the same in RML Core).
 - [ ] Update the tests whose expected output names the rules after `base` or a default IRI.
+
+## 8. A colon followed by `//` never ends a prefix (issue 15)
+
+Any `scheme://` starts an absolute IRI, not only `http://`, `https://`, and `file://`.
+YARRRML-Parser checks a fixed list of schemes in `expandPrefix` (`lib/abstract-generator.js:468`: `/^(https?|file):\/\//`).
+
+- [ ] Replace the check with any scheme followed by `://` (`/^[A-Za-z][A-Za-z0-9+.-]*:\/\//`).
+- [ ] Add a test: with a declared prefix `ftp`, `ftp://example.org/a` stays as it is.
 
 ## After the changes
 

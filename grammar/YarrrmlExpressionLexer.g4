@@ -6,8 +6,8 @@ lexer grammar YarrrmlExpressionLexer;
 
 REF_OPEN : '$(' -> pushMode(REFERENCE) ;
 
-// http://, https://, file:// start an absolute IRI: never a prefixed name
-ABSOLUTE_IRI_START : ( 'http' 's'? | 'file' ) '://' ;
+// scheme:// starts an absolute IRI (a colon followed by // never ends a prefix)
+ABSOLUTE_IRI_START : [A-Za-z] [A-Za-z0-9+.\-]* '://' ;
 
 // prefix: followed by a space is not a prefix (longer match than PNAME_NS)
 COLON_SPACE : PN_PREFIX? ':' [ \t]+ ;

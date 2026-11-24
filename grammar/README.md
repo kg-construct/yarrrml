@@ -74,7 +74,7 @@ that fits where the scalar is in the document:
 
 This grammar covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
 a candidate prefix at the start of an expression (a reference is never expanded),
-absolute IRIs (`http://`, `https://`, `file://`), the suffix after the last `~`,
+absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`,
 one-line functions with quoted and nested parameter values, and the author short form.
 
 ## Limitations

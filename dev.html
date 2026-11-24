@@ -350,7 +350,27 @@
       </p>
 
       <p>
-        Inside a reference, <code>\(</code> and <code>\)</code> are the characters <code>(</code> and <code>)</code>, <code>\:</code> is a colon, and <code>\</code> is a backslash.
+        The escapes of an expression are listed in <a href="#escapes">Escapes</a>.
+      </p>
+
+      <table class="values" id="escapes">
+        <caption>Escapes</caption>
+        <tr><th>Escape</th><th>Where</th><th>Gives</th></tr>
+        <tr><td><code>\:</code></td><td>outside a reference</td><td>a colon that never ends a prefix (see <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>)</td></tr>
+        <tr><td><code>\(</code></td><td>inside a reference</td><td><code>(</code></td></tr>
+        <tr><td><code>\)</code></td><td>inside a reference</td><td><code>)</code></td></tr>
+        <tr><td><code>\:</code></td><td>inside a reference</td><td>a colon; not needed, because a reference is never expanded</td></tr>
+        <tr><td><code>\\</code></td><td>inside a reference</td><td>a backslash</td></tr>
+        <tr><td><code>"…"</code></td><td>a parameter value in the one-line syntax of a function</td><td>the value without the quotes, which may contain commas and equal signs, and is kept as text (see <a href="#functions">Functions</a>)</td></tr>
+      </table>
+
+      <p>
+        YAML reads a value before YARRRML does.
+        In a plain or single-quoted YAML string, a backslash is an ordinary character, so an escape is written as it is: <code>ex\:abc</code> or <code>'ex\:abc'</code>.
+        In a double-quoted YAML string, the backslash is the escape character of YAML, so it is doubled: <code>"ex\\:abc"</code> gives the value <code>ex\:abc</code>, which is the literal <code>ex:abc</code> and not a prefixed name.
+      </p>
+
+      <p>
         A prefixed name at the start of an expression is expanded as described in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>;
         a reference is never expanded, so <code>$(dc:title)</code> refers to <code>dc:title</code> in the data.
       </p>
@@ -513,7 +533,7 @@
 
       <pre id="example-custom-prefixes" class="nohighlight example" title="custom prefixes">
         prefixes:
-          ex: http://www.example.com/
+          ex: http://example.org/
           test: http://www.test.com/
       </pre>
 
@@ -527,44 +547,39 @@
 
       <p>
         A name whose prefix is neither declared in <code>prefixes</code> nor predefined is not a prefixed name, and the value is kept as it is.
-        A colon followed by a space never ends a prefix,
-        and a value that starts with <code>http://</code>, <code>https://</code>, or <code>file://</code> is an absolute IRI.
+        A colon followed by a space or by <code>//</code> never ends a prefix,
+        so an IRI such as <code>http://example.org/a</code> or <code>file:///data/a.csv</code> is kept as it is.
+        An absolute IRI with another scheme, such as <code>urn:isbn:0451450523</code> or <code>mailto:info@example.org</code>, is kept as it is too,
+        because its scheme is not a prefix;
+        a prefix that is declared with the name of a scheme, such as <code>urn</code>, makes it a prefixed name.
       </p>
 
       <p>
         A colon preceded by a backslash (<code>\:</code>) is never the end of a prefix: the backslash is removed and the colon is kept.
-        This keeps a colon in the text of an expression that is not part of a prefixed name; a colon in a reference needs no escape.
-        The backslash is part of the value, so it is written as is in plain and single-quoted YAML strings;
-        in a double-quoted YAML string, YAML itself needs the backslash escaped.
+        This keeps a colon in the text of an expression that is not part of a prefixed name (see <a href="#escapes">Escapes</a>).
       </p>
 
       <aside class="example" title="prefixed names">
         <p>
-          With the prefixes <code>ex: http://www.example.com/</code> and <code>simres: http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/</code>:
+          With the prefixes <code>ex: http://example.org/</code> and <code>simres: http://www.lbl.gov/namespaces/Sim/ResourcesGeneral/</code>:
         </p>
 
         <table>
           <tr><th>YARRRML value</th><th>RML Core value</th></tr>
           <tr><td colspan="2">Prefix at the start of an expression:</td></tr>
-          <tr><td><code>ex:$(id)</code></td><td><code>rml:template "http://www.example.com/{id}"</code></td></tr>
-          <tr><td colspan="2">Escaped colon:</td></tr>
-          <tr><td><code>ex:$(id)/test\:hello</code></td><td><code>rml:template "http://www.example.com/{id}/test:hello"</code></td></tr>
-          <tr><td colspan="2">Escaped colons:</td></tr>
-          <tr><td><code>$(id)\:\:number</code></td><td><code>rml:template "{id}::number"</code></td></tr>
-          <tr><td colspan="2">Escaped colon in a double-quoted YAML string:</td></tr>
-          <tr><td><code>"ex:$(id)/test\\:hello"</code></td><td><code>rml:template "http://www.example.com/{id}/test:hello"</code></td></tr>
+          <tr><td><code>ex:$(id)</code></td><td><code>rml:template "http://example.org/{id}"</code></td></tr>
           <tr><td colspan="2">A reference is not expanded, also with a declared prefix:</td></tr>
           <tr><td><code>$(simres:SimModelType)</code></td><td><code>rml:reference "simres:SimModelType"</code></td></tr>
           <tr><td colspan="2">A reference after a constant is not expanded either:</td></tr>
           <tr><td><code>x-$(simres:SimModelType)</code></td><td><code>rml:template "x-{simres:SimModelType}"</code></td></tr>
           <tr><td colspan="2">Only the first colon ends the prefix:</td></tr>
-          <tr><td><code>ex:a:b</code></td><td><code>rml:constant "http://www.example.com/a:b"</code></td></tr>
+          <tr><td><code>ex:a:b</code></td><td><code>rml:constant "http://example.org/a:b"</code></td></tr>
           <tr><td colspan="2">Undeclared prefix:</td></tr>
           <tr><td><code>urn:isbn:$(id)</code></td><td><code>rml:template "urn:isbn:{id}"</code></td></tr>
           <tr><td colspan="2">Colon followed by a space:</td></tr>
           <tr><td><code>sp: $(name)</code></td><td><code>rml:template "sp: {name}"</code></td></tr>
           <tr><td colspan="2">Absolute IRI:</td></tr>
-          <tr><td><code>http://www.example.com/ex:a</code></td><td><code>rml:constant "http://www.example.com/ex:a"</code></td></tr>
+          <tr><td><code>http://example.org/ex:a</code></td><td><code>rml:constant "http://example.org/ex:a"</code></td></tr>
         </table>
       </aside>
 
@@ -2750,7 +2765,7 @@
         <p>
           The subjects of a triples map are defined with the key <code>subjects</code>:
           one or more expressions, or YAML mappings with a <code>value</code> and a <code>type</code>.
-          In the following example the mapping <code>person</code> generates IRIs for the subjects based on the expression <code>http://www.example.com/person/$(id)</code>.
+          In the following example the mapping <code>person</code> generates IRIs for the subjects based on the expression <code>http://example.org/person/$(id)</code>.
         </p>
 
         <div id="tabs-12" class="nanotabs">
@@ -2763,26 +2778,26 @@
             <pre id="example-subject" class="nohighlight example" title="mapping with one subject">
               mappings:
                 person:
-                  subjects: http://www.example.com/person/$(id)
+                  subjects: http://example.org/person/$(id)
             </pre>
           </div>
           <div id="tab12-2">
             <pre id="example-subject-rmlcore" class="example" title="mapping with one subject (RML-Core)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:subjectMap [ rml:template "http://www.example.com/person/{id}" ] .
+                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
             </pre>
           </div>
           <div id="tab12-3">
             <pre id="example-subject-rmlio" class="example" title="mapping with one subject (RML.io)">
               &lt;#person&gt; a rr:TriplesMap ;
-                rr:subjectMap [ rr:template "http://www.example.com/person/{id}" ] .
+                rr:subjectMap [ rr:template "http://example.org/person/{id}" ] .
             </pre>
           </div>
         </div>
 
           It is also possible to specify multiple subjects.
           In this case a YAML sequence of expressions or YAML mappings is used.
-          In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://www.example.com/person/$(id)</code>
+          In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://example.org/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
         <div id="tabs-13" class="nanotabs">
@@ -2795,13 +2810,13 @@
             <pre id="example-subject2" class="nohighlight example" title="mapping with two subjects">
               mappings:
                 person:
-                  subjects: [http://www.example.com/person/$(id), http://www.test.com/$(firstname)]
+                  subjects: [http://example.org/person/$(id), http://www.test.com/$(firstname)]
             </pre>
           </div>
           <div id="tab13-2">
             <pre id="example-subject2-rmlcore" class="example" title="mapping with two subjects (RML-Core)">
               &lt;#person_0&gt; a rml:TriplesMap ;
-                rml:subjectMap [ rml:template "http://www.example.com/person/{id}" ] .
+                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
 
               &lt;#person_1&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:template "http://www.test.com/{firstname}" ] .
@@ -2810,7 +2825,7 @@
           <div id="tab13-3">
             <pre id="example-subject2-rmlio" class="example" title="mapping with two subjects (RML.io)">
               &lt;#person_0&gt; a rr:TriplesMap ;
-                rr:subjectMap [ rr:template "http://www.example.com/person/{id}" ] .
+                rr:subjectMap [ rr:template "http://example.org/person/{id}" ] .
 
               &lt;#person_1&gt; a rr:TriplesMap ;
                 rr:subjectMap [ rr:template "http://www.test.com/{firstname}" ] .
@@ -3892,7 +3907,7 @@
               mappings:
                 person:
                   sources: data/person.csv~csv
-                  subjects: http://example.com/person/$(ID)
+                  subjects: http://example.org/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
                       objects:
@@ -3904,7 +3919,7 @@
                             - [str2, $(ID), o]
                 project:
                   sources: data/project.csv~csv
-                  subjects: http://example.com/project/$(ID)
+                  subjects: http://example.org/project/$(ID)
             </pre>
           </div>
           <div id="tab28-2">
@@ -3918,7 +3933,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
                   rml:objectMap [
@@ -3940,7 +3955,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
+                rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
             </pre>
           </div>
           <div id="tab28-3">
@@ -3950,7 +3965,7 @@
                   rml:source "data/person.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/person/{ID}" ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
                 rr:predicateObjectMap [
                   rr:predicate foaf:worksFor ;
                   rr:objectMap [
@@ -3967,7 +3982,7 @@
                   rml:source "data/project.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/project/{ID}" ] .
+                rr:subjectMap [ rr:template "http://example.org/project/{ID}" ] .
             </pre>
           </div>
         </div>
@@ -4000,7 +4015,7 @@
               mappings:
                 person:
                   sources: data/person.csv~csv
-                  subjects: http://example.com/person/$(ID)
+                  subjects: http://example.org/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
                       objects:
@@ -4010,10 +4025,10 @@
                           - [$(organisationID), $(organisationID)]
                 internalProject:
                   sources: data/internal-project.csv~csv
-                  subjects: http://example.com/project/$(organisationID)/$(ID)
+                  subjects: http://example.org/project/$(organisationID)/$(ID)
                 partnerProject:
                   sources: data/partner-project.csv~csv
-                  subjects: http://example.com/project/$(organisationID)/$(ID)
+                  subjects: http://example.org/project/$(organisationID)/$(ID)
             </pre>
           </div>
           <div id="tabreflist-2">
@@ -4027,7 +4042,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
                   rml:objectMap [
@@ -4063,7 +4078,7 @@
                   rml:referenceFormulation rml:CSV
                 ] ;
                 rml:subjectMap [
-                  rml:template "http://example.com/project/{organisationID}/{ID}"
+                  rml:template "http://example.org/project/{organisationID}/{ID}"
                 ] .
 
               &lt;#partnerProject&gt; a rml:TriplesMap ;
@@ -4076,7 +4091,7 @@
                   rml:referenceFormulation rml:CSV
                 ] ;
                 rml:subjectMap [
-                  rml:template "http://example.com/project/{organisationID}/{ID}"
+                  rml:template "http://example.org/project/{organisationID}/{ID}"
                 ] .
             </pre>
           </div>
@@ -4087,7 +4102,7 @@
                   rml:source "data/person.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/person/{ID}" ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
                 rr:predicateObjectMap [
                   rr:predicate foaf:worksFor ;
                   rr:objectMap [
@@ -4117,7 +4132,7 @@
                   rml:referenceFormulation ql:CSV
                 ] ;
                 rr:subjectMap [
-                  rr:template "http://example.com/project/{organisationID}/{ID}"
+                  rr:template "http://example.org/project/{organisationID}/{ID}"
                 ] .
 
               &lt;#partnerProject&gt; a rr:TriplesMap ;
@@ -4126,7 +4141,7 @@
                   rml:referenceFormulation ql:CSV
                 ] ;
                 rr:subjectMap [
-                  rr:template "http://example.com/project/{organisationID}/{ID}"
+                  rr:template "http://example.org/project/{organisationID}/{ID}"
                 ] .
             </pre>
           </div>
@@ -4153,14 +4168,14 @@
               mappings:
                 person:
                   sources: data/person.csv~csv
-                  subjects: http://example.com/person/$(ID)
+                  subjects: http://example.org/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
                       objects:
                       - mapping: project
                 project:
                   sources: data/person.csv~csv
-                  subjects: http://example.com/project/$(projectID)
+                  subjects: http://example.org/project/$(projectID)
             </pre>
           </div>
           <div id="tabrefnat-2">
@@ -4174,7 +4189,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
                   rml:objectMap [
@@ -4192,7 +4207,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{projectID}" ] .
+                rml:subjectMap [ rml:template "http://example.org/project/{projectID}" ] .
             </pre>
           </div>
           <div id="tabrefnat-3">
@@ -4202,7 +4217,7 @@
                   rml:source "data/person.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/person/{ID}" ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
                 rr:predicateObjectMap [
                   rr:predicate foaf:worksFor ;
                   rr:objectMap [ rr:parentTriplesMap &lt;#project&gt; ]
@@ -4213,7 +4228,7 @@
                   rml:source "data/person.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/project/{projectID}" ] .
+                rr:subjectMap [ rr:template "http://example.org/project/{projectID}" ] .
             </pre>
           </div>
         </div>
@@ -4243,7 +4258,7 @@
               mappings:
                 person:
                   sources: data/person.csv~csv
-                  subjects: http://example.com/person/$(ID)
+                  subjects: http://example.org/person/$(ID)
                   predicateobjects:
                     - predicates: foaf:worksFor
                       inversepredicates: ex:hasMember
@@ -4256,7 +4271,7 @@
                             - [str2, $(ID), o]
                 project:
                   sources: data/project.csv~csv
-                  subjects: http://example.com/project/$(ID)
+                  subjects: http://example.org/project/$(ID)
             </pre>
           </div>
           <div id="tabrefinv-2">
@@ -4270,7 +4285,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/person/{ID}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:worksFor ;
                   rml:objectMap [
@@ -4292,7 +4307,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] .
+                rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
 
               &lt;#person_inverse_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
@@ -4303,7 +4318,7 @@
                   ] ;
                   rml:referenceFormulation rml:CSV
                 ] ;
-                rml:subjectMap [ rml:template "http://example.com/project/{ID}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:hasMember ;
                   rml:objectMap [
@@ -4324,7 +4339,7 @@
                   rml:source "data/person.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/person/{ID}" ] ;
+                rr:subjectMap [ rr:template "http://example.org/person/{ID}" ] ;
                 rr:predicateObjectMap [
                   rr:predicate foaf:worksFor ;
                   rr:objectMap [
@@ -4341,14 +4356,14 @@
                   rml:source "data/project.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/project/{ID}" ] .
+                rr:subjectMap [ rr:template "http://example.org/project/{ID}" ] .
 
               &lt;#person_inverse_0&gt; a rr:TriplesMap ;
                 rml:logicalSource [
                   rml:source "data/project.csv" ;
                   rml:referenceFormulation ql:CSV
                 ] ;
-                rr:subjectMap [ rr:template "http://example.com/project/{ID}" ] ;
+                rr:subjectMap [ rr:template "http://example.org/project/{ID}" ] ;
                 rr:predicateObjectMap [
                   rr:predicate ex:hasMember ;
                   rr:objectMap [
@@ -5711,7 +5726,7 @@
             <pre id="example-cond2" class="nohighlight example" title="mapping with condition">
               mappings:
                 person:
-                  subjects: http://example.com/$(ID)
+                  subjects: http://example.org/$(ID)
                   condition:
                       function: ex:isSet
                       parameters:
@@ -5725,7 +5740,7 @@
             <pre id="example-cond2-rmlcore" class="example" title="mapping with condition (RML-Core (+FNML))">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
-                  rml:template "http://example.com/{ID}" ;
+                  rml:template "http://example.org/{ID}" ;
                   rml:condition [
                     rml:functionExecution [
                       rml:function ex:isSet ;
@@ -5768,7 +5783,7 @@
                       ]
                     ], [
                       rr:predicate idlab-fn:str ;
-                      rr:objectMap [ rr:template "http://example.com/{ID}" ]
+                      rr:objectMap [ rr:template "http://example.org/{ID}" ]
                     ]
                   ]
                 ] ;
