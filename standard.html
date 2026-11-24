@@ -226,12 +226,18 @@
       </p>
 
       <aside class="example" title="expressions">
-        <ul>
-          <li><code>foo</code> is an expression with one constant string.</li>
-          <li><code>$(id)</code> is an expression with one reference to <code>id</code>.</li>
-          <li><code>foo-$(id)</code> is an expression with one constant string <code>foo-</code> and one reference to <code>id</code>.</li>
-          <li><code>$(\(test\))</code> is an expression with one reference to <code>(test)</code>.</li>
-        </ul>
+        <p>
+          An expression with only a constant string is a constant in RML, one with only a reference is a reference,
+          and any other expression is a template.
+        </p>
+
+        <table>
+          <tr><th>YARRRML value</th><th>Expression</th><th>RML value</th></tr>
+          <tr><td><code>foo</code></td><td>one constant string</td><td><code>rml:constant "foo"</code></td></tr>
+          <tr><td><code>$(id)</code></td><td>one reference to <code>id</code></td><td><code>rml:reference "id"</code></td></tr>
+          <tr><td><code>foo-$(id)</code></td><td>one constant string <code>foo-</code> and one reference to <code>id</code></td><td><code>rml:template "foo-{id}"</code></td></tr>
+          <tr><td><code>$(\(test\))</code></td><td>one reference to <code>(test)</code></td><td><code>rml:reference "(test)"</code></td></tr>
+        </table>
       </aside>
     </section>
 
@@ -375,14 +381,45 @@
         Its value is a YAML mapping with a key-value pair for each combination of a prefix and namespace.
         A custom prefix overrides a predefined prefix with the same name: in that document, the prefix has the namespace of <code>prefixes</code>.
 
-        In the following example two prefixes are defined: <code>ex</code> and <code>test</code>.
+        In the following example two prefixes are defined, <code>ex</code> and <code>test</code>,
+        and the mapping <code>person</code> uses them in its subjects and predicates.
+        The prefixes of YARRRML are not part of the generated rules:
+        a template is a string, so the template of the subjects has the full IRI <code>http://www.test.com/{id}</code>,
+        while the predicate is the IRI <code>http://example.org/name</code>, which the rules write as <code>ex:name</code> with a prefix declaration of their own.
       </p>
 
-      <pre id="example-custom-prefixes" class="nohighlight example" title="custom prefixes">
-        prefixes:
-          ex: http://example.org/
-          test: http://www.test.com/
-      </pre>
+      <div id="tabs-prefixes" class="nanotabs">
+        <ul>
+          <li><a href="#tabprefixes-1" class="selected">YARRRML</a></li>
+          <li><a href="#tabprefixes-2">RML</a></li>
+        </ul>
+        <div id="tabprefixes-1">
+          <pre id="example-custom-prefixes" class="nohighlight example" title="custom prefixes">
+            prefixes:
+              ex: http://example.org/
+              test: http://www.test.com/
+
+            mappings:
+              person:
+                subjects: test:$(id)
+                predicateobjects:
+                  - [ex:name, $(name)]
+          </pre>
+        </div>
+        <div id="tabprefixes-2">
+          <pre id="example-custom-prefixes-rml" class="example" title="custom prefixes (RML)">
+            @prefix rml: &lt;http://w3id.org/rml/&gt; .
+            @prefix ex: &lt;http://example.org/&gt; .
+
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:template "http://www.test.com/{id}" ] ;
+              rml:predicateObjectMap [
+                rml:predicate ex:name ;
+                rml:objectMap [ rml:reference "name" ]
+              ] .
+          </pre>
+        </div>
+      </div>
 
       <p>
         A prefixed name <code>prefix:localName</code> is expanded to the namespace of <code>prefix</code> followed by <code>localName</code>
@@ -429,11 +466,26 @@
         </table>
       </aside>
 
-      <p class="note">
-        In the examples of this specification, the prefix <code>ex</code> is <code>http://example.org/</code> when an example does not declare it,
-        and the RML rules are shown without their prefix declarations.
-        An example leaves out the sources of a mapping when they are not its topic.
-      </p>
+      <div class="note">
+        <p>
+          In the examples of this specification, the RML rules are shown without their prefix declarations.
+          The examples use the predefined prefixes (see <a href="#predefined-prefixes">Predefined prefixes</a>), such as <code>xsd</code> and <code>foaf</code>,
+          and the prefixes below.
+          An example leaves out the sources of a mapping when they are not its topic.
+        </p>
+        <table class="values">
+          <caption>Prefixes of the examples</caption>
+          <tr><th>Prefix</th><th>Namespace</th></tr>
+          <tr><td><code>ex</code></td><td><code>http://example.org/</code> (when an example does not declare it)</td></tr>
+          <tr><td><code>rml</code></td><td><code>http://w3id.org/rml/</code></td></tr>
+          <tr><td><code>d2rq</code></td><td><code>http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#</code></td></tr>
+          <tr><td><code>formats</code></td><td><code>http://www.w3.org/ns/formats/</code></td></tr>
+          <tr><td><code>idlab-fn</code></td><td><code>https://w3id.org/imec/idlab/function#</code></td></tr>
+          <tr><td><code>hctl</code></td><td><code>https://www.w3.org/2019/wot/hypermedia#</code></td></tr>
+          <tr><td><code>td</code></td><td><code>https://www.w3.org/2019/wot/td#</code></td></tr>
+          <tr><td><code>wotsec</code></td><td><code>https://www.w3.org/2019/wot/security#</code></td></tr>
+        </table>
+      </div>
     </section>
 
     <section>
@@ -486,9 +538,11 @@
 
             <aside class="example" title="values of access">
               <ul>
-                <li><code>file.json</code>: a local file.</li>
+                <li><code>file.json</code>: a local file,
+                  in RML <code>rml:source [ a rml:FilePath ; rml:path "file.json" ; rml:root rml:MappingDirectory ]</code>.</li>
                 <li><code>jdbc:mysql://localhost/example</code>: a database, whose <code>type</code> is its system, such as <code>mysql</code>.</li>
-                <li><code>[people-1.json, people-2.json]</code>: two local files, each mapped with the same keys.</li>
+                <li><code>[people-1.json, people-2.json]</code>: two local files, each mapped with the same keys,
+                  in RML two triples maps, one with the path <code>people-1.json</code> and one with <code>people-2.json</code>.</li>
               </ul>
             </aside>
           </dd>
@@ -644,8 +698,10 @@
                 A source with <code>access: data/people.csv</code> is then read from:
               </p>
               <ul>
-                <li><code>/projects/demo/mappings/data/people.csv</code>, without <code>root</code> or with <code>root: mapping</code>;</li>
-                <li><code>/projects/demo/data/people.csv</code>, with <code>root: cwd</code>.</li>
+                <li><code>/projects/demo/mappings/data/people.csv</code>, without <code>root</code> or with <code>root: mapping</code>,
+                  in RML <code>rml:root rml:MappingDirectory</code>;</li>
+                <li><code>/projects/demo/data/people.csv</code>, with <code>root: cwd</code>,
+                  in RML <code>rml:root rml:CurrentWorkingDirectory</code>.</li>
               </ul>
             </aside>
           </dd>

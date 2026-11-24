@@ -6,18 +6,27 @@
  * Every example also becomes a test case of the parser, in <parser>/test/spec-examples/<example id>, so that a change
  * of the parser that changes an example fails its tests.
  *
- * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
+ * Usage: node tools/generate-examples.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
+ * The script is disabled until YARRRML-Parser implements PARSER-TODO.md (see tools/parser-pending.js); --force runs it anyway.
  * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
  * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
  * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
  * and shows the views.
+ * The rules of the examples in DECLARED_PREFIXES are shown with the declarations of the prefixes they use.
  */
 
 const fs = require('fs');
 const path = require('path');
 
+const { refuseWhilePending } = require('./parser-pending.js');
+
+if (require.main === module) {
+  refuseWhilePending('tools/generate-examples.js');
+}
+
+const ARGS = process.argv.slice(2).filter(arg => arg !== '--force');
 const SPEC = path.resolve(__dirname, '..', 'dev.html');
-const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
+const PARSER = path.resolve(ARGS[0] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
 const FIXTURES = path.join(PARSER, 'test', 'spec-examples');
 
 const RMLGenerator = require(path.join(PARSER, 'lib', 'rml-generator.js'));
@@ -43,6 +52,19 @@ const COMMON_PREFIXES = {
 };
 const RMLCORE_PREFIXES = { ...COMMON_PREFIXES, rml: 'http://w3id.org/rml/' };
 const RMLIO_PREFIXES = { ...COMMON_PREFIXES, rml: 'http://semweb.mmlab.be/ns/rml#' };
+
+// The examples whose rules are shown with their prefix declarations, because the prefixes are their topic
+// ("Prefixes and namespaces"); the rules of the other examples are shown without them.
+const DECLARED_PREFIXES = new Set(['example-custom-prefixes']);
+
+// The declarations of the prefixes that the rules use, in the order of their first use (strings and IRIs left out).
+function withDeclarations(turtle, prefixes) {
+  const code = turtle.replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/<[^>\s]*>/g, '<>');
+  const used = [...new Set([...code.matchAll(/(?<![\w:#/-])([A-Za-z][\w-]*):(?=[A-Za-z_])/g)].map(m => m[1]))]
+    .filter(prefix => prefixes[prefix]);
+  const declarations = used.map(prefix => `@prefix ${prefix}: <${prefixes[prefix]}> .`).join('\n');
+  return declarations ? `${declarations}\n\n${turtle}` : turtle;
+}
 
 const unescapeHTML = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -161,7 +183,7 @@ function forSpec({ generator, quads, baseIRI }, focus) {
 const SPEC_BASE = 'http://example.com/spec';
 const namesItsRules = ({ generator, baseIRI }) => baseIRI !== generator.constructor.defaultBaseIRI;
 
-function specTurtle(result, { focus, prefixes }) {
+function specTurtle(result, { focus, prefixes, declare = false }) {
   // Triples maps first, then the rest, in the order of the parser.
   const quads = forSpec(result, focus);
   const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
@@ -169,7 +191,8 @@ function specTurtle(result, { focus, prefixes }) {
   const generated = namesItsRules(result) ? result.baseIRI : `${SPEC_BASE}#`;
   // The views that an example with only views shows are each written on their own, as triples maps are.
   const keep = focus === 'LogicalView' ? /(TriplesMap|LogicalView)$/ : undefined;
-  return prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, keep, declarations: false }).trim();
+  const turtle = prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, keep, declarations: false }).trim();
+  return declare ? withDeclarations(turtle, prefixes) : turtle;
 }
 
 /* Generation */
@@ -276,8 +299,9 @@ async function main() {
       report.failed.push(`${exampleID}: ${error.message}`);
       continue;
     }
-    const coreTurtle = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES });
-    const rmlioTurtle = specTurtle(rmlio, { focus, prefixes: RMLIO_PREFIXES });
+    const declare = DECLARED_PREFIXES.has(exampleID);
+    const coreTurtle = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES, declare });
+    const rmlioTurtle = specTurtle(rmlio, { focus, prefixes: RMLIO_PREFIXES, declare });
     if ([[core, coreTurtle], [rmlio, rmlioTurtle]].some(([result, turtle]) => !turtle && !result.unsupported.length)) {
       report.failed.push(`${exampleID}: the generated rules to show are empty`);
       continue;
@@ -328,7 +352,9 @@ async function main() {
 }
 
 // tools/derive-standard.js generates the examples of the standardization input with the same steps.
-module.exports = { tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES };
+module.exports = {
+  tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES, DECLARED_PREFIXES,
+};
 
 if (require.main === module) {
   main().catch(error => {

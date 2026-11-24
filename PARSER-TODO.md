@@ -175,6 +175,7 @@ The other points of issue 18 need nothing in the parser: it already gives every 
 ## After the changes
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
-- [ ] In the spec folder, run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them.
+- [ ] In the spec folder, set `PARSER_PENDING` to `false` in `tools/parser-pending.js`, which disables the scripts until then.
+- [ ] Run `node tools/generate-examples.js` and `node tools/derive-standard.js ../../yarrrml-parser` to regenerate the RML of the examples, and check them; the rules of the examples of issues 18 and 22 were written by hand.
 - [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.

@@ -6,12 +6,16 @@
  * - fails when standard.html mentions what the rules leave out, when an example cannot be expressed in RML,
  *   or when its elements are not balanced.
  *
- * Usage: node tools/derive-standard.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
+ * Usage: node tools/derive-standard.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
+ * The script is disabled until YARRRML-Parser implements PARSER-TODO.md (see tools/parser-pending.js); --force runs it anyway.
+ * The rules of the examples in DECLARED_PREFIXES (tools/generate-examples.js) are shown with their prefix declarations.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES } = require('./generate-examples.js');
+require('./parser-pending.js').refuseWhilePending('tools/derive-standard.js');
+
+const { tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES, DECLARED_PREFIXES } = require('./generate-examples.js');
 
 const SPEC_DIR = path.resolve(__dirname, '..');
 const STANDARD = path.join(SPEC_DIR, 'standard.html');
@@ -39,7 +43,8 @@ function withRMLExamples(html, problems) {
       return h;
     }
 
-    const rml = specTurtle(rulesOf(result), { focus, prefixes: RMLCORE_PREFIXES });
+    const declare = DECLARED_PREFIXES.has(example.exampleID);
+    const rml = specTurtle(rulesOf(result), { focus, prefixes: RMLCORE_PREFIXES, declare });
     return h.replace(example.block, () => renderTabs(example, [
       { label: 'YARRRML', id: example.exampleID, cls: 'nohighlight example', title: example.title, body: example.yarrrml },
       { label: 'RML', id: `${example.exampleID}-rml`, cls: 'example', title: `${example.title} (RML)`, body: rml },

@@ -18,6 +18,8 @@ It is derived from the spec (`dev.html`) with the rules below, by an agent (or a
 4. Run `node tools/derive-standard.js [path to yarrrml-parser]` in the spec folder.
    It writes the RML tab of every example with YARRRML-Parser (the RML Core output, as `tools/generate-examples.js` does),
    and leaves out the references that are no longer cited.
+   Until YARRRML-Parser implements `PARSER-TODO.md`, the script refuses to run (see `tools/parser-pending.js`): apply the changes to the RML tabs by hand instead, or run it with `--force` and check the examples whose rules were written by hand.
+   The examples in `DECLARED_PREFIXES` (`tools/generate-examples.js`) are shown with their prefix declarations.
    It writes nothing when `standard.html` mentions what rules 2 and 3 leave out, when an example cannot be expressed in RML,
    or when its elements are not balanced: fix `standard.html` and run it again.
 5. Report what was carried over, changed, left out, or moved, and every change of `dev.html` that no rule covers.
