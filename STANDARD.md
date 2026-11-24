@@ -34,7 +34,7 @@ Commit `standard.html` only after a derive: when a commit changes `standard.html
    Every example has two tabs, YARRRML and RML.
    It keeps everything that this generator supports, also what RML Core itself does not define (such as conditions on mappings and objects), except where rule 7 says otherwise.
    It leaves out what the generator does not produce: XQuery, and the query formulations (SQL versions), which RML does not use.
-   A key that RML ignores is also left out of the examples (such as `queryFormulation`, or `referenceFormulation` for a database).
+   A key that RML ignores is also left out of the examples (such as `queryFormulation`); the reference formulation of a database (`sql2008query` or `sql2008table`) is kept.
    The query of a database is its `iterator`, so the key `query` (an alternative for it) and the section "Query formulation vs reference formulation" are left out.
 2. **No profiles or modules.**
    No mention of profiles (R2RML, RML.io, RMLT, D2RQ as a profile, ...), modules (RML-IO, RML-FNML, RML-CC, RML-LV), or the vocabularies of other versions of RML.

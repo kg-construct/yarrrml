@@ -503,6 +503,13 @@
             Datatype: string.
           </dd>
         </dl>
+
+        <p>
+          A source always needs <code>access</code> as key, and a database needs <code>type</code> (its system, such as <code>mysql</code>).
+          It needs <code>referenceFormulation</code> unless the reference formulation follows from the source (see <a href="#reference-formulation">Reference formulation</a>),
+          and <code>iterator</code> unless the reference formulation has none, such as <code>csv</code>.
+          The other keys are optional.
+        </p>
       </section>
 
       <section>
@@ -546,14 +553,14 @@
       </section>
 
 
-      <section>
+      <section id="reference-formulation">
         <h2>Reference formulation</h2>
         <p>
           Reference formulations define how to access the data retrieved from the data source.
           For example, this retrieved data can be query results coming from a database or
           a JSON file on the local file system.
           The value of this key is a string.
-          This key's supported values are.
+          This key's supported values are:
         </p>
 
         <table class="values">
@@ -562,7 +569,31 @@
           <tr><td><code>csv</code></td><td>CSV (tables with columns and rows)</td></tr>
           <tr><td><code>jsonpath</code></td><td><a href="https://goessner.net/articles/JsonPath/">JSONPath</a></td></tr>
           <tr><td><code>xpath</code></td><td><a href="https://www.w3.org/TR/xpath/">XPath</a></td></tr>
+          <tr><td><code>sql2008query</code></td><td>SQL query: the iterator is an SQL query, and the rows of its result are the records</td></tr>
+          <tr><td><code>sql2008table</code></td><td>SQL table: the iterator is the name of a table, and its rows are the records</td></tr>
         </table>
+
+        <p>
+          Without <code>referenceFormulation</code>, the reference formulation follows from the source, as in the table below.
+          For a file, only the extension at the end of the path in <code>access</code> counts, so this default is brittle:
+          a file whose extension does not match its content, a file with another extension, and a compressed file such as <code>data.json.gz</code>
+          need <code>referenceFormulation</code>.
+          A source whose reference formulation is neither given nor follows from the table is an error.
+        </p>
+
+        <table class="values">
+          <caption>Default reference formulation</caption>
+          <tr><th>Source</th><th>Default</th></tr>
+          <tr><td>a file with the extension <code>.csv</code></td><td><code>csv</code></td></tr>
+          <tr><td>a file with the extension <code>.json</code></td><td><code>jsonpath</code></td></tr>
+          <tr><td>a file with the extension <code>.xml</code></td><td><code>xpath</code></td></tr>
+          <tr><td>a database</td><td><code>sql2008query</code></td></tr>
+        </table>
+
+        <p>
+          The values of a YAML sequence in <code>access</code> share the other keys, also the iterator,
+          so they MUST have the same reference formulation: <code>[people-1.json, people-2.xml]</code> without <code>referenceFormulation</code> is an error.
+        </p>
       </section>
 
       <section>
@@ -595,8 +626,8 @@
         </p>
 
         <p>
-          The iterator of a database is an SQL query: the rows of its result are the records.
-          It needs no reference formulation.
+          The iterator of a database is an SQL query with the reference formulation <code>sql2008query</code> (the default for a database),
+          or the name of a table with <code>sql2008table</code>: the rows of the result or of the table are the records.
         </p>
       </section>
 
@@ -655,6 +686,17 @@
           The default of YARRRML is the folder of the YARRRML document,
           so the generated rules always state the root of a path.
         </p>
+
+        <aside class="example" title="root">
+          <p>
+            The YARRRML document <code>/projects/demo/mappings/people.yarrrml</code> is processed in the working directory <code>/projects/demo</code>.
+            A source with <code>access: data/people.csv</code> is then read from:
+          </p>
+          <ul>
+            <li><code>/projects/demo/mappings/data/people.csv</code>, without <code>root</code> or with <code>root: mapping</code>;</li>
+            <li><code>/projects/demo/data/people.csv</code>, with <code>root: cwd</code>.</li>
+          </ul>
+        </aside>
       </section>
 
       <section>
@@ -674,6 +716,12 @@
           <dd>Password required to access the data source.
           </dd>
         </dl>
+
+        <p class="note" title="Secrets">
+          A YARRRML document is often shared, for example in a version control system, so a password written in it is not secret.
+          The examples use placeholders, such as <code>&lt;password&gt;</code>.
+          How a processor gets the real credentials, for example from an environment variable or a configuration file, is not defined by this specification.
+        </p>
       </section>
 
 
@@ -749,6 +797,10 @@
           The iterator can be left out when the reference formulation has none, such as <code>csv</code>: <code>[data/person.csv~csv]</code>,
           which can also be written without the YAML sequence, as <code>data/person.csv~csv</code>.
           The last <code>~</code> separates the access from the reference formulation, so the access may contain <code>~</code> itself.
+          In a source under the key <code>sources</code> at the root of the document,
+          the <code>~</code> and the reference formulation can be left out when the reference formulation follows from the source (see <a href="#reference-formulation">Reference formulation</a>),
+          as in <code>person-source: [data/person.json, $]</code>.
+          In the sources of a mapping and in <code>viewOn</code>, they cannot: there, a value without <code>~</code> is the name of a source.
         </p>
 
         <p>
@@ -807,12 +859,13 @@
                     access: jdbc:mysql://localhost/example
                     type: mysql
                     credentials:
-                      username: root
-                      password: root
+                      username: reader
+                      password: "&lt;password&gt;"
                     iterator: |
                       SELECT DEPTNO, DNAME, LOC,
                       (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
                       FROM DEPT;
+                    referenceFormulation: sql2008query
             </pre>
           </div>
           <div id="tab3-2">
@@ -823,8 +876,8 @@
                     a d2rq:Database ;
                     d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
                     d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
-                    d2rq:username "root" ;
-                    d2rq:password "root"
+                    d2rq:username "reader" ;
+                    d2rq:password "&lt;password&gt;"
                   ] ;
                   rml:referenceFormulation rml:SQL2008Query ;
                   rml:iterator """SELECT DEPTNO, DNAME, LOC,
@@ -4235,6 +4288,7 @@
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
         a <code>[subject expression, object expression]</code> condition on an object that does not refer to another mapping,
+        a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 

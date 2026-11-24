@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed eight things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed nine things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -128,6 +128,27 @@ YARRRML-Parser checks a fixed list of schemes in `expandPrefix` (`lib/abstract-g
 
 - [ ] Replace the check with any scheme followed by `://` (`/^[A-Za-z][A-Za-z0-9+.-]*:\/\//`).
 - [ ] Add a test: with a declared prefix `ftp`, `ftp://example.org/a` stays as it is.
+
+## 9. Default reference formulation, and `sql2008query` and `sql2008table` (issue 16)
+
+Without `referenceFormulation`, the reference formulation follows from the source: `.csv` gives `csv`, `.json` gives `jsonpath`, `.xml` gives `xpath`, and a database gives `sql2008query`.
+In a source under the root key `sources`, the `~` and the reference formulation can be left out (`person-source: [data/person.json, $]`); in the sources of a mapping, a value without `~` is still a source name.
+The values `sql2008query` (the iterator is an SQL query) and `sql2008table` (the iterator is a table name) give `rml:SQL2008Query` and `rml:SQL2008Table`.
+
+```yaml
+sources:
+  person-source: [data/person.json, $]
+  dept:
+    access: jdbc:mysql://localhost/example
+    type: mysql
+    referenceFormulation: sql2008table
+    iterator: DEPT
+```
+
+- [ ] Give the default reference formulation in `convertArraySourceInObject` (`lib/expander/sources-and-targets.js`), which now only warns "reference formulation not specified" without a `~`, and for a source written as a YAML mapping.
+- [ ] Report an error for a source whose reference formulation is neither given nor follows from its extension, and for values of `access` with different reference formulations.
+- [ ] Read `sql2008query` and `sql2008table` in `_formulationAndIterator` (`lib/logical-sources-and-targets.js:333`), which now takes the SQL from `query` or `table`: in RML Core and RML-IO `rml:SQL2008Query` or `rml:SQL2008Table` with the iterator, in RML of rml.io and R2RML `rml:query`/`rr:sqlQuery` or `rr:tableName`. This also settles item 5: `sql2008table` replaces `table`.
+- [ ] Add tests: a source without `~` at the root, a database with each value, and a mismatch in `access`.
 
 ## After the changes
 
