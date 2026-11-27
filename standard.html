@@ -375,13 +375,11 @@
         <p>
           The key <code>base</code> at the root of the document gives the base IRI of the mappings.
           A mapping can override it with its own key <code>base</code>.
-          The base IRI of a mapping is written as <code>rml:baseIRI</code> on every triples map of the mapping:
-          the <code>base</code> of the mapping if it has one, and otherwise the <code>base</code> at the root of the document.
-          YARRRML does not define how a relative IRI that a mapping generates is combined with this base IRI:
-          that is the <a href="https://w3id.org/rml/core/spec#base-iri">base IRI</a> of RML.
+          YARRRML does not define how a relative IRI that a mapping generates is combined with its base IRI:
+          see the <a href="https://w3id.org/rml/core/spec#base-iri">base IRI of RML</a>.
         </p>
         <p>
-          Without <code>base</code>, no <code>rml:baseIRI</code> is written, and the default base IRI of RML is used.
+          Without <code>base</code>, the default base IRI of RML is used.
         </p>
       </section>
 
