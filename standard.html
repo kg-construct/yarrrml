@@ -186,11 +186,11 @@
         <tr><td><code>objects</code></td><td>the objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-object-map">object map</a></td></tr>
         <tr><td><code>objects</code> with <code>mapping</code></td><td>the subjects of another mapping as objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-referencing-object-map">referencing object map</a> with a <a href="https://w3id.org/rml/core/spec#dfn-join">join condition</a></td></tr>
         <tr><td><code>graphs</code></td><td>the named graphs of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-graph-maps">graph map</a></td></tr>
-        <tr><td>expression, such as <code>$(id)</code></td><td>the values of a term</td><td>constant, reference, or template of a <a href="https://w3id.org/rml/core/spec#dfn-term-map">term map</a></td></tr>
       </table>
 
       <p>
         In the following example, the mapping <code>person</code> reads the rows of the CSV file <code>data/person.csv</code>.
+        A reference such as <code>$(id)</code> refers to a value in the data of the sources: here, the <code>id</code> of each row (see <a href="#expressions">Expressions</a>).
         For every row, the subject is the IRI <code>http://example.org/person/</code> followed by the <code>id</code> of the row,
         its type is <code>foaf:Person</code>, and its <code>foaf:name</code> is the <code>name</code> of the row.
         The mapping becomes one triples map, with a logical source, a subject map, and a predicate-object map;
@@ -287,7 +287,7 @@
       <h2>Expressions</h2>
 
       <p>
-        An expression gives the values of a term.
+        An expression gives values: the strings that it builds, for every record, from constant strings and the data of the record.
         It contains 0 or more constant strings and 0 or more references to data in a data source.
         References are prefixed with <code>$(</code> and suffixed with <code>)</code>.
         A function (see <a href="#functions">Functions</a>) is an expression too, so it can be used wherever an expression can.
@@ -309,7 +309,7 @@
       </table>
 
       <p>
-        YAML reads a value before YARRRML does.
+        The rules of YAML apply before the syntax of YARRRML: YARRRML gets the value of a YAML string after YAML has handled its quotes and escapes.
         In a plain or single-quoted YAML string, a backslash is an ordinary character, so an escape is written as it is: <code>ex\:abc</code> or <code>'ex\:abc'</code>.
         In a double-quoted YAML string, the backslash is the escape character of YAML, so it is doubled: <code>"ex\\:abc"</code> gives the value <code>ex\:abc</code>, which is the literal <code>ex:abc</code> and not a prefixed name.
       </p>

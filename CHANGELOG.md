@@ -38,6 +38,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.
 - "Reference implementation" is now "Implementations", with YARRRML-Parser, Yatter, and Morph-KGC, the examples as conformance test cases, and the rule that a translation to YARRRML keeps the meaning.
+- Expressions (issue 2): an expression gives values, which it builds for every record from constant strings and the data of the record.
 - An Introduction (issues 20 and 21): what YARRRML is for and how it relates to RML (and R2RML), with the main keys of a mapping, the RML Core concept that each becomes (with links to RML Core), and an example.
 - The abstract introduces YARRRML as a way to write RML rules (issue 3): a subset of YAML that is interpreted as RML, with shortcuts that reduce the verbosity of RML. The sections Grammar and "Interpreting YARRRML as RML" are placeholders for now.
 - Examples with only YARRRML show the RML too (issue 22): the example of custom prefixes is a mapping with its rules, the example of expressions gives the constant, reference, or template of each expression, and the examples of `access` and `root` give their RML. A table gives the prefixes of the generated rules that are not predefined, with `rml` for `http://w3id.org/rml/`.
