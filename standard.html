@@ -125,6 +125,10 @@
       .nanotabs li a { display:block; padding:4px 6px; background:#DDD; color:#333; font:bold 11pt Verdana; text-decoration:none; }
       .nanotabs li a:hover { background:#EEE; color:#000; }
       .nanotabs li a.selected { background:#555; color:#FFF; }
+      .nanotabs > ul { display:flow-root; margin:0; padding:0; }
+      .nanotabs > div { clear:left; }
+      .nanotabs > div > pre { margin-top:0; }
+      .nanotabs .input-file { margin:.8em 0 .2em; }
       /*.nanotabs div {clear:left; display:none; background:#EEE; border-top:1px solid #555; border-bottom:1px solid #888; padding:8px; *padding-top:4px; letter-spacing:1px; }*/
       table.values { border-collapse:collapse; border-left:4px solid rgba(128,128,128,.6); margin:1em 0; }
       table.values caption { caption-side:top; text-align:left; font-weight:bold; padding:0 0 4px; }
@@ -198,13 +202,16 @@
         The following sections describe every key in detail.
       </p>
 
+      <aside class="example" title="a mapping and its rules">
       <div id="tabs-overview" class="nanotabs">
         <ul>
           <li><a href="#taboverview-1" class="selected">YARRRML</a></li>
           <li><a href="#taboverview-2">RML</a></li>
+          <li><a href="#taboverview-input">Input</a></li>
+          <li><a href="#taboverview-output">Output</a></li>
         </ul>
         <div id="taboverview-1">
-          <pre id="example-overview" class="nohighlight example" title="a mapping and its rules">
+          <pre id="example-overview" class="nohighlight" title="a mapping and its rules">
             mappings:
               person:
                 sources: data/person.csv~csv
@@ -215,7 +222,7 @@
           </pre>
         </div>
         <div id="taboverview-2">
-          <pre id="example-overview-rml" class="example" title="a mapping and its rules (RML)">
+          <pre id="example-overview-rml" title="a mapping and its rules (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
@@ -235,7 +242,25 @@
               ] .
           </pre>
         </div>
+        <div id="taboverview-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-overview-input-1" class="nohighlight" title="a mapping and its rules (input: data/person.csv)">
+            id,name
+            1,Alice
+            2,Bob
+          </pre>
+        </div>
+        <div id="taboverview-output">
+          <pre id="example-overview-output" title="a mapping and its rules (output)">
+            &lt;http://example.org/person/1&gt; a foaf:Person ;
+              foaf:name "Alice" .
+
+            &lt;http://example.org/person/2&gt; a foaf:Person ;
+              foaf:name "Bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
     </section>
 
     <section>
@@ -355,13 +380,14 @@
         In the following example the subjects of <code>person</code> are resolved against the base IRI of the document, <code>http://example.org/people/</code>,
         and those of <code>project</code> against its own base IRI, <code>http://example.org/projects/</code>.
       </p>
+      <aside class="example" title="base IRIs">
       <div id="tabs-116" class="nanotabs">
         <ul>
           <li><a href="#tab116-1" class="selected">YARRRML</a></li>
           <li><a href="#tab116-2">RML</a></li>
         </ul>
         <div id="tab116-1">
-          <pre id="example-base-mapping" class="nohighlight example" title="base IRIs">
+          <pre id="example-base-mapping" class="nohighlight" title="base IRIs">
             base: http://example.org/people/
             ruleBase: http://example.org/rules/
             mappings:
@@ -375,7 +401,7 @@
           </pre>
         </div>
         <div id="tab116-2">
-          <pre id="example-base-mapping-rml" class="example" title="base IRIs (RML)">
+          <pre id="example-base-mapping-rml" title="base IRIs (RML)">
             &lt;http://example.org/rules/person&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
@@ -404,6 +430,7 @@
           </pre>
         </div>
       </div>
+      </aside>
     </section>
 
     <section>
@@ -482,13 +509,16 @@
         while the predicate is the IRI <code>http://example.org/name</code>, which the rules write as <code>ex:name</code> with a prefix declaration of their own.
       </p>
 
+      <aside class="example" title="custom prefixes">
       <div id="tabs-prefixes" class="nanotabs">
         <ul>
           <li><a href="#tabprefixes-1" class="selected">YARRRML</a></li>
           <li><a href="#tabprefixes-2">RML</a></li>
+          <li><a href="#tabprefixes-input">Input</a></li>
+          <li><a href="#tabprefixes-output">Output</a></li>
         </ul>
         <div id="tabprefixes-1">
-          <pre id="example-custom-prefixes" class="nohighlight example" title="custom prefixes">
+          <pre id="example-custom-prefixes" class="nohighlight" title="custom prefixes">
             prefixes:
               ex: http://example.org/
               test: http://www.test.com/
@@ -501,7 +531,7 @@
           </pre>
         </div>
         <div id="tabprefixes-2">
-          <pre id="example-custom-prefixes-rml" class="example" title="custom prefixes (RML)">
+          <pre id="example-custom-prefixes-rml" title="custom prefixes (RML)">
             @prefix rml: &lt;http://w3id.org/rml/&gt; .
             @prefix ex: &lt;http://example.org/&gt; .
 
@@ -513,7 +543,23 @@
               ] .
           </pre>
         </div>
+        <div id="tabprefixes-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-custom-prefixes-input-1" class="nohighlight" title="custom prefixes (input: data/person.csv)">
+            id,name
+            1,Alice
+            2,Bob
+          </pre>
+        </div>
+        <div id="tabprefixes-output">
+          <pre id="example-custom-prefixes-output" title="custom prefixes (output)">
+            &lt;http://www.test.com/1&gt; ex:name "Alice" .
+
+            &lt;http://www.test.com/2&gt; ex:name "Bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       <p>
         A prefixed name <code>prefix:localName</code> is expanded to the namespace of <code>prefix</code> followed by <code>localName</code>
@@ -566,6 +612,14 @@
           The examples use the predefined prefixes (see <a href="#predefined-prefixes">Predefined prefixes</a>), such as <code>xsd</code> and <code>foaf</code>,
           and the prefixes below.
           An example leaves out the sources of a mapping when they are not its topic.
+        </p>
+        <p>
+          Examples with an Input and an Output tab show the data that their mapping reads and the triples that it generates,
+          in Turtle, or TriG when there are named graphs, with the prefixes below.
+          A mapping that leaves out its sources reads the file <code>data/person.csv</code> of its Input tab,
+          as if it had <code>sources: data/person.csv~csv</code>.
+          The functions with the prefix <code>ex</code> are illustrative:
+          the output of their examples starts with a comment that says what each function is assumed to return.
         </p>
         <table class="values">
           <caption>Prefixes of the examples</caption>
@@ -834,13 +888,14 @@
           In the following example a single data source is defined <code>person-source</code>.
         </p>
 
+        <aside class="example" title="one data source">
         <div id="tabs-1" class="nanotabs">
           <ul>
             <li><a href="#tab1-1" class="selected">YARRRML</a></li>
             <li><a href="#tab1-2">RML</a></li>
           </ul>
           <div id="tab1-1">
-            <pre id="example-ds1-yarrrml" class="nohighlight example" title="one data source">
+            <pre id="example-ds1-yarrrml" class="nohighlight" title="one data source">
               sources:
                 person-source:
                   access: data/person.json
@@ -849,7 +904,7 @@
             </pre>
           </div>
           <div id="tab1-2">
-            <pre id="example-ds1-yarrrml-rml" class="example" title="one data source (RML)">
+            <pre id="example-ds1-yarrrml-rml" title="one data source (RML)">
               &lt;#person-source&gt; a rml:LogicalSource ;
                 rml:source [
                   a rml:FilePath ;
@@ -861,24 +916,26 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>
           A shortcut version of this example looks as follows.
         </p>
 
+          <aside class="example" title="one data source using shortcuts">
           <div id="tabs-2" class="nanotabs">
             <ul>
               <li><a href="#tab2-1" class="selected">YARRRML</a></li>
               <li><a href="#tab2-2">RML</a></li>
             </ul>
             <div id="tab2-1">
-              <pre id="example-ds1-sc" class="nohighlight example" title="one data source using shortcuts">
+              <pre id="example-ds1-sc" class="nohighlight" title="one data source using shortcuts">
                 sources:
                   person-source: [data/person.json~jsonpath, $]
               </pre>
             </div>
             <div id="tab2-2">
-              <pre id="example-ds1-sc-rml" class="example" title="one data source using shortcuts (RML)">
+              <pre id="example-ds1-sc-rml" title="one data source using shortcuts (RML)">
                 &lt;#person-source&gt; a rml:LogicalSource ;
                   rml:source [
                     a rml:FilePath ;
@@ -890,6 +947,7 @@
               </pre>
             </div>
           </div>
+          </aside>
 
         <p>
           The YAML mapping is replaced with a YAML sequence where
@@ -909,13 +967,14 @@
           and in which an empty value and <code>NULL</code> are missing values.
         </p>
 
+        <aside class="example" title="a CSV file with an encoding, a delimiter, and null values">
         <div id="tabs-2e" class="nanotabs">
           <ul>
             <li><a href="#tab2e-1" class="selected">YARRRML</a></li>
             <li><a href="#tab2e-2">RML</a></li>
           </ul>
           <div id="tab2e-1">
-            <pre id="example-csv-keys" class="nohighlight example" title="a CSV file with an encoding, a delimiter, and null values">
+            <pre id="example-csv-keys" class="nohighlight" title="a CSV file with an encoding, a delimiter, and null values">
               sources:
                 person-source:
                   access: data/person.csv
@@ -926,7 +985,7 @@
             </pre>
           </div>
           <div id="tab2e-2">
-            <pre id="example-csv-keys-rml" class="example" title="a CSV file with an encoding, a delimiter, and null values (RML)">
+            <pre id="example-csv-keys-rml" title="a CSV file with an encoding, a delimiter, and null values (RML)">
               &lt;#person-source&gt; a rml:LogicalSource ;
                 rml:source [
                   a rml:Source, csvw:Table ;
@@ -942,18 +1001,20 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>
         The following mapping access a SQL database and select the required data via a query.
         </p>
 
+        <aside class="example" title="mapping with database as source">
         <div id="tabs-3" class="nanotabs">
           <ul>
             <li><a href="#tab3-1" class="selected">YARRRML</a></li>
             <li><a href="#tab3-2">RML</a></li>
           </ul>
           <div id="tab3-1">
-            <pre id="example-db-yarrrrml" class="nohighlight example" title="mapping with database as source">
+            <pre id="example-db-yarrrrml" class="nohighlight" title="mapping with database as source">
               mappings:
                 person:
                   sources:
@@ -970,7 +1031,7 @@
             </pre>
           </div>
           <div id="tab3-2">
-            <pre id="example-db-yarrrrml-rml" class="example" title="mapping with database as source (RML)">
+            <pre id="example-db-yarrrrml-rml" title="mapping with database as source (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -989,6 +1050,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
       </section>
 
@@ -1079,13 +1141,16 @@
           that iterate over this value with the default iterator of their own <code>referenceFormulation</code>, being the rows of the CSV text.
         </p>
 
+        <aside class="example" title="mapping with a view with nested fields">
         <div id="tabs-lvfields" class="nanotabs">
           <ul>
             <li><a href="#tablvfields-1" class="selected">YARRRML</a></li>
             <li><a href="#tablvfields-2">RML</a></li>
+            <li><a href="#tablvfields-input">Input</a></li>
+            <li><a href="#tablvfields-output">Output</a></li>
           </ul>
           <div id="tablvfields-1">
-            <pre id="example-views-fields" class="nohighlight example" title="mapping with a view with nested fields">
+            <pre id="example-views-fields" class="nohighlight" title="mapping with a view with nested fields">
               sources:
                 people-json: [people.json~jsonpath, "$.people[*]"]
                 people-view:
@@ -1114,7 +1179,7 @@
             </pre>
           </div>
           <div id="tablvfields-2">
-            <pre id="example-views-fields-rml" class="example" title="mapping with a view with nested fields (RML)">
+            <pre id="example-views-fields-rml" title="mapping with a view with nested fields (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1167,19 +1232,62 @@
                 ] .
             </pre>
           </div>
+          <div id="tablvfields-input">
+            <p class="input-file"><code>people.json</code></p>
+            <pre id="example-views-fields-input-1" class="nohighlight" title="mapping with a view with nested fields (input: people.json)">
+              {
+                "people": [
+                  {
+                    "name": "alice",
+                    "items": [
+                      {
+                        "type": "book"
+                      },
+                      {
+                        "type": "pen"
+                      }
+                    ],
+                    "pets": "species\ncat\ndog"
+                  },
+                  {
+                    "name": "bob",
+                    "items": [
+                      {
+                        "type": "laptop"
+                      }
+                    ],
+                    "pets": "species\nfish"
+                  }
+                ]
+              }
+            </pre>
+          </div>
+          <div id="tablvfields-output">
+            <pre id="example-views-fields-output" title="mapping with a view with nested fields (output)">
+              &lt;http://example.org/person/alice&gt; ex:itemType "book", "pen" ;
+                ex:petSpecies "cat", "dog" .
+
+              &lt;http://example.org/person/bob&gt; ex:itemType "laptop" ;
+                ex:petSpecies "fish" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           In the following example every item of a person gets an IRI with its index: its position among the items of that person.
         </p>
 
+        <aside class="example" title="mapping with the index of a field">
         <div id="tabs-lvindex" class="nanotabs">
           <ul>
             <li><a href="#tablvindex-1" class="selected">YARRRML</a></li>
             <li><a href="#tablvindex-2">RML</a></li>
+            <li><a href="#tablvindex-input">Input</a></li>
+            <li><a href="#tablvindex-output">Output</a></li>
           </ul>
           <div id="tablvindex-1">
-            <pre id="example-logical-views-index" class="nohighlight example" title="mapping with the index of a field">
+            <pre id="example-logical-views-index" class="nohighlight" title="mapping with the index of a field">
               sources:
                 people-json: [people.json~jsonpath, "$.people[*]"]
                 people-view:
@@ -1200,7 +1308,7 @@
             </pre>
           </div>
           <div id="tablvindex-2">
-            <pre id="example-logical-views-index-rml" class="example" title="mapping with the index of a field (RML)">
+            <pre id="example-logical-views-index-rml" title="mapping with the index of a field (RML)">
               &lt;#item&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1238,7 +1346,45 @@
                 ] .
             </pre>
           </div>
+          <div id="tablvindex-input">
+            <p class="input-file"><code>people.json</code></p>
+            <pre id="example-logical-views-index-input-1" class="nohighlight" title="mapping with the index of a field (input: people.json)">
+              {
+                "people": [
+                  {
+                    "name": "alice",
+                    "items": [
+                      {
+                        "type": "book"
+                      },
+                      {
+                        "type": "pen"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "bob",
+                    "items": [
+                      {
+                        "type": "laptop"
+                      }
+                    ]
+                  }
+                ]
+              }
+            </pre>
+          </div>
+          <div id="tablvindex-output">
+            <pre id="example-logical-views-index-output" title="mapping with the index of a field (output)">
+              &lt;http://example.org/person/alice/item/0&gt; ex:type "book" .
+
+              &lt;http://example.org/person/alice/item/1&gt; ex:type "pen" .
+
+              &lt;http://example.org/person/bob/item/0&gt; ex:type "laptop" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         </section>
 
@@ -1277,13 +1423,16 @@
           As it is a left join, the people in the CSV file without a matching person in the JSON file are kept, without an email address.
         </p>
 
+        <aside class="example" title="mapping with a view that joins two sources">
         <div id="tabs-115" class="nanotabs">
           <ul>
             <li><a href="#tab115-1" class="selected">YARRRML</a></li>
             <li><a href="#tab115-2">RML</a></li>
+            <li><a href="#tab115-input">Input</a></li>
+            <li><a href="#tab115-output">Output</a></li>
           </ul>
           <div id="tab115-1">
-            <pre id="example-logical-views" class="nohighlight example" title="mapping with a view that joins two sources">
+            <pre id="example-logical-views" class="nohighlight" title="mapping with a view that joins two sources">
               sources:
                 json-view:
                   viewOn: [people.json~jsonpath, "$.people[*]"]
@@ -1311,7 +1460,7 @@
             </pre>
           </div>
           <div id="tab115-2">
-            <pre id="example-logical-views-rml" class="example" title="mapping with a view that joins two sources (RML)">
+            <pre id="example-logical-views-rml" title="mapping with a view that joins two sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   a rml:LogicalView ;
@@ -1380,7 +1529,43 @@
                 ] .
             </pre>
           </div>
+          <div id="tab115-input">
+            <p class="input-file"><code>people.csv</code></p>
+            <pre id="example-logical-views-input-1" class="nohighlight" title="mapping with a view that joins two sources (input: people.csv)">
+              name,birthyear
+              alice,1995
+              bob,1999
+              carol,2001
+            </pre>
+            <p class="input-file"><code>people.json</code></p>
+            <pre id="example-logical-views-input-2" class="nohighlight" title="mapping with a view that joins two sources (input: people.json)">
+              {
+                "people": [
+                  {
+                    "name": "alice",
+                    "email": "alice@example.org"
+                  },
+                  {
+                    "name": "bob",
+                    "email": "bob@example.org"
+                  }
+                ]
+              }
+            </pre>
+          </div>
+          <div id="tab115-output">
+            <pre id="example-logical-views-output" title="mapping with a view that joins two sources (output)">
+              &lt;http://example.org/person/alice&gt; ex:birthYear "1995"^^xsd:gYear ;
+                ex:email "alice@example.org" .
+
+              &lt;http://example.org/person/bob&gt; ex:birthYear "1999"^^xsd:gYear ;
+                ex:email "bob@example.org" .
+
+              &lt;http://example.org/person/carol&gt; ex:birthYear "2001"^^xsd:gYear .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         </section>
 
@@ -1456,13 +1641,14 @@
           These are the name and birth year of a person in <code>people-view</code>: they are a foreign key to that view.
         </p>
 
+        <aside class="example" title="views with annotations">
         <div id="tabs-lvann" class="nanotabs">
           <ul>
             <li><a href="#tablvann-1" class="selected">YARRRML</a></li>
             <li><a href="#tablvann-2">RML</a></li>
           </ul>
           <div id="tablvann-1">
-            <pre id="example-logical-views-annotations" class="nohighlight example" title="views with annotations">
+            <pre id="example-logical-views-annotations" class="nohighlight" title="views with annotations">
               sources:
                 people-view:
                   viewOn: [people.csv~csv]
@@ -1487,7 +1673,7 @@
             </pre>
           </div>
           <div id="tablvann-2">
-            <pre id="example-logical-views-annotations-rml" class="example" title="views with annotations (RML)">
+            <pre id="example-logical-views-annotations-rml" title="views with annotations (RML)">
               &lt;#people-view&gt; a rml:LogicalView ;
                 rml:viewOn [
                   a rml:LogicalSource ;
@@ -1553,6 +1739,7 @@
             </pre>
           </div>
         </div>
+        </aside>
         </section>
       </section>
     </section>
@@ -1692,13 +1879,14 @@
 
         <p>In the following example a single target is defined <code>person-target</code>.</p>
 
+        <aside class="example" title="one target">
         <div id="tabs-37" class="nanotabs">
           <ul>
             <li><a href="#tab37-1" class="selected">YARRRML</a></li>
             <li><a href="#tab37-2">RML</a></li>
           </ul>
           <div id="tab37-1">
-            <pre id="example-singletarget-yarrrrml" class="nohighlight example" title="one target">
+            <pre id="example-singletarget-yarrrrml" class="nohighlight" title="one target">
               targets:
                 person-target:
                   access: data/dump.ttl.gz
@@ -1707,7 +1895,7 @@
             </pre>
           </div>
           <div id="tab37-2">
-            <pre id="example-singletarget-yarrrrml-rml" class="example" title="one target (RML)">
+            <pre id="example-singletarget-yarrrrml-rml" title="one target (RML)">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:Turtle ;
                 rml:target [
@@ -1719,22 +1907,24 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>A shortcut version of this example looks as follows. </p>
 
+        <aside class="example" title="one target using shortcuts">
         <div id="tabs-38" class="nanotabs">
           <ul>
             <li><a href="#tab38-1" class="selected">YARRRML</a></li>
             <li><a href="#tab38-2">RML</a></li>
           </ul>
           <div id="tab38-1">
-            <pre id="example-st-shortcut-yarrrrml" class="nohighlight example" title="one target using shortcuts">
+            <pre id="example-st-shortcut-yarrrrml" class="nohighlight" title="one target using shortcuts">
               targets:
                 person-target: [data/dump.ttl.gz, turtle, gzip]
             </pre>
           </div>
           <div id="tab38-2">
-            <pre id="example-st-shortcut-yarrrrml-rml" class="example" title="one target using shortcuts (RML)">
+            <pre id="example-st-shortcut-yarrrrml-rml" title="one target using shortcuts (RML)">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:Turtle ;
                 rml:target [
@@ -1746,6 +1936,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>The YAML mapping is replaced with a YAML sequence where the first element contains the value
         for access appended with the <code>~</code> and the value for <code>type</code>, the
@@ -1758,13 +1949,14 @@
 
         <p>The following target adds UTF-16 encoded RDF to the end of a file.</p>
 
+        <aside class="example" title="target with an encoding and a mode">
         <div id="tabs-37e" class="nanotabs">
           <ul>
             <li><a href="#tab37e-1" class="selected">YARRRML</a></li>
             <li><a href="#tab37e-2">RML</a></li>
           </ul>
           <div id="tab37e-1">
-            <pre id="example-target-encoding-mode" class="nohighlight example" title="target with an encoding and a mode">
+            <pre id="example-target-encoding-mode" class="nohighlight" title="target with an encoding and a mode">
               targets:
                 person-target:
                   access: data/dump.nq
@@ -1773,7 +1965,7 @@
             </pre>
           </div>
           <div id="tab37e-2">
-            <pre id="example-target-encoding-mode-rml" class="example" title="target with an encoding and a mode (RML)">
+            <pre id="example-target-encoding-mode-rml" title="target with an encoding and a mode (RML)">
               &lt;#person-target&gt; a rml:LogicalTarget ;
                 rml:serialization formats:N-Quads ;
                 rml:target [
@@ -1786,6 +1978,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
       </section>
 
@@ -1807,25 +2000,27 @@
           The key <code>mappings</code> can also be written <code>mapping</code> or <code>m</code> (see <a href="#shortcuts">Shortcuts</a>).
         </p>
 
+        <aside class="example" title="two mappings">
         <div id="tabs-4" class="nanotabs">
           <ul>
             <li><a href="#tab4-1" class="selected">YARRRML</a></li>
             <li><a href="#tab4-2">RML</a></li>
           </ul>
           <div id="tab4-1">
-            <pre id="example-mappings-yarrrrml" class="example" title="two mappings">
+            <pre id="example-mappings-yarrrrml" title="two mappings">
               mappings:
                 person: ...
                 project: ...
             </pre>
           </div>
           <div id="tab4-2">
-            <pre id="example-mappings-rml" class="example" title="two mappings">
+            <pre id="example-mappings-rml" title="two mappings">
               &lt;#person&gt; a rml:TriplesMap .
               &lt;#project&gt; a rml:TriplesMap .
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>
           A mapping can leave out its sources when none of its terms needs data:
@@ -1834,13 +2029,15 @@
           In the following example, the mapping <code>dataset</code> describes the dataset itself.
         </p>
 
+        <aside class="example" title="mapping without a source">
         <div id="tabs-nosource" class="nanotabs">
           <ul>
             <li><a href="#tabnosource-1" class="selected">YARRRML</a></li>
             <li><a href="#tabnosource-2">RML</a></li>
+            <li><a href="#tabnosource-output">Output</a></li>
           </ul>
           <div id="tabnosource-1">
-            <pre id="example-mapping-without-source" class="nohighlight example" title="mapping without a source">
+            <pre id="example-mapping-without-source" class="nohighlight" title="mapping without a source">
               mappings:
                 dataset:
                   subjects: ex:persons
@@ -1850,7 +2047,7 @@
             </pre>
           </div>
           <div id="tabnosource-2">
-            <pre id="example-mapping-without-source-rml" class="example" title="mapping without a source (RML)">
+            <pre id="example-mapping-without-source-rml" title="mapping without a source (RML)">
               &lt;#dataset&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:constant ex:persons ;
@@ -1862,7 +2059,14 @@
                 ] .
             </pre>
           </div>
+          <div id="tabnosource-output">
+            <pre id="example-mapping-without-source-output" title="mapping without a source (output)">
+              ex:persons a ex:Dataset ;
+                ex:title "Persons" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
       <section id="mapping-keys">
         <h2>Keys</h2>
@@ -1953,13 +2157,14 @@
           In the following example the mapping <code>person</code> has one source.
         </p>
 
+        <aside class="example" title="mapping with one data source">
         <div id="tabs-5" class="nanotabs">
           <ul>
             <li><a href="#tab5-1" class="selected">YARRRML</a></li>
             <li><a href="#tab5-2">RML</a></li>
           </ul>
           <div id="tab5-1">
-            <pre id="example-ds-yarrrml" class="nohighlight example" title="mapping with one data source">
+            <pre id="example-ds-yarrrml" class="nohighlight" title="mapping with one data source">
               mappings:
                 person:
                   sources:
@@ -1969,7 +2174,7 @@
             </pre>
           </div>
           <div id="tab5-2">
-            <pre id="example-ds-yarrrml-rml" class="example" title="mapping with one data source (RML)">
+            <pre id="example-ds-yarrrml-rml" title="mapping with one data source (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -1984,16 +2189,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with one data source using shortcuts">
         <div id="tabs-6" class="nanotabs">
           <ul>
             <li><a href="#tab6-1" class="selected">YARRRML</a></li>
             <li><a href="#tab6-2">RML</a></li>
           </ul>
           <div id="tab6-1">
-            <pre id="example-ds-sc-yarrrml" class="nohighlight example" title="mapping with one data source using shortcuts">
+            <pre id="example-ds-sc-yarrrml" class="nohighlight" title="mapping with one data source using shortcuts">
               mappings:
                 person:
                   sources:
@@ -2001,7 +2208,7 @@
             </pre>
           </div>
           <div id="tab6-2">
-            <pre id="example-ds-sc-yarrrml-rml" class="example" title="mapping with one data source using shortcuts (RML)">
+            <pre id="example-ds-sc-yarrrml-rml" title="mapping with one data source using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2016,17 +2223,19 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           In case a mapping needs to be applied to multiple data sources, multiple sources can be given as a YAML sequence under the key <code>sources</code> of the mapping.
           In the following example the <code>person</code> mapping has two data sources.
 
+        <aside class="example" title="mapping with two data sources">
         <div id="tabs-7" class="nanotabs">
           <ul>
             <li><a href="#tab7-1" class="selected">YARRRML</a></li>
             <li><a href="#tab7-2">RML</a></li>
           </ul>
           <div id="tab7-1">
-            <pre id="example-ds2-yarrrml" class="nohighlight example" title="mapping with two data sources">
+            <pre id="example-ds2-yarrrml" class="nohighlight" title="mapping with two data sources">
               mappings:
                 person:
                   sources:
@@ -2039,7 +2248,7 @@
             </pre>
           </div>
           <div id="tab7-2">
-            <pre id="example-ds2-yarrrml-rml" class="example" title="mapping with two data sources (RML)">
+            <pre id="example-ds2-yarrrml-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2066,16 +2275,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with two data sources using shortcuts">
         <div id="tabs-8" class="nanotabs">
           <ul>
             <li><a href="#tab8-1" class="selected">YARRRML</a></li>
             <li><a href="#tab8-2">RML</a></li>
           </ul>
           <div id="tab8-1">
-            <pre id="example-ds2-sc-yarrrml" class="nohighlight example" title="mapping with two data sources using shortcuts">
+            <pre id="example-ds2-sc-yarrrml" class="nohighlight" title="mapping with two data sources using shortcuts">
               mappings:
                 person:
                   sources:
@@ -2084,7 +2295,7 @@
             </pre>
           </div>
           <div id="tab8-2">
-            <pre id="example-ds2-sc-yarrrml-rml" class="example" title="mapping with two data sources using shortcuts (RML)">
+            <pre id="example-ds2-sc-yarrrml-rml" title="mapping with two data sources using shortcuts (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2111,16 +2322,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           If you describe a data source outside of the mappings, you can include it via its unique key.
 
+        <aside class="example" title="mapping with one data sources">
         <div id="tabs-9" class="nanotabs">
           <ul>
             <li><a href="#tab9-1" class="selected">YARRRML</a></li>
             <li><a href="#tab9-2">RML</a></li>
           </ul>
           <div id="tab9-1">
-            <pre id="example-ds3-yarrrml" class="nohighlight example" title="mapping with one data sources">
+            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data sources">
               sources:
                 person-source: [data/person.json~jsonpath, $]
 
@@ -2130,7 +2343,7 @@
             </pre>
           </div>
           <div id="tab9-2">
-            <pre id="example-ds3-yarrrml-rml" class="example" title="mapping with one data sources (RML)">
+            <pre id="example-ds3-yarrrml-rml" title="mapping with one data sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2145,16 +2358,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           Multiple sources can be used by using a YAML sequence of source keys as value for the key <code>sources</code>.
 
+        <aside class="example" title="mapping with two data sources">
         <div id="tabs-10" class="nanotabs">
           <ul>
             <li><a href="#tab10-1" class="selected">YARRRML</a></li>
             <li><a href="#tab10-2">RML</a></li>
           </ul>
           <div id="tab10-1">
-            <pre id="example-ds4" class="nohighlight example" title="mapping with two data sources">
+            <pre id="example-ds4" class="nohighlight" title="mapping with two data sources">
               sources:
                 person-source: [data/person.json~jsonpath, $]
                 person-source2: [data/person2.json~jsonpath, "$.persons[*]"]
@@ -2167,7 +2382,7 @@
             </pre>
           </div>
           <div id="tab10-2">
-            <pre id="example-ds4-rml" class="example" title="mapping with two data sources (RML)">
+            <pre id="example-ds4-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2194,16 +2409,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
           A combination of both sources defined outside and inside a mapping is possible.
 
+        <aside class="example" title="mapping with two data sources">
         <div id="tabs-11" class="nanotabs">
           <ul>
             <li><a href="#tab11-1" class="selected">YARRRML</a></li>
             <li><a href="#tab11-2">RML</a></li>
           </ul>
           <div id="tab11-1">
-            <pre id="example-ds5" class="nohighlight example" title="mapping with two data sources">
+            <pre id="example-ds5" class="nohighlight" title="mapping with two data sources">
               sources:
                 person-source: [data/person.json~jsonpath, $]
 
@@ -2215,7 +2432,7 @@
             </pre>
           </div>
           <div id="tab11-2">
-            <pre id="example-ds5-rml" class="example" title="mapping with two data sources (RML)">
+            <pre id="example-ds5-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2242,6 +2459,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
       </section>
 
@@ -2254,45 +2472,48 @@
           In the following example the mapping <code>person</code> generates IRIs for the subjects based on the expression <code>http://example.org/person/$(id)</code>.
         </p>
 
+        <aside class="example" title="mapping with one subject">
         <div id="tabs-12" class="nanotabs">
           <ul>
             <li><a href="#tab12-1" class="selected">YARRRML</a></li>
             <li><a href="#tab12-2">RML</a></li>
           </ul>
           <div id="tab12-1">
-            <pre id="example-subject" class="nohighlight example" title="mapping with one subject">
+            <pre id="example-subject" class="nohighlight" title="mapping with one subject">
               mappings:
                 person:
                   subjects: http://example.org/person/$(id)
             </pre>
           </div>
           <div id="tab12-2">
-            <pre id="example-subject-rml" class="example" title="mapping with one subject (RML)">
+            <pre id="example-subject-rml" title="mapping with one subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
             </pre>
           </div>
         </div>
+        </aside>
 
           It is also possible to specify multiple subjects.
           In this case a YAML sequence of expressions or YAML mappings is used.
           In the following example the mapping <code>person</code> generate subjects based on the expressions <code>http://example.org/person/$(id)</code>
           and <code>http://www.test.com/$(firstname)</code>.
 
+        <aside class="example" title="mapping with two subjects">
         <div id="tabs-13" class="nanotabs">
           <ul>
             <li><a href="#tab13-1" class="selected">YARRRML</a></li>
             <li><a href="#tab13-2">RML</a></li>
           </ul>
           <div id="tab13-1">
-            <pre id="example-subject2" class="nohighlight example" title="mapping with two subjects">
+            <pre id="example-subject2" class="nohighlight" title="mapping with two subjects">
               mappings:
                 person:
                   subjects: [http://example.org/person/$(id), http://www.test.com/$(firstname)]
             </pre>
           </div>
           <div id="tab13-2">
-            <pre id="example-subject2-rml" class="example" title="mapping with two subjects (RML)">
+            <pre id="example-subject2-rml" title="mapping with two subjects (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
 
@@ -2301,6 +2522,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p class="note">
           A triples map has exactly one subject map,
@@ -2318,13 +2540,14 @@
           In the following example, every person is a blank node generated from its <code>id</code>.
         </p>
 
+        <aside class="example" title="mapping with blank-node subjects generated from a value">
         <div id="tabs-110" class="nanotabs">
           <ul>
             <li><a href="#tab110-1" class="selected">YARRRML</a></li>
             <li><a href="#tab110-2">RML</a></li>
           </ul>
           <div id="tab110-1">
-            <pre id="example-subject-blank" class="nohighlight example" title="mapping with blank-node subjects generated from a value">
+            <pre id="example-subject-blank" class="nohighlight" title="mapping with blank-node subjects generated from a value">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
@@ -2334,7 +2557,7 @@
             </pre>
           </div>
           <div id="tab110-2">
-            <pre id="example-subject-blank-rml" class="example" title="mapping with blank-node subjects generated from a value (RML)">
+            <pre id="example-subject-blank-rml" title="mapping with blank-node subjects generated from a value (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2352,6 +2575,7 @@
             </pre>
           </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -2360,13 +2584,16 @@
         In the following example the mapping <code>person</code> generates combinations of predicates and objects,
         where the predicate is <code>foaf:firstName</code> and the object is the <code>firstname</code> of each person.
 
+        <aside class="example" title="mapping with one predicate and object">
         <div id="tabs-14" class="nanotabs">
           <ul>
             <li><a href="#tab14-1" class="selected">YARRRML</a></li>
             <li><a href="#tab14-2">RML</a></li>
+            <li><a href="#tab14-input">Input</a></li>
+            <li><a href="#tab14-output">Output</a></li>
           </ul>
           <div id="tab14-1">
-            <pre id="example-po" class="nohighlight example" title="mapping with one predicate and object">
+            <pre id="example-po" class="nohighlight" title="mapping with one predicate and object">
               mappings:
                 person:
                   predicateobjects:
@@ -2375,7 +2602,7 @@
             </pre>
           </div>
           <div id="tab14-2">
-            <pre id="example-po-rml" class="example" title="mapping with one predicate and object (RML)">
+            <pre id="example-po-rml" title="mapping with one predicate and object (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2384,19 +2611,38 @@
                 ] .
             </pre>
           </div>
+          <div id="tab14-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po-input-1" class="nohighlight" title="mapping with one predicate and object (input: data/person.csv)">
+              id,firstname
+              1,Alice
+              2,Bob
+            </pre>
+          </div>
+          <div id="tab14-output">
+            <pre id="example-po-output" title="mapping with one predicate and object (output)">
+              [] foaf:firstName "Alice" .
+
+              [] foaf:firstName "Bob" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
         Such a short form is a YAML sequence whose positions have a meaning (the predicates, then the objects, then a datatype or language),
         not a list of items of the same kind.
 
+        <aside class="example" title="mapping with one predicate and object using shortcuts">
         <div id="tabs-15" class="nanotabs">
           <ul>
             <li><a href="#tab15-1" class="selected">YARRRML</a></li>
             <li><a href="#tab15-2">RML</a></li>
+            <li><a href="#tab15-input">Input</a></li>
+            <li><a href="#tab15-output">Output</a></li>
           </ul>
           <div id="tab15-1">
-            <pre id="example-po-sc" class="nohighlight example" title="mapping with one predicate and object using shortcuts">
+            <pre id="example-po-sc" class="nohighlight" title="mapping with one predicate and object using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2404,7 +2650,7 @@
             </pre>
           </div>
           <div id="tab15-2">
-            <pre id="example-po-sc-rml" class="example" title="mapping with one predicate and object using shortcuts (RML)">
+            <pre id="example-po-sc-rml" title="mapping with one predicate and object using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2413,20 +2659,39 @@
                 ] .
             </pre>
           </div>
+          <div id="tab15-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po-sc-input-1" class="nohighlight" title="mapping with one predicate and object using shortcuts (input: data/person.csv)">
+              id,firstname
+              1,Alice
+              2,Bob
+            </pre>
+          </div>
+          <div id="tab15-output">
+            <pre id="example-po-sc-output" title="mapping with one predicate and object using shortcuts (output)">
+              [] foaf:firstName "Alice" .
+
+              [] foaf:firstName "Bob" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         It is possible to specify multiple predicates and objects.
         In this case a YAML sequence of expressions is used.
         Every predicate is combined with every object (a cross product),
         so the following example gives four triples per person: a name and a label with the first name, and a name and a label with the last name.
 
+        <aside class="example" title="mapping with two predicates and objects">
         <div id="tabs-16" class="nanotabs">
           <ul>
             <li><a href="#tab16-1" class="selected">YARRRML</a></li>
             <li><a href="#tab16-2">RML</a></li>
+            <li><a href="#tab16-input">Input</a></li>
+            <li><a href="#tab16-output">Output</a></li>
           </ul>
           <div id="tab16-1">
-            <pre id="example-po2" class="nohighlight example" title="mapping with two predicates and objects">
+            <pre id="example-po2" class="nohighlight" title="mapping with two predicates and objects">
               mappings:
                 person:
                   predicateobjects:
@@ -2435,7 +2700,7 @@
             </pre>
           </div>
           <div id="tab16-2">
-            <pre id="example-po2-rml" class="example" title="mapping with two predicates and objects (RML)">
+            <pre id="example-po2-rml" title="mapping with two predicates and objects (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2444,17 +2709,38 @@
                 ] .
             </pre>
           </div>
+          <div id="tab16-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po2-input-1" class="nohighlight" title="mapping with two predicates and objects (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab16-output">
+            <pre id="example-po2-output" title="mapping with two predicates and objects (output)">
+              [] foaf:name "Alice", "Smith" ;
+                rdfs:label "Alice", "Smith" .
+
+              [] foaf:name "Bob", "Jones" ;
+                rdfs:label "Bob", "Jones" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with two predicates and objects using shortcuts">
         <div id="tabs-17" class="nanotabs">
           <ul>
             <li><a href="#tab17-1" class="selected">YARRRML</a></li>
             <li><a href="#tab17-2">RML</a></li>
+            <li><a href="#tab17-input">Input</a></li>
+            <li><a href="#tab17-output">Output</a></li>
           </ul>
           <div id="tab17-1">
-            <pre id="example-po2-sc" class="nohighlight example" title="mapping with two predicates and objects using shortcuts">
+            <pre id="example-po2-sc" class="nohighlight" title="mapping with two predicates and objects using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2462,7 +2748,7 @@
             </pre>
           </div>
           <div id="tab17-2">
-            <pre id="example-po2-sc-rml" class="example" title="mapping with two predicates and objects using shortcuts (RML)">
+            <pre id="example-po2-sc-rml" title="mapping with two predicates and objects using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2471,15 +2757,36 @@
                 ] .
             </pre>
           </div>
-        </div>
+          <div id="tab17-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po2-sc-input-1" class="nohighlight" title="mapping with two predicates and objects using shortcuts (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab17-output">
+            <pre id="example-po2-sc-output" title="mapping with two predicates and objects using shortcuts (output)">
+              [] foaf:name "Alice", "Smith" ;
+                rdfs:label "Alice", "Smith" .
 
+              [] foaf:name "Bob", "Jones" ;
+                rdfs:label "Bob", "Jones" .
+            </pre>
+          </div>
+        </div>
+        </aside>
+
+        <aside class="example" title="mapping with object that generates an IRI">
         <div id="tabs-18" class="nanotabs">
           <ul>
             <li><a href="#tab18-1" class="selected">YARRRML</a></li>
             <li><a href="#tab18-2">RML</a></li>
+            <li><a href="#tab18-input">Input</a></li>
+            <li><a href="#tab18-output">Output</a></li>
           </ul>
           <div id="tab18-1">
-            <pre id="example-po3" class="nohighlight example" title="mapping with object that generates an IRI">
+            <pre id="example-po3" class="nohighlight" title="mapping with object that generates an IRI">
               mappings:
                 person:
                   predicateobjects:
@@ -2490,7 +2797,7 @@
             </pre>
           </div>
           <div id="tab18-2">
-            <pre id="example-po3-rml" class="example" title="mapping with object that generates an IRI (RML)">
+            <pre id="example-po3-rml" title="mapping with object that generates an IRI (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2502,17 +2809,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tab18-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po3-input-1" class="nohighlight" title="mapping with object that generates an IRI (input: data/person.csv)">
+              id,colleague
+              1,http://example.org/person/2
+              2,http://example.org/person/1
+            </pre>
+          </div>
+          <div id="tab18-output">
+            <pre id="example-po3-output" title="mapping with object that generates an IRI (output)">
+              [] foaf:knows &lt;http://example.org/person/1&gt; .
+
+              [] foaf:knows &lt;http://example.org/person/2&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with object that generates an IRI using shortcuts">
         <div id="tabs-19" class="nanotabs">
           <ul>
             <li><a href="#tab19-1" class="selected">YARRRML</a></li>
             <li><a href="#tab19-2">RML</a></li>
+            <li><a href="#tab19-input">Input</a></li>
+            <li><a href="#tab19-output">Output</a></li>
           </ul>
           <div id="tab19-1">
-            <pre id="example-po3-sc" class="nohighlight example" title="mapping with object that generates an IRI using shortcuts">
+            <pre id="example-po3-sc" class="nohighlight" title="mapping with object that generates an IRI using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2520,7 +2846,7 @@
             </pre>
           </div>
           <div id="tab19-2">
-            <pre id="example-po3-sc-rml" class="example" title="mapping with object that generates an IRI using shortcuts (RML)">
+            <pre id="example-po3-sc-rml" title="mapping with object that generates an IRI using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2532,7 +2858,23 @@
                 ] .
             </pre>
           </div>
+          <div id="tab19-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po3-sc-input-1" class="nohighlight" title="mapping with object that generates an IRI using shortcuts (input: data/person.csv)">
+              id,colleague
+              1,http://example.org/person/2
+              2,http://example.org/person/1
+            </pre>
+          </div>
+          <div id="tab19-output">
+            <pre id="example-po3-sc-output" title="mapping with object that generates an IRI using shortcuts (output)">
+              [] foaf:knows &lt;http://example.org/person/1&gt; .
+
+              [] foaf:knows &lt;http://example.org/person/2&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           The default term type of a term depends on its position and is specified in the table below.
@@ -2575,13 +2917,16 @@
           <code>true</code> is <code>"true"^^xsd:boolean</code>, and the address is a blank node generated from <code>address_id</code>.
         </p>
 
+        <aside class="example" title="mapping with the default term types of objects">
         <div id="tabs-111" class="nanotabs">
           <ul>
             <li><a href="#tab111-1" class="selected">YARRRML</a></li>
             <li><a href="#tab111-2">RML</a></li>
+            <li><a href="#tab111-input">Input</a></li>
+            <li><a href="#tab111-output">Output</a></li>
           </ul>
           <div id="tab111-1">
-            <pre id="example-po-types" class="nohighlight example" title="mapping with the default term types of objects">
+            <pre id="example-po-types" class="nohighlight" title="mapping with the default term types of objects">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
@@ -2598,7 +2943,7 @@
             </pre>
           </div>
           <div id="tab111-2">
-            <pre id="example-po-types-rml" class="example" title="mapping with the default term types of objects (RML)">
+            <pre id="example-po-types-rml" title="mapping with the default term types of objects (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -2634,7 +2979,26 @@
                 ] .
             </pre>
           </div>
+          <div id="tab111-input">
+            <p class="input-file"><code>data/person.json</code></p>
+            <pre id="example-po-types-input-1" class="nohighlight" title="mapping with the default term types of objects (input: data/person.json)">
+              {
+                "id": "alice",
+                "address_id": "a1"
+              }
+            </pre>
+          </div>
+          <div id="tab111-output">
+            <pre id="example-po-types-output" title="mapping with the default term types of objects (output)">
+              ex:alice a foaf:Person ;
+                ex:active "true"^^xsd:boolean ;
+                ex:address [] ;
+                ex:page "http://example.org/alice" ;
+                foaf:homepage ex:alice .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           Inverse predicates (<code>inversepredicates</code>) generate triples in the other direction:
@@ -2645,13 +3009,16 @@
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
         </p>
 
+        <aside class="example" title="mapping with one inverse predicate">
         <div id="tabs-102" class="nanotabs">
           <ul>
             <li><a href="#tab102-1" class="selected">YARRRML</a></li>
             <li><a href="#tab102-2">RML</a></li>
+            <li><a href="#tab102-input">Input</a></li>
+            <li><a href="#tab102-output">Output</a></li>
           </ul>
           <div id="tab102-1">
-            <pre id="example-po-inverse" class="nohighlight example" title="mapping with one inverse predicate">
+            <pre id="example-po-inverse" class="nohighlight" title="mapping with one inverse predicate">
               mappings:
                 work:
                   subjects: http://example.org/work/$(id)
@@ -2662,7 +3029,7 @@
             </pre>
           </div>
           <div id="tab102-2">
-            <pre id="example-po-inverse-rml" class="example" title="mapping with one inverse predicate (RML)">
+            <pre id="example-po-inverse-rml" title="mapping with one inverse predicate (RML)">
               &lt;#work&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:template "http://example.org/work/{id}" ] ;
                 rml:predicateObjectMap [
@@ -2681,7 +3048,27 @@
                 ] .
             </pre>
           </div>
+          <div id="tab102-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-po-inverse-input-1" class="nohighlight" title="mapping with one inverse predicate (input: data/person.csv)">
+              id,foafprofile
+              1,http://example.org/alice
+              2,http://example.org/bob
+            </pre>
+          </div>
+          <div id="tab102-output">
+            <pre id="example-po-inverse-output" title="mapping with one inverse predicate (output)">
+              ex:alice ex:created &lt;http://example.org/work/1&gt; .
+
+              ex:bob ex:created &lt;http://example.org/work/2&gt; .
+
+              &lt;http://example.org/work/1&gt; ex:createdBy ex:alice .
+
+              &lt;http://example.org/work/2&gt; ex:createdBy ex:bob .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p class="note">
           RML has no inverse predicates, so a processor that generates RML adds a triples map for them,
@@ -2699,13 +3086,16 @@
           In the following example the first names are literals with the datatype <code>xsd:string</code>.
         </p>
 
+        <aside class="example" title="mapping with one datatype">
         <div id="tabs-20" class="nanotabs">
           <ul>
             <li><a href="#tab20-1" class="selected">YARRRML</a></li>
             <li><a href="#tab20-2">RML</a></li>
+            <li><a href="#tab20-input">Input</a></li>
+            <li><a href="#tab20-output">Output</a></li>
           </ul>
           <div id="tab20-1">
-            <pre id="example-datatype" class="nohighlight example" title="mapping with one datatype">
+            <pre id="example-datatype" class="nohighlight" title="mapping with one datatype">
               mappings:
                 person:
                   predicateobjects:
@@ -2716,7 +3106,7 @@
             </pre>
           </div>
           <div id="tab20-2">
-            <pre id="example-datatype-rml" class="example" title="mapping with one datatype (RML)">
+            <pre id="example-datatype-rml" title="mapping with one datatype (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2728,17 +3118,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tab20-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-datatype-input-1" class="nohighlight" title="mapping with one datatype (input: data/person.csv)">
+              firstname
+              Alice
+              Bob
+            </pre>
+          </div>
+          <div id="tab20-output">
+            <pre id="example-datatype-output" title="mapping with one datatype (output)">
+              [] foaf:firstName "Alice" .
+
+              [] foaf:firstName "Bob" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with one datatype using shortcuts">
         <div id="tabs-21" class="nanotabs">
           <ul>
             <li><a href="#tab21-1" class="selected">YARRRML</a></li>
             <li><a href="#tab21-2">RML</a></li>
+            <li><a href="#tab21-input">Input</a></li>
+            <li><a href="#tab21-output">Output</a></li>
           </ul>
           <div id="tab21-1">
-            <pre id="example-datatype-sc" class="nohighlight example" title="mapping with one datatype using shortcuts">
+            <pre id="example-datatype-sc" class="nohighlight" title="mapping with one datatype using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2746,7 +3155,7 @@
             </pre>
           </div>
           <div id="tab21-2">
-            <pre id="example-datatype-sc-rml" class="example" title="mapping with one datatype using shortcuts (RML)">
+            <pre id="example-datatype-sc-rml" title="mapping with one datatype using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2758,19 +3167,38 @@
                 ] .
             </pre>
           </div>
+          <div id="tab21-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-datatype-sc-input-1" class="nohighlight" title="mapping with one datatype using shortcuts (input: data/person.csv)">
+              firstname
+              Alice
+              Bob
+            </pre>
+          </div>
+          <div id="tab21-output">
+            <pre id="example-datatype-sc-output" title="mapping with one datatype using shortcuts (output)">
+              [] foaf:firstName "Alice" .
+
+              [] foaf:firstName "Bob" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           In the following example, the predicate has two objects, each with its own datatype.
         </p>
 
+        <aside class="example" title="mapping with two datatypes">
         <div id="tabs-22" class="nanotabs">
           <ul>
             <li><a href="#tab22-1" class="selected">YARRRML</a></li>
             <li><a href="#tab22-2">RML</a></li>
+            <li><a href="#tab22-input">Input</a></li>
+            <li><a href="#tab22-output">Output</a></li>
           </ul>
           <div id="tab22-1">
-            <pre id="example-datatype2" class="nohighlight example" title="mapping with two datatypes">
+            <pre id="example-datatype2" class="nohighlight" title="mapping with two datatypes">
               mappings:
                 person:
                   predicateobjects:
@@ -2783,7 +3211,7 @@
             </pre>
           </div>
           <div id="tab22-2">
-            <pre id="example-datatype2-rml" class="example" title="mapping with two datatypes (RML)">
+            <pre id="example-datatype2-rml" title="mapping with two datatypes (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2798,17 +3226,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tab22-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-datatype2-input-1" class="nohighlight" title="mapping with two datatypes (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab22-output">
+            <pre id="example-datatype2-output" title="mapping with two datatypes (output)">
+              [] foaf:name "Alice"^^ex:string, "Smith"^^ex:anotherString .
+
+              [] foaf:name "Bob"^^ex:string, "Jones"^^ex:anotherString .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with two datatypes using shortcuts">
         <div id="tabs-23" class="nanotabs">
           <ul>
             <li><a href="#tab23-1" class="selected">YARRRML</a></li>
             <li><a href="#tab23-2">RML</a></li>
+            <li><a href="#tab23-input">Input</a></li>
+            <li><a href="#tab23-output">Output</a></li>
           </ul>
           <div id="tab23-1">
-            <pre id="example-datatype2-sc" class="nohighlight example" title="mapping with two datatypes using shortcuts">
+            <pre id="example-datatype2-sc" class="nohighlight" title="mapping with two datatypes using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2817,7 +3264,7 @@
             </pre>
           </div>
           <div id="tab23-2">
-            <pre id="example-datatype2-sc-rml" class="example" title="mapping with two datatypes using shortcuts (RML)">
+            <pre id="example-datatype2-sc-rml" title="mapping with two datatypes using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2832,20 +3279,39 @@
                 ] .
             </pre>
           </div>
+          <div id="tab23-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-datatype2-sc-input-1" class="nohighlight" title="mapping with two datatypes using shortcuts (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab23-output">
+            <pre id="example-datatype2-sc-output" title="mapping with two datatypes using shortcuts (output)">
+              [] foaf:name "Alice"^^ex:string, "Smith"^^ex:anotherString .
+
+              [] foaf:name "Bob"^^ex:string, "Jones"^^ex:anotherString .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           The key <code>datatype</code> can also be any expression, so that the datatype comes from the data.
           In the following example, the datatype of every value is the XML Schema datatype named in <code>type</code>, such as <code>integer</code> or <code>decimal</code>.
         </p>
 
+        <aside class="example" title="mapping with the datatype from the data">
         <div id="tabs-dtmap" class="nanotabs">
           <ul>
             <li><a href="#tabdtmap-1" class="selected">YARRRML</a></li>
             <li><a href="#tabdtmap-2">RML</a></li>
+            <li><a href="#tabdtmap-input">Input</a></li>
+            <li><a href="#tabdtmap-output">Output</a></li>
           </ul>
           <div id="tabdtmap-1">
-            <pre id="example-datatype-map" class="nohighlight example" title="mapping with the datatype from the data">
+            <pre id="example-datatype-map" class="nohighlight" title="mapping with the datatype from the data">
               mappings:
                 measurement:
                   predicateobjects:
@@ -2856,7 +3322,7 @@
             </pre>
           </div>
           <div id="tabdtmap-2">
-            <pre id="example-datatype-map-rml" class="example" title="mapping with the datatype from the data (RML)">
+            <pre id="example-datatype-map-rml" title="mapping with the datatype from the data (RML)">
               &lt;#measurement&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2868,7 +3334,26 @@
                 ] .
             </pre>
           </div>
+          <div id="tabdtmap-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-datatype-map-input-1" class="nohighlight" title="mapping with the datatype from the data (input: data/person.csv)">
+              value,type
+              42,integer
+              3.14,double
+              true,boolean
+            </pre>
+          </div>
+          <div id="tabdtmap-output">
+            <pre id="example-datatype-map-output" title="mapping with the datatype from the data (output)">
+              [] ex:value "3.14"^^xsd:double .
+
+              [] ex:value "42"^^xsd:integer .
+
+              [] ex:value "true"^^xsd:boolean .
+            </pre>
+          </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -2879,13 +3364,16 @@
           In the following example the first names are literals with the language tag <code>en</code>.
         </p>
 
+        <aside class="example" title="mapping with one language">
         <div id="tabs-24" class="nanotabs">
           <ul>
             <li><a href="#tab24-1" class="selected">YARRRML</a></li>
             <li><a href="#tab24-2">RML</a></li>
+            <li><a href="#tab24-input">Input</a></li>
+            <li><a href="#tab24-output">Output</a></li>
           </ul>
           <div id="tab24-1">
-            <pre id="example-lang" class="nohighlight example" title="mapping with one language">
+            <pre id="example-lang" class="nohighlight" title="mapping with one language">
               mappings:
                 person:
                   predicateobjects:
@@ -2896,7 +3384,7 @@
             </pre>
           </div>
           <div id="tab24-2">
-            <pre id="example-lang-rml" class="example" title="mapping with one language (RML)">
+            <pre id="example-lang-rml" title="mapping with one language (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2908,17 +3396,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tab24-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-lang-input-1" class="nohighlight" title="mapping with one language (input: data/person.csv)">
+              firstname
+              Alice
+              Bob
+            </pre>
+          </div>
+          <div id="tab24-output">
+            <pre id="example-lang-output" title="mapping with one language (output)">
+              [] foaf:firstName "Alice"@en .
+
+              [] foaf:firstName "Bob"@en .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with one language using shortcuts">
         <div id="tabs-25" class="nanotabs">
           <ul>
             <li><a href="#tab25-1" class="selected">YARRRML</a></li>
             <li><a href="#tab25-2">RML</a></li>
+            <li><a href="#tab25-input">Input</a></li>
+            <li><a href="#tab25-output">Output</a></li>
           </ul>
           <div id="tab25-1">
-            <pre id="example-lang-sc" class="nohighlight example" title="mapping with one language using shortcuts">
+            <pre id="example-lang-sc" class="nohighlight" title="mapping with one language using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2926,7 +3433,7 @@
             </pre>
           </div>
           <div id="tab25-2">
-            <pre id="example-lang-sc-rml" class="example" title="mapping with one language using shortcuts (RML)">
+            <pre id="example-lang-sc-rml" title="mapping with one language using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2938,15 +3445,34 @@
                 ] .
             </pre>
           </div>
-        </div>
+          <div id="tab25-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-lang-sc-input-1" class="nohighlight" title="mapping with one language using shortcuts (input: data/person.csv)">
+              firstname
+              Alice
+              Bob
+            </pre>
+          </div>
+          <div id="tab25-output">
+            <pre id="example-lang-sc-output" title="mapping with one language using shortcuts (output)">
+              [] foaf:firstName "Alice"@en .
 
+              [] foaf:firstName "Bob"@en .
+            </pre>
+          </div>
+        </div>
+        </aside>
+
+        <aside class="example" title="mapping with two languages">
         <div id="tabs-26" class="nanotabs">
           <ul>
             <li><a href="#tab26-1" class="selected">YARRRML</a></li>
             <li><a href="#tab26-2">RML</a></li>
+            <li><a href="#tab26-input">Input</a></li>
+            <li><a href="#tab26-output">Output</a></li>
           </ul>
           <div id="tab26-1">
-            <pre id="example-lang2" class="nohighlight example" title="mapping with two languages">
+            <pre id="example-lang2" class="nohighlight" title="mapping with two languages">
               mappings:
                 person:
                   predicateobjects:
@@ -2959,7 +3485,7 @@
             </pre>
           </div>
           <div id="tab26-2">
-            <pre id="example-lang2-rml" class="example" title="mapping with two languages (RML)">
+            <pre id="example-lang2-rml" title="mapping with two languages (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -2974,17 +3500,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tab26-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-lang2-input-1" class="nohighlight" title="mapping with two languages (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab26-output">
+            <pre id="example-lang2-output" title="mapping with two languages (output)">
+              [] foaf:name "Alice"@en, "Smith"@nl .
+
+              [] foaf:name "Bob"@en, "Jones"@nl .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         A shortcut version of this example looks as follows.
 
+        <aside class="example" title="mapping with two languages using shortcuts">
         <div id="tabs-27" class="nanotabs">
           <ul>
             <li><a href="#tab27-1" class="selected">YARRRML</a></li>
             <li><a href="#tab27-2">RML</a></li>
+            <li><a href="#tab27-input">Input</a></li>
+            <li><a href="#tab27-output">Output</a></li>
           </ul>
           <div id="tab27-1">
-            <pre id="example-lang2-sc" class="nohighlight example" title="mapping with two languages using shortcuts">
+            <pre id="example-lang2-sc" class="nohighlight" title="mapping with two languages using shortcuts">
               mappings:
                 person:
                   predicateobjects:
@@ -2993,7 +3538,7 @@
             </pre>
           </div>
           <div id="tab27-2">
-            <pre id="example-lang2-sc-rml" class="example" title="mapping with two languages using shortcuts (RML)">
+            <pre id="example-lang2-sc-rml" title="mapping with two languages using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -3008,7 +3553,23 @@
                 ] .
             </pre>
           </div>
+          <div id="tab27-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-lang2-sc-input-1" class="nohighlight" title="mapping with two languages using shortcuts (input: data/person.csv)">
+              firstname,lastname
+              Alice,Smith
+              Bob,Jones
+            </pre>
+          </div>
+          <div id="tab27-output">
+            <pre id="example-lang2-sc-output" title="mapping with two languages using shortcuts (output)">
+              [] foaf:name "Alice"@en, "Smith"@nl .
+
+              [] foaf:name "Bob"@en, "Jones"@nl .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           The key <code>language</code> can also be any expression, so that the language tag comes from the data.
@@ -3017,13 +3578,16 @@
           In the following example, the language tag of every name is the value of <code>lang</code>.
         </p>
 
+        <aside class="example" title="mapping with the language tag from the data">
         <div id="tabs-113" class="nanotabs">
           <ul>
             <li><a href="#tab113-1" class="selected">YARRRML</a></li>
             <li><a href="#tab113-2">RML</a></li>
+            <li><a href="#tab113-input">Input</a></li>
+            <li><a href="#tab113-output">Output</a></li>
           </ul>
           <div id="tab113-1">
-            <pre id="example-lang-map" class="nohighlight example" title="mapping with the language tag from the data">
+            <pre id="example-lang-map" class="nohighlight" title="mapping with the language tag from the data">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
@@ -3036,7 +3600,7 @@
             </pre>
           </div>
           <div id="tab113-2">
-            <pre id="example-lang-map-rml" class="example" title="mapping with the language tag from the data (RML)">
+            <pre id="example-lang-map-rml" title="mapping with the language tag from the data (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3057,7 +3621,23 @@
                 ] .
             </pre>
           </div>
+          <div id="tab113-input">
+            <p class="input-file"><code>data/person.json</code></p>
+            <pre id="example-lang-map-input-1" class="nohighlight" title="mapping with the language tag from the data (input: data/person.json)">
+              {
+                "id": "alice",
+                "name": "Alice",
+                "lang": "en"
+              }
+            </pre>
+          </div>
+          <div id="tab113-output">
+            <pre id="example-lang-map-output" title="mapping with the language tag from the data (output)">
+              ex:alice foaf:name "Alice"@en .
+            </pre>
+          </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -3079,13 +3659,16 @@
           In this example it would result in relationships between every person and their projects.
         </p>
 
+        <aside class="example" title="interlinking two mappings">
         <div id="tabs-28" class="nanotabs">
           <ul>
             <li><a href="#tab28-1" class="selected">YARRRML</a></li>
             <li><a href="#tab28-2">RML</a></li>
+            <li><a href="#tab28-input">Input</a></li>
+            <li><a href="#tab28-output">Output</a></li>
           </ul>
           <div id="tab28-1">
-            <pre id="example-ref-map" class="nohighlight example" title="interlinking two mappings">
+            <pre id="example-ref-map" class="nohighlight" title="interlinking two mappings">
               mappings:
                 person:
                   sources: data/person.csv~csv
@@ -3105,7 +3688,7 @@
             </pre>
           </div>
           <div id="tab28-2">
-            <pre id="example-ref-map-rml" class="example" title="interlinking two mappings (RML)">
+            <pre id="example-ref-map-rml" title="interlinking two mappings (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3140,7 +3723,32 @@
                 rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
             </pre>
           </div>
+          <div id="tab28-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-ref-map-input-1" class="nohighlight" title="interlinking two mappings (input: data/person.csv)">
+              ID,projectID
+              1,p1
+              2,p2
+              3,p1
+            </pre>
+            <p class="input-file"><code>data/project.csv</code></p>
+            <pre id="example-ref-map-input-2" class="nohighlight" title="interlinking two mappings (input: data/project.csv)">
+              ID
+              p1
+              p2
+            </pre>
+          </div>
+          <div id="tab28-output">
+            <pre id="example-ref-map-output" title="interlinking two mappings (output)">
+              &lt;http://example.org/person/1&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+
+              &lt;http://example.org/person/2&gt; foaf:worksFor &lt;http://example.org/project/p2&gt; .
+
+              &lt;http://example.org/person/3&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           The key <code>condition</code> (or <code>conditions</code>) has as value one condition or a YAML sequence of conditions, which all have to hold.
@@ -3161,13 +3769,16 @@
           whose <code>ID</code> is the <code>projectID</code> of the person, and whose <code>organisationID</code> is the <code>organisationID</code> of the person.
         </p>
 
+        <aside class="example" title="interlinking with a list of mappings and short conditions">
         <div id="tabs-reflist" class="nanotabs">
           <ul>
             <li><a href="#tabreflist-1" class="selected">YARRRML</a></li>
             <li><a href="#tabreflist-2">RML</a></li>
+            <li><a href="#tabreflist-input">Input</a></li>
+            <li><a href="#tabreflist-output">Output</a></li>
           </ul>
           <div id="tabreflist-1">
-            <pre id="example-ref-map-list" class="nohighlight example" title="interlinking with a list of mappings and short conditions">
+            <pre id="example-ref-map-list" class="nohighlight" title="interlinking with a list of mappings and short conditions">
               mappings:
                 person:
                   sources: data/person.csv~csv
@@ -3188,7 +3799,7 @@
             </pre>
           </div>
           <div id="tabreflist-2">
-            <pre id="example-ref-map-list-rml" class="example" title="interlinking with a list of mappings and short conditions (RML)">
+            <pre id="example-ref-map-list-rml" title="interlinking with a list of mappings and short conditions (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3251,7 +3862,33 @@
                 ] .
             </pre>
           </div>
+          <div id="tabreflist-input">
+            <p class="input-file"><code>data/internal-project.csv</code></p>
+            <pre id="example-ref-map-list-input-1" class="nohighlight" title="interlinking with a list of mappings and short conditions (input: data/internal-project.csv)">
+              ID,organisationID
+              p1,o1
+            </pre>
+            <p class="input-file"><code>data/partner-project.csv</code></p>
+            <pre id="example-ref-map-list-input-2" class="nohighlight" title="interlinking with a list of mappings and short conditions (input: data/partner-project.csv)">
+              ID,organisationID
+              p1,o2
+            </pre>
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-ref-map-list-input-3" class="nohighlight" title="interlinking with a list of mappings and short conditions (input: data/person.csv)">
+              ID,projectID,organisationID
+              1,p1,o1
+              2,p1,o2
+            </pre>
+          </div>
+          <div id="tabreflist-output">
+            <pre id="example-ref-map-list-output" title="interlinking with a list of mappings and short conditions (output)">
+              &lt;http://example.org/person/1&gt; foaf:worksFor &lt;http://example.org/project/o1/p1&gt; .
+
+              &lt;http://example.org/person/2&gt; foaf:worksFor &lt;http://example.org/project/o2/p1&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
         <!-- TODO: Do we want to have the natural join of semantically equivalent sources in YARRRML? 
         It might be quite confusing and not really needed as it can be rewritten using explicit join conditions.  
         If not, we can remove below description and example. -->
@@ -3263,13 +3900,16 @@
           and the <code>projectID</code> of their project, and both mappings use this file.
         </p>
         
+        <aside class="example" title="interlinking two mappings with the same sources">
         <div id="tabs-refnat" class="nanotabs">
           <ul>
             <li><a href="#tabrefnat-1" class="selected">YARRRML</a></li>
             <li><a href="#tabrefnat-2">RML</a></li>
+            <li><a href="#tabrefnat-input">Input</a></li>
+            <li><a href="#tabrefnat-output">Output</a></li>
           </ul>
           <div id="tabrefnat-1">
-            <pre id="example-ref-map-natural" class="nohighlight example" title="interlinking two mappings with the same sources">
+            <pre id="example-ref-map-natural" class="nohighlight" title="interlinking two mappings with the same sources">
               mappings:
                 person:
                   sources: data/person.csv~csv
@@ -3284,7 +3924,7 @@
             </pre>
           </div>
           <div id="tabrefnat-2">
-            <pre id="example-ref-map-natural-rml" class="example" title="interlinking two mappings with the same sources (RML)">
+            <pre id="example-ref-map-natural-rml" title="interlinking two mappings with the same sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3315,7 +3955,23 @@
                 rml:subjectMap [ rml:template "http://example.org/project/{projectID}" ] .
             </pre>
           </div>
+          <div id="tabrefnat-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-ref-map-natural-input-1" class="nohighlight" title="interlinking two mappings with the same sources (input: data/person.csv)">
+              ID,projectID
+              1,p1
+              2,p2
+            </pre>
+          </div>
+          <div id="tabrefnat-output">
+            <pre id="example-ref-map-natural-output" title="interlinking two mappings with the same sources (output)">
+              &lt;http://example.org/person/1&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+
+              &lt;http://example.org/person/2&gt; foaf:worksFor &lt;http://example.org/project/p2&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           A predicate-object combination that refers to another mapping can also have inverse predicates (see <a href="#predicates-and-objects">Predicates and objects</a>).
@@ -3324,13 +3980,16 @@
           and refers to the persons with the child and parent of the join condition swapped.
         </p>
 
+        <aside class="example" title="interlinking two mappings in both directions">
         <div id="tabs-refinv" class="nanotabs">
           <ul>
             <li><a href="#tabrefinv-1" class="selected">YARRRML</a></li>
             <li><a href="#tabrefinv-2">RML</a></li>
+            <li><a href="#tabrefinv-input">Input</a></li>
+            <li><a href="#tabrefinv-output">Output</a></li>
           </ul>
           <div id="tabrefinv-1">
-            <pre id="example-ref-map-inverse" class="nohighlight example" title="interlinking two mappings in both directions">
+            <pre id="example-ref-map-inverse" class="nohighlight" title="interlinking two mappings in both directions">
               mappings:
                 person:
                   sources: data/person.csv~csv
@@ -3351,7 +4010,7 @@
             </pre>
           </div>
           <div id="tabrefinv-2">
-            <pre id="example-ref-map-inverse-rml" class="example" title="interlinking two mappings in both directions (RML)">
+            <pre id="example-ref-map-inverse-rml" title="interlinking two mappings in both directions (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3408,7 +4067,36 @@
                 ] .
             </pre>
           </div>
+          <div id="tabrefinv-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-ref-map-inverse-input-1" class="nohighlight" title="interlinking two mappings in both directions (input: data/person.csv)">
+              ID,projectID
+              1,p1
+              2,p2
+              3,p1
+            </pre>
+            <p class="input-file"><code>data/project.csv</code></p>
+            <pre id="example-ref-map-inverse-input-2" class="nohighlight" title="interlinking two mappings in both directions (input: data/project.csv)">
+              ID
+              p1
+              p2
+            </pre>
+          </div>
+          <div id="tabrefinv-output">
+            <pre id="example-ref-map-inverse-output" title="interlinking two mappings in both directions (output)">
+              &lt;http://example.org/person/1&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+
+              &lt;http://example.org/person/2&gt; foaf:worksFor &lt;http://example.org/project/p2&gt; .
+
+              &lt;http://example.org/person/3&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+
+              &lt;http://example.org/project/p1&gt; ex:hasMember &lt;http://example.org/person/1&gt;, &lt;http://example.org/person/3&gt; .
+
+              &lt;http://example.org/project/p2&gt; ex:hasMember &lt;http://example.org/person/2&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           A mapping with several sources or several subjects gives several triples maps (see <a href="#mapping-sources">Data sources</a> and <a href="#subjects">Subjects</a>).
@@ -3419,13 +4107,16 @@
           which gives two triples maps for the persons, each with two referencing object maps: four in total.
         </p>
 
+        <aside class="example" title="interlinking two mappings with several sources">
         <div id="tabs-refmulti" class="nanotabs">
           <ul>
             <li><a href="#tabrefmulti-1" class="selected">YARRRML</a></li>
             <li><a href="#tabrefmulti-2">RML</a></li>
+            <li><a href="#tabrefmulti-input">Input</a></li>
+            <li><a href="#tabrefmulti-output">Output</a></li>
           </ul>
           <div id="tabrefmulti-1">
-            <pre id="example-ref-map-sources" class="nohighlight example" title="interlinking two mappings with several sources">
+            <pre id="example-ref-map-sources" class="nohighlight" title="interlinking two mappings with several sources">
               mappings:
                 person:
                   sources:
@@ -3446,7 +4137,7 @@
             </pre>
           </div>
           <div id="tabrefmulti-2">
-            <pre id="example-ref-map-sources-rml" class="example" title="interlinking two mappings with several sources (RML)">
+            <pre id="example-ref-map-sources-rml" title="interlinking two mappings with several sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3528,7 +4219,37 @@
                 rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
             </pre>
           </div>
+          <div id="tabrefmulti-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-ref-map-sources-input-1" class="nohighlight" title="interlinking two mappings with several sources (input: data/person.csv)">
+              ID,projectID
+              1,p1
+            </pre>
+            <p class="input-file"><code>data/person2.csv</code></p>
+            <pre id="example-ref-map-sources-input-2" class="nohighlight" title="interlinking two mappings with several sources (input: data/person2.csv)">
+              ID,projectID
+              2,p2
+            </pre>
+            <p class="input-file"><code>data/project.csv</code></p>
+            <pre id="example-ref-map-sources-input-3" class="nohighlight" title="interlinking two mappings with several sources (input: data/project.csv)">
+              ID
+              p1
+            </pre>
+            <p class="input-file"><code>data/project2.csv</code></p>
+            <pre id="example-ref-map-sources-input-4" class="nohighlight" title="interlinking two mappings with several sources (input: data/project2.csv)">
+              ID
+              p2
+            </pre>
+          </div>
+          <div id="tabrefmulti-output">
+            <pre id="example-ref-map-sources-output" title="interlinking two mappings with several sources (output)">
+              &lt;http://example.org/person/1&gt; foaf:worksFor &lt;http://example.org/project/p1&gt; .
+
+              &lt;http://example.org/person/2&gt; foaf:worksFor &lt;http://example.org/project/p2&gt; .
+            </pre>
+          </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -3555,20 +4276,21 @@
         <section>
           <h3>All triples</h3>
 
+          <aside class="example" title="mapping with graph for all triples">
           <div id="tabs-32" class="nanotabs">
             <ul>
               <li><a href="#tab32-1" class="selected">YARRRML</a></li>
               <li><a href="#tab32-2">RML</a></li>
             </ul>
             <div id="tab32-1">
-              <pre id="example-graphs-s" class="nohighlight example" title="mapping with graph for all triples">
+              <pre id="example-graphs-s" class="nohighlight" title="mapping with graph for all triples">
                 mappings:
                   person:
                     graphs: ex:myGraph
               </pre>
             </div>
             <div id="tab32-2">
-              <pre id="example-graphs-s-rml" class="example" title="mapping with graph for all triples (RML)">
+              <pre id="example-graphs-s-rml" title="mapping with graph for all triples (RML)">
                 &lt;#person&gt; a rml:TriplesMap ;
                   rml:subjectMap [
                     rml:termType rml:BlankNode ;
@@ -3577,18 +4299,22 @@
               </pre>
             </div>
           </div>
+          </aside>
         </section>
 
         <section>
           <h3>All triples with a specific predicate and object</h3>
 
+          <aside class="example" title="mapping with graph for all triples with a specific predicate and object">
           <div id="tabs-33" class="nanotabs">
             <ul>
               <li><a href="#tab33-1" class="selected">YARRRML</a></li>
               <li><a href="#tab33-2">RML</a></li>
+              <li><a href="#tab33-input">Input</a></li>
+              <li><a href="#tab33-output">Output</a></li>
             </ul>
             <div id="tab33-1">
-              <pre id="example-graphs-po" class="nohighlight example" title="mapping with graph for all triples with a specific predicate and object">
+              <pre id="example-graphs-po" class="nohighlight" title="mapping with graph for all triples with a specific predicate and object">
                 mappings:
                   person:
                     predicateobjects:
@@ -3598,7 +4324,7 @@
               </pre>
             </div>
             <div id="tab33-2">
-              <pre id="example-graphs-po-rml" class="example" title="mapping with graph for all triples with a specific predicate and object (RML)">
+              <pre id="example-graphs-po-rml" title="mapping with graph for all triples with a specific predicate and object (RML)">
                 &lt;#person&gt; a rml:TriplesMap ;
                   rml:subjectMap [ rml:termType rml:BlankNode ] ;
                   rml:predicateObjectMap [
@@ -3608,7 +4334,25 @@
                   ] .
               </pre>
             </div>
+            <div id="tab33-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-po-input-1" class="nohighlight" title="mapping with graph for all triples with a specific predicate and object (input: data/person.csv)">
+                firstname
+                Alice
+                Bob
+              </pre>
+            </div>
+            <div id="tab33-output">
+              <pre id="example-graphs-po-output" title="mapping with graph for all triples with a specific predicate and object (output)">
+                ex:myGraph {
+                  [] foaf:firstName "Alice" .
+
+                  [] foaf:firstName "Bob" .
+                }
+              </pre>
+            </div>
           </div>
+          </aside>
         </section>
 
         <section>
@@ -3620,13 +4364,16 @@
             Without <code>graphs: defaultGraph</code> on the mapping, the triples with <code>foaf:firstName</code> would only be in <code>ex:names</code>.
           </p>
 
+          <aside class="example" title="mapping with triples in the default graph and a named graph">
           <div id="tabs-graphdefault" class="nanotabs">
             <ul>
               <li><a href="#tabgraphdefault-1" class="selected">YARRRML</a></li>
               <li><a href="#tabgraphdefault-2">RML</a></li>
+              <li><a href="#tabgraphdefault-input">Input</a></li>
+              <li><a href="#tabgraphdefault-output">Output</a></li>
             </ul>
             <div id="tabgraphdefault-1">
-              <pre id="example-graphs-default" class="nohighlight example" title="mapping with triples in the default graph and a named graph">
+              <pre id="example-graphs-default" class="nohighlight" title="mapping with triples in the default graph and a named graph">
                 mappings:
                   person:
                     graphs: defaultGraph
@@ -3638,7 +4385,7 @@
               </pre>
             </div>
             <div id="tabgraphdefault-2">
-              <pre id="example-graphs-default-rml" class="example" title="mapping with triples in the default graph and a named graph (RML)">
+              <pre id="example-graphs-default-rml" title="mapping with triples in the default graph and a named graph (RML)">
                 &lt;#person&gt; a rml:TriplesMap ;
                   rml:subjectMap [
                     rml:termType rml:BlankNode ;
@@ -3652,7 +4399,31 @@
                   ] .
               </pre>
             </div>
+            <div id="tabgraphdefault-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-default-input-1" class="nohighlight" title="mapping with triples in the default graph and a named graph (input: data/person.csv)">
+                firstname
+                Alice
+                Bob
+              </pre>
+            </div>
+            <div id="tabgraphdefault-output">
+              <pre id="example-graphs-default-output" title="mapping with triples in the default graph and a named graph (output)">
+                _:b0 a foaf:Person ;
+                  foaf:firstName "Alice" .
+
+                _:b1 a foaf:Person ;
+                  foaf:firstName "Bob" .
+
+                ex:names {
+                  _:b0 foaf:firstName "Alice" .
+
+                  _:b1 foaf:firstName "Bob" .
+                }
+              </pre>
+            </div>
           </div>
+          </aside>
         </section>
       </section>
 
@@ -3674,13 +4445,16 @@
           In the following example the names of a person are an RDF list, and the friends an RDF bag of IRIs.
         </p>
 
+        <aside class="example" title="mapping with an RDF list and an RDF bag (long form)">
         <div id="tabs-114a" class="nanotabs">
           <ul>
             <li><a href="#tab114a-1" class="selected">YARRRML</a></li>
             <li><a href="#tab114a-2">RML</a></li>
+            <li><a href="#tab114a-input">Input</a></li>
+            <li><a href="#tab114a-output">Output</a></li>
           </ul>
           <div id="tab114a-1">
-            <pre id="example-collections-long" class="nohighlight example" title="mapping with an RDF list and an RDF bag (long form)">
+            <pre id="example-collections-long" class="nohighlight" title="mapping with an RDF list and an RDF bag (long form)">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, "$.people[*]"]
@@ -3697,7 +4471,7 @@
             </pre>
           </div>
           <div id="tab114a-2">
-            <pre id="example-collections-long-rml" class="example" title="mapping with an RDF list and an RDF bag (long form) (RML)">
+            <pre id="example-collections-long-rml" title="mapping with an RDF list and an RDF bag (long form) (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3727,7 +4501,43 @@
                 ] .
             </pre>
           </div>
+          <div id="tab114a-input">
+            <p class="input-file"><code>data/person.json</code></p>
+            <pre id="example-collections-long-input-1" class="nohighlight" title="mapping with an RDF list and an RDF bag (long form) (input: data/person.json)">
+              {
+                "people": [
+                  {
+                    "id": "alice",
+                    "firstname": "Alice",
+                    "lastname": "Smith",
+                    "friends": [
+                      "http://example.org/bob",
+                      "http://example.org/carol"
+                    ]
+                  },
+                  {
+                    "id": "bob",
+                    "firstname": "Bob",
+                    "lastname": "Jones",
+                    "friends": [
+                      "http://example.org/alice"
+                    ]
+                  }
+                ]
+              }
+            </pre>
+          </div>
+          <div id="tab114a-output">
+            <pre id="example-collections-long-output" title="mapping with an RDF list and an RDF bag (long form) (output)">
+              ex:alice ex:knows [ a rdf:Bag ; rdf:_1 ex:bob ; rdf:_2 ex:carol ] ;
+                ex:names ( "Alice" "Smith" ) .
+
+              ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
+                ex:names ( "Bob" "Jones" ) .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         <p>
           As a shortcut, the kind is the key that holds the members:
@@ -3736,13 +4546,16 @@
           The following example is the same as the previous one.
         </p>
 
+        <aside class="example" title="mapping with an RDF list and an RDF bag">
         <div id="tabs-114" class="nanotabs">
           <ul>
             <li><a href="#tab114-1" class="selected">YARRRML</a></li>
             <li><a href="#tab114-2">RML</a></li>
+            <li><a href="#tab114-input">Input</a></li>
+            <li><a href="#tab114-output">Output</a></li>
           </ul>
           <div id="tab114-1">
-            <pre id="example-collections" class="nohighlight example" title="mapping with an RDF list and an RDF bag">
+            <pre id="example-collections" class="nohighlight" title="mapping with an RDF list and an RDF bag">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, "$.people[*]"]
@@ -3757,7 +4570,7 @@
             </pre>
           </div>
           <div id="tab114-2">
-            <pre id="example-collections-rml" class="example" title="mapping with an RDF list and an RDF bag (RML)">
+            <pre id="example-collections-rml" title="mapping with an RDF list and an RDF bag (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -3787,7 +4600,43 @@
                 ] .
             </pre>
           </div>
+          <div id="tab114-input">
+            <p class="input-file"><code>data/person.json</code></p>
+            <pre id="example-collections-input-1" class="nohighlight" title="mapping with an RDF list and an RDF bag (input: data/person.json)">
+              {
+                "people": [
+                  {
+                    "id": "alice",
+                    "firstname": "Alice",
+                    "lastname": "Smith",
+                    "friends": [
+                      "http://example.org/bob",
+                      "http://example.org/carol"
+                    ]
+                  },
+                  {
+                    "id": "bob",
+                    "firstname": "Bob",
+                    "lastname": "Jones",
+                    "friends": [
+                      "http://example.org/alice"
+                    ]
+                  }
+                ]
+              }
+            </pre>
+          </div>
+          <div id="tab114-output">
+            <pre id="example-collections-output" title="mapping with an RDF list and an RDF bag (output)">
+              ex:alice ex:knows [ a rdf:Bag ; rdf:_1 ex:bob ; rdf:_2 ex:carol ] ;
+                ex:names ( "Alice" "Smith" ) .
+
+              ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
+                ex:names ( "Bob" "Jones" ) .
+            </pre>
+          </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -3801,13 +4650,14 @@
         A target that is written in a mapping has no unique key, so it cannot be referred to from other mappings.
         In the following example the subjects of the mapping <code>person</code> have one target.</p>
 
+        <aside class="example" title="mapping with one target">
         <div id="tabs-40" class="nanotabs">
           <ul>
             <li><a href="#tab40-1" class="selected">YARRRML</a></li>
             <li><a href="#tab40-2">RML</a></li>
           </ul>
           <div id="tab40-1">
-            <pre id="example-t-yarrrrml" class="nohighlight example" title="mapping with one target">
+            <pre id="example-t-yarrrrml" class="nohighlight" title="mapping with one target">
               mappings:
                 person:
                   subjects:
@@ -3819,7 +4669,7 @@
             </pre>
           </div>
           <div id="tab40-2">
-            <pre id="example-t-yarrrrml-rml" class="example" title="mapping with one target (RML)">
+            <pre id="example-t-yarrrrml-rml" title="mapping with one target (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -3837,16 +4687,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>A shortcut version of this example looks as follows.</p>
 
+        <aside class="example" title="mapping with one target using shortcuts">
         <div id="tabs-41" class="nanotabs">
           <ul>
             <li><a href="#tab41-1" class="selected">YARRRML</a></li>
             <li><a href="#tab41-2">RML</a></li>
           </ul>
           <div id="tab41-1">
-            <pre id="example-ts-yarrrrml" class="nohighlight example" title="mapping with one target using shortcuts">
+            <pre id="example-ts-yarrrrml" class="nohighlight" title="mapping with one target using shortcuts">
               mappings:
                 person:
                   subjects:
@@ -3856,7 +4708,7 @@
             </pre>
           </div>
           <div id="tab41-2">
-            <pre id="example-ts-yarrrrml-rml" class="example" title="mapping with one target using shortcuts (RML)">
+            <pre id="example-ts-yarrrrml-rml" title="mapping with one target using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -3874,18 +4726,20 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>In case the output of a mapping needs to be exported to multiple targets, multiple targets
         can be given as a YAML sequence under the key <code>targets</code>. In the following example the <code>person</code> mapping
         has two targets. </p>
 
+        <aside class="example" title="mapping with two targets for subject">
         <div id="tabs-42" class="nanotabs">
           <ul>
             <li><a href="#tab42-1" class="selected">YARRRML</a></li>
             <li><a href="#tab42-2">RML</a></li>
           </ul>
           <div id="tab42-1">
-            <pre id="example-tt-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+            <pre id="example-tt-yarrrrml" class="nohighlight" title="mapping with two targets for subject">
               mappings:
                 person:
                   subjects:
@@ -3896,7 +4750,7 @@
             </pre>
           </div>
           <div id="tab42-2">
-            <pre id="example-tt-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
+            <pre id="example-tt-yarrrrml-rml" title="mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -3921,16 +4775,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>A shortcut version of this example looks as follows.</p>
 
+        <aside class="example" title="mapping with two targets for subject using shortcuts">
         <div id="tabs-43" class="nanotabs">
           <ul>
             <li><a href="#tab43-1" class="selected">YARRRML</a></li>
             <li><a href="#tab43-2">RML</a></li>
           </ul>
           <div id="tab43-1">
-            <pre id="example-tts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject using shortcuts">
+            <pre id="example-tts-yarrrrml" class="nohighlight" title="mapping with two targets for subject using shortcuts">
               mappings:
                 person:
                   subjects:
@@ -3941,7 +4797,7 @@
             </pre>
           </div>
           <div id="tab43-2">
-            <pre id="example-tts-yarrrrml-rml" class="example" title="mapping with two targets for subject using shortcuts (RML)">
+            <pre id="example-tts-yarrrrml-rml" title="mapping with two targets for subject using shortcuts (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -3966,16 +4822,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>If you describe a target outside of the mappings, you can include it via its unique key.</p>
 
+        <aside class="example" title="mapping with one target for subject">
         <div id="tabs-44" class="nanotabs">
           <ul>
             <li><a href="#tab44-1" class="selected">YARRRML</a></li>
             <li><a href="#tab44-2">RML</a></li>
           </ul>
           <div id="tab44-1">
-            <pre id="example-oto-yarrrrml" class="nohighlight example" title="mapping with one target for subject">
+            <pre id="example-oto-yarrrrml" class="nohighlight" title="mapping with one target for subject">
               targets:
                 person-target: [data/dump.jsonld.gz, jsonld, gzip]
 
@@ -3987,7 +4845,7 @@
             </pre>
           </div>
           <div id="tab44-2">
-            <pre id="example-oto-yarrrrml-rml" class="example" title="mapping with one target for subject (RML)">
+            <pre id="example-oto-yarrrrml-rml" title="mapping with one target for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -4005,16 +4863,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>Multiple targets can be used by using a YAML sequence of target keys as value for the key <code>targets</code>. </p>
 
+        <aside class="example" title="mapping with two targets for subject">
         <div id="tabs-45" class="nanotabs">
           <ul>
             <li><a href="#tab45-1" class="selected">YARRRML</a></li>
             <li><a href="#tab45-2">RML</a></li>
           </ul>
           <div id="tab45-1">
-            <pre id="example-otts-yarrrrml" class="nohighlight example" title="mapping with two targets for subject">
+            <pre id="example-otts-yarrrrml" class="nohighlight" title="mapping with two targets for subject">
               targets:
                 person-target1: [data/dump.jsonld.gz, jsonld, gzip]
                 person-target2: [data/dump2.rdf, rdfxml]
@@ -4029,7 +4889,7 @@
             </pre>
           </div>
           <div id="tab45-2">
-            <pre id="example-otts-yarrrrml-rml" class="example" title="mapping with two targets for subject (RML)">
+            <pre id="example-otts-yarrrrml-rml" title="mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -4055,16 +4915,18 @@
             </pre>
           </div>
         </div>
+        </aside>
 
         <p>A combination of both targets defined outside and inside a mapping is possible.</p>
 
+        <aside class="example" title=" mapping with two targets for subject">
         <div id="tabs-46" class="nanotabs">
           <ul>
             <li><a href="#tab46-1" class="selected">YARRRML</a></li>
             <li><a href="#tab46-2">RML</a></li>
           </ul>
           <div id="tab46-1">
-            <pre id="example-otc-yarrrrml" class="nohighlight example" title=" mapping with two targets for subject">
+            <pre id="example-otc-yarrrrml" class="nohighlight" title=" mapping with two targets for subject">
               targets:
                 person-target: data/dump1.nq
 
@@ -4078,7 +4940,7 @@
             </pre>
           </div>
           <div id="tab46-2">
-            <pre id="example-otc-yarrrrml-rml" class="example" title=" mapping with two targets for subject (RML)">
+            <pre id="example-otc-yarrrrml-rml" title=" mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -4103,6 +4965,7 @@
             </pre>
           </div>
         </div>
+        </aside>
 
       </section>
     </section>
@@ -4117,13 +4980,16 @@
         In the following example, the first name is written in lower case.
       </p>
 
+      <aside class="example" title="mapping with function on firstname">
       <div id="tabs-29" class="nanotabs">
         <ul>
           <li><a href="#tab29-1" class="selected">YARRRML</a></li>
           <li><a href="#tab29-2">RML</a></li>
+          <li><a href="#tab29-input">Input</a></li>
+          <li><a href="#tab29-output">Output</a></li>
         </ul>
         <div id="tab29-1">
-          <pre id="example-fn" class="nohighlight example" title="mapping with function on firstname">
+          <pre id="example-fn" class="nohighlight" title="mapping with function on firstname">
             mappings:
               person:
                 predicateobjects:
@@ -4136,7 +5002,7 @@
           </pre>
         </div>
         <div id="tab29-2">
-          <pre id="example-fn-rml" class="example" title="mapping with function on firstname (RML)">
+          <pre id="example-fn-rml" title="mapping with function on firstname (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4153,17 +5019,37 @@
               ] .
           </pre>
         </div>
+        <div id="tab29-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-input-1" class="nohighlight" title="mapping with function on firstname (input: data/person.csv)">
+            firstname
+            Alice
+            Bob
+          </pre>
+        </div>
+        <div id="tab29-output">
+          <pre id="example-fn-output" title="mapping with function on firstname (output)">
+            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
+            [] foaf:firstName "alice" .
+
+            [] foaf:firstName "bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       A shortcut version of this example looks as follows.
 
+      <aside class="example" title="mapping with function on firstname using shortcuts">
       <div id="tabs-30" class="nanotabs">
         <ul>
           <li><a href="#tab30-1" class="selected">YARRRML</a></li>
           <li><a href="#tab30-2">RML</a></li>
+          <li><a href="#tab30-input">Input</a></li>
+          <li><a href="#tab30-output">Output</a></li>
         </ul>
         <div id="tab30-1">
-          <pre id="example-fn-sc" class="nohighlight example" title="mapping with function on firstname using shortcuts">
+          <pre id="example-fn-sc" class="nohighlight" title="mapping with function on firstname using shortcuts">
             mappings:
               person:
                 predicateobjects:
@@ -4175,7 +5061,7 @@
           </pre>
         </div>
         <div id="tab30-2">
-          <pre id="example-fn-sc-rml" class="example" title="mapping with function on firstname using shortcuts (RML)">
+          <pre id="example-fn-sc-rml" title="mapping with function on firstname using shortcuts (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4192,17 +5078,37 @@
               ] .
           </pre>
         </div>
+        <div id="tab30-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-sc-input-1" class="nohighlight" title="mapping with function on firstname using shortcuts (input: data/person.csv)">
+            firstname
+            Alice
+            Bob
+          </pre>
+        </div>
+        <div id="tab30-output">
+          <pre id="example-fn-sc-output" title="mapping with function on firstname using shortcuts (output)">
+            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
+            [] foaf:firstName "alice" .
+
+            [] foaf:firstName "bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       Datatypes can also be assigned to the results of functions.
 
+      <aside class="example" title="mapping with function on age and setting datatype to integer">
       <div id="tabs-36" class="nanotabs">
         <ul>
           <li><a href="#tab36-1" class="selected">YARRRML</a></li>
           <li><a href="#tab36-2">RML</a></li>
+          <li><a href="#tab36-input">Input</a></li>
+          <li><a href="#tab36-output">Output</a></li>
         </ul>
         <div id="tab36-1">
-          <pre id="example-fn-datatype" class="nohighlight example" title="mapping with function on age and setting datatype to integer">
+          <pre id="example-fn-datatype" class="nohighlight" title="mapping with function on age and setting datatype to integer">
             mappings:
               person:
                 predicateobjects:
@@ -4215,7 +5121,7 @@
           </pre>
         </div>
         <div id="tab36-2">
-          <pre id="example-fn-datatype-rml" class="example" title="mapping with function on age and setting datatype to integer (RML)">
+          <pre id="example-fn-datatype-rml" title="mapping with function on age and setting datatype to integer (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4233,20 +5139,35 @@
               ] .
           </pre>
         </div>
+        <div id="tab36-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-datatype-input-1" class="nohighlight" title="mapping with function on age and setting datatype to integer (input: data/person.csv)">
+            age
+            21
+          </pre>
+        </div>
+        <div id="tab36-output">
+          <pre id="example-fn-datatype-output" title="mapping with function on age and setting datatype to integer (output)">
+            # ex:double is illustrative: this output assumes that it returns twice its input.
+            [] ex:age "42"^^xsd:integer .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       <p>
         A function can also generate the subject.
         In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
       </p>
 
+      <aside class="example" title="mapping with a function on the subject">
       <div id="tabs-101" class="nanotabs">
         <ul>
           <li><a href="#tab101-1" class="selected">YARRRML</a></li>
           <li><a href="#tab101-2">RML</a></li>
         </ul>
         <div id="tab101-1">
-          <pre id="example-subject-fn" class="nohighlight example" title="mapping with a function on the subject">
+          <pre id="example-subject-fn" class="nohighlight" title="mapping with a function on the subject">
             mappings:
               person:
                 subjects:
@@ -4256,7 +5177,7 @@
           </pre>
         </div>
         <div id="tab101-2">
-          <pre id="example-subject-fn-rml" class="example" title="mapping with a function on the subject (RML)">
+          <pre id="example-subject-fn-rml" title="mapping with a function on the subject (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [
                 rml:functionExecution [
@@ -4270,16 +5191,20 @@
           </pre>
         </div>
       </div>
+      </aside>
 
       It is possible to combine multiple functions, i.e., the value of a parameter of a function is the result of another function.
 
+      <aside class="example" title="mapping with multiple functions">
       <div id="tabs-31" class="nanotabs">
         <ul>
           <li><a href="#tab31-1" class="selected">YARRRML</a></li>
           <li><a href="#tab31-2">RML</a></li>
+          <li><a href="#tab31-input">Input</a></li>
+          <li><a href="#tab31-output">Output</a></li>
         </ul>
         <div id="tab31-1">
-          <pre id="example-fn-recursive" class="nohighlight example" title="mapping with multiple functions">
+          <pre id="example-fn-recursive" class="nohighlight" title="mapping with multiple functions">
             mappings:
               person:
                 predicateobjects:
@@ -4296,7 +5221,7 @@
           </pre>
         </div>
         <div id="tab31-2">
-          <pre id="example-fn-recursive-rml" class="example" title="mapping with multiple functions (RML)">
+          <pre id="example-fn-recursive-rml" title="mapping with multiple functions (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4324,20 +5249,38 @@
               ] .
           </pre>
         </div>
+        <div id="tab31-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-recursive-input-1" class="nohighlight" title="mapping with multiple functions (input: data/person.csv)">
+            name
+            Tom &amp; Jerry
+          </pre>
+        </div>
+        <div id="tab31-output">
+          <pre id="example-fn-recursive-output" title="mapping with multiple functions (output)">
+            # ex:toUpperCase and ex:escape are illustrative: this output assumes that they return their input in upper case,
+            # and escaped for the mode html.
+            [] schema:name "TOM &amp;amp; JERRY" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       Additionally, it is possible to combine the function and its parameters in one line.
       The function is followed by brackets (<code>(...)</code>),
       every parameter-value pair is separated by a comma (<code>,</code>), and
       parameters are separated from their value by an equal sign (<code>=</code>).
 
+      <aside class="example" title="mapping with function on firstname using one line">
       <div id="tabs-34" class="nanotabs">
         <ul>
           <li><a href="#tab34-1" class="selected">YARRRML</a></li>
           <li><a href="#tab34-2">RML</a></li>
+          <li><a href="#tab34-input">Input</a></li>
+          <li><a href="#tab34-output">Output</a></li>
         </ul>
         <div id="tab34-1">
-          <pre id="example-fn-oneline" class="nohighlight example" title="mapping with function on firstname using one line">
+          <pre id="example-fn-oneline" class="nohighlight" title="mapping with function on firstname using one line">
             mappings:
               person:
                 predicateobjects:
@@ -4347,7 +5290,7 @@
           </pre>
         </div>
         <div id="tab34-2">
-          <pre id="example-fn-oneline-rml" class="example" title="mapping with function on firstname using one line (RML)">
+          <pre id="example-fn-oneline-rml" title="mapping with function on firstname using one line (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4364,18 +5307,38 @@
               ] .
           </pre>
         </div>
+        <div id="tab34-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-oneline-input-1" class="nohighlight" title="mapping with function on firstname using one line (input: data/person.csv)">
+            firstname
+            Alice
+            Bob
+          </pre>
+        </div>
+        <div id="tab34-output">
+          <pre id="example-fn-oneline-output" title="mapping with function on firstname using one line (output)">
+            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
+            [] foaf:firstName "alice" .
+
+            [] foaf:firstName "bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       Note that it is possible to exclude the prefix of the parameters
       if it is the same as the prefix of the function:
 
+      <aside class="example" title="mapping with function on firstname using one line without prefix">
       <div id="tabs-35" class="nanotabs">
         <ul>
           <li><a href="#tab35-1" class="selected">YARRRML</a></li>
           <li><a href="#tab35-2">RML</a></li>
+          <li><a href="#tab35-input">Input</a></li>
+          <li><a href="#tab35-output">Output</a></li>
         </ul>
         <div id="tab35-1">
-          <pre id="example-fn-oneline-no-prefix" class="nohighlight example" title="mapping with function on firstname using one line without prefix">
+          <pre id="example-fn-oneline-no-prefix" class="nohighlight" title="mapping with function on firstname using one line without prefix">
             mappings:
               person:
                 predicateobjects:
@@ -4385,7 +5348,7 @@
           </pre>
         </div>
         <div id="tab35-2">
-          <pre id="example-fn-oneline-no-prefix-rml" class="example" title="mapping with function on firstname using one line without prefix (RML)">
+          <pre id="example-fn-oneline-no-prefix-rml" title="mapping with function on firstname using one line without prefix (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
@@ -4402,7 +5365,24 @@
               ] .
           </pre>
         </div>
+        <div id="tab35-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-fn-oneline-no-prefix-input-1" class="nohighlight" title="mapping with function on firstname using one line without prefix (input: data/person.csv)">
+            firstname
+            Alice
+            Bob
+          </pre>
+        </div>
+        <div id="tab35-output">
+          <pre id="example-fn-oneline-no-prefix-output" title="mapping with function on firstname using one line without prefix (output)">
+            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
+            [] foaf:firstName "alice" .
+
+            [] foaf:firstName "bob" .
+          </pre>
+        </div>
       </div>
+      </aside>
 
       <p>
         In the one-line syntax, a value between double quotes may contain commas and equal signs, and the quotes are removed,
@@ -4420,13 +5400,16 @@
         In the following example, the object is the output <code>ex:firstOutput</code> of <code>ex:split</code>.
       </p>
 
+        <aside class="example" title="mapping with a function that has several outputs">
         <div id="tabs-112" class="nanotabs">
           <ul>
             <li><a href="#tab112-1" class="selected">YARRRML</a></li>
             <li><a href="#tab112-2">RML</a></li>
+            <li><a href="#tab112-input">Input</a></li>
+            <li><a href="#tab112-output">Output</a></li>
           </ul>
           <div id="tab112-1">
-            <pre id="example-fn-return" class="nohighlight example" title="mapping with a function that has several outputs">
+            <pre id="example-fn-return" class="nohighlight" title="mapping with a function that has several outputs">
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
@@ -4441,7 +5424,7 @@
             </pre>
           </div>
           <div id="tab112-2">
-            <pre id="example-fn-return-rml" class="example" title="mapping with a function that has several outputs (RML)">
+            <pre id="example-fn-return-rml" title="mapping with a function that has several outputs (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source [
@@ -4468,7 +5451,23 @@
                 ] .
             </pre>
           </div>
+          <div id="tab112-input">
+            <p class="input-file"><code>data/person.json</code></p>
+            <pre id="example-fn-return-input-1" class="nohighlight" title="mapping with a function that has several outputs (input: data/person.json)">
+              {
+                "id": "alice",
+                "name": "Alice Smith"
+              }
+            </pre>
+          </div>
+          <div id="tab112-output">
+            <pre id="example-fn-return-output" title="mapping with a function that has several outputs (output)">
+              # ex:split is illustrative: this output assumes that its output ex:firstOutput is the part before the first space.
+              ex:alice ex:firstPart "Alice" .
+            </pre>
+          </div>
         </div>
+        </aside>
     </section>
 
     <section>
@@ -4487,13 +5486,16 @@
         In the following example, the predicate-object is only generated when the <code>firstname</code> is valid.
       </p>
 
+        <aside class="example" title="mapping with condition on predicate object">
         <div id="tabs-103" class="nanotabs">
           <ul>
             <li><a href="#tab103-1" class="selected">YARRRML</a></li>
             <li><a href="#tab103-2">RML</a></li>
+            <li><a href="#tab103-input">Input</a></li>
+            <li><a href="#tab103-output">Output</a></li>
           </ul>
           <div id="tab103-1">
-            <pre id="example-cond" class="nohighlight example" title="mapping with condition on predicate object">
+            <pre id="example-cond" class="nohighlight" title="mapping with condition on predicate object">
               mappings:
                 person:
                   predicateobjects:
@@ -4506,7 +5508,7 @@
             </pre>
           </div>
           <div id="tab103-2">
-            <pre id="example-cond-rml" class="example" title="mapping with condition on predicate object (RML)">
+            <pre id="example-cond-rml" title="mapping with condition on predicate object (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
@@ -4534,17 +5536,35 @@
                 ] .
             </pre>
           </div>
+          <div id="tab103-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-cond-input-1" class="nohighlight" title="mapping with condition on predicate object (input: data/person.csv)">
+              firstname
+              Alice
+              123
+            </pre>
+          </div>
+          <div id="tab103-output">
+            <pre id="example-cond-output" title="mapping with condition on predicate object (output)">
+              # ex:isValid is illustrative: this output assumes that it is true for "Alice" and false for "123".
+              [] foaf:firstName "Alice" .
+            </pre>
+          </div>
         </div>
+        </aside>
 
         In the following example, the mapping is only executed for every record that has set its <code>ID</code>.
 
+        <aside class="example" title="mapping with condition">
         <div id="tabs-104" class="nanotabs">
           <ul>
             <li><a href="#tab104-1" class="selected">YARRRML</a></li>
             <li><a href="#tab104-2">RML</a></li>
+            <li><a href="#tab104-input">Input</a></li>
+            <li><a href="#tab104-output">Output</a></li>
           </ul>
           <div id="tab104-1">
-            <pre id="example-cond2" class="nohighlight example" title="mapping with condition">
+            <pre id="example-cond2" class="nohighlight" title="mapping with condition">
               mappings:
                 person:
                   subjects: http://example.org/$(ID)
@@ -4558,7 +5578,7 @@
             </pre>
           </div>
           <div id="tab104-2">
-            <pre id="example-cond2-rml" class="example" title="mapping with condition (RML)">
+            <pre id="example-cond2-rml" title="mapping with condition (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{ID}" ;
@@ -4578,7 +5598,22 @@
                 ] .
             </pre>
           </div>
+          <div id="tab104-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-cond2-input-1" class="nohighlight" title="mapping with condition (input: data/person.csv)">
+              ID,firstname
+              1,Alice
+              ,Bob
+            </pre>
+          </div>
+          <div id="tab104-output">
+            <pre id="example-cond2-output" title="mapping with condition (output)">
+              # ex:isSet is illustrative: this output assumes that it is false for an empty ID.
+              &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+            </pre>
+          </div>
         </div>
+        </aside>
     </section>
 
     <section>
@@ -4707,13 +5742,14 @@
 
         <p>The following mapping access a SPARQL endpoint as target using SPARQL UPDATE queries:</p>
 
+        <aside class="example" title="mapping with SPARQL endpoint as target">
         <div id="tabs-39" class="nanotabs">
           <ul>
             <li><a href="#tab39-1" class="selected">YARRRML</a></li>
             <li><a href="#tab39-2">RML</a></li>
           </ul>
           <div id="tab39-1">
-            <pre id="example-sparql-target-yarrrrml" class="nohighlight example" title="mapping with SPARQL endpoint as target">
+            <pre id="example-sparql-target-yarrrrml" class="nohighlight" title="mapping with SPARQL endpoint as target">
               mappings:
                 person:
                   subjects:
@@ -4724,7 +5760,7 @@
             </pre>
           </div>
           <div id="tab39-2">
-            <pre id="example-sparql-target-yarrrrml-rml" class="example" title="mapping with SPARQL endpoint as target (RML)">
+            <pre id="example-sparql-target-yarrrrml-rml" title="mapping with SPARQL endpoint as target (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
@@ -4741,6 +5777,7 @@
             </pre>
           </div>
         </div>
+        </aside>
       </section>
 
       <section>
@@ -4826,13 +5863,14 @@
           the API is read (<code>operationType: read</code>), it returns JSON, and it needs no security.
         </p>
 
+        <aside class="example" title="mapping with a Web API as source (WoT)">
         <div id="tabs-3w" class="nanotabs">
           <ul>
             <li><a href="#tab3w-1" class="selected">YARRRML</a></li>
             <li><a href="#tab3w-2">RML</a></li>
           </ul>
           <div id="tab3w-1">
-            <pre id="example-wot" class="nohighlight example" title="mapping with a Web API as source (WoT)">
+            <pre id="example-wot" class="nohighlight" title="mapping with a Web API as source (WoT)">
               mappings:
                 station:
                   sources:
@@ -4849,7 +5887,7 @@
             </pre>
           </div>
           <div id="tab3w-2">
-            <pre id="example-wot-rml" class="example" title="mapping with a Web API as source (WoT) (RML)">
+            <pre id="example-wot-rml" title="mapping with a Web API as source (WoT) (RML)">
               &lt;#station&gt; a rml:TriplesMap ;
                 rml:logicalSource [
                   rml:source &lt;#propertyAffordance_000&gt; ;
@@ -4876,6 +5914,7 @@
             </pre>
           </div>
         </div>
+        </aside>
         </section>
       </section>
 
@@ -4895,13 +5934,14 @@
           The authors describe the rules as a whole: the RML rules are a <code>void:Dataset</code> with the authors as contributors.
         </p>
 
+        <aside class="example" title="authors">
         <div id="tabs-author" class="nanotabs">
           <ul>
             <li><a href="#tab-author-1" class="selected">YARRRML</a></li>
             <li><a href="#tab-author-2">RML</a></li>
           </ul>
           <div id="tab-author-1">
-            <pre id="example-author-yarrrml" class="nohighlight example" title="authors">
+            <pre id="example-author-yarrrml" class="nohighlight" title="authors">
               authors:
                 - name: John Doe
                   email: john@doe.com
@@ -4910,7 +5950,7 @@
             </pre>
           </div>
           <div id="tab-author-2">
-            <pre id="example-author-yarrrml-rml" class="example" title="authors (RML)">
+            <pre id="example-author-yarrrml-rml" title="authors (RML)">
               &lt;#rules&gt; a void:Dataset ;
                 dc:contributor [
                   a foaf:Person ;
@@ -4924,6 +5964,7 @@
             </pre>
           </div>
         </div>
+        </aside>
       </section>
 
       <section>

@@ -46,8 +46,8 @@ function withRMLExamples(html, problems) {
     const declare = DECLARED_PREFIXES.has(example.exampleID);
     const rml = specTurtle(rulesOf(result), { focus, prefixes: RMLCORE_PREFIXES, declare });
     return h.replace(example.block, () => renderTabs(example, [
-      { label: 'YARRRML', id: example.exampleID, cls: 'nohighlight example', title: example.title, body: example.yarrrml },
-      { label: 'RML', id: `${example.exampleID}-rml`, cls: 'example', title: `${example.title} (RML)`, body: rml },
+      { label: 'YARRRML', id: example.exampleID, cls: 'nohighlight', title: example.title, body: example.yarrrml },
+      { label: 'RML', id: `${example.exampleID}-rml`, cls: '', title: `${example.title} (RML)`, body: rml },
     ]));
   }, html);
 }

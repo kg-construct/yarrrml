@@ -1,0 +1,2 @@
+# ex:split is illustrative: this output assumes that its output ex:firstOutput is the part before the first space.
+ex:alice ex:firstPart "Alice" .

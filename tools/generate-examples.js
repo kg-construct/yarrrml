@@ -236,7 +236,8 @@ function sourceProfiles(turtle) {
   return profiles;
 }
 
-const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">\s*<pre[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
+// A tab holds one or more pre elements (the Input tab has one per input file, each with its path).
+const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
 const TAB = /<div id="([^"]+)">\s*<pre ([^>]*)>([\s\S]*?)<\/pre>\s*<\/div>/g;
 
 /**
@@ -263,7 +264,8 @@ function tabbedExamples(html) {
 function renderTabs({ tabsID, base, indent }, tabs) {
   const i1 = indent + '  ';
   const i2 = i1 + '  ';
-  const pre = (id, cls, t, body) => `${i2}<pre id="${id}" class="${cls}" title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
+  // The tabs are one example (an aside.example around the tabs, with the title of the example), so their pre elements are not examples themselves.
+  const pre = (id, cls, t, body) => `${i2}<pre id="${id}"${cls ? ` class="${cls}"` : ''} title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
   return [
     `<div id="${tabsID}" class="nanotabs">`,
     `${i1}<ul>`,
@@ -324,9 +326,9 @@ async function main() {
     const coreLabel = rmlCoreProfiles(coreTurtle);
     const rmlioLabel = rmlioProfiles(rmlioTurtle);
     const tabs = [
-      { label: 'YARRRML', id: exampleID, cls: 'nohighlight example', title, body: yarrrml },
-      !core.unsupported.length && { label: coreLabel, id: `${exampleID}-rmlcore`, cls: 'example', title: `${title} (${coreLabel})`, body: coreTurtle },
-      !rmlio.unsupported.length && { label: rmlioLabel, id: `${exampleID}-rmlio`, cls: 'example', title: `${title} (${rmlioLabel})`, body: rmlioTurtle },
+      { label: 'YARRRML', id: exampleID, cls: 'nohighlight', title, body: yarrrml },
+      !core.unsupported.length && { label: coreLabel, id: `${exampleID}-rmlcore`, cls: '', title: `${title} (${coreLabel})`, body: coreTurtle },
+      !rmlio.unsupported.length && { label: rmlioLabel, id: `${exampleID}-rmlio`, cls: '', title: `${title} (${rmlioLabel})`, body: rmlioTurtle },
     ].filter(Boolean);
 
     replacements.push([block, renderTabs(example, tabs)]);

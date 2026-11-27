@@ -1,0 +1,2 @@
+# ex:isValid is illustrative: this output assumes that it is true for "Alice" and false for "123".
+[] foaf:firstName "Alice" .

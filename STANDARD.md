@@ -14,12 +14,13 @@ It is derived from the spec (`dev.html`) with the rules below, by an agent (or a
    carry a change over as it is, change it as the rules say, leave it out, or move it to the appendix "Extensions".
    Change nothing else in `standard.html`: it may hold edits that are not in `dev.html`.
    For an example, only its YARRRML matters: the script writes its RML tab.
-   A new example is a `div.nanotabs` with a YARRRML tab, as in `dev.html`; its other tabs may be left as they are.
+   A new example is a `div.nanotabs` with a YARRRML tab inside an `aside class="example"` with the title of the example, as in `dev.html`; its other tabs may be left as they are.
 4. Run `node tools/derive-standard.js [path to yarrrml-parser]` in the spec folder.
    It writes the RML tab of every example with YARRRML-Parser (the RML Core output, as `tools/generate-examples.js` does),
    and leaves out the references that are no longer cited.
    Until YARRRML-Parser implements `PARSER-TODO.md`, the script refuses to run (see `tools/parser-pending.js`): apply the changes to the RML tabs by hand instead, or run it with `--force` and check the examples whose rules were written by hand.
    The examples in `DECLARED_PREFIXES` (`tools/generate-examples.js`) are shown with their prefix declarations.
+   The script writes the tabs of an example without its Input and Output tabs: run `node tools/generate-io.js` afterwards to add them again (see `examples/README.md`).
    It writes nothing when `standard.html` mentions what rules 2 and 3 leave out, when an example cannot be expressed in RML,
    or when its elements are not balanced: fix `standard.html` and run it again.
 5. Report what was carried over, changed, left out, or moved, and every change of `dev.html` that no rule covers.

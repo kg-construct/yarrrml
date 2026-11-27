@@ -1,0 +1,25 @@
+{
+  "people": [
+    {
+      "name": "alice",
+      "items": [
+        {
+          "type": "book"
+        },
+        {
+          "type": "pen"
+        }
+      ],
+      "pets": "species\ncat\ndog"
+    },
+    {
+      "name": "bob",
+      "items": [
+        {
+          "type": "laptop"
+        }
+      ],
+      "pets": "species\nfish"
+    }
+  ]
+}
