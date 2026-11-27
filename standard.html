@@ -501,6 +501,8 @@
       <p>
         Custom prefixes are given by the key <code>prefixes</code> at the root of the document.
         Its value is a YAML mapping with a key-value pair for each combination of a prefix and namespace.
+        Unlike the values of <code>base</code> and <code>ruleBase</code>, a namespace may be a relative IRI:
+        a prefixed name then expands to a relative IRI, which is resolved against the <a href="#base-iri">base IRI</a> like any other relative IRI that the mappings generate.
         The name of a prefix follows the production <code>PN_PREFIX</code> of Turtle [[TURTLE]].
         The key is a YAML string, so a name that YAML reads as another type, such as <code>true</code> or <code>null</code>, is quoted: <code>"true": http://example.org/true/</code>.
       </p>
@@ -576,7 +578,7 @@
 
       <p>
         In the following example the custom prefix <code>schema</code> overrides the predefined prefix <code>schema</code>,
-        so <code>schema:name</code> is the IRI <code>http://www.example.org/myschema/name</code> and not <code>http://schema.org/name</code>.
+        so <code>schema:name</code> is the IRI <code>http://example.org/myschema/name</code> and not <code>http://schema.org/name</code>.
       </p>
 
       <aside class="example" title="overriding a predefined prefix">
@@ -590,7 +592,7 @@
         <div id="tabprefixes-override-1">
           <pre id="example-override-prefix" class="nohighlight" title="overriding a predefined prefix">
             prefixes:
-              schema: http://www.example.org/myschema/
+              schema: http://example.org/myschema/
 
             mappings:
               person:
@@ -606,7 +608,7 @@
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
               rml:predicateObjectMap [
-                rml:predicate &lt;http://www.example.org/myschema/name&gt; ;
+                rml:predicate &lt;http://example.org/myschema/name&gt; ;
                 rml:objectMap [ rml:reference "name" ]
               ] .
           </pre>
@@ -621,9 +623,9 @@
         </div>
         <div id="tabprefixes-override-output">
           <pre id="example-override-prefix-output" title="overriding a predefined prefix (output)">
-            &lt;http://example.org/person/1&gt; &lt;http://www.example.org/myschema/name&gt; "Alice" .
+            &lt;http://example.org/person/1&gt; &lt;http://example.org/myschema/name&gt; "Alice" .
 
-            &lt;http://example.org/person/2&gt; &lt;http://www.example.org/myschema/name&gt; "Bob" .
+            &lt;http://example.org/person/2&gt; &lt;http://example.org/myschema/name&gt; "Bob" .
           </pre>
         </div>
       </div>
