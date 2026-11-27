@@ -1,10 +1,12 @@
 /**
- * Generates the rules of the YARRRML examples in dev.html with YARRRML-Parser.
+ * Generates the rules of the YARRRML examples in standard.html with YARRRML-Parser.
  *
- * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets two tabs with the generated rules:
- * RML Core (the RMLKGC output of the parser) and RML of rml.io (the RML output), each named after the profiles it uses.
+ * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
+ * RML, the RML Core output of the parser (its RMLKGC generator), without the link of the authors to the triples maps.
+ * The tabs of an example are written without its Input and Output tabs: run tools/generate-io.js afterwards.
  * Every example also becomes a test case of the parser, in <parser>/test/spec-examples/<example id>, so that a change
- * of the parser that changes an example fails its tests.
+ * of the parser that changes an example fails its tests; the test case also holds the RML of rml.io (the RML output).
+ * An example that cannot be expressed in RML keeps its tabs, and the script fails.
  *
  * Usage: node tools/generate-examples.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
  * The script is disabled until YARRRML-Parser implements PARSER-TODO.md (see tools/parser-pending.js); --force runs it anyway.
@@ -25,7 +27,7 @@ if (require.main === module) {
 }
 
 const ARGS = process.argv.slice(2).filter(arg => arg !== '--force');
-const SPEC = path.resolve(__dirname, '..', 'dev.html');
+const SPEC = path.resolve(__dirname, '..', 'standard.html');
 const PARSER = path.resolve(ARGS[0] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
 const FIXTURES = path.join(PARSER, 'test', 'spec-examples');
 
@@ -43,15 +45,14 @@ const EXAMPLE_PREFIXES = { ex: 'http://example.org/' };
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const RDFS_LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
 
-// The prefixes of the shown rules: rml is RML Core in the RML Core tab, and the rml.io namespace in the RML.io tab.
-const COMMON_PREFIXES = {
+// The prefixes of the shown rules.
+const RMLCORE_PREFIXES = {
   ...namespaces,
   rr: 'http://www.w3.org/ns/r2rml#', ql: 'http://semweb.mmlab.be/ns/ql#', xsd: 'http://www.w3.org/2001/XMLSchema#',
   formats: 'http://www.w3.org/ns/formats/', csvw: 'http://www.w3.org/ns/csvw#',
   ...EXAMPLE_PREFIXES,
+  rml: 'http://w3id.org/rml/',
 };
-const RMLCORE_PREFIXES = { ...COMMON_PREFIXES, rml: 'http://w3id.org/rml/' };
-const RMLIO_PREFIXES = { ...COMMON_PREFIXES, rml: 'http://semweb.mmlab.be/ns/rml#' };
 
 // The examples whose rules are shown with their prefix declarations, because the prefixes are their topic
 // ("Prefixes and namespaces"); the rules of the other examples are shown without them.
@@ -209,33 +210,6 @@ function convert(Generator, yarrrml, includeMetadata) {
 // The test case files are written as the parser writes its output.
 const fixtureTurtle = ({ generator, quads }) => generator.toTurtle(quads);
 
-// The profiles of an example, from the vocabularies its rules use.
-function rmlCoreProfiles(turtle) {
-  const modules = [];
-  if (/rml:(source|logicalTarget|target|path|iterator|query)\b|rml:(LogicalSource|LogicalTarget)\b/.test(turtle)) modules.push('IO');
-  if (/rml:(functionExecution|function)\b/.test(turtle)) modules.push('FNML');
-  if (/rml:(gather|gatherAs)\b/.test(turtle)) modules.push('CC');
-  if (/rml:(LogicalView|viewOn)\b/.test(turtle)) modules.push('LV');
-  const label = modules.length ? `RML-Core (+${modules.join('/')})` : 'RML-Core';
-  return [label, ...sourceProfiles(turtle)].join(' and ');
-}
-
-function rmlioProfiles(turtle) {
-  const extra = [];
-  if (/fnml:/.test(turtle)) extra.push('FNML');
-  if (/rmlt:/.test(turtle)) extra.push('RMLT');
-  extra.push(...sourceProfiles(turtle));
-  return extra.length ? `RML.io (${extra.join('/')})` : 'RML.io';
-}
-
-// The vocabularies that both formats use to describe sources: D2RQ for databases, and the Web of Things.
-function sourceProfiles(turtle) {
-  const profiles = [];
-  if (/d2rq:/.test(turtle)) profiles.push('D2RQ');
-  if (/td:|wotsec:|hctl:/.test(turtle)) profiles.push('WOT');
-  return profiles;
-}
-
 // A tab holds one or more pre elements (the Input tab has one per input file, each with its path).
 const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
 const TAB = /<div id="([^"]+)">\s*<pre ([^>]*)>([\s\S]*?)<\/pre>\s*<\/div>/g;
@@ -276,6 +250,11 @@ function renderTabs({ tabsID, base, indent }, tabs) {
   ].join('\n');
 }
 
+// The RML rules of an example, without the link of the authors to the triples maps (a choice of YARRRML-Parser).
+function rulesOf(result) {
+  return { ...result, quads: result.quads.filter(q => !q.predicate.value.endsWith('exampleResource')) };
+}
+
 async function main() {
   let html = fs.readFileSync(SPEC, 'utf8');
   const report = { generated: [], kept: [], failed: [] };
@@ -301,10 +280,13 @@ async function main() {
       report.failed.push(`${exampleID}: ${error.message}`);
       continue;
     }
+    if (core.unsupported.length) {
+      report.failed.push(`${exampleID} cannot be expressed in RML: ${core.unsupported.join(' ')}`);
+      continue;
+    }
     const declare = DECLARED_PREFIXES.has(exampleID);
-    const coreTurtle = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES, declare });
-    const rmlioTurtle = specTurtle(rmlio, { focus, prefixes: RMLIO_PREFIXES, declare });
-    if ([[core, coreTurtle], [rmlio, rmlioTurtle]].some(([result, turtle]) => !turtle && !result.unsupported.length)) {
+    const rml = specTurtle(rulesOf(core), { focus, prefixes: RMLCORE_PREFIXES, declare });
+    if (!rml) {
       report.failed.push(`${exampleID}: the generated rules to show are empty`);
       continue;
     }
@@ -323,21 +305,13 @@ async function main() {
     }
     fs.writeFileSync(path.join(fixture, 'options.json'), JSON.stringify({ includeMetadata, comparison: 'strict' }) + '\n');
 
-    const coreLabel = rmlCoreProfiles(coreTurtle);
-    const rmlioLabel = rmlioProfiles(rmlioTurtle);
     const tabs = [
       { label: 'YARRRML', id: exampleID, cls: 'nohighlight', title, body: yarrrml },
-      !core.unsupported.length && { label: coreLabel, id: `${exampleID}-rmlcore`, cls: '', title: `${title} (${coreLabel})`, body: coreTurtle },
-      !rmlio.unsupported.length && { label: rmlioLabel, id: `${exampleID}-rmlio`, cls: '', title: `${title} (${rmlioLabel})`, body: rmlioTurtle },
-    ].filter(Boolean);
+      { label: 'RML', id: `${exampleID}-rml`, cls: '', title: `${title} (RML)`, body: rml },
+    ];
 
     replacements.push([block, renderTabs(example, tabs)]);
-    report.generated.push({
-      exampleID,
-      core: core.unsupported.length ? 'no RML-Core tab' : coreLabel,
-      rmlio: rmlio.unsupported.length ? 'no RML.io tab' : rmlioLabel,
-      warnings: [...new Set([...core.warnings, ...rmlio.warnings])],
-    });
+    report.generated.push({ exampleID, warnings: [...new Set(core.warnings)] });
   }
 
   replacements.forEach(([block, replacement]) => {
@@ -345,18 +319,13 @@ async function main() {
   });
   fs.writeFileSync(SPEC, html);
 
-  report.generated.forEach(g => console.log(`${g.exampleID}: ${g.core} | ${g.rmlio}${g.warnings.length ? '\n    ' + g.warnings.join('\n    ') : ''}`));
+  report.generated.forEach(g => console.log(`${g.exampleID}${g.warnings.length ? '\n    ' + g.warnings.join('\n    ') : ''}`));
   console.log(`\n${report.generated.length} examples generated; kept as they are: ${report.kept.join(', ') || 'none'}`);
   if (report.failed.length) {
     console.log(`\nNot converted (the tabs are kept):\n  ${report.failed.join('\n  ')}`);
     process.exitCode = 1;
   }
 }
-
-// tools/derive-standard.js generates the examples of the standardization input with the same steps.
-module.exports = {
-  tabbedExamples, renderTabs, completeDocument, convert, specTurtle, RMLKGCGenerator, RMLCORE_PREFIXES, DECLARED_PREFIXES,
-};
 
 if (require.main === module) {
   main().catch(error => {

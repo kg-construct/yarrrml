@@ -11,7 +11,7 @@
 
 ## Later
 
-- A primer: extend the getting-started tutorial with databases and how a processor runs, and move there the section "Query formulation vs reference formulation" and the overview "Core YARRRML and its extensions", so the spec itself remains pure. Nothing leaves `dev.html` until the primer exists.
+- A primer: extend the getting-started tutorial with databases and how a processor runs, and move there the section "Query formulation vs reference formulation" and the overview "Core YARRRML and its extensions", so the spec itself remains pure. Nothing leaves `standard.html` until the primer exists.
 - A long form of a join condition, ready for functions, once RML Core supports functions on joins (`../yarrrml-parser/TODO.md`, "Later", has the related item).
 - How the extensions relate to the RML IO Registry and to older versions of RML.
 - RML-IO features that YARRRML cannot express: `rml:root` as an absolute path (a literal), XPath namespaces (`rml:namespace`), CSVW properties other than the delimiter, and remote files as a DCAT distribution (YARRRML-Parser now writes a URL as a plain `rml:source` literal, which is not RML-IO).

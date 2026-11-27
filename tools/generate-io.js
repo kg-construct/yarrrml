@@ -1,9 +1,9 @@
 /**
- * Adds an Input and an Output tab to the examples of dev.html and standard.html (issue 23).
+ * Adds an Input and an Output tab to the examples of standard.html (issue 23).
  *
  * examples/examples.json lists the examples that get these tabs, with the folder of examples/ that holds their input
  * files (null: an example without input, such as a mapping without a source). Several examples can share a folder.
- * For every example, the RML rules of its RML Core tab (dev.html) or RML tab (standard.html) are run with BURP,
+ * For every example, the RML rules of its RML tab are run with BURP,
  * the reference implementation of RML Core, in a copy of that folder, and the generated triples are shown as Turtle
  * (TriG when there are named graphs), without prefix declarations.
  * - A triples map without a logical source reads data/person.csv of the folder, as if the mapping had
@@ -216,7 +216,7 @@ function toTurtle(nquads) {
 const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
 
 function withIOTabs(html, file, manifest, cache, report) {
-  const rmlSuffix = file === 'standard.html' ? '-rml' : '-rmlcore';
+  const rmlSuffix = '-rml';
   return html.replace(TABS, block => {
     const exampleID = (block.match(/<pre id="([^"]+)"/) || [])[1];
     if (!exampleID || !(exampleID in manifest)) return block;
@@ -281,14 +281,13 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(EXAMPLES, 'examples.json'), 'utf8'));
   const cache = new Map();
   const report = [];
-  for (const file of ['dev.html', 'standard.html']) {
-    const full = path.join(SPEC_DIR, file);
-    fs.writeFileSync(full, withIOTabs(fs.readFileSync(full, 'utf8'), file, manifest, cache, report));
-  }
+  const file = 'standard.html';
+  const full = path.join(SPEC_DIR, file);
+  fs.writeFileSync(full, withIOTabs(fs.readFileSync(full, 'utf8'), file, manifest, cache, report));
   report.forEach(line => console.log(line));
   const done = new Set(report.filter(l => !/failed|: no -rml/.test(l)).map(l => l.split(' ')[1].replace(/:$/, '')));
   const missing = Object.keys(manifest).filter(id => !done.has(id));
-  if (missing.length) console.log(`\nNot found in either file: ${missing.join(', ')}`);
+  if (missing.length) console.log(`\nNot found in standard.html: ${missing.join(', ')}`);
 }
 
 module.exports = { toTurtle };

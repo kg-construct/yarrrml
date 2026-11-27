@@ -183,7 +183,7 @@ To add a value case, add it to `cases` in `RunTests.java`.
 
 Options:
 
-- `test/run.sh ../dev.html` tests the examples of another specification file.
+- `test/run.sh ../index.html` tests the examples of another specification file.
 - `test/run.sh ../standard.html -v` prints the tokens of a document that fails, and the parse tree of every value case.
 
 The generated code goes to `build/`, which git ignores, as it does `*.jar`.
