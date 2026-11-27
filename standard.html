@@ -1217,6 +1217,8 @@
           and how these values can be referenced in mappings.
           The value of the key <code>fields</code> is a YAML mapping whose keys are the alphanumeric names of the fields,
           so the names of the fields of a view are unique by construction.
+          Alphanumeric means that a name has only the letters <code>A</code> to <code>Z</code> and <code>a</code> to <code>z</code> and the digits <code>0</code> to <code>9</code>,
+          such as <code>owner</code> or <code>ownerBirthyear</code>, and no other character, such as <code>_</code>, <code>-</code>, <code>.</code>, or a space.
           The value of a name describes its field:
           a YAML mapping with a <code>value</code> (an <a href="#expressions">expression</a> on its source)
           or an optional <code>iterator</code> and <code>referenceFormulation</code>,
