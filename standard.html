@@ -487,8 +487,9 @@
 
       <p>
         The prefixes in <a href="#predefined-prefixes">Predefined prefixes</a> are predefined in every YARRRML document.
-        They are the prefixes of the <a href="https://www.w3.org/2011/rdfa-context/rdfa-1.1">initial context of RDFa 1.1</a> as published on 23 November 2026;
+        They are the prefixes of the <a href="https://www.w3.org/2011/rdfa-context/rdfa-1.1">initial context of RDFa 1.1</a> as last updated on 9 May 2020 (retrieved on 23 November 2026);
         a later change of that context does not change them.
+        An implementation takes the predefined prefixes from this table, not from the current RDFa context.
       </p>
 
       <details id="predefined-prefixes">
@@ -549,6 +550,20 @@
       <p>
         Custom prefixes are given by the key <code>prefixes</code> at the root of the document.
         Its value is a YAML mapping with a key-value pair for each combination of a prefix and namespace.
+        Unlike the values of <code>base</code> and <code>ruleBase</code>, a namespace may be a relative IRI:
+        a prefixed name then expands to a relative IRI, which is resolved against the <a href="#base-iri">base IRI</a> like any other relative IRI that the mappings generate.
+        The name of a prefix follows the production <code>PN_PREFIX</code> of Turtle [[TURTLE]].
+        The key is a YAML string, so a name that YAML reads as another type, such as <code>true</code> or <code>null</code>, is quoted: <code>"true": http://example.org/true/</code>.
+      </p>
+
+      <p class="note">
+        A prefix name such as <code>ex</code>, <code>my-vocab</code>, or <code>v2.core</code> follows <code>PN_PREFIX</code>:
+        it starts with a letter, may further have letters, digits, <code>-</code>, <code>_</code>, and <code>.</code>, and does not end with <code>.</code>.
+        Letters include those outside ASCII, such as <code>é</code>.
+        Such a name needs no quotes as a YAML key, except when YAML reads it as another type.
+      </p>
+
+      <p>
         A custom prefix overrides a predefined prefix with the same name: in that document, the prefix has the namespace of <code>prefixes</code>.
 
         In the following example two prefixes are defined, <code>ex</code> and <code>test</code>,
@@ -605,6 +620,61 @@
             &lt;http://www.test.com/1&gt; ex:name "Alice" .
 
             &lt;http://www.test.com/2&gt; ex:name "Bob" .
+          </pre>
+        </div>
+      </div>
+      </aside>
+
+      <p>
+        In the following example the custom prefix <code>schema</code> overrides the predefined prefix <code>schema</code>,
+        so <code>schema:name</code> is the IRI <code>http://example.org/myschema/name</code> and not <code>http://schema.org/name</code>.
+      </p>
+
+      <aside class="example" title="overriding a predefined prefix">
+      <div id="tabs-prefixes-override" class="nanotabs">
+        <ul>
+          <li><a href="#tabprefixes-override-1" class="selected">YARRRML</a></li>
+          <li><a href="#tabprefixes-override-2">RML</a></li>
+          <li><a href="#tabprefixes-override-input">Input</a></li>
+          <li><a href="#tabprefixes-override-output">Output</a></li>
+        </ul>
+        <div id="tabprefixes-override-1">
+          <pre id="example-override-prefix" class="nohighlight" title="overriding a predefined prefix">
+            prefixes:
+              schema: http://example.org/myschema/
+
+            mappings:
+              person:
+                subjects: http://example.org/person/$(id)
+                predicateobjects:
+                  - [schema:name, $(name)]
+          </pre>
+        </div>
+        <div id="tabprefixes-override-2">
+          <pre id="example-override-prefix-rml" title="overriding a predefined prefix (RML)">
+            @prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+              rml:predicateObjectMap [
+                rml:predicate &lt;http://example.org/myschema/name&gt; ;
+                rml:objectMap [ rml:reference "name" ]
+              ] .
+          </pre>
+        </div>
+        <div id="tabprefixes-override-input">
+          <p class="input-file"><code>data/person.csv</code></p>
+          <pre id="example-override-prefix-input-1" class="nohighlight" title="overriding a predefined prefix (input: data/person.csv)">
+            id,name
+            1,Alice
+            2,Bob
+          </pre>
+        </div>
+        <div id="tabprefixes-override-output">
+          <pre id="example-override-prefix-output" title="overriding a predefined prefix (output)">
+            &lt;http://example.org/person/1&gt; &lt;http://example.org/myschema/name&gt; "Alice" .
+
+            &lt;http://example.org/person/2&gt; &lt;http://example.org/myschema/name&gt; "Bob" .
           </pre>
         </div>
       </div>
