@@ -1,7 +1,7 @@
 /**
  * The spec has changes that YARRRML-Parser does not implement yet (PARSER-TODO.md), and examples whose rules were
- * written by hand for them. Running tools/generate-examples.js or tools/derive-standard.js now would replace those rules
- * with the output of the parser, so both scripts refuse to run unless they get --force.
+ * written by hand for them. Running tools/generate-examples.js now would replace those rules
+ * with the output of the parser, so it refuses to run unless it gets --force.
  * Set PARSER_PENDING to false once the parser implements PARSER-TODO.md.
  */
 
