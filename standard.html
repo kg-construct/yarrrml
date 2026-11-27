@@ -136,12 +136,106 @@
   <body>
     <section id='abstract'>
       <p>
-        YARRRML (pronounced /jɑɹməl/) is a human readable text-based representation for declarative generation rules.
-        It is a subset of [[YAML]],
-        a widely used data serialization language designed to be human-friendly.
-      </p>  
+        YARRRML (pronounced /jɑɹməl/) is a text-based representation to declare Knowledge Graph generation rules,
+        which can in turn be interpreted as RDF Mapping Language ([[RML]]) rules.
+        As such, YARRRML can be used as a mapping language to express customized mapping rules
+        from heterogeneous data structures and serializations to the [[RDF-CONCEPTS]] data model.
+        YARRRML is a subset of [[YAML]], a widely used data serialization language designed to be developer-friendly.
+        YARRRML was introduced to allow developers to write [[RML]] mapping rules without needing to bother with the RDF syntax,
+        and with plenty of shortcuts to reduce the verbosity of RML.
+        The present document describes YARRRML through definitions, examples, its <a href="#grammar">grammar</a>, and the <a href="#algorithm">algorithm</a> to interpret YARRRML as RML.
+      </p>
     </section>
     <section id='sotd'>
+    </section>
+
+    <section id="introduction" class="informative">
+      <h2>Introduction</h2>
+
+      <p>
+        YARRRML is a user-friendly way to write the rules that generate a knowledge graph in RDF [[RDF-CONCEPTS]]
+        from heterogeneous data, such as CSV, JSON, and XML files, databases, and Web APIs.
+      </p>
+
+      <p>
+        [[RML]] rules are RDF: a processor of RML reads them, and generates RDF triples and quads from the data that they describe.
+        Writing those rules by hand requires knowing an RDF syntax such as Turtle,
+        and even a simple rule consists of several nested resources.
+        YARRRML writes the same rules in [[YAML]], with shortcuts and defaults for what most rules have in common,
+        so that they are shorter and easier to read and write.
+        A YARRRML document is interpreted as RML rules (see <a href="#algorithm">Interpreting YARRRML as RML</a>),
+        which any processor of RML can then execute.
+      </p>
+
+      <p>
+        At its root, a YARRRML document has keys such as <code>prefixes</code>, <code>sources</code>, <code>targets</code>, and <code>mappings</code>.
+        The rules are in <code>mappings</code>.
+        Every mapping generates RDF triples (or quads) for the records of its data sources:
+        for every record, its subjects, predicates, objects, and graphs give the terms of the triples.
+        The following table gives the main keys of a mapping, and the RML concept that each of them becomes.
+      </p>
+
+      <table>
+        <caption>YARRRML keys and their RML concepts</caption>
+        <tr><th>YARRRML</th><th>What it gives</th><th>RML concept</th></tr>
+        <tr><td><code>mappings</code></td><td>a mapping: the rules for one kind of resource</td><td>one or more <a href="https://w3id.org/rml/core/spec#dfn-triples-map">triples maps</a>, one per source and subject</td></tr>
+        <tr><td><code>sources</code></td><td>where the data of a mapping comes from</td><td><a href="https://w3id.org/rml/core/spec#dfn-abstract-logical-source">logical source</a></td></tr>
+        <tr><td><code>subjects</code></td><td>the subjects of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-subject-map">subject map</a></td></tr>
+        <tr><td><code>predicateobjects</code></td><td>the predicates and objects of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-predicate-object-map">predicate-object map</a></td></tr>
+        <tr><td><code>predicates</code></td><td>the predicates</td><td><a href="https://w3id.org/rml/core/spec#dfn-predicate-map">predicate map</a></td></tr>
+        <tr><td><code>objects</code></td><td>the objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-object-map">object map</a></td></tr>
+        <tr><td><code>objects</code> with <code>mapping</code></td><td>the subjects of another mapping as objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-referencing-object-map">referencing object map</a> with a <a href="https://w3id.org/rml/core/spec#dfn-join">join condition</a></td></tr>
+        <tr><td><code>graphs</code></td><td>the named graphs of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-graph-maps">graph map</a></td></tr>
+        <tr><td>expression, such as <code>$(id)</code></td><td>the values of a term</td><td>constant, reference, or template of a <a href="https://w3id.org/rml/core/spec#dfn-term-map">term map</a></td></tr>
+      </table>
+
+      <p>
+        In the following example, the mapping <code>person</code> reads the rows of the CSV file <code>data/person.csv</code>.
+        For every row, the subject is the IRI <code>http://example.org/person/</code> followed by the <code>id</code> of the row,
+        its type is <code>foaf:Person</code>, and its <code>foaf:name</code> is the <code>name</code> of the row.
+        The mapping becomes one triples map, with a logical source, a subject map, and a predicate-object map;
+        the class of the subject is a shortcut of RML in the subject map.
+        The following sections describe every key in detail.
+      </p>
+
+      <div id="tabs-overview" class="nanotabs">
+        <ul>
+          <li><a href="#taboverview-1" class="selected">YARRRML</a></li>
+          <li><a href="#taboverview-2">RML</a></li>
+        </ul>
+        <div id="taboverview-1">
+          <pre id="example-overview" class="nohighlight example" title="a mapping and its rules">
+            mappings:
+              person:
+                sources: data/person.csv~csv
+                subjects: http://example.org/person/$(id)
+                predicateobjects:
+                  - [a, foaf:Person]
+                  - [foaf:name, $(name)]
+          </pre>
+        </div>
+        <div id="taboverview-2">
+          <pre id="example-overview-rml" class="example" title="a mapping and its rules (RML)">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:logicalSource [
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.csv" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:CSV
+              ] ;
+              rml:subjectMap [
+                rml:template "http://example.org/person/{id}" ;
+                rml:class foaf:Person
+              ] ;
+              rml:predicateObjectMap [
+                rml:predicate foaf:name ;
+                rml:objectMap [ rml:reference "name" ]
+              ] .
+          </pre>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -4553,6 +4647,23 @@
         a document without <code>mappings</code>, a mapping without a source that uses references,
         a field name that is not alphanumeric, a rule that uses a key together with its short key (the last one is used),
         or a feature that the generated rules cannot express.
+      </p>
+    </section>
+
+    <section id="grammar">
+      <h2>Grammar</h2>
+
+      <p class="ednote">
+        This section will give the grammar of YARRRML: the structure of a YARRRML document and the syntax of its expressions.
+        A first draft of the grammar is in the folder <code>grammar</code> of the repository of this specification.
+      </p>
+    </section>
+
+    <section id="algorithm">
+      <h2>Interpreting YARRRML as RML</h2>
+
+      <p class="ednote">
+        This section will give the algorithm that interprets a YARRRML document as [[RML]] rules.
       </p>
     </section>
 
