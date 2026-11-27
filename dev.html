@@ -536,23 +536,85 @@
       <h2>Base IRI</h2>
 
       <p>
-        The key <code>base</code> at the root of the document gives the base IRI of the mappings:
-        the IRI that a relative IRI that the mappings generate is combined with.
-        A mapping can override it with its own key <code>base</code>.
-        Its value is an absolute IRI.
-        Without <code>base</code>, the base IRI is <code>http://example.org/</code>.
-        The base IRI of the mappings needs RML Core.
+        A YARRRML document has two base IRIs, which do not affect each other:
+        <code>base</code> is the base IRI of the mappings, for the RDF that they generate,
+        and <code>ruleBase</code> is the base IRI of the generated rules.
+        The value of each key is an absolute IRI [[RFC3987]]; a relative IRI is an error.
       </p>
+
+      <section id="base-iri-mappings">
+        <h3>Base IRI of the mappings</h3>
+        <p>
+          The key <code>base</code> at the root of the document gives the base IRI of the mappings.
+          A mapping can override it with its own key <code>base</code>.
+          A generator writes the base IRI of a mapping as <code>rml:baseIRI</code> on every triples map of the mapping:
+          the <code>base</code> of the mapping if it has one, and otherwise the <code>base</code> at the root of the document.
+          YARRRML does not define how a relative IRI that a mapping generates is combined with this base IRI:
+          that is the <a href="https://w3id.org/rml/core/spec#base-iri">base IRI</a> of RML Core.
+        </p>
+        <p>
+          Without <code>base</code>, a generator writes no <code>rml:baseIRI</code>, and the default base IRI of RML Core is used.
+          R2RML and RML have no <code>rml:baseIRI</code>:
+          a generator for these profiles leaves <code>base</code> out, and the default base IRI of RML Core is used too.
+        </p>
+      </section>
+
+      <section id="base-iri-rules">
+        <h3>IRIs of the generated rules</h3>
+        <p>
+          Every rule that a generator writes with an IRI, such as a triples map, a source, a target, or a view, has a local name:
+        </p>
+        <ul>
+          <li>
+            The triples map of a mapping has the key of the mapping, such as <code>person</code>.
+          </li>
+          <li>
+            A mapping with several triples maps, one per combination of a source and a subject,
+            has the key of the mapping, an underscore, and the number of the triples map,
+            counted from <code>0</code>, with the sources in their order and, for each source, the subjects in their order,
+            such as <code>person_0</code> and <code>person_1</code>.
+          </li>
+          <li>
+            The triples maps of a mapping for its inverse predicates (<code>inversepredicates</code>)
+            have the key of the mapping, <code>_inverse_</code>, and their number,
+            counted from <code>0</code> in the order of the predicate-object combinations of the mapping,
+            such as <code>person_inverse_0</code>.
+          </li>
+          <li>
+            A source, a target, or a view that is defined under a key has that key, such as <code>person-source</code>.
+          </li>
+          <li>
+            The Thing and the property affordance of a Web of Things source have <code>wot_</code> and <code>propertyAffordance_</code>
+            followed by the number of the source,
+            counted from <code>0</code> in the order of the Web of Things sources in the document,
+            such as <code>wot_0</code> and <code>propertyAffordance_0</code>.
+          </li>
+          <li>
+            The dataset with the authors of the rules (<code>authors</code>) has <code>rules</code>.
+          </li>
+        </ul>
+        <p>
+          A character of a local name that is not in the <code>iunreserved</code> production of [[RFC3987]] is percent-encoded, as UTF-8 bytes.
+          Two rules with the same local name, such as a mapping <code>person_0</code> next to a mapping <code>person</code> with two sources,
+          are an error.
+        </p>
+        <p>
+          The IRI of a rule is the relative IRI <code>#</code> followed by its local name, such as <code>&lt;#person&gt;</code>.
+          With <code>ruleBase</code>, a generator resolves this relative IRI against <code>ruleBase</code> [[RFC3986]]:
+          <code>ruleBase: http://example.org/rules/</code> gives <code>&lt;http://example.org/rules/#person&gt;</code>.
+          A fragment of <code>ruleBase</code> is replaced: <code>http://example.org/rules#all</code> gives <code>&lt;http://example.org/rules#person&gt;</code>.
+          Without <code>ruleBase</code>, a generator writes the relative IRI without a base IRI (<code>@base</code>),
+          so it is resolved against the base IRI of the document with the rules, such as its location.
+        </p>
+        <p>
+          Earlier versions of YARRRML used <code>base</code> for the IRIs of the generated rules.
+        </p>
+      </section>
+
       <p>
-        The key <code>ruleBase</code> at the root of the document gives the base IRI of the generated rules:
-        the IRIs of the triples maps, sources, and targets.
-        Its value is an absolute IRI.
-        Without <code>ruleBase</code>, the IRIs of the generated rules are relative IRIs, such as <code>&lt;#person&gt;</code>.
-        Earlier versions of YARRRML used <code>base</code> for this.
-      </p>
-      <p>
-        In the following example the subjects of <code>person</code> are resolved against the base IRI of the document, <code>http://example.org/people/</code>,
-        and those of <code>project</code> against its own base IRI, <code>http://example.org/projects/</code>.
+        In the following example the subjects of <code>person</code> are combined with the base IRI of the document, <code>http://example.org/people/</code>,
+        and those of <code>project</code> with its own base IRI, <code>http://example.org/projects/</code>.
+        The triples maps are <code>&lt;http://example.org/rules/#person&gt;</code> and <code>&lt;http://example.org/rules/#project&gt;</code>.
       </p>
 
       <aside class="example" title="base IRIs">
@@ -577,7 +639,7 @@
         </div>
         <div id="tab116-2">
           <pre id="example-base-mapping-rmlcore" title="base IRIs (RML-Core (+IO))">
-            &lt;http://example.org/rules/person&gt; a rml:TriplesMap ;
+            &lt;http://example.org/rules/#person&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
                   a rml:FilePath ;
@@ -590,7 +652,7 @@
               rml:baseIRI &lt;http://example.org/people/&gt; ;
               rml:subjectMap [ rml:reference "id" ] .
 
-            &lt;http://example.org/rules/project&gt; a rml:TriplesMap ;
+            &lt;http://example.org/rules/#project&gt; a rml:TriplesMap ;
               rml:logicalSource [
                 rml:source [
                   a rml:FilePath ;
@@ -1512,7 +1574,7 @@
             <pre id="example-wot-rmlcore" title="mapping with a Web API as source (WoT) (RML-Core (+IO) and WOT)">
               &lt;#station&gt; a rml:TriplesMap ;
                 rml:logicalSource [
-                  rml:source &lt;#propertyAffordance_000&gt; ;
+                  rml:source &lt;#propertyAffordance_0&gt; ;
                   rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.station[*]"
                 ] ;
@@ -1522,11 +1584,11 @@
                   rml:objectMap [ rml:reference "name" ]
                 ] .
 
-              &lt;#wot_000&gt; a td:Thing ;
-                td:hasPropertyAffordance &lt;#propertyAffordance_000&gt; ;
+              &lt;#wot_0&gt; a td:Thing ;
+                td:hasPropertyAffordance &lt;#propertyAffordance_0&gt; ;
                 td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
 
-              &lt;#propertyAffordance_000&gt; a td:PropertyAffordance ;
+              &lt;#propertyAffordance_0&gt; a td:PropertyAffordance ;
                 td:hasForm [
                   a td:Form ;
                   hctl:hasTarget "http://api.irail.be/stations?format=json" ;
@@ -1539,7 +1601,7 @@
             <pre id="example-wot-rmlio" title="mapping with a Web API as source (WoT) (RML.io (WOT))">
               &lt;#station&gt; a rr:TriplesMap ;
                 rml:logicalSource [
-                  rml:source &lt;#propertyAffordance_000&gt; ;
+                  rml:source &lt;#propertyAffordance_0&gt; ;
                   rml:referenceFormulation ql:JSONPath ;
                   rml:iterator "$.station[*]"
                 ] ;
@@ -1549,11 +1611,11 @@
                   rr:objectMap [ rml:reference "name" ]
                 ] .
 
-              &lt;#wot_000&gt; a td:Thing ;
-                td:hasPropertyAffordance &lt;#propertyAffordance_000&gt; ;
+              &lt;#wot_0&gt; a td:Thing ;
+                td:hasPropertyAffordance &lt;#propertyAffordance_0&gt; ;
                 td:hasSecurityConfiguration [ a wotsec:NoSecurityScheme ] .
 
-              &lt;#propertyAffordance_000&gt; a td:PropertyAffordance ;
+              &lt;#propertyAffordance_0&gt; a td:PropertyAffordance ;
                 td:hasForm [
                   a td:Form ;
                   hctl:hasTarget "http://api.irail.be/stations?format=json" ;
@@ -2789,7 +2851,7 @@
             Datatype: string.
             <p>
               This key's value is an absolute IRI, which replaces the base IRI of the document for this mapping.
-              See <a href="#base-iri">Base IRI</a>.
+              See <a href="#base-iri-mappings">Base IRI of the mappings</a>.
             </p>
           </dd>
         </dl>

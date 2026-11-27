@@ -111,15 +111,18 @@ A custom prefix overrides a predefined prefix with the same name, as the parser 
 - [ ] Remove the RDFa terms `describedby`, `license`, and `role`, which the parser now treats as prefixes.
 - [ ] Check the tests that use a removed prefix without declaring it, and the output prefixes of the generated rules (`lib/abstract-generator.js:46`, `lib/yarrrml-generator.js:20`).
 
-## 7. Without `ruleBase`, the rules have relative IRIs (issue 14)
+## 7. Base IRIs and the IRIs of the rules (issue 14)
 
-Without `ruleBase`, the IRIs of the generated rules are relative IRIs, such as `<#person>`.
-Without `base`, the base IRI is `http://example.org/`, the default of RML Core.
-YARRRML-Parser names the rules after `base` when `ruleBase` is missing, with a warning, and otherwise after a default IRI (`lib/abstract-generator.js:126-130`; the defaults are `http://mapping.example.com/` in `lib/abstract-generator.js:20` and `http://example.com/base/` in `lib/rmlkgc-generator.js:180`).
+Without `base`, the generated rules have no `rml:baseIRI`, and the default base IRI of RML Core is used; YARRRML chooses no default.
+The IRI of a rule is `#` and its local name: resolved against `ruleBase` (RFC 3986) with `ruleBase`, so `ruleBase: http://example.org/rules/` gives `<http://example.org/rules/#person>`, and a relative IRI (`<#person>`) without it.
+YARRRML-Parser names the rules after `base` when `ruleBase` is missing, with a warning, and otherwise after a default IRI (`lib/abstract-generator.js:126-130`; the defaults are `http://mapping.example.com/` in `lib/abstract-generator.js:20` and `http://example.com/base/` in `lib/rmlkgc-generator.js:180`); with `ruleBase` it appends the key (`http://example.org/rules/person`).
 
 - [ ] Without `ruleBase`, write relative IRIs for the rules (`<#person>`), not IRIs under `base` or a default.
-- [ ] Without `base`, use `http://example.org/` as the base IRI of the mappings (writing no `rml:baseIRI` gives the same in RML Core).
-- [ ] Update the tests whose expected output names the rules after `base` or a default IRI.
+- [ ] With `ruleBase`, resolve `#` and the local name against it (`http://example.org/rules/#person`); a fragment of `ruleBase` is replaced.
+- [ ] Without `base`, write no `rml:baseIRI` and no default base IRI; in R2RML and RML, leave `base` out.
+- [ ] Check that the local names follow the spec ("IRIs of the generated rules"): `_0` numbering over sources and then subjects, `_inverse_0` in the order of the predicate-object combinations, `wot_0` and `propertyAffordance_0` numbered over the document (YARRRML-Parser writes `wot_000`), `rules` for the authors, and percent-encoding of characters outside `iunreserved`.
+- [ ] Report two rules with the same local name as an error (such as a mapping `person_0` next to a mapping `person` with two sources).
+- [ ] Update the tests whose expected output names the rules after `base`, `ruleBase` without `#`, or a default IRI.
 
 ## 8. A colon followed by `//` never ends a prefix (issue 15)
 
