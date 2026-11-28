@@ -930,6 +930,13 @@
               <tr><td><code>targz</code></td><td>TarGZip</td></tr>
               <tr><td><code>tarxz</code></td><td>TarXz</td></tr>
             </table>
+
+            <p>
+              A compressed file MUST hold exactly one file, which is the data of the source,
+              also for the archive formats <code>zip</code>, <code>targz</code>, and <code>tarxz</code>, which can hold several files.
+              The source then gives one triples map, as an uncompressed file does.
+              For the data of several files, give each file its own compressed file, in a YAML sequence in <code>access</code>.
+            </p>
           </dd>
 
           <dt><dfn>nullValues</dfn></dt>
@@ -1215,8 +1222,9 @@
         <p>
           The fields of a view define how data from the view's source is extracted and transformed,
           and how these values can be referenced in mappings.
-          The value of the key <code>fields</code> is a YAML mapping whose keys are the alphanumeric names of the fields,
+          The value of the key <code>fields</code> is a YAML mapping whose keys are the names of the fields,
           so the names of the fields of a view are unique by construction.
+          A field name MUST be alphanumeric.
           Alphanumeric means that a name has only the letters <code>A</code> to <code>Z</code> and <code>a</code> to <code>z</code> and the digits <code>0</code> to <code>9</code>,
           such as <code>owner</code> or <code>ownerBirthyear</code>, and no other character, such as <code>_</code>, <code>-</code>, <code>.</code>, or a space.
           The value of a name describes its field:
@@ -5795,13 +5803,14 @@
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
         a <code>[subject expression, object expression]</code> condition on an object that does not refer to another mapping,
         a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
+        a field name that is not alphanumeric,
         or a value that this specification does not allow (such as <code>from: x</code>).
       </p>
 
       <p>
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source that uses references,
-        a field name that is not alphanumeric, a rule that uses a key together with its short key (the last one is used),
+        a rule that uses a key together with its short key (the last one is used),
         or a feature that the generated rules cannot express.
       </p>
     </section>
