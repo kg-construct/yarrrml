@@ -131,10 +131,10 @@
       .nanotabs > div > pre { margin-top:0; }
       .nanotabs .input-file { margin:.8em 0 .2em; }
       /*.nanotabs div {clear:left; display:none; background:#EEE; border-top:1px solid #555; border-bottom:1px solid #888; padding:8px; *padding-top:4px; letter-spacing:1px; }*/
-      table.values { border-collapse:collapse; border-left:4px solid rgba(128,128,128,.6); margin:1em 0; }
-      table.values caption { caption-side:top; text-align:left; font-weight:bold; padding:0 0 4px; }
-      table.values th, table.values td { border:1px solid rgba(128,128,128,.35); padding:2px 8px; text-align:left; }
-      table.values th { background:rgba(128,128,128,.15); }
+      table.values, #algorithm table { border-collapse:collapse; border-left:4px solid rgba(128,128,128,.6); margin:1em 0; }
+      table.values caption, #algorithm table caption { caption-side:top; text-align:left; font-weight:bold; padding:0 0 4px; }
+      table.values th, table.values td, #algorithm table th, #algorithm table td { border:1px solid rgba(128,128,128,.35); padding:2px 8px; text-align:left; vertical-align:top; }
+      table.values th, #algorithm table th { background:rgba(128,128,128,.15); }
       details:not([open]) > summary .when-open, details[open] > summary .when-closed { display:none; }
     </style>
   </head>
@@ -4777,7 +4777,7 @@
         </aside>
       </section>
 
-      <section>
+      <section id="term-targets">
         <h2>Targets</h2>
 
         <p>The key <code>targets</code> (or <code>target</code>, <code>t</code>) of a term
@@ -5833,12 +5833,8 @@
       </p>
     </section>
 
-    <section id="algorithm">
-      <h2>Interpreting YARRRML as RML</h2>
-
-      <p class="ednote">
-        This section will give the algorithm that interprets a YARRRML document as [[RML]] rules.
-      </p>
+    <section id="algorithm" data-include="./algorithm/algorithm.md"
+         data-include-format="markdown">
     </section>
 
     <section class="appendix">
