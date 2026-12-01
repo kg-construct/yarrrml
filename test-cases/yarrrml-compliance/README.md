@@ -44,10 +44,10 @@ the document: no `mapping.ttl`, no `output.nq`) or a warning case (rules still g
 - **Smallest YARRRML**: one CSV source (`data.csv~csv`) unless the feature needs another format;
   predefined prefixes only (`foaf`, `rdf`, ...), so no `prefixes` key unless it is the topic;
   `po: [[a, foaf:Person]]` when a case needs a triple but the predicate-object is not the topic.
-- **Expected RML** uses `http://w3id.org/rml/` and **no RML shortcuts**: `rml:subject`, `rml:predicate`, `rml:object`,
-  `rml:graph`, `rml:datatype`, `rml:language`, `rml:class`, `rml:child`, `rml:parent`, and the RML-FNML shortcuts
-  `rml:function`, `rml:parameter`, `rml:return`, `rml:inputValue` are written as term maps
-  (as [normalize-rml](https://gitlab.ilabt.imec.be/rml/translation/normalize-rml)'s rmlkgc normalizer does, extended).
+- **Expected RML** uses `http://w3id.org/rml/` and **none of the shortcuts of the RML specs**: the constant shortcuts
+  `rml:subject`, `rml:predicate`, `rml:object`, `rml:graph`, `rml:datatype`, `rml:language` and the reference shortcuts
+  `rml:child`, `rml:parent` (RML Core), and `rml:function`, `rml:parameter`, `rml:return`, `rml:inputValue` (RML-FNML) are
+  written as the expression maps they stand for; `rml:class` as a predicate-object map with `rdf:type`.
   Rules are named as the spec says (`<#person>`, `<#person_0>`, ...), relative unless the case sets `ruleBase`.
 - **Comparison** (see [tools/rml_compare.py](../tools/rml_compare.py)): generated and expected RML are both normalized,
   then compared as graphs: shortcuts expanded, inferable `rdf:type`s dropped, RML default term types made explicit,

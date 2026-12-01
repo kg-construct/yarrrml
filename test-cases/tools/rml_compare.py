@@ -1,7 +1,8 @@
 """Normalization and comparison of RML rules and RDF output for the YARRRML test cases.
 
 The rules are compared after `canonical()`:
-  - RML shortcuts expanded (as normalize-rml's rmlkgc normalizer, plus rml:graph and RML-FNML):
+  - all shortcuts of the RML specs expanded (RML Core: constant and reference shortcuts; RML-FNML: constant expression
+    shortcuts; RML-IO, RML-CC and RML-LV define none), and rml:class:
     rml:subject/predicate/object/graph/datatype/language -> term map with rml:constant;
     rml:function/parameter/return/inputValue -> function/parameter/return/input value map with rml:constant;
     rml:class -> predicate-object map with rdf:type; rml:child/rml:parent -> child/parent map with rml:reference;

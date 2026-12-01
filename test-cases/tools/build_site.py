@@ -428,7 +428,8 @@ def index_page(counts, n_examples, n_rml, n_rml_total, counts_bis=None, counts_t
 (namespace <code>http://w3id.org/rml/</code>, without RML shortcuts), the input data, and the expected RDF <code>output.nq</code>.
 A case where the processor must reject the document has only <code>mapping.yml</code>.</p>
 <p>A processor passes a case when the RML it generates equals <code>mapping.ttl</code> after normalization
-(shortcuts expanded, defaults made explicit, blank nodes compared as graphs), or when it rejects a document that expects an error.
+(all shortcuts of the RML specs expanded, defaults made explicit, and the graphs compared up to the names of their blank nodes,
+so that the labels and the layout of blank nodes do not matter), or when it rejects a document that expects an error.
 The expected output checks the expected RML: <a href="https://github.com/kg-construct/BURP">BURP</a> runs <code>mapping.ttl</code>
 on the input and must give <code>output.nq</code>.</p>
 </section>"""
