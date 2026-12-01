@@ -1,0 +1,78 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+
+# DS-008: referenceFormulation: sql2008query
+<#referenceformulation-sql2008query-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a d2rq:Database ;
+      d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+      d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+      d2rq:username "reader" ;
+      d2rq:password "<password>"
+    ] ;
+    rml:referenceFormulation rml:SQL2008Query ;
+    rml:iterator "SELECT ID FROM PERSON"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-009: referenceFormulation: sql2008table
+<#referenceformulation-sql2008table-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a d2rq:Database ;
+      d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+      d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+      d2rq:username "reader" ;
+      d2rq:password "<password>"
+    ] ;
+    rml:referenceFormulation rml:SQL2008Table ;
+    rml:iterator "PERSON"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-013: Default reference formulation of a database
+<#default-reference-formulation-of-a-datab-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a d2rq:Database ;
+      d2rq:jdbcDSN "jdbc:mysql://localhost/example" ;
+      d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
+      d2rq:username "reader" ;
+      d2rq:password "<password>"
+    ] ;
+    rml:referenceFormulation rml:SQL2008Query ;
+    rml:iterator "SELECT ID FROM PERSON"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-031: Database type postgresql
+<#database-type-postgresql-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a d2rq:Database ;
+      d2rq:jdbcDSN "jdbc:postgresql://localhost/example" ;
+      d2rq:jdbcDriver "org.postgresql.Driver"
+    ] ;
+    rml:referenceFormulation rml:SQL2008Query ;
+    rml:iterator "SELECT ID FROM PERSON"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .

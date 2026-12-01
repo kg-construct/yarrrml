@@ -55,9 +55,10 @@ def readme_fields(path: Path):
         m = re.search(r"\*\*" + re.escape(name) + r"\*\*:?\s*(.+)", text)
         return m.group(1).strip() if m else ""
     notes = re.findall(r"^- (.+)$", text.split("**Notes**", 1)[1], re.M) if "**Notes**" in text else []
+    members = re.findall(r"^- (.+)$", text.split("**Cases**", 1)[1], re.M) if "**Cases**" in text else []
     return {"title": field("Title"), "description": field("Description"), "spec": field("Spec"),
             "error": field("Error expected?") == "Yes", "warning": field("Warning expected?") == "Yes", "notes": notes,
-            "rml_case": field("RML test case").strip("<>"), "run_error": field("Error expected when running the rules?") == "Yes",
+            "members": members, "rml_case": field("RML test case").strip("<>"), "run_error": field("Error expected when running the rules?") == "Yes",
             "base": field("Default Base IRI")}
 
 
@@ -165,6 +166,8 @@ def case_block(case_id, d: Path, meta, limits, level, extra=""):
         rows.insert(0, f'<dt>Description</dt><dd>{md(meta["description"])}</dd>')
     if meta.get("title"):
         rows.insert(0, f'<dt>Title</dt><dd>{md(meta["title"])}</dd>')
+    if meta.get("members"):
+        rows.append("<dt>Cases</dt><dd><ul>" + "".join(f"<li>{md(m)}</li>" for m in meta["members"]) + "</ul></dd>")
     for n in meta.get("notes", []):
         if "Prefix declarations" not in n:
             rows.append(f"<dt>Note</dt><dd>{md(n)}</dd>")
@@ -296,8 +299,8 @@ def page(title, subtitle, short_name, abstract, body):
 
 # ------------------------------------------------------------------ pages
 
-def compliance_page(limits):
-    base = ROOT / "yarrrml-compliance"
+def compliance_page(limits, folder_name="yarrrml-compliance", bis=False):
+    base = ROOT / folder_name
     body, counts = [], {}
     for folder, title in COMPLIANCE_SECTIONS:
         cases = sorted(d for d in (base / folder).iterdir() if d.is_dir())
@@ -309,18 +312,28 @@ def compliance_page(limits):
         parts = [f'<section id="{folder}"><h2>{E(title)}</h2>'
                  f'<p>Spec: <a href="{SPEC}#{folder}">{title}</a>. '
                  f'Checklist: <a href="{REPO}/yarrrml-compliance/{folder}/README.md">{folder}/README.md</a>. {len(cases)} cases.</p>']
+        if bis:
+            groups = {"": cases}
         for prefix, ds in groups.items():
             if grouped and prefix in CASE_GROUPS:
                 parts.append(f'<section id="{folder}-{prefix.lower()}"><h3>{E(CASE_GROUPS[prefix])}</h3>')
                 parts += [case_block(f"YARRRMLTC-{d.name}", d, readme_fields(d / "README.md"), limits, 4) for d in ds]
                 parts.append("</section>")
             else:
-                parts += [case_block(f"YARRRMLTC-{d.name}", d, readme_fields(d / "README.md"), limits, 3) for d in ds]
+                parts += [case_block(f"YARRRMLTC-{'BIS-' if bis else ''}{d.name}", d, readme_fields(d / "README.md"), limits, 3)
+                          for d in ds]
         parts.append("</section>")
         body.append("".join(parts))
+    if bis:
+        return page("YARRRML: Test Cases – Compliance (grouped)", "", "yarrrml-test-cases-compliance-grouped",
+                    f"The test cases of the YARRRML compliance ({spec_version()}) in the grouped version: the atomic cases "
+                    "that test the values of one feature are one case, with one mapping per atomic case. "
+                    "Cases that expect an error or a warning, and cases whose feature is the whole document, are as in the "
+                    "atomic version.", "".join(body)), counts
     return page("YARRRML: Test Cases – Compliance", "Compliance", "yarrrml-test-cases-compliance",
                 f"Test cases for every key, short key and syntax form of {spec_version()}, "
-                "one section per section of the spec.", "".join(body)), counts
+                "one section per section of the spec, each case testing one feature with one value (the atomic version).",
+                "".join(body)), counts
 
 
 def spec_examples_page(limits):
@@ -385,9 +398,11 @@ def rml_coverage_page(limits):
                  "".join(body)), n_cases, sum(r["representative"] == "yes" for r in rows))
 
 
-def index_page(counts, n_examples, n_rml, n_rml_total):
+def index_page(counts, n_examples, n_rml, n_rml_total, counts_bis=None):
     rows = (f'<tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, '
-            f'per section of the spec</td><td>{sum(counts.values())}</td></tr>'
+            f'per section of the spec; one feature with one value per case (atomic version)</td><td>{sum(counts.values())}</td></tr>'
+            + (f'<tr><td><a href="yarrrml-compliance-bis.html">YARRRML compliance (grouped)</a></td><td>The same cases, with the values of '
+               f'one feature in one case (grouped version)</td><td>{sum(counts_bis.values())}</td></tr>' if counts_bis else "") +
             f'<tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>{n_examples}</td></tr>'
             f'<tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td>'
             f'<td>{n_rml} (of {n_rml_total} RML test cases; the others are not expressible)</td></tr>')
@@ -420,10 +435,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     limits = burp_limits()
     compliance, counts = compliance_page(limits)
+    grouped, counts_bis = compliance_page(limits, "yarrrml-compliance-bis", bis=True)
     examples, n_examples = spec_examples_page(limits)
     rml, n_rml, n_rml_total = rml_coverage_page(limits)
-    for name, text in (("yarrrml-compliance.html", compliance), ("spec-examples.html", examples), ("rml-coverage.html", rml),
-                       ("index.html", index_page(counts, n_examples, n_rml, n_rml_total))):
+    for name, text in (("yarrrml-compliance.html", compliance), ("yarrrml-compliance-bis.html", grouped),
+                       ("spec-examples.html", examples), ("rml-coverage.html", rml),
+                       ("index.html", index_page(counts, n_examples, n_rml, n_rml_total, counts_bis))):
         (out / name).write_text(text, encoding="utf-8")
         print(f"{out / name}: {len(text) // 1024} KiB")
 

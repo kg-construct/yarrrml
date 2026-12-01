@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "yarrrml-compliance.html", "spec-examples.html", "rml-coverage.html"]
+PAGES = ["index.html", "yarrrml-compliance.html", "yarrrml-compliance-bis.html", "spec-examples.html", "rml-coverage.html"]
 EXPORT = """<script>
 document.addEventListener('DOMContentLoaded', function () {
   (document.respec ? document.respec.ready : Promise.reject('no ReSpec')).then(function () {

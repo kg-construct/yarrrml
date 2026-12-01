@@ -1,0 +1,36 @@
+mappings:
+  yaml-integer-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, 42]
+  yaml-number-with-a-fraction-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, 1.50]
+  yaml-boolean-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, true]
+  quoted-number-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, "1.50"]
+  yaml-integer-in-the-long-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: schema:age
+        objects:
+          value: 42
+  decimal-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: schema:age
+        objects:
+          value: "1.5"
+          datatype: xsd:decimal

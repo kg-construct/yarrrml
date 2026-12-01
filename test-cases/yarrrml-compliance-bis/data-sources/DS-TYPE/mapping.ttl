@@ -1,0 +1,37 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# DS-001: Source with access and referenceFormulation
+<#source-with-access-and-referenceformulat-person> a rml:TriplesMap ;
+  rml:logicalSource <#source-with-access-and-referenceformulat-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#source-with-access-and-referenceformulat-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# DS-002: type: localfile
+<#type-localfile-person> a rml:TriplesMap ;
+  rml:logicalSource <#type-localfile-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#type-localfile-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .

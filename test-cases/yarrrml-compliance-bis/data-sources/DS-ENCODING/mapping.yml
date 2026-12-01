@@ -1,0 +1,17 @@
+mappings:
+  encoding-utf-16-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      encoding: utf-16
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  encoding-utf-8-person:
+    sources:
+      access: encoding-utf-8/data.csv
+      referenceFormulation: csv
+      encoding: utf-8
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

@@ -1,0 +1,62 @@
+targets:
+  mode-write-t:
+    access: mode-write/dump.nq
+    mode: write
+  mode-append-t:
+    access: mode-append/dump.nq
+    mode: append
+  mode-read-t:
+    access: mode-read/dump.nq
+    mode: read
+  mode-readwrite-t:
+    access: mode-readwrite/dump.nq
+    mode: readwrite
+  mode-writeread-t:
+    access: mode-writeread/dump.nq
+    mode: writeread
+  mode-appendread-t:
+    access: mode-appendread/dump.nq
+    mode: appendread
+mappings:
+  mode-write-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-write-t
+    po:
+      - [a, foaf:Person]
+  mode-append-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-append-t
+    po:
+      - [a, foaf:Person]
+  mode-read-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-read-t
+    po:
+      - [a, foaf:Person]
+  mode-readwrite-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-readwrite-t
+    po:
+      - [a, foaf:Person]
+  mode-writeread-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-writeread-t
+    po:
+      - [a, foaf:Person]
+  mode-appendread-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: mode-appendread-t
+    po:
+      - [a, foaf:Person]

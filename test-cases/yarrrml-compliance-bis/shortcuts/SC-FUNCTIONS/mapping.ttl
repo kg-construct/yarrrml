@@ -1,0 +1,139 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+
+# SC-016: Short key fn
+<#short-key-fn-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# SC-017: Short key f
+<#short-key-f-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# SC-018: Short key pms
+<#short-key-pms-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# SC-019: Short key pm
+<#short-key-pm-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# SC-020: Short key v
+<#short-key-v-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# SC-021: Short key v
+<#short-key-v-2-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .

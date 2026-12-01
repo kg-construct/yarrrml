@@ -1,0 +1,42 @@
+targets:
+  compression-gzip-t:
+    access: dump.nq.gz
+    compression: gzip
+  compression-zip-t:
+    access: dump.nq.zip
+    compression: zip
+  compression-targz-t:
+    access: dump.nq.tar.gz
+    compression: targz
+  compression-tarxz-t:
+    access: dump.nq.tar.xz
+    compression: tarxz
+mappings:
+  compression-gzip-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: compression-gzip-t
+    po:
+      - [a, foaf:Person]
+  compression-zip-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: compression-zip-t
+    po:
+      - [a, foaf:Person]
+  compression-targz-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: compression-targz-t
+    po:
+      - [a, foaf:Person]
+  compression-tarxz-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: compression-tarxz-t
+    po:
+      - [a, foaf:Person]

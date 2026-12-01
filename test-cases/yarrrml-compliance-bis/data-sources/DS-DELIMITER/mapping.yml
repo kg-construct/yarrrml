@@ -1,0 +1,17 @@
+mappings:
+  delimiter-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      delimiter: ";"
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  default-delimiter-person:
+    sources:
+      access: default-delimiter/data.csv
+      referenceFormulation: csv
+      delimiter: ","
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

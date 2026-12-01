@@ -1,0 +1,62 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  join-with-the-function-equal-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: join-with-the-function-equal-project
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(projectID)]
+              - [str2, $(ID)]
+  join-with-the-function-equal-project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+  parameters-of-a-join-condition-as-yaml-m-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: parameters-of-a-join-condition-as-yaml-m-project
+          condition:
+            function: equal
+            parameters:
+              - parameter: str1
+                value: $(projectID)
+              - parameter: str2
+                value: $(ID)
+  parameters-of-a-join-condition-as-yaml-m-project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+  join-condition-shortcut-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: join-condition-shortcut-project
+          condition: [$(projectID), $(ID)]
+  join-condition-shortcut-project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+  several-join-conditions-in-both-forms-person:
+    sources: several-join-conditions-in-both-forms/person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: several-join-conditions-in-both-forms-project
+          conditions:
+            - [$(projectID), $(ID)]
+            - function: equal
+              parameters:
+                - [str1, $(org)]
+                - [str2, $(org)]
+  several-join-conditions-in-both-forms-project:
+    sources: several-join-conditions-in-both-forms/project.csv~csv
+    subjects: http://example.org/project/$(ID)

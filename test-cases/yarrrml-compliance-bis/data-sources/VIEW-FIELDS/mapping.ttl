@@ -1,0 +1,211 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+
+# VIEW-006: Field in the long form
+<#field-in-the-long-form-person> a rml:TriplesMap ;
+  rml:logicalSource <#field-in-the-long-form-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#field-in-the-long-form-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] .
+
+# VIEW-007: Iterable field
+<#iterable-field-person> a rml:TriplesMap ;
+  rml:logicalSource <#iterable-field-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#iterable-field-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "$.id"
+  ], [
+    a rml:IterableField ;
+    rml:fieldName "item" ;
+    rml:iterator "$.items[*]" ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ]
+  ] .
+
+# VIEW-008: Iterable field with a reference formulation
+<#iterable-field-with-a-reference-formulat-person> a rml:TriplesMap ;
+  rml:logicalSource <#iterable-field-with-a-reference-formulat-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#iterable-field-with-a-reference-formulat-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "$.id"
+  ], [
+    a rml:IterableField ;
+    rml:fieldName "item" ;
+    rml:iterator "$.items[*]" ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ]
+  ] .
+
+# VIEW-009: Nested fields over the value of a field
+<#nested-fields-over-the-value-of-a-field-person> a rml:TriplesMap ;
+  rml:logicalSource <#nested-fields-over-the-value-of-a-field-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "pets.pet.species" ]
+  ] .
+
+<#nested-fields-over-the-value-of-a-field-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "$.id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "pets" ;
+    rml:reference "$.pets" ;
+    rml:field [
+      a rml:IterableField ;
+      rml:fieldName "pet" ;
+      rml:referenceFormulation rml:CSV ;
+      rml:field [
+        a rml:ExpressionField ;
+        rml:fieldName "species" ;
+        rml:reference "species"
+      ]
+    ]
+  ] .
+
+# VIEW-010: Index of a field
+<#index-of-a-field-person> a rml:TriplesMap ;
+  rml:logicalSource <#index-of-a-field-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}/item/{item.#}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#index-of-a-field-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "$.id"
+  ], [
+    a rml:IterableField ;
+    rml:fieldName "item" ;
+    rml:iterator "$.items[*]" ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ]
+  ] .
+
+# VIEW-035: Field with a function
+<#field-with-a-function-person> a rml:TriplesMap ;
+  rml:logicalSource <#field-with-a-function-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "up" ]
+  ] .
+
+<#field-with-a-function-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "field-with-a-function/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "up" ;
+    rml:functionExecution [
+      rml:functionMap [ rml:constant grel:toUpperCase ] ;
+      rml:input [
+        rml:parameterMap [ rml:constant grel:valueParam ] ;
+        rml:inputValueMap [ rml:reference "name" ]
+      ]
+    ]
+  ] .

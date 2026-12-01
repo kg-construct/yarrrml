@@ -1,0 +1,4 @@
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "abc:def" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "foaf: x" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/isbn> <urn:isbn:0451450523> .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/mbox> <mailto:info@example.org> .

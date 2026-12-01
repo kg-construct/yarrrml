@@ -1,0 +1,64 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# COLL-012: Collection with an IRI
+<#collection-with-an-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:template "http://example.org/names/{id}" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# COLL-013: Collection as a blank node from a value
+<#collection-as-a-blank-node-from-a-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:reference "id" ;
+      rml:termType rml:BlankNode
+    ]
+  ] .
+
+# COLL-014: Collection as subject
+<#collection-as-subject-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+    rml:gatherAs rdf:List
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .

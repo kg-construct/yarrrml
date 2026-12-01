@@ -3,6 +3,8 @@
 Test cases for every key, short key and syntax form of the YARRRML spec,
 branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc) (`standard.html`).
 One folder per spec section; each folder's README is the checklist of what to test.
+This is the atomic version: every case tests one feature with one value. The grouped version,
+[yarrrml-compliance-bis/](../yarrrml-compliance-bis/), is generated from it; its README compares both.
 
 | Spec section | Folder |
 | --- | --- |

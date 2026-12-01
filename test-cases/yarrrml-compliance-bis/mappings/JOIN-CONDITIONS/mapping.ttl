@@ -1,0 +1,137 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+# JOIN-001: Join with the function equal
+<#join-with-the-function-equal-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#join-with-the-function-equal-project> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ]
+  ] .
+
+<#join-with-the-function-equal-project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+
+# JOIN-002: Parameters of a join condition as YAML mappings
+<#parameters-of-a-join-condition-as-yaml-m-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#parameters-of-a-join-condition-as-yaml-m-project> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ]
+  ] .
+
+<#parameters-of-a-join-condition-as-yaml-m-project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+
+# JOIN-003: Join condition shortcut
+<#join-condition-shortcut-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#join-condition-shortcut-project> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ]
+  ]
+  ] .
+
+<#join-condition-shortcut-project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .
+
+# JOIN-004: Several join conditions in both forms
+<#several-join-conditions-in-both-forms-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "several-join-conditions-in-both-forms/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/worksFor> ] ;
+    rml:objectMap [
+    rml:parentTriplesMap <#several-join-conditions-in-both-forms-project> ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "projectID" ] ;
+      rml:parentMap [ rml:reference "ID" ]
+    ] ;
+    rml:joinCondition [
+      rml:childMap [ rml:reference "org" ] ;
+      rml:parentMap [ rml:reference "org" ]
+    ]
+  ]
+  ] .
+
+<#several-join-conditions-in-both-forms-project> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "several-join-conditions-in-both-forms/project.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] .

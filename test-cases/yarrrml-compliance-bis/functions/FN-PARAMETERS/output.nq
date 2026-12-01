@@ -1,0 +1,3 @@
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "ALICE" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "DR. ALICE" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "BOB" .

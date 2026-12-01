@@ -1,0 +1,245 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# VIEW-020: Annotation iriSafe
+<#annotation-irisafe-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-irisafe-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-irisafe-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:IriSafeAnnotation ;
+    rml:onFields ( "id" )
+  ] .
+
+# VIEW-021: Annotation notNull
+<#annotation-notnull-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-notnull-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-notnull-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:NotNullAnnotation ;
+    rml:onFields ( "id" "name" )
+  ] .
+
+# VIEW-022: Annotation unique
+<#annotation-unique-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-unique-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-unique-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:UniqueAnnotation ;
+    rml:onFields ( "id" )
+  ] .
+
+# VIEW-023: Annotation primaryKey
+<#annotation-primarykey-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-primarykey-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-primarykey-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:PrimaryKeyAnnotation ;
+    rml:onFields ( "id" "name" )
+  ] .
+
+# VIEW-024: Annotation inclusion
+<#annotation-inclusion-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-inclusion-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-inclusion-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:InclusionAnnotation ;
+    rml:onFields ( "id" ) ;
+    rml:targetView <#annotation-inclusion-t> ;
+    rml:targetFields ( "id" )
+  ] .
+
+<#annotation-inclusion-t> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:UniqueAnnotation ;
+    rml:onFields ( "id" )
+  ] .
+
+# VIEW-025: Annotation foreignKey
+<#annotation-foreignkey-person> a rml:TriplesMap ;
+  rml:logicalSource <#annotation-foreignkey-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#annotation-foreignkey-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "name"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:ForeignKeyAnnotation ;
+    rml:onFields ( "id" ) ;
+    rml:targetView <#annotation-foreignkey-t> ;
+    rml:targetFields ( "id" )
+  ] .
+
+<#annotation-foreignkey-t> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] ;
+  rml:structuralAnnotation [
+    a rml:UniqueAnnotation ;
+    rml:onFields ( "id" )
+  ] .

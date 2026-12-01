@@ -1,0 +1,5 @@
+<http://example.org/1> <http://schema.org/age> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/1> <http://schema.org/age> "1.5"^^<http://www.w3.org/2001/XMLSchema#double> .
+<http://example.org/1> <http://schema.org/age> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.org/1> <http://schema.org/age> "1.50" .
+<http://example.org/1> <http://schema.org/age> "1.5"^^<http://www.w3.org/2001/XMLSchema#decimal> .

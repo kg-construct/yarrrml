@@ -1,0 +1,232 @@
+targets:
+  serialization-nquads-t:
+    access: serialization-nquads/dump.nq
+    serialization: nquads
+  serialization-jsonld-t:
+    access: dump.jsonld
+    serialization: jsonld
+  serialization-n3-t:
+    access: dump.n3
+    serialization: n3
+  serialization-ntriples-t:
+    access: dump.nt
+    serialization: ntriples
+  serialization-ldpatch-t:
+    access: dump.ldp
+    serialization: ldpatch
+  serialization-microdata-t:
+    access: serialization-microdata/dump.html
+    serialization: microdata
+  serialization-owlxml-t:
+    access: dump.owx
+    serialization: owlxml
+  serialization-owlfunctional-t:
+    access: dump.ofn
+    serialization: owlfunctional
+  serialization-owlmanchester-t:
+    access: dump.omn
+    serialization: owlmanchester
+  serialization-powder-t:
+    access: serialization-powder/dump.xml
+    serialization: powder
+  serialization-powder-s-t:
+    access: serialization-powder-s/dump.xml
+    serialization: powder-s
+  serialization-prov-n-t:
+    access: dump.provn
+    serialization: prov-n
+  serialization-prov-xml-t:
+    access: dump.provx
+    serialization: prov-xml
+  serialization-rdfa-t:
+    access: serialization-rdfa/dump.html
+    serialization: rdfa
+  serialization-rdfjson-t:
+    access: dump.rj
+    serialization: rdfjson
+  serialization-rdfxml-t:
+    access: dump.rdf
+    serialization: rdfxml
+  serialization-rifxml-t:
+    access: dump.rif
+    serialization: rifxml
+  serialization-sparqlxml-t:
+    access: dump.srx
+    serialization: sparqlxml
+  serialization-sparqljson-t:
+    access: dump.srj
+    serialization: sparqljson
+  serialization-sparqlcsv-t:
+    access: dump.csv
+    serialization: sparqlcsv
+  serialization-sparqltsv-t:
+    access: dump.tsv
+    serialization: sparqltsv
+  serialization-turtle-t:
+    access: dump.ttl
+    serialization: turtle
+  serialization-trig-t:
+    access: dump.trig
+    serialization: trig
+mappings:
+  serialization-nquads-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-nquads-t
+    po:
+      - [a, foaf:Person]
+  serialization-jsonld-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-jsonld-t
+    po:
+      - [a, foaf:Person]
+  serialization-n3-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-n3-t
+    po:
+      - [a, foaf:Person]
+  serialization-ntriples-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-ntriples-t
+    po:
+      - [a, foaf:Person]
+  serialization-ldpatch-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-ldpatch-t
+    po:
+      - [a, foaf:Person]
+  serialization-microdata-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-microdata-t
+    po:
+      - [a, foaf:Person]
+  serialization-owlxml-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-owlxml-t
+    po:
+      - [a, foaf:Person]
+  serialization-owlfunctional-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-owlfunctional-t
+    po:
+      - [a, foaf:Person]
+  serialization-owlmanchester-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-owlmanchester-t
+    po:
+      - [a, foaf:Person]
+  serialization-powder-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-powder-t
+    po:
+      - [a, foaf:Person]
+  serialization-powder-s-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-powder-s-t
+    po:
+      - [a, foaf:Person]
+  serialization-prov-n-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-prov-n-t
+    po:
+      - [a, foaf:Person]
+  serialization-prov-xml-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-prov-xml-t
+    po:
+      - [a, foaf:Person]
+  serialization-rdfa-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-rdfa-t
+    po:
+      - [a, foaf:Person]
+  serialization-rdfjson-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-rdfjson-t
+    po:
+      - [a, foaf:Person]
+  serialization-rdfxml-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-rdfxml-t
+    po:
+      - [a, foaf:Person]
+  serialization-rifxml-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-rifxml-t
+    po:
+      - [a, foaf:Person]
+  serialization-sparqlxml-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-sparqlxml-t
+    po:
+      - [a, foaf:Person]
+  serialization-sparqljson-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-sparqljson-t
+    po:
+      - [a, foaf:Person]
+  serialization-sparqlcsv-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-sparqlcsv-t
+    po:
+      - [a, foaf:Person]
+  serialization-sparqltsv-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-sparqltsv-t
+    po:
+      - [a, foaf:Person]
+  serialization-turtle-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-turtle-t
+    po:
+      - [a, foaf:Person]
+  serialization-trig-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: serialization-trig-t
+    po:
+      - [a, foaf:Person]

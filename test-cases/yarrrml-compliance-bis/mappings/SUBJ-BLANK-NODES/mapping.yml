@@ -1,0 +1,23 @@
+mappings:
+  blank-node-subject-with-a-value-person:
+    sources: blank-node-subject-with-a-value/data.csv~csv
+    subjects:
+      value: $(id)
+      type: blank
+    po:
+      - [a, foaf:Person]
+  blank-node-subject-without-a-value-person:
+    sources: data.csv~csv
+    subjects:
+      type: blank
+    po:
+      - [a, foaf:Person]
+  no-subjects-person:
+    sources: data.csv~csv
+    po:
+      - [a, foaf:Person]
+  subjects-null-person:
+    sources: data.csv~csv
+    subjects:
+    po:
+      - [a, foaf:Person]

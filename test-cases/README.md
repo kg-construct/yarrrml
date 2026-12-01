@@ -6,11 +6,15 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc) | 320 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case (atomic version) | 320 |
+| [yarrrml-compliance-bis/](yarrrml-compliance-bis/) | The same, with the values of one feature in one case (grouped version, generated from the atomic one) | Section of the YARRRML spec | 138 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` | 75 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 311 |
 
 rml-star is deprecated and not covered.
+
+The YARRRML compliance cases exist in two versions, atomic and grouped, to choose from:
+[yarrrml-compliance-bis/README.md](yarrrml-compliance-bis/README.md) describes the principles of both.
 
 [test-cases.csv](test-cases.csv) lists all cases in one table (id, section, title, spec, what is expected, whether BURP checks the output).
 
@@ -87,10 +91,11 @@ With `--parser`, it also reports where [YARRRML-Parser](https://github.com/RMLio
 | [tools/rml_coverage.py](tools/rml_coverage.py) | `rml-coverage/manifest.csv`: the RML test cases, grouped after normalization |
 | [tools/build_rml_coverage.py](tools/build_rml_coverage.py) | `rml-coverage/<module>/<case>/` from the RML test cases (YARRRML converted from their RML) |
 | [tools/build_site.py](tools/build_site.py) | `docs/`: the web pages (editor's draft) |
+| [tools/build_compliance_bis.py](tools/build_compliance_bis.py) | `yarrrml-compliance-bis/`: the grouped version, from the atomic cases and `groups.yml` |
 | [tools/list_cases.py](tools/list_cases.py) | `test-cases.csv`: all cases in one table |
 | [tools/snapshot.py](tools/snapshot.py) | `docs/YYYYMMDD/`: a static snapshot of the web pages |
 
-The cases of `yarrrml-compliance/` are written by hand.
+The cases of `yarrrml-compliance/` (the atomic version) are written by hand.
 
 ## Web pages
 

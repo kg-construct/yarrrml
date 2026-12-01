@@ -1,0 +1,21 @@
+targets:
+  target-with-access-and-type-t:
+    type: localfile
+    access: target-with-access-and-type/dump.nq
+  target-without-type-t:
+    access: target-without-type/dump.nq
+mappings:
+  target-with-access-and-type-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: target-with-access-and-type-t
+    po:
+      - [a, foaf:Person]
+  target-without-type-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: target-without-type-t
+    po:
+      - [a, foaf:Person]

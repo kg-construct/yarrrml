@@ -1,0 +1,22 @@
+targets:
+  encoding-utf-16-t:
+    access: encoding-utf-16/dump.nq
+    encoding: utf-16
+  encoding-utf-8-t:
+    access: encoding-utf-8/dump.nq
+    encoding: utf-8
+mappings:
+  encoding-utf-16-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: encoding-utf-16-t
+    po:
+      - [a, foaf:Person]
+  encoding-utf-8-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: encoding-utf-8-t
+    po:
+      - [a, foaf:Person]

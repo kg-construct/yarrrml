@@ -1,0 +1,70 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# BASE-011: Source under a key
+<#source-under-a-key-person> a rml:TriplesMap ;
+  rml:logicalSource <#source-under-a-key-person-source> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#source-under-a-key-person-source> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# BASE-012: Target under a key
+<#target-under-a-key-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#target-under-a-key-person-target> ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#target-under-a-key-person-target> a rml:LogicalTarget ;
+  rml:serialization <http://www.w3.org/ns/formats/N-Quads> ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path "target-under-a-key/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# BASE-013: View under a key
+<#view-under-a-key-person> a rml:TriplesMap ;
+  rml:logicalSource <#view-under-a-key-person-view> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#view-under-a-key-person-view> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] .

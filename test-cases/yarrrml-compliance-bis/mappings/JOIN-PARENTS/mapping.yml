@@ -1,0 +1,50 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  join-with-a-sequence-of-mappings-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: [join-with-a-sequence-of-mappings-project, join-with-a-sequence-of-mappings-team]
+          condition: [$(projectID), $(ID)]
+  join-with-a-sequence-of-mappings-project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+  join-with-a-sequence-of-mappings-team:
+    sources: project.csv~csv
+    subjects: http://example.org/team/$(ID)
+  natural-join-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: natural-join-project
+  natural-join-project:
+    sources: person.csv~csv
+    subjects: http://example.org/project/$(projectID)
+  join-with-an-inverse-predicate-person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: join-with-an-inverse-predicate-project
+          condition: [$(projectID), $(ID)]
+  join-with-an-inverse-predicate-project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+  join-between-mappings-with-several-sourc-person:
+    sources: [a.csv~csv, b.csv~csv]
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: join-between-mappings-with-several-sourc-project
+          condition: [$(projectID), $(ID)]
+  join-between-mappings-with-several-sourc-project:
+    sources: [c.csv~csv, d.csv~csv]
+    subjects: http://example.org/project/$(ID)
