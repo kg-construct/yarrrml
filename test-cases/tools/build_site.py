@@ -222,6 +222,29 @@ document.addEventListener('click', function (e) {
 """
 
 
+def versions():
+    p = ROOT / "tools" / "versions.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def commit_link(v):
+    return (f'<a href="{E(v["repository"])}/tree/{E(v["commit"])}"><code>{E(v["commit"][:7])}</code></a> '
+            f'({E(v.get("date", ""))})')
+
+
+def spec_version():
+    v = versions().get("yarrrml_spec")
+    if not v:
+        return "the YARRRML spec"
+    return (f'the YARRRML spec, branch <a href="{E(v["repository"])}/tree/{E(v["branch"])}"><code>{E(v["branch"])}</code></a>, '
+            f"commit {commit_link(v)}")
+
+
+def rml_versions_table():
+    rows = "".join(f'<tr><td>{E(m["module"])}</td><td>{commit_link(m)}</td></tr>' for m in versions().get("rml_test_cases", []))
+    return f'<table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody>{rows}</tbody></table>'
+
+
 def header_config():
     p = ROOT / "tools" / "site-header.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -296,7 +319,7 @@ def compliance_page(limits):
         parts.append("</section>")
         body.append("".join(parts))
     return page("YARRRML: Test Cases – Compliance", "Compliance", "yarrrml-test-cases-compliance",
-                "Test cases for every key, short key and syntax form of the YARRRML spec (branch <code>yarrrml-kgc</code>), "
+                f"Test cases for every key, short key and syntax form of {spec_version()}, "
                 "one section per section of the spec.", "".join(body)), counts
 
 
@@ -316,9 +339,8 @@ def spec_examples_page(limits):
             current = section
         body.append(case_block(f"YARRRMLTC-EX-{name}", base / name, readme_fields(base / name / "README.md"), limits, 3))
     body.append("</section>")
-    abstract = ("Every example of the YARRRML spec (branch <code>yarrrml-kgc</code>"
-                + (f", commit <code>{commit.group(1)[:7]}</code>" if commit else "") +
-                "), as in the spec. Some examples show only part of a document or of the rules: see the note of each case.")
+    abstract = (f"Every example of {spec_version()}, as in the spec. "
+                "Some examples show only part of a document or of the rules: see the note of each case.")
     return page("YARRRML: Test Cases – Spec Examples", "Spec Examples", "yarrrml-test-cases-spec-examples",
                 abstract, "".join(body)), len(order)
 
@@ -358,7 +380,8 @@ def rml_coverage_page(limits):
         n_cases += done
         body.append("".join(parts))
     return (page("YARRRML: Test Cases – RML Coverage", "RML Coverage", "yarrrml-test-cases-rml-coverage",
-                 "YARRRML cases for the test cases of the RML modules, one per distinct RML mapping after normalization.",
+                 "YARRRML cases (" + spec_version() + ") for the test cases of the RML modules, one per distinct RML mapping "
+                 "after normalization. The RML test cases are those of the following commits.</p>" + rml_versions_table() + "<p>",
                  "".join(body)), n_cases, sum(r["representative"] == "yes" for r in rows))
 
 
@@ -371,6 +394,10 @@ def index_page(counts, n_examples, n_rml, n_rml_total):
     body = f"""
 <section id="sections"><h2>Sections</h2>
 <table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody>{rows}</tbody></table></section>
+<section id="versions"><h2>Versions</h2>
+<p>The test cases are based on {spec_version()}, and on the test cases of the RML modules at the following commits.</p>
+{rml_versions_table()}
+</section>
 <section id="test-cases"><h2>Test cases</h2>
 <p>Every case is a folder with the YARRRML document <code>mapping.yml</code>, the expected RML <code>mapping.ttl</code>
 (namespace <code>http://w3id.org/rml/</code>, without RML shortcuts), the input data, and the expected RDF <code>output.nq</code>.

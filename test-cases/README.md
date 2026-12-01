@@ -14,6 +14,30 @@ rml-star is deprecated and not covered.
 
 [test-cases.csv](test-cases.csv) lists all cases in one table (id, section, title, spec, what is expected, whether BURP checks the output).
 
+## Versions
+
+The test cases are based on:
+
+- the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
+  commit [`8297dfb`](https://github.com/RMLio/yarrrml-spec/tree/8297dfbec249eb4dbc06edfd86fc9d41cc72d6ed) (2026-12-01);
+- the test cases of the RML modules:
+
+| RML module | Commit | Date |
+| --- | --- | --- |
+| rml-core | [`868f55a`](https://github.com/kg-construct/rml-core/tree/868f55a950209eebf8320ed08fba57a06a2116a6) | 2026-11-30 |
+| rml-io | [`dee0087`](https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439) | 2026-11-30 |
+| rml-io-registry | [`2a9bddf`](https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de) | 2026-10-20 |
+| rml-cc | [`3490d90`](https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc) | 2026-11-30 |
+| rml-fnml | [`78d3f9a`](https://github.com/kg-construct/rml-fnml/tree/78d3f9a751e90ee27e600d79df9d692cf1a7640b) | 2026-11-30 |
+| rml-lv | [`1c5ee80`](https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397) | 2026-11-30 |
+
+The cases were checked with:
+
+- [BURP](https://github.com/kg-construct/BURP) 0.1.2-SNAPSHOT, branch `kgc-2025-conformance`, commit [`5b68450`](https://github.com/kg-construct/BURP/tree/5b6845034557a3ac1923a96140f987c0b6ce285a) (2025-11-07);
+- [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `f849818` (2026-11-04).
+
+[tools/versions.json](tools/versions.json) records these versions; the web pages show the versions of the spec and of the RML test cases.
+
 ## Test cases
 
 Every case is a folder:
