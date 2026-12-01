@@ -3137,7 +3137,7 @@
           for every object <code>o</code> of the predicate-object combination, every subject <code>s</code> of the mapping, and every inverse predicate <code>ip</code>,
           the triple <code>o ip s</code> is generated, next to the triples <code>s p o</code>.
           The objects must be IRIs or blank nodes, and a blank-node subject needs a <code>value</code>, so that the same blank node is generated for both triples.
-          When the object refers to another mapping (see <a href="#referring-to-other-mappings">Referring to other mappings</a>),
+          When the object refers to another mapping (see <a href="#joins">Joins between mappings</a>),
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
         </p>
 
@@ -3772,22 +3772,21 @@
         </aside>
       </section>
 
-      <section>
-        <h2>Referring to other mappings</h2>
+      <section id="joins">
+        <h2>Joins between mappings</h2>
 
         <p>
           In certain use cases triples need to be generated between the records of two mappings.
-          For example, in the following example we have two mappings: persons and projects.
+          This is done with a join: an object of a mapping (the child mapping) refers to another mapping (the parent mapping),
+          whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
+          The key <code>objects</code> then has an object with the key <code>mapping</code>, whose value is the name of the parent mapping.
+          A condition on the join says which records of both mappings are linked.
+          For example, in the following example we have two mappings: <code>person</code> and <code>project</code>.
           In the existing data there is for every person a field <code>projectID</code> referring to the project
           on which the person is working.
           Therefore, we want to generate triples between every person and their project.
-          The key <code>objects</code> has an object with the key <code>mapping</code>.
-          The value of this key refers to the mapping whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
-          Furthermore, a condition is added, so that only persons and projects are linked when they are actually related, based on the <code>projectID</code>
-          of the person and the <code>ID</code> of the project:
-          the first value of the condition comes from the subject of the relationship (the person), and
-          the second value from the object of the relationship (the project).
-          In this example it would result in relationships between every person and their projects.
+          The condition links a person and a project only when they are actually related, based on the <code>projectID</code>
+          of the person (the child mapping) and the <code>ID</code> of the project (the parent mapping).
         </p>
 
         <aside class="example" title="interlinking two mappings">
@@ -3879,11 +3878,10 @@
 
         <p>
           The key <code>condition</code> (or <code>conditions</code>) has as value one join condition or a YAML sequence of join conditions, which all have to hold.
-          A join condition is a <code>[subject expression, object expression]</code> pair,
-          with the subject expression on the data of this mapping, and the object expression on the data of the other mapping,
+          A join condition is a <code>[child expression, parent expression]</code> pair,
+          with the child expression on the data of the child mapping, and the parent expression on the data of the parent mapping,
           both expressions other than functions:
-          it holds when both expressions give the same value, as the function <code>equal</code> (see <a href="#conditions">Conditions</a>).
-          The key <code>mapping</code> has as value the name of a mapping, or a YAML sequence of names;
+          it holds when both expressions give the same value, as the function <code>equal</code> (see <a href="#conditions">Conditions</a>).          The key <code>mapping</code> has as value the name of a mapping, or a YAML sequence of names;
           a YAML sequence is the same as one object per mapping, with the same conditions.
           In the following example, with several conditions, a person works for the internal or partner project
           whose <code>ID</code> is the <code>projectID</code> of the person, and whose <code>organisationID</code> is the <code>organisationID</code> of the person.
@@ -5548,7 +5546,7 @@
         On a predicate-object combination, a condition applies to all its objects, and on an object, to that object only;
         several conditions are combined in the same way there.
         On an object that refers to another mapping (<code>mapping</code>), a condition states whether the link to a subject of that mapping is generated:
-        it is a join condition, a <code>[subject expression, object expression]</code> pair (see <a href="#referring-to-other-mappings">Referring to other mappings</a>).
+        it is a join condition, a <code>[child expression, parent expression]</code> pair (see <a href="#joins">Joins between mappings</a>).
         In the same way, the <code>condition</code> of a join of a view (<code>leftJoin</code> or <code>innerJoin</code>) is a join condition,
         which states whether the fields of a record of the parent view are added (see <a href="#view-joins">Joins</a>).
       </p>
@@ -5892,17 +5890,17 @@
         A processor SHOULD reject a YARRRML document that cannot give valid rules:
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
-        an unknown compression, a join condition that is not a <code>[subject expression, object expression]</code> pair, an inverse predicate with a literal object,
+        an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair, an inverse predicate with a literal object,
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
         target fields that the target view does not have, or not as many as the fields of the annotation,
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
-        a <code>[subject expression, object expression]</code> condition on an object that does not refer to another mapping,
+        a <code>[child expression, parent expression]</code> condition on an object that does not refer to another mapping,
         a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
         a field name that is not alphanumeric,
-        or a value that this specification does not allow (such as <code>gatherAs: x</code>).
+        or a value that this specification does not allow (such as <code>type: x</code> on a term).
       </p>
 
       <p>

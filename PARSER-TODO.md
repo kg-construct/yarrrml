@@ -175,7 +175,7 @@ mappings:
 
 The other points of issue 18 need nothing in the parser: it already gives every triples map of a mapping a referencing object map to every triples map of the other mapping (`generateReferencingObjectMap`, `lib/rmlkgc-generator.js:553`), and a new blank node per record without subjects.
 
-## 11. The functions of RML-FNML, and conditions on objects (issue 19)
+## 11. The functions of RML-FNML, conditions on objects, and join conditions (issues 19 and 1)
 
 The spec uses only the functions of `https://w3id.org/rml/fnml/functions#` (prefix `rmlfn`), described in `../_analysis/rml-fnml-functions.ttl`, also for the functions that the parser adds itself.
 A condition on a predicate-object combination or on an object is an `rml:condition` on the object map, as on the subject map, instead of a function around the object.
@@ -197,7 +197,11 @@ rml:objectMap [
 - [ ] Give `equal` as `rmlfn:equal`, with `rmlfn:str1` for `str1` and `rmlfn:str2` for `str2`, in `convertEqualToIDLabEqual` (`lib/abstract-generator.js:591`), which now gives `idlab-fn:equal` with `grel:valueParameter` and `grel:valueParameter2`; `str1` and `str2` without prefix are the names `rmlfn:str1` and `rmlfn:str2`.
 - [ ] Leave out `rml:return idlab-fn:_boolOut` of a condition without a function in `_generateFNMLConditionOnSubjectMap` (`lib/rmlkgc-generator.js:745`): `rmlfn:booleanOutput` is the only output of `rmlfn:equal`.
 - [ ] Give `equal` to every condition with only `parameters`: on a mapping, a predicate-object combination, and an object, also in a YAML sequence of conditions. Today only a single condition on a mapping gets it (`_generateFNMLConditionOnSubjectMap`); `combineConditions` (`lib/expander/functions.js:20`) nests one in a sequence without a function, and the generator fails ("Cannot read properties of undefined (reading 'startsWith')") on `example-cond-several`.
-- [ ] A join condition is only a `[child, parent]` pair: the spec no longer has the long form (`function: equal` with `str1` and `str2`) nor `from` (`s`, `o`, `subject`, `object`). Keep reading them, with a warning that they are deprecated, so that documents of 1.4.0 still work (`lib/expander/functions.js:44`, `lib/expander/mappings.js:213`); write `[child, parent]` pairs when converting RML to YARRRML (`lib/yarrrml-generator.js:132`); and update the tests that use the long form.
+- [ ] A join condition is only a `[child, parent]` pair (issue 1): the first value is on the data of this mapping (`rml:child`), the second on the data of the other mapping (`rml:parent`).
+  The spec no longer has the long form (`function: equal` with `str1` and `str2`) nor `from` (the third value or the key `from`, with `s`, `subject`, `o`, or `object`).
+  For backwards compatibility, keep reading them, with a warning that they are deprecated, so that documents of 1.4.0 still work (`lib/expander/functions.js:44`, `:54`, and `:71`, `lib/expander/mappings.js:213`).
+- [ ] Write `[child, parent]` pairs, without `s` and `o`, when converting RML to YARRRML (`lib/yarrrml-generator.js:132-135`).
+- [ ] Update the test inputs with `, s]` and `, o]` in join conditions.
 - [ ] Combine several conditions with `rmlfn:and`, whose inputs are all the parameter `rmlfn:booleans`, in `combineConditions` (`lib/expander/functions.js:20`), which now uses `grel:boolean_and` and `grel:param_rep_b`.
 - [ ] In the RML Core generator, write a condition on a predicate-object combination as an `rml:condition` on each of its object maps, and a condition on an object as an `rml:condition` on its object map.
   The expander now wraps the object in `idlab-fn:trueCondition` (`wrapConditionAsFunction`, `lib/expander/functions.js:203`, called at lines 187 and 232) for every generator: keep the combined condition on the object in the expander, and let each generator write it (the generator of RML of rml.io can keep `idlab-fn:trueCondition`).
