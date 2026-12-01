@@ -1,0 +1,4 @@
+<http://example.org/1> <http://example.org/names> _:c .
+_:c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Bag> .
+_:c <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> "Alice" .
+_:c <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "Smith" .

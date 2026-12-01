@@ -1,0 +1,21 @@
+{
+  "people": [
+    {
+      "id": "alice",
+      "firstname": "Alice",
+      "lastname": "Smith",
+      "friends": [
+        "http://example.org/bob",
+        "http://example.org/carol"
+      ]
+    },
+    {
+      "id": "bob",
+      "firstname": "Bob",
+      "lastname": "Jones",
+      "friends": [
+        "http://example.org/alice"
+      ]
+    }
+  ]
+}

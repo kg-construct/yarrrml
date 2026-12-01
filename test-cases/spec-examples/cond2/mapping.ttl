@@ -1,0 +1,21 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:template "http://example.org/{ID}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:function ex:isSet ;
+        rml:input [
+          rml:parameter ex:input ;
+          rml:inputValueMap [ rml:reference "ID" ]
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate foaf:firstName ;
+    rml:objectMap [ rml:reference "firstname" ]
+  ] .

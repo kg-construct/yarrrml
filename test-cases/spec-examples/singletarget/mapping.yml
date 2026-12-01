@@ -1,0 +1,5 @@
+targets:
+  person-target:
+    access: data/dump.ttl.gz
+    serialization: turtle
+    compression: gzip

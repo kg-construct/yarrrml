@@ -1,0 +1,27 @@
+# Conformance and errors
+
+Spec: <https://w3id.org/yarrrml/spec#conformance-and-errors>
+
+Error and warning cases live next to the feature they break; this list maps every error and warning of the spec to its case.
+
+Errors (processor SHOULD reject):
+- [x] undefined source — DS-032 / target — TERMT-010
+- [x] target without a valid type — TGT-003
+- [x] required key without a value (target `access`) — CONF-001; missing `access` — DS-003, TGT-004
+- [x] unknown compression — DS-030, TGT-032
+- [x] join condition other than `equal` — JOIN-010
+- [x] inverse predicate with a literal object — PO-022
+- [x] annotation errors — VIEW-026…VIEW-034
+- [x] view without fields — VIEW-004; join without fields — VIEW-017; field with neither value nor nested fields — VIEW-012; join field without value — VIEW-019 or with nested fields — VIEW-018
+- [x] `[child expression, parent expression]` condition on an object that does not refer to another mapping — JOIN-011
+- [x] reference formulation neither given nor derivable — DS-014, DS-015; `access` values with different reference formulations — DS-005
+- [x] non-alphanumeric field name — VIEW-011
+- [x] parameter of a join condition with a third value — JOIN-009
+- [x] value the spec does not allow (`type: x` on a term) — CONF-002
+- [x] other errors in their sections: relative `base`/`ruleBase` — BASE-004…BASE-006; two rules with the same local name — BASE-016; prefix name ending in `.` — PFX-007; value without `~` that is not a source — DS-038, VIEW-005
+
+Warnings (rules still generated):
+- [x] document without `mappings` — CONF-003
+- [x] mapping without a source that uses references — MAP-003
+- [x] key together with its short key (last one used) — SC-027
+- [ ] feature the generated rules cannot express — no example in the spec of such a feature

@@ -1,0 +1,16 @@
+sources:
+  view2:
+    viewOn: view1
+    fields:
+      name2: $(name1)
+  view1:
+    viewOn: view2
+    fields:
+      name1: $(name2)
+mappings:
+  triplesMapPerson:
+    sources: view2
+    subjects: http://example.org/person/$(name2)
+    predicateobjects:
+    - predicates: http://example.org/hasName
+      objects: $(name2)

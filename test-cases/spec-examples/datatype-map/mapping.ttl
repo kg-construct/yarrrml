@@ -1,0 +1,12 @@
+@prefix ex: <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#measurement> a rml:TriplesMap ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:value ;
+    rml:objectMap [
+      rml:reference "value" ;
+      rml:datatypeMap [ rml:template "http://www.w3.org/2001/XMLSchema#{type}" ]
+    ]
+  ] .

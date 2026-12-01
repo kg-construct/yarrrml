@@ -1,0 +1,198 @@
+case,reason
+COND-001,BURP does not implement rml:condition (RML-FNML)
+COND-002,BURP does not implement rml:condition (RML-FNML)
+COND-003,BURP does not implement rml:condition (RML-FNML)
+COND-004,BURP does not implement rml:condition (RML-FNML)
+COND-005,BURP does not implement rml:condition (RML-FNML)
+SC-022,BURP does not implement rml:condition (RML-FNML)
+SC-023,BURP does not implement rml:condition (RML-FNML)
+EXPR-010,BURP's CSV reader drops the backslash of the column a\b
+DS-016,BURP downloads the relative csvw:url of a CSVW table
+DS-025,BURP downloads the relative csvw:url of a CSVW table
+VIEW-013,BURP fails on a left join with a record without match
+VIEW-015,BURP fails on a left join with a record without match
+VIEW-016,BURP fails on two joins with the same parent view
+MAP-002,BURP needs a logical source in every triples map (RML Core does not)
+GRAPH-004,RML Core shapes allow one graph map per subject map (see todo.csv)
+GRAPH-007,RML Core shapes allow one graph map per subject map (see todo.csv)
+BASE-012,BURP does not write logical targets (RML-IO)
+TERMT-001,BURP does not write logical targets (RML-IO)
+TERMT-002,BURP does not write logical targets (RML-IO)
+TERMT-003,BURP does not write logical targets (RML-IO)
+TERMT-004,BURP does not write logical targets (RML-IO)
+TERMT-005,BURP does not write logical targets (RML-IO)
+TERMT-006,BURP does not write logical targets (RML-IO)
+TERMT-007,BURP does not write logical targets (RML-IO)
+TERMT-008,BURP does not write logical targets (RML-IO)
+TERMT-009,BURP does not write logical targets (RML-IO)
+SC-024,BURP does not write logical targets (RML-IO)
+SC-025,BURP does not write logical targets (RML-IO)
+TGT-001,BURP does not write logical targets (RML-IO)
+TGT-002,BURP does not write logical targets (RML-IO)
+TGT-005,BURP does not write logical targets (RML-IO)
+TGT-006,BURP does not write logical targets (RML-IO)
+TGT-007,BURP does not write logical targets (RML-IO)
+TGT-008,BURP does not write logical targets (RML-IO)
+TGT-009,BURP does not write logical targets (RML-IO)
+TGT-010,BURP does not write logical targets (RML-IO)
+TGT-011,BURP does not write logical targets (RML-IO)
+TGT-012,BURP does not write logical targets (RML-IO)
+TGT-013,BURP does not write logical targets (RML-IO)
+TGT-014,BURP does not write logical targets (RML-IO)
+TGT-015,BURP does not write logical targets (RML-IO)
+TGT-016,BURP does not write logical targets (RML-IO)
+TGT-017,BURP does not write logical targets (RML-IO)
+TGT-018,BURP does not write logical targets (RML-IO)
+TGT-019,BURP does not write logical targets (RML-IO)
+TGT-020,BURP does not write logical targets (RML-IO)
+TGT-021,BURP does not write logical targets (RML-IO)
+TGT-022,BURP does not write logical targets (RML-IO)
+TGT-023,BURP does not write logical targets (RML-IO)
+TGT-024,BURP does not write logical targets (RML-IO)
+TGT-025,BURP does not write logical targets (RML-IO)
+TGT-026,BURP does not write logical targets (RML-IO)
+TGT-027,BURP does not write logical targets (RML-IO)
+TGT-028,BURP does not write logical targets (RML-IO)
+TGT-029,BURP does not write logical targets (RML-IO)
+TGT-030,BURP does not write logical targets (RML-IO)
+TGT-031,BURP does not write logical targets (RML-IO)
+TGT-033,BURP does not write logical targets (RML-IO)
+TGT-034,BURP does not write logical targets (RML-IO)
+TGT-035,BURP does not write logical targets (RML-IO)
+TGT-036,BURP does not write logical targets (RML-IO)
+TGT-037,BURP does not write logical targets (RML-IO)
+TGT-038,BURP does not write logical targets (RML-IO)
+TGT-039,BURP does not write logical targets (RML-IO)
+TGT-040,BURP does not write logical targets (RML-IO)
+TGT-041,BURP does not write logical targets (RML-IO)
+TGT-042,BURP does not write logical targets (RML-IO)
+TGT-043,BURP does not write logical targets (RML-IO)
+TGT-044,BURP does not write logical targets (RML-IO)
+TGT-045,BURP does not write logical targets (RML-IO)
+TGT-046,BURP does not write logical targets (RML-IO)
+TGT-047,BURP does not write logical targets (RML-IO)
+RMLTC0027a-JSON,known: BURP output differs from the RML test case also for the original RML
+RMLTC0032a,known: BURP needs a logical source in every triples map (RML Core does not)
+RMLTC0032d,known: BURP needs a logical source in every triples map (RML Core does not)
+RMLSTC0006a,database: BURP does not run it here
+RMLSTC0012b,known: BURP output differs from the RML test case also for the original RML
+RMLSTC0012c,known: BURP output differs from the RML test case also for the original RML
+RMLSTC0012e,known: BURP output differs from the RML test case also for the original RML
+RMLTTC0001a,logical target: BURP does not write logical targets
+RMLTTC0001b,logical target: BURP does not write logical targets
+RMLTTC0001c,logical target: BURP does not write logical targets
+RMLTTC0001d,logical target: BURP does not write logical targets
+RMLTTC0001e,logical target: BURP does not write logical targets
+RMLTTC0001f,logical target: BURP does not write logical targets
+RMLTTC0002a,logical target: BURP does not write logical targets
+RMLTTC0002b,logical target: BURP does not write logical targets
+RMLTTC0002c,logical target: BURP does not write logical targets
+RMLTTC0002d,logical target: BURP does not write logical targets
+RMLTTC0002e,logical target: BURP does not write logical targets
+RMLTTC0002f,logical target: BURP does not write logical targets
+RMLTTC0002g,logical target: BURP does not write logical targets
+RMLTTC0002h,logical target: BURP does not write logical targets
+RMLTTC0002i,logical target: BURP does not write logical targets
+RMLTTC0002j,logical target: BURP does not write logical targets
+RMLTTC0002k,logical target: BURP does not write logical targets
+RMLTTC0002l,logical target: BURP does not write logical targets
+RMLTTC0002m,logical target: BURP does not write logical targets
+RMLTTC0002n,logical target: BURP does not write logical targets
+RMLTTC0002o,logical target: BURP does not write logical targets
+RMLTTC0002p,logical target: BURP does not write logical targets
+RMLTTC0002q,logical target: BURP does not write logical targets
+RMLTTC0002r,logical target: BURP does not write logical targets
+RMLTTC0003a,logical target: BURP does not write logical targets
+RMLTTC0004a,logical target: BURP does not write logical targets
+RMLTTC0004b,logical target: BURP does not write logical targets
+RMLTTC0004c,logical target: BURP does not write logical targets
+RMLTTC0004e,logical target: BURP does not write logical targets
+RMLTTC0004f,logical target: BURP does not write logical targets
+RMLTTC0004g,logical target: BURP does not write logical targets
+RMLTTC0005a,logical target: BURP does not write logical targets
+RMLTTC0005b,logical target: BURP does not write logical targets
+RMLTTC0006b,logical target: BURP does not write logical targets
+RMLTTC0006c,logical target: BURP does not write logical targets
+RMLTTC0006d,logical target: BURP does not write logical targets
+RMLTTC0006e,logical target: BURP does not write logical targets
+RMLIOREGTC0004a,database: BURP does not run it here
+RMLIOREGTC0004b,database: BURP does not run it here
+RMLIOREGTC0004c,database: BURP does not run it here
+RMLIOREGTC0004d,database: BURP does not run it here
+RMLIOREGTC0004e,database: BURP does not run it here
+RMLIOREGTC0004f,database: BURP does not run it here
+RMLIOREGTC0004g,database: BURP does not run it here
+RMLIOREGTC0004h,database: BURP does not run it here
+RMLIOREGTC0004i,database: BURP does not run it here
+RMLIOREGTC0004j,database: BURP does not run it here
+RMLIOREGTC0004k,database: BURP does not run it here
+RMLIOREGTC0004l,database: BURP does not run it here
+RMLIOREGTC0004m,database: BURP does not run it here
+RMLIOREGTC0004n,database: BURP does not run it here
+RMLIOREGTC0004o,database: BURP does not run it here
+RMLIOREGTC0004p,database: BURP does not run it here
+RMLIOREGTC0004q,database: BURP does not run it here
+RMLIOREGTC0004r,database: BURP does not run it here
+RMLIOREGTC0004s,database: BURP does not run it here
+RMLIOREGTC0004t,database: BURP does not run it here
+RMLIOREGTC0004u,database: BURP does not run it here
+RMLIOREGTC0004v,database: BURP does not run it here
+RMLIOREGTC0004w,database: BURP does not run it here
+RMLIOREGTC0004x,database: BURP does not run it here
+RMLIOREGTC0004y,database: BURP does not run it here
+RMLIOREGTC0004z,database: BURP does not run it here
+RMLIOREGTC0005a,database: BURP does not run it here
+RMLIOREGTC0005b,database: BURP does not run it here
+RMLIOREGTC0005c,database: BURP does not run it here
+RMLIOREGTC0005d,database: BURP does not run it here
+RMLIOREGTC0005e,database: BURP does not run it here
+RMLIOREGTC0005f,database: BURP does not run it here
+RMLIOREGTC0005g,database: BURP does not run it here
+RMLIOREGTC0005i,database: BURP does not run it here
+RMLIOREGTC0005j,database: BURP does not run it here
+RMLIOREGTC0005k,database: BURP does not run it here
+RMLIOREGTC0005l,database: BURP does not run it here
+RMLIOREGTC0005m,database: BURP does not run it here
+RMLIOREGTC0005n,database: BURP does not run it here
+RMLIOREGTC0005o,database: BURP does not run it here
+RMLIOREGTC0005p,database: BURP does not run it here
+RMLIOREGTC0005q,database: BURP does not run it here
+RMLIOREGTC0005r,database: BURP does not run it here
+RMLIOREGTC0005s,database: BURP does not run it here
+RMLIOREGTC0005t,database: BURP does not run it here
+RMLIOREGTC0005u,database: BURP does not run it here
+RMLIOREGTC0005v,database: BURP does not run it here
+RMLIOREGTC0005w,database: BURP does not run it here
+RMLIOREGTC0005x,database: BURP does not run it here
+RMLIOREGTC0005y,database: BURP does not run it here
+RMLIOREGTC0005z,database: BURP does not run it here
+RMLIOREGTC0006a,database: BURP does not run it here
+RMLIOREGTC0006b,database: BURP does not run it here
+RMLIOREGTC0006c,database: BURP does not run it here
+RMLIOREGTC0006d,database: BURP does not run it here
+RMLIOREGTC0006e,database: BURP does not run it here
+RMLIOREGTC0006f,database: BURP does not run it here
+RMLIOREGTC0006g,database: BURP does not run it here
+RMLIOREGTC0006h,database: BURP does not run it here
+RMLIOREGTC0006i,database: BURP does not run it here
+RMLIOREGTC0006j,database: BURP does not run it here
+RMLIOREGTC0006k,database: BURP does not run it here
+RMLIOREGTC0006l,database: BURP does not run it here
+RMLIOREGTC0006m,database: BURP does not run it here
+RMLIOREGTC0006n,database: BURP does not run it here
+RMLIOREGTC0006p,database: BURP does not run it here
+RMLIOREGTC0006q,database: BURP does not run it here
+RMLIOREGTC0006r,database: BURP does not run it here
+RMLIOREGTC0006s,database: BURP does not run it here
+RMLIOREGTC0006t,database: BURP does not run it here
+RMLIOREGTC0006u,database: BURP does not run it here
+RMLIOREGTC0006v,database: BURP does not run it here
+RMLIOREGTC0006w,database: BURP does not run it here
+RMLIOREGTC0006x,database: BURP does not run it here
+RMLIOREGTC0006y,database: BURP does not run it here
+RMLIOREGTC0006z,database: BURP does not run it here
+RMLTC-CC-0010-Listb,known: BURP output differs from the RML test case also for the original RML
+RMLFNMLTC0032-CSV,known: BURP output differs from the RML test case also for the original RML
+RMLFNMLTC0081-CSV,known: BURP output differs from the RML test case also for the original RML
+RMLFNMLTC0200,known: BURP needs a logical source in every triples map (RML Core does not)
+RMLLVTC0010b,known: BURP output differs from the RML test case also for the original RML

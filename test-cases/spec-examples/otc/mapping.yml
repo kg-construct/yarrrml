@@ -1,0 +1,10 @@
+targets:
+  person-target: data/dump1.nq
+
+mappings:
+  person:
+    subjects:
+      - value: "http://example.org/$(id)"
+        targets:
+          - person-target
+          - [data/dump2.nq]

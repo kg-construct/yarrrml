@@ -1,0 +1,6 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/> .
+
+[] foaf:name "Alice"^^ex:string, "Smith"^^ex:anotherString .
+
+[] foaf:name "Bob"^^ex:string, "Jones"^^ex:anotherString .

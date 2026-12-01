@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/> .
+
+<http://example.org/person/alice/item/0> ex:type "book" .
+
+<http://example.org/person/alice/item/1> ex:type "pen" .
+
+<http://example.org/person/bob/item/0> ex:type "laptop" .

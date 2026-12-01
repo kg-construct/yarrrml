@@ -1,0 +1,17 @@
+# Expressions
+
+Spec: <https://w3id.org/yarrrml/spec#expressions>
+
+- [x] constant only — EXPR-001
+- [x] reference only `$(id)` — EXPR-002 (and BASE-001 as subject)
+- [x] constant + reference — EXPR-003
+- [x] several references — EXPR-004
+- [x] function used as an expression: object — FN-001, subject — FN-005, predicate — FN-006, graph — FN-016, view field — VIEW-035
+- [x] escape `\:` outside a reference — EXPR-005
+- [x] escapes inside a reference: `\(`, `\)` — EXPR-008; `\:` — EXPR-009; `\\` — EXPR-010
+- [x] YAML quoting before YARRRML: plain `foaf\:abc` — EXPR-005, double-quoted `"foaf\\:abc"` — EXPR-006, single-quoted `'foaf\:abc'` — EXPR-007
+- [x] prefixed name at the start of an expression is expanded — EXPR-011
+- [x] prefixed name not at the start is kept — EXPR-013
+- [x] a reference is never expanded: `$(foaf:name)` — EXPR-012
+
+Note: BURP cannot run EXPR-010 (its CSV reader drops the backslash of the column `a\b`); the expected RML follows RML Core, where `rml:reference` has no escapes.

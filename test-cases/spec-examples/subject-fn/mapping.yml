@@ -1,0 +1,6 @@
+mappings:
+  person:
+    subjects:
+      function: ex:toIRI
+      parameters:
+        - [ex:input, $(id)]

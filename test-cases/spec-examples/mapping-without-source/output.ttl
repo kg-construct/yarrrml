@@ -1,0 +1,4 @@
+@prefix ex: <http://example.org/> .
+
+ex:persons a ex:Dataset ;
+  ex:title "Persons" .

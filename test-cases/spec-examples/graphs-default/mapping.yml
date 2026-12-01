@@ -1,0 +1,8 @@
+mappings:
+  person:
+    graphs: defaultGraph
+    predicateobjects:
+     - [a, foaf:Person]
+     - predicates: foaf:firstName
+       objects: $(firstname)
+       graphs: ex:names

@@ -1,0 +1,11 @@
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects: http://example.org/$(id)
+    predicateobjects:
+      - predicates: ex:firstPart
+        objects:
+          function: ex:split
+          return: ex:firstOutput
+          parameters:
+            - [ex:input, $(name)]

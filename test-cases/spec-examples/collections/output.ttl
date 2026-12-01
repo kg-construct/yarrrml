@@ -1,0 +1,8 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <http://example.org/> .
+
+ex:alice ex:knows [ a rdf:Bag ; rdf:_1 ex:bob ; rdf:_2 ex:carol ] ;
+  ex:names ( "Alice" "Smith" ) .
+
+ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
+  ex:names ( "Bob" "Jones" ) .
