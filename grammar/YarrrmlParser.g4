@@ -383,20 +383,19 @@ parameters
     ;
 
 parameter
-    : LBRACK scalar COMMA term ( COMMA scalar )? COMMA? RBRACK      // [parameter, value] or [parameter, value, from]
+    : LBRACK scalar COMMA term COMMA? RBRACK      // [parameter, value]
     | LBRACE parameterEntry ( COMMA parameterEntry )* COMMA? RBRACE
     ;
 
 parameterEntry
     : parameterKey COLON scalar
     | valueKey COLON term
-    | FROM COLON scalar                       // s, subject, o, object
     ;
 
 // ================================================================ conditions
 
 // One condition or a YAML sequence of conditions, which all have to hold.
-// A condition is a function, or the short form [subject expression, object expression] of an equal condition.
+// A condition is a function, or a join condition: a [subject expression, object expression] pair.
 conditions
     : condition
     | LBRACK condition ( COMMA condition )* COMMA? RBRACK
@@ -493,6 +492,6 @@ keyword
     | INVERSEPREDICATES | INVERSEPREDICATE | I | OBJECTS | OBJECT | O | GRAPHS | GRAPH | G
     | VALUE | V | DATATYPE | LANGUAGE | CONDITIONS | CONDITION | C
     | GATHER | GATHER_AS | STRATEGY | EMPTY_KEY | LIST | BAG | SEQ | ALT
-    | FUNCTION | FN | F | PARAMETERS | PMS | PARAMETER | PM | RETURN | FROM
+    | FUNCTION | FN | F | PARAMETERS | PMS | PARAMETER | PM | RETURN
     | EMAIL | WEBSITE
     ;

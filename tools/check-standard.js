@@ -17,9 +17,10 @@ const STANDARD = path.join(SPEC_DIR, 'standard.html');
 // What standard.html must not mention: profiles, modules, other versions of RML, and implementations.
 const FORBIDDEN = /\b(profiles?|R2RML|\[R2\]RML|RML[- ]Core|RML-IO|RML-FNML|RML-CC|RML-LV|RMLT|RML\.io|RMLMapper|FnML|DataIO|YARRRML[- ]Parser|reference implementation|Yatter|Morph-KGC|external references?)\b/gi;
 const BALANCED = ['section', 'div', 'pre', 'table', 'dl', 'ul', 'p'];
-// A function in YARRRML (function: f, or function: [f, return]) or in RML (rml:function f) is one of rmlfn, or equal (rule 8).
+// A function in YARRRML (function: f, or function: [f, return]) or in RML (rml:function f) is one of rmlfn,
+// with or without its prefix (rule 8).
 const FUNCTION = /(?:function:\s*\[?|rml:function\s+)([^\s,\]]+)/g;
-const ALLOWED_FUNCTION = name => name.startsWith('rmlfn:') || name === 'equal';
+const ALLOWED_FUNCTION = name => name.startsWith('rmlfn:') || !name.includes(':');
 
 const bodyOf = html => html.slice(html.indexOf('<body>'));
 

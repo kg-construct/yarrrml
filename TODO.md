@@ -2,12 +2,10 @@
 
 ## Now
 
-- I don't want a separate non-prefixed 'equal': all functions of rmlfn can also be used without prefix, period.
-
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
-- After the release, decide whether to send `../yatter-divergences.md` to Yatter, `../morph-kgc-divergences.md` to Morph-KGC, and `../yarrrml-cc-divergences.md` to the authors of YARRRML-CC, and post the comments of `../kg-construct-issue-comments.md` on the issues of `kg-construct/yarrrml`.
+- After the release, decide whether to send `../_analysis/yatter-divergences.md` to Yatter, `../_analysis/morph-kgc-divergences.md` to Morph-KGC, and `../_analysis/yarrrml-cc-divergences.md` to the authors of YARRRML-CC, and post the comments of `../_analysis/kg-construct-issue-comments.md` on the issues of `kg-construct/yarrrml`.
 
 ## Later
 

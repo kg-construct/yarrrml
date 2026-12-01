@@ -177,7 +177,7 @@ The other points of issue 18 need nothing in the parser: it already gives every 
 
 ## 11. The functions of RML-FNML, and conditions on objects (issue 19)
 
-The spec uses only the functions of `https://w3id.org/rml/fnml/functions#` (prefix `rmlfn`), described in `../rml-fnml-functions.ttl`, also for the functions that the parser adds itself.
+The spec uses only the functions of `https://w3id.org/rml/fnml/functions#` (prefix `rmlfn`), described in `../_analysis/rml-fnml-functions.ttl`, also for the functions that the parser adds itself.
 A condition on a predicate-object combination or on an object is an `rml:condition` on the object map, as on the subject map, instead of a function around the object.
 
 ```turtle
@@ -186,15 +186,18 @@ rml:objectMap [
   rml:condition [
     rml:functionExecution [
       rml:function rmlfn:notEqual ;
-      rml:input [ rml:parameter rmlfn:input ; rml:inputValueMap [ rml:reference "firstname" ] ],
-                [ rml:parameter rmlfn:otherInput ; rml:inputValue "unknown" ]
+      rml:input [ rml:parameter rmlfn:str1 ; rml:inputValueMap [ rml:reference "firstname" ] ],
+                [ rml:parameter rmlfn:str2 ; rml:inputValue "unknown" ]
     ]
   ]
 ]
 ```
 
-- [ ] Give `equal` as `rmlfn:equal`, with `rmlfn:input` for `str1` and `rmlfn:otherInput` for `str2`, in `convertEqualToIDLabEqual` (`lib/abstract-generator.js:591`), which now gives `idlab-fn:equal` with `grel:valueParameter` and `grel:valueParameter2`.
+- [ ] Read a function, parameter, or output name without a prefix (no colon) as a name of `rmlfn`: `toUpperCase` is `rmlfn:toUpperCase`, `input` is `rmlfn:input`, and `[parseURL, domainOutput]` is `[rmlfn:parseURL, rmlfn:domainOutput]`. There is no separate YARRRML function `equal`: it is `rmlfn:equal`.
+- [ ] Give `equal` as `rmlfn:equal`, with `rmlfn:str1` for `str1` and `rmlfn:str2` for `str2`, in `convertEqualToIDLabEqual` (`lib/abstract-generator.js:591`), which now gives `idlab-fn:equal` with `grel:valueParameter` and `grel:valueParameter2`; `str1` and `str2` without prefix are the names `rmlfn:str1` and `rmlfn:str2`.
 - [ ] Leave out `rml:return idlab-fn:_boolOut` of a condition without a function in `_generateFNMLConditionOnSubjectMap` (`lib/rmlkgc-generator.js:745`): `rmlfn:booleanOutput` is the only output of `rmlfn:equal`.
+- [ ] Give `equal` to every condition with only `parameters`: on a mapping, a predicate-object combination, and an object, also in a YAML sequence of conditions. Today only a single condition on a mapping gets it (`_generateFNMLConditionOnSubjectMap`); `combineConditions` (`lib/expander/functions.js:20`) nests one in a sequence without a function, and the generator fails ("Cannot read properties of undefined (reading 'startsWith')") on `example-cond-several`.
+- [ ] A join condition is only a `[child, parent]` pair: the spec no longer has the long form (`function: equal` with `str1` and `str2`) nor `from` (`s`, `o`, `subject`, `object`). Keep reading them, with a warning that they are deprecated, so that documents of 1.4.0 still work (`lib/expander/functions.js:44`, `lib/expander/mappings.js:213`); write `[child, parent]` pairs when converting RML to YARRRML (`lib/yarrrml-generator.js:132`); and update the tests that use the long form.
 - [ ] Combine several conditions with `rmlfn:and`, whose inputs are all the parameter `rmlfn:booleans`, in `combineConditions` (`lib/expander/functions.js:20`), which now uses `grel:boolean_and` and `grel:param_rep_b`.
 - [ ] In the RML Core generator, write a condition on a predicate-object combination as an `rml:condition` on each of its object maps, and a condition on an object as an `rml:condition` on its object map.
   The expander now wraps the object in `idlab-fn:trueCondition` (`wrapConditionAsFunction`, `lib/expander/functions.js:203`, called at lines 187 and 232) for every generator: keep the combined condition on the object in the expander, and let each generator write it (the generator of RML of rml.io can keep `idlab-fn:trueCondition`).
@@ -205,6 +208,6 @@ rml:objectMap [
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, set `PARSER_PENDING` to `false` in `tools/parser-pending.js`, which disables the scripts until then.
-- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond-several`, and `example-cond-object` (issue 19) was written by hand.
+- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
 - [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.

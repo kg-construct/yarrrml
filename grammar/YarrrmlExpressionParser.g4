@@ -96,7 +96,7 @@ constant
 
 iri
     : PNAME_NS NAME?      // prefixed name
-    | NAME                // a name without prefix, such as equal
+    | NAME                // a name of rmlfn without its prefix, such as equal
     | absoluteIri
     ;
 
