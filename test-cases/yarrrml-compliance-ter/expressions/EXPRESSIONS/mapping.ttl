@@ -1,0 +1,198 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# EXPR-001: Constant expression
+<#constant-expression-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:constant <http://example.org/alice> ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# EXPR-002: Reference expression
+<#reference-expression-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "reference-expression/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# EXPR-003: Constant and reference
+<#constant-and-reference-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "constant-and-reference/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:template "Dr. {name}" ;
+      rml:termType rml:Literal
+    ]
+  ] .
+
+# EXPR-004: Several references
+<#several-references-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "several-references/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{a}/{b}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# EXPR-005: Escaped colon outside a reference (plain YAML string)
+<#escaped-colon-outside-a-reference-plain-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .
+
+# EXPR-006: Escaped colon in a double-quoted YAML string
+<#escaped-colon-in-a-double-quoted-yaml-st-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .
+
+# EXPR-007: Escaped colon in a single-quoted YAML string
+<#escaped-colon-in-a-single-quoted-yaml-st-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .
+
+# EXPR-008: Escaped parentheses inside a reference
+<#escaped-parentheses-inside-a-reference-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "escaped-parentheses-inside-a-reference/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "a(b)" ]
+  ] .
+
+# EXPR-009: Escaped colon inside a reference
+<#escaped-colon-inside-a-reference-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "escaped-colon-inside-a-reference/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "a:b" ]
+  ] .
+
+# EXPR-011: Prefixed name at the start of an expression
+<#prefixed-name-at-the-start-of-an-express-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://xmlns.com/foaf/0.1/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# EXPR-012: Reference is never expanded
+<#reference-is-never-expanded-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "reference-is-never-expanded/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "foaf:name" ]
+  ] .
+
+# EXPR-013: Prefixed name not at the start
+<#prefixed-name-not-at-the-start-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "see foaf:name" ]
+  ] .

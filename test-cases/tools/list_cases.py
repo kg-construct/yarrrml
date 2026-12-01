@@ -65,9 +65,10 @@ def main():
     for folder, title in COMPLIANCE_SECTIONS:
         for d in sorted(p for p in (ROOT / "yarrrml-compliance" / folder).iterdir() if p.is_dir()):
             rows.append(row(f"YARRRMLTC-{d.name}", "yarrrml-compliance", folder, d, limits))
-    for folder, title in COMPLIANCE_SECTIONS:
-        for d in sorted(p for p in (ROOT / "yarrrml-compliance-bis" / folder).iterdir() if p.is_dir()):
-            rows.append(row(f"YARRRMLTC-BIS-{d.name}", "yarrrml-compliance-bis", folder, d, limits))
+    for version in ("bis", "ter"):
+        for folder, title in COMPLIANCE_SECTIONS:
+            for d in sorted(p for p in (ROOT / f"yarrrml-compliance-{version}" / folder).iterdir() if p.is_dir()):
+                rows.append(row(f"YARRRMLTC-{version.upper()}-{d.name}", f"yarrrml-compliance-{version}", folder, d, limits))
     text = (ROOT / "spec-examples" / "examples.md").read_text(encoding="utf-8")
     for section, name in re.findall(r"\| ([^|]+) \| \[([^\]]+)\]\(", text):
         rows.append(row(f"YARRRMLTC-EX-{name}", "spec-examples", section.strip(), ROOT / "spec-examples" / name, limits))

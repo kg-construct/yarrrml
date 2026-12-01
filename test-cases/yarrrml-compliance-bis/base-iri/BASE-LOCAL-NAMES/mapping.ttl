@@ -19,7 +19,7 @@
   ] .
 
 # BASE-015: Local name with a non-ASCII letter
-<#café> a rml:TriplesMap ;
+<#local-name-with-a-non-ascii-letter-café> a rml:TriplesMap ;
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;

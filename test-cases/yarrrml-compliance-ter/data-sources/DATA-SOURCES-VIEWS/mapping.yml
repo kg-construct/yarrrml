@@ -1,0 +1,226 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+sources:
+  view-on-a-source-under-a-key-s: view-on-a-source-under-a-key/data.csv~csv
+  view-on-a-source-under-a-key-v:
+    viewOn: view-on-a-source-under-a-key-s
+    fields:
+      id: $(id)
+  view-on-a-view-v1:
+    viewOn: view-on-a-view/data.csv~csv
+    fields:
+      id: $(id)
+  view-on-a-view-v:
+    viewOn: view-on-a-view-v1
+    fields:
+      key: $(id)
+  view-on-an-inline-source-long-form-v:
+    viewOn:
+      access: view-on-an-inline-source-long-form/data.csv
+      referenceFormulation: csv
+    fields:
+      id: $(id)
+  field-in-the-long-form-v:
+    viewOn: field-in-the-long-form/data.csv~csv
+    fields:
+      id:
+        value: $(id)
+  iterable-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+  iterable-field-with-a-reference-formulat-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        referenceFormulation: jsonpath
+        fields:
+          type: $($.type)
+  nested-fields-over-the-value-of-a-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      pets:
+        value: $($.pets)
+        fields:
+          pet:
+            referenceFormulation: csv
+            fields:
+              species: $(species)
+  index-of-a-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+  innerjoin-mail:
+    viewOn: mail.csv~csv
+    fields:
+      who: $(who)
+      email: $(email)
+  innerjoin-v:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    innerJoin:
+      - parent: innerjoin-mail
+        condition: [$(name), $(who)]
+        fields:
+          email: $(email)
+  annotation-irisafe-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - iriSafe: id
+  annotation-notnull-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - notNull: [id, name]
+  annotation-unique-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - unique: id
+  annotation-primarykey-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - primaryKey: [id, name]
+  annotation-inclusion-t:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+    annotations:
+      - unique: id
+  annotation-inclusion-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - inclusion: id
+        targetView: annotation-inclusion-t
+        targetFields: id
+  annotation-foreignkey-t:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+    annotations:
+      - unique: id
+  annotation-foreignkey-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - foreignKey: id
+        targetView: annotation-foreignkey-t
+        targetFields: id
+  field-with-a-function-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      up:
+        function: grel:toUpperCase
+        parameters:
+          - [grel:valueParam, $(name)]
+mappings:
+  view-on-a-source-under-a-key-person:
+    sources: view-on-a-source-under-a-key-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  view-on-a-view-person:
+    sources: view-on-a-view-v
+    subjects: http://example.org/$(key)
+    po:
+      - [a, foaf:Person]
+  view-on-an-inline-source-long-form-person:
+    sources: view-on-an-inline-source-long-form-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  field-in-the-long-form-person:
+    sources: field-in-the-long-form-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  iterable-field-person:
+    sources: iterable-field-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(item.type)]
+  iterable-field-with-a-reference-formulat-person:
+    sources: iterable-field-with-a-reference-formulat-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(item.type)]
+  nested-fields-over-the-value-of-a-field-person:
+    sources: nested-fields-over-the-value-of-a-field-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(pets.pet.species)]
+  index-of-a-field-person:
+    sources: index-of-a-field-v
+    subjects: http://example.org/$(id)/item/$(item.#)
+    po:
+      - [rdfs:label, $(item.type)]
+  innerjoin-person:
+    sources: innerjoin-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+      - [foaf:mbox, $(email)]
+  annotation-irisafe-person:
+    sources: annotation-irisafe-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-notnull-person:
+    sources: annotation-notnull-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-unique-person:
+    sources: annotation-unique-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-primarykey-person:
+    sources: annotation-primarykey-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-inclusion-person:
+    sources: annotation-inclusion-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-foreignkey-person:
+    sources: annotation-foreignkey-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  field-with-a-function-person:
+    sources: field-with-a-function-v
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(up)]

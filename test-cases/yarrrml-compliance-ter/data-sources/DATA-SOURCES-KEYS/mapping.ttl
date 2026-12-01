@@ -1,0 +1,439 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# DS-001: Source with access and referenceFormulation
+<#source-with-access-and-referenceformulat-person> a rml:TriplesMap ;
+  rml:logicalSource <#source-with-access-and-referenceformulat-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#source-with-access-and-referenceformulat-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# DS-002: type: localfile
+<#type-localfile-person> a rml:TriplesMap ;
+  rml:logicalSource <#type-localfile-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#type-localfile-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# DS-004: access as a YAML sequence
+<#access-as-a-yaml-sequence-person_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "a.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#access-as-a-yaml-sequence-person_1> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "b.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-006: referenceFormulation: jsonpath
+<#referenceformulation-jsonpath-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-007: referenceFormulation: xpath
+<#referenceformulation-xpath-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.xml" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:XPath ;
+    rml:iterator "/people/person"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-010: Default reference formulation of .csv
+<#default-reference-formulation-of-csv-person> a rml:TriplesMap ;
+  rml:logicalSource <#default-reference-formulation-of-csv-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#default-reference-formulation-of-csv-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# DS-011: Default reference formulation of .json
+<#default-reference-formulation-of-json-person> a rml:TriplesMap ;
+  rml:logicalSource <#default-reference-formulation-of-json-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#default-reference-formulation-of-json-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.people[*]" .
+
+# DS-012: Default reference formulation of .xml
+<#default-reference-formulation-of-xml-person> a rml:TriplesMap ;
+  rml:logicalSource <#default-reference-formulation-of-xml-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#default-reference-formulation-of-xml-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.xml" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:XPath ;
+  rml:iterator "/people/person" .
+
+# DS-017: Default delimiter
+<#default-delimiter-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-018: Encoding utf-16
+<#encoding-utf-16-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "encoding-utf-16/data.csv" ;
+      rml:root rml:MappingDirectory ;
+      rml:encoding rml:UTF-16
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-019: Encoding utf-8
+<#encoding-utf-8-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory ;
+      rml:encoding rml:UTF-8
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-020: nullValues with one value
+<#nullvalues-with-one-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "nullvalues-with-one-value/data.csv" ;
+      rml:root rml:MappingDirectory ;
+      rml:null "NULL"
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# DS-021: nullValues with a YAML sequence
+<#nullvalues-with-a-yaml-sequence-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "nullvalues-with-a-yaml-sequence/data.csv" ;
+      rml:root rml:MappingDirectory ;
+      rml:null "", "NULL"
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# DS-022: nullValue
+<#nullvalue-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "nullvalue/data.csv" ;
+      rml:root rml:MappingDirectory ;
+      rml:null "NULL"
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# DS-023: root: mapping
+<#root-mapping-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-024: root: cwd
+<#root-cwd-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:CurrentWorkingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-026: compression: gzip
+<#compression-gzip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv.gz" ;
+      rml:root rml:MappingDirectory ;
+      rml:compression rml:gzip
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-027: compression: zip
+<#compression-zip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv.zip" ;
+      rml:root rml:MappingDirectory ;
+      rml:compression rml:zip
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-028: compression: targz
+<#compression-targz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv.tar.gz" ;
+      rml:root rml:MappingDirectory ;
+      rml:compression rml:targz
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-029: compression: tarxz
+<#compression-tarxz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv.tar.xz" ;
+      rml:root rml:MappingDirectory ;
+      rml:compression rml:tarxz
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-033: Short form with iterator
+<#short-form-with-iterator-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-034: Short form without iterator
+<#short-form-without-iterator-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-035: Short form as a string
+<#short-form-as-a-string-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-036: Access with a ~
+<#access-with-a-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "my~data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-037: Short form at the root without reference formulation
+<#short-form-at-the-root-without-reference-person> a rml:TriplesMap ;
+  rml:logicalSource <#short-form-at-the-root-without-reference-s> ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#short-form-at-the-root-without-reference-s> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.people[*]" .

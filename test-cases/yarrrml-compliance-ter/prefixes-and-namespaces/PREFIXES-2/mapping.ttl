@@ -1,0 +1,34 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# PFX-003: Custom prefix overrides a predefined prefix
+<#custom-prefix-overrides-a-predefined-pre-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/myschema/name> ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# PFX-012: Prefix with the name of a scheme
+<#prefix-with-the-name-of-a-scheme-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "prefix-with-the-name-of-a-scheme/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:isbn ] ;
+    rml:objectMap [ rml:constant <http://example.org/urn/isbn:1> ]
+  ] .

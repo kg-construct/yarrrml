@@ -1,6 +1,9 @@
-"""Build the grouped version of the YARRRML compliance cases (yarrrml-compliance-bis/) from the atomic ones.
+"""Build a grouped version of the YARRRML compliance cases from the atomic ones.
 
-    python tools/build_compliance_bis.py
+    python tools/build_compliance_grouped.py [--version bis|ter]
+
+bis: yarrrml-compliance-bis/ (groups.yml: the values of one feature per case);
+ter: yarrrml-compliance-ter/ (groups.yml: the cases of one spec subsection or section per case, packed greedily).
 
 yarrrml-compliance-bis/groups.yml lists groups of atomic cases (yarrrml-compliance/) that test the values of one
 feature. Every group becomes one case: the YARRRML documents of its cases merged into one document, in which
@@ -16,7 +19,7 @@ import sys
 from collections import Counter
 from io import StringIO
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from ruamel.yaml import YAML
 from ruamel.yaml.comments import CommentedMap
@@ -94,15 +97,46 @@ def renamed_map(m, label):
 
 
 def encode(name):
-    return quote(name, safe=IUNRESERVED + "".join(chr(c) for c in range(0x80, 0x250)))
+    """A local name as in an IRI: characters outside iunreserved percent-encoded as UTF-8; non-ASCII letters kept."""
+    return "".join(c if c.isascii() and (c.isalnum() or c in IUNRESERVED) or not c.isascii() else quote(c, safe="")
+                   for c in name)
+
+
+def check_mergeable(cases):
+    """Raise NotMergeable when the cases cannot be one document without changing what one of them means."""
+    declared, uses = {}, {}
+    for d in cases:
+        m = readme(d)
+        if m["error"] or m["warning"]:
+            raise NotMergeable(f"{d.name} expects an error or a warning")
+        yml = (d / "mapping.yml").read_text(encoding="utf-8")
+        doc = yaml.load(yml)
+        unknown = [k for k in doc if k not in TOP_KEYS]
+        if unknown:
+            raise NotMergeable(f"{d.name} has the root key(s) {unknown}")
+        keys = {k for kind in ("sources", "targets", "mappings") for k in (doc.get(kind) or {})}
+        rml = (d / "mapping.ttl").read_text(encoding="utf-8")
+        for name in set(re.findall(r"<#([^>]+)>", rml)):
+            base = re.sub(r"_(\d+|inverse_\d+)$", "", unquote(name))
+            if base not in keys:
+                raise NotMergeable(f"{d.name} has the rule <#{name}>, which is not named after a key of its document")
+        own = dict(doc.get("prefixes") or {})
+        for p, ns in own.items():
+            if declared.get(p, ns) != ns:
+                raise NotMergeable(f"prefix {p} differs")
+            declared[p] = ns
+        uses[d] = (own, {p for p in re.findall(r"(?<![\w$(\\-])([A-Za-z][\w.-]*):(?![ /])", yml)})
+    # a prefix that one case declares must not change the prefixed names of another case
+    for d, (own, used) in uses.items():
+        for p in used:
+            if p in declared and own.get(p) != declared[p]:
+                raise NotMergeable(f"the prefix {p} that another case declares changes {d.name}")
 
 
 def merge_group(group, out_dir: Path):
     cases = [ATOMIC / group["section"] / c for c in group["cases"]]
+    check_mergeable(cases)
     metas = [readme(d) for d in cases]
-    for d, m in zip(cases, metas):
-        if m["error"] or m["warning"]:
-            raise NotMergeable(f"{d.name} expects an error or a warning")
     taken = set()
     labels = [slug(m["title"], taken) for m in metas]
 
@@ -227,12 +261,55 @@ def merge_group(group, out_dir: Path):
     return [d.name for d in cases]
 
 
+def mergeable(cases):
+    try:
+        check_mergeable(cases)
+        return True
+    except NotMergeable:
+        return False
+
+
+def expand_greedy(groups, limits):
+    """Groups with greedy: true are packed: the cases that BURP checks, those it cannot check and those without output
+    are packed apart; a case that cannot be merged with a pack starts a new pack."""
+    out = []
+    for g in groups:
+        if not g.get("greedy"):
+            out.append(g)
+            continue
+        classes = {}
+        for c in g["cases"]:
+            d = ATOMIC / g["section"] / c
+            if readme(d)["error"] or readme(d)["warning"] or not mergeable([d]):
+                continue
+            kind = "not-checked" if c in limits else "no-output" if not (d / "output.nq").exists() else ""
+            packs = classes.setdefault(kind, [])
+            for pack in packs:
+                if mergeable([ATOMIC / g["section"] / x for x in pack + [c]]):
+                    pack.append(c)
+                    break
+            else:
+                packs.append([c])
+        for kind, packs in classes.items():
+            for i, pack in enumerate(packs):
+                if len(pack) < 2:
+                    continue
+                suffix = (f"-{kind.upper()}" if kind else "") + (f"-{i + 1}" if len(packs) > 1 else "")
+                note = {"not-checked": " (not checked by BURP)", "no-output": " (no output)"}.get(kind, "")
+                out.append({"section": g["section"], "id": g["id"] + suffix, "title": g["title"] + note, "cases": pack})
+    return out
+
+
 def main():
+    global BIS
+    version = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else "bis"
+    BIS = ROOT / f"yarrrml-compliance-{version}"
     groups = yaml.load((BIS / "groups.yml").read_text(encoding="utf-8"))
     for d in BIS.iterdir():
         if d.is_dir():
             shutil.rmtree(d)
     limits = {r["case"]: r["reason"] for r in csv.DictReader(open(ROOT / "tools" / "burp-limitations.csv", encoding="utf-8"))}
+    groups = expand_greedy(groups, limits)
     grouped, new_limits, n_groups, failed = {}, [], 0, []
     for g in groups:
         try:
@@ -246,7 +323,7 @@ def main():
             grouped[c] = g["id"]
         reasons = sorted({limits[c] for c in members if c in limits})
         if reasons:
-            new_limits.append((g["id"], "contains " + ", ".join(c for c in members if c in limits) + ": " + "; ".join(reasons)))
+            new_limits.append((g["id"], f"contains [{version}] " + ", ".join(c for c in members if c in limits) + ": " + "; ".join(reasons)))
     n_copied = 0
     for section in sorted(p for p in ATOMIC.iterdir() if p.is_dir()):
         for d in sorted(p for p in section.iterdir() if p.is_dir()):
@@ -255,8 +332,8 @@ def main():
                 n_copied += 1
     titles = {d.name: readme(d)["title"] for d in ATOMIC.glob("*/*") if d.is_dir()}
     for section in sorted(p for p in BIS.iterdir() if p.is_dir()):
-        lines = [f"# {section.name} (grouped version)", "",
-                 f"Generated by `tools/build_compliance_bis.py` from [yarrrml-compliance/{section.name}](../../yarrrml-compliance/{section.name}/); "
+        lines = [f"# {section.name} (version {version})", "",
+                 f"Generated by `tools/build_compliance_grouped.py --version {version}` from [yarrrml-compliance/{section.name}](../../yarrrml-compliance/{section.name}/); "
                  "do not edit. The checklist of the section is in the atomic version.", "",
                  "| Case | Title | Atomic cases |", "| --- | --- | --- |"]
         for d in sorted(p for p in section.iterdir() if p.is_dir()):
@@ -270,7 +347,9 @@ def main():
             for d in sorted(p for p in section.iterdir() if p.is_dir()):
                 w.writerow([d.name, grouped.get(d.name, d.name)])
     lim_path = ROOT / "tools" / "burp-limitations.csv"
-    rows = [r for r in csv.DictReader(open(lim_path, encoding="utf-8")) if not r["reason"].startswith("contains ")]
+    own = {g["id"] for g in groups}
+    rows = [r for r in csv.DictReader(open(lim_path, encoding="utf-8"))
+            if not (r["reason"].startswith("contains ") and (r["case"] in own or r["reason"].startswith(f"contains [{version}]")))]
     with open(lim_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["case", "reason"])

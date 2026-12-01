@@ -1,0 +1,1205 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+# TGT-001: Target with access and type
+<#target-with-access-and-type-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#target-with-access-and-type-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#target-with-access-and-type-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "target-with-access-and-type/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-002: Target without type
+<#target-without-type-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#target-without-type-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#target-without-type-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "target-without-type/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-005: serialization: nquads
+<#serialization-nquads-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-nquads-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-nquads-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-nquads/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-006: serialization: jsonld
+<#serialization-jsonld-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-jsonld-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-jsonld-t> a rml:LogicalTarget ;
+  rml:serialization formats:JSON-LD ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.jsonld" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-007: serialization: n3
+<#serialization-n3-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-n3-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-n3-t> a rml:LogicalTarget ;
+  rml:serialization formats:N3 ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.n3" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-008: serialization: ntriples
+<#serialization-ntriples-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-ntriples-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-ntriples-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Triples ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nt" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-009: serialization: ldpatch
+<#serialization-ldpatch-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-ldpatch-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-ldpatch-t> a rml:LogicalTarget ;
+  rml:serialization formats:LD_Patch ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.ldp" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-010: serialization: microdata
+<#serialization-microdata-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-microdata-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-microdata-t> a rml:LogicalTarget ;
+  rml:serialization formats:microdata ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-microdata/dump.html" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-011: serialization: owlxml
+<#serialization-owlxml-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-owlxml-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-owlxml-t> a rml:LogicalTarget ;
+  rml:serialization formats:OWL_XML ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.owx" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-012: serialization: owlfunctional
+<#serialization-owlfunctional-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-owlfunctional-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-owlfunctional-t> a rml:LogicalTarget ;
+  rml:serialization formats:OWL_Functional ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.ofn" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-013: serialization: owlmanchester
+<#serialization-owlmanchester-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-owlmanchester-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-owlmanchester-t> a rml:LogicalTarget ;
+  rml:serialization formats:OWL_Manchester ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.omn" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-014: serialization: powder
+<#serialization-powder-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-powder-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-powder-t> a rml:LogicalTarget ;
+  rml:serialization formats:POWDER ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-powder/dump.xml" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-015: serialization: powder-s
+<#serialization-powder-s-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-powder-s-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-powder-s-t> a rml:LogicalTarget ;
+  rml:serialization formats:POWDER-S ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-powder-s/dump.xml" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-016: serialization: prov-n
+<#serialization-prov-n-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-prov-n-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-prov-n-t> a rml:LogicalTarget ;
+  rml:serialization formats:PROV-N ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.provn" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-017: serialization: prov-xml
+<#serialization-prov-xml-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-prov-xml-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-prov-xml-t> a rml:LogicalTarget ;
+  rml:serialization formats:PROV-XML ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.provx" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-018: serialization: rdfa
+<#serialization-rdfa-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-rdfa-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-rdfa-t> a rml:LogicalTarget ;
+  rml:serialization formats:RDFa ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-rdfa/dump.html" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-019: serialization: rdfjson
+<#serialization-rdfjson-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-rdfjson-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-rdfjson-t> a rml:LogicalTarget ;
+  rml:serialization formats:RDF_JSON ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.rj" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-020: serialization: rdfxml
+<#serialization-rdfxml-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-rdfxml-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-rdfxml-t> a rml:LogicalTarget ;
+  rml:serialization formats:RDF_XML ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.rdf" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-021: serialization: rifxml
+<#serialization-rifxml-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-rifxml-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-rifxml-t> a rml:LogicalTarget ;
+  rml:serialization formats:RIF_XML ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.rif" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-022: serialization: sparqlxml
+<#serialization-sparqlxml-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-sparqlxml-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-sparqlxml-t> a rml:LogicalTarget ;
+  rml:serialization formats:SPARQL_Results_XML ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.srx" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-023: serialization: sparqljson
+<#serialization-sparqljson-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-sparqljson-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-sparqljson-t> a rml:LogicalTarget ;
+  rml:serialization formats:SPARQL_Results_JSON ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.srj" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-024: serialization: sparqlcsv
+<#serialization-sparqlcsv-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-sparqlcsv-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-sparqlcsv-t> a rml:LogicalTarget ;
+  rml:serialization formats:SPARQL_Results_CSV ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.csv" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-025: serialization: sparqltsv
+<#serialization-sparqltsv-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-sparqltsv-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-sparqltsv-t> a rml:LogicalTarget ;
+  rml:serialization formats:SPARQL_Results_TSV ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.tsv" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-026: serialization: turtle
+<#serialization-turtle-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-turtle-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-turtle-t> a rml:LogicalTarget ;
+  rml:serialization formats:Turtle ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "serialization-turtle/dump.ttl" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-027: serialization: trig
+<#serialization-trig-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#serialization-trig-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#serialization-trig-t> a rml:LogicalTarget ;
+  rml:serialization formats:TriG ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.trig" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-028: compression: gzip
+<#compression-gzip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-gzip-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-gzip-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+# TGT-029: compression: zip
+<#compression-zip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-zip-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-zip-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.zip" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:zip
+  ] .
+
+# TGT-030: compression: targz
+<#compression-targz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-targz-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-targz-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.tar.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:targz
+  ] .
+
+# TGT-031: compression: tarxz
+<#compression-tarxz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-tarxz-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-tarxz-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.tar.xz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:tarxz
+  ] .
+
+# TGT-033: encoding: utf-16
+<#encoding-utf-16-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#encoding-utf-16-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#encoding-utf-16-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "encoding-utf-16/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:encoding rml:UTF-16
+  ] .
+
+# TGT-034: encoding: utf-8
+<#encoding-utf-8-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#encoding-utf-8-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#encoding-utf-8-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "encoding-utf-8/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:encoding rml:UTF-8
+  ] .
+
+# TGT-035: mode: write
+<#mode-write-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-write-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-write-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-write/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:Write
+  ] .
+
+# TGT-036: mode: append
+<#mode-append-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-append-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-append-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-append/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:Append
+  ] .
+
+# TGT-037: mode: read
+<#mode-read-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-read-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-read-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-read/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:Read
+  ] .
+
+# TGT-038: mode: readwrite
+<#mode-readwrite-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-readwrite-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-readwrite-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-readwrite/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:ReadWrite
+  ] .
+
+# TGT-039: mode: writeread
+<#mode-writeread-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-writeread-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-writeread-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-writeread/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:WriteRead
+  ] .
+
+# TGT-040: mode: appendread
+<#mode-appendread-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#mode-appendread-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#mode-appendread-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "mode-appendread/dump.nq" ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:AppendRead
+  ] .
+
+# TGT-041: root: mapping
+<#root-mapping-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#root-mapping-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#root-mapping-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "root-mapping/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-042: root: cwd
+<#root-cwd-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:CurrentWorkingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#root-cwd-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#root-cwd-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "root-cwd/dump.nq" ;
+    rml:root rml:CurrentWorkingDirectory
+  ] .
+
+# TGT-043: Short form with type, serialization and compression
+<#short-form-with-type-serialization-and-c-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#short-form-with-type-serialization-and-c-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#short-form-with-type-serialization-and-c-t> a rml:LogicalTarget ;
+  rml:serialization formats:Turtle ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.ttl.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+# TGT-044: Short form with serialization
+<#short-form-with-serialization-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#short-form-with-serialization-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#short-form-with-serialization-t> a rml:LogicalTarget ;
+  rml:serialization formats:Turtle ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "short-form-with-serialization/dump.ttl" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-045: Short form with only access
+<#short-form-with-only-access-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#short-form-with-only-access-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#short-form-with-only-access-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "short-form-with-only-access/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-046: ~ that is part of the path
+<#that-is-part-of-the-path-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#that-is-part-of-the-path-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#that-is-part-of-the-path-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "that-is-part-of-the-path/dump~v1.nq" ;
+    rml:root rml:MappingDirectory
+  ] .
+
+# TGT-047: ~ followed by a type
+<#followed-by-a-type-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#followed-by-a-type-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#followed-by-a-type-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "followed-by-a-type/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .

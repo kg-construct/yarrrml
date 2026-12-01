@@ -1,0 +1,197 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# DT-001: datatype key
+<#datatype-key-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant xsd:integer ]
+    ]
+  ] .
+
+# DT-002: Datatype in the short form
+<#datatype-in-the-short-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant xsd:integer ]
+    ]
+  ] .
+
+# DT-003: Datatype in the short form of an object
+<#datatype-in-the-short-form-of-an-object-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant xsd:integer ]
+    ]
+  ] .
+
+# DT-004: Two objects with their own datatype
+<#two-objects-with-their-own-datatype-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant xsd:integer ]
+    ], [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant xsd:string ]
+    ]
+  ] .
+
+# DT-005: Datatype from an expression
+<#datatype-from-an-expression-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "datatype-from-an-expression/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:template "http://www.w3.org/2001/XMLSchema#{type}" ]
+    ]
+  ] .
+
+# DT-006: Datatype as a full IRI
+<#datatype-as-a-full-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [
+      rml:reference "age" ;
+      rml:datatypeMap [ rml:constant <http://example.org/years> ]
+    ]
+  ] .
+
+# LANG-001: language key
+<#language-key-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "language-key/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:languageMap [ rml:constant "en" ]
+    ]
+  ] .
+
+# LANG-002: Language in the short form
+<#language-in-the-short-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "language-in-the-short-form/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:languageMap [ rml:constant "en" ]
+    ]
+  ] .
+
+# LANG-003: Language from an expression
+<#language-from-an-expression-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "language-from-an-expression/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:languageMap [ rml:reference "lang" ]
+    ]
+  ] .
+
+# LANG-004: rdf:langString with a language
+<#rdf-langstring-with-a-language-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "rdf-langstring-with-a-language/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:languageMap [ rml:constant "en" ]
+    ]
+  ] .

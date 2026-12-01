@@ -1,0 +1,49 @@
+sources:
+  source-under-a-key-person-source: data.csv~csv
+  view-under-a-key-person-view:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+mappings:
+  triples-maps-of-a-mapping-with-two-sourc-person:
+    sources: [a.csv~csv, b.csv~csv]
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  triples-maps-of-a-mapping-with-two-subje-person:
+    sources: data.csv~csv
+    subjects: [http://example.org/a/$(id), http://example.org/b/$(id)]
+    po:
+      - [a, foaf:Person]
+  triples-maps-of-a-mapping-with-two-sourc-2-person:
+    sources: [a.csv~csv, b.csv~csv]
+    subjects: [http://example.org/a/$(id), http://example.org/b/$(id)]
+    po:
+      - [a, foaf:Person]
+  triples-map-of-an-inverse-predicate-person:
+    sources: triples-map-of-an-inverse-predicate/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - p: foaf:knows
+        i: foaf:knows
+        o: http://example.org/$(friend)~iri
+  source-under-a-key-person:
+    sources: source-under-a-key-person-source
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  view-under-a-key-person:
+    sources: view-under-a-key-person-view
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  percent-encoded-local-name-my person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  local-name-with-a-non-ascii-letter-café:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

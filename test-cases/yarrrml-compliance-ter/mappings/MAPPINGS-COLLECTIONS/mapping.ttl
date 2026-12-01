@@ -1,0 +1,356 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# COLL-001: gatherAs: list
+<#gatheras-list-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List
+    ]
+  ] .
+
+# COLL-002: gatherAs: bag
+<#gatheras-bag-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Bag
+    ]
+  ] .
+
+# COLL-003: gatherAs: seq
+<#gatheras-seq-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Seq
+    ]
+  ] .
+
+# COLL-004: gatherAs: alt
+<#gatheras-alt-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Alt
+    ]
+  ] .
+
+# COLL-005: gather with one member
+<#gather-with-one-member-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] ) ;
+      rml:gatherAs rdf:List
+    ]
+  ] .
+
+# COLL-006: Nested collections
+<#nested-collections-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [
+        rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+        rml:gatherAs rdf:List
+      ] ) ;
+      rml:gatherAs rdf:List
+    ]
+  ] .
+
+# COLL-007: Members that are IRIs
+<#members-that-are-iris-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:template "http://example.org/{first}" ] [ rml:template "http://example.org/{last}" ] ) ;
+      rml:gatherAs rdf:Bag
+    ]
+  ] .
+
+# COLL-008: Template members are literals
+<#template-members-are-literals-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:template "Dr. {last}" ; rml:termType rml:Literal ] ) ;
+      rml:gatherAs rdf:List
+    ]
+  ] .
+
+# COLL-009: strategy: cartesianProduct
+<#strategy-cartesianproduct-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:strategy rml:cartesianProduct
+    ]
+  ] .
+
+# COLL-010: strategy: append
+<#strategy-append-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:strategy rml:append
+    ]
+  ] .
+
+# COLL-011: empty: true
+<#empty-true-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$[*]"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:allowEmptyListAndContainer true
+    ]
+  ] .
+
+# COLL-012: Collection with an IRI
+<#collection-with-an-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:template "http://example.org/names/{id}" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# COLL-013: Collection as a blank node from a value
+<#collection-as-a-blank-node-from-a-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List ;
+      rml:reference "id" ;
+      rml:termType rml:BlankNode
+    ]
+  ] .
+
+# COLL-014: Collection as subject
+<#collection-as-subject-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+    rml:gatherAs rdf:List
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# COLL-015: Shortcut list
+<#shortcut-list-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:List
+    ]
+  ] .
+
+# COLL-016: Shortcut bag
+<#shortcut-bag-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Bag
+    ]
+  ] .
+
+# COLL-017: Shortcut seq
+<#shortcut-seq-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Seq
+    ]
+  ] .
+
+# COLL-018: Shortcut alt
+<#shortcut-alt-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant <http://example.org/names> ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "first" ] [ rml:reference "last" ] ) ;
+      rml:gatherAs rdf:Alt
+    ]
+  ] .

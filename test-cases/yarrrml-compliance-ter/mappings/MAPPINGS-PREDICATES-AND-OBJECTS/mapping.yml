@@ -1,0 +1,135 @@
+prefixes:
+  r: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+mappings:
+  long-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+  several-predicates-and-objects-person:
+    sources: several-predicates-and-objects/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: [foaf:name, rdfs:label]
+        objects: [$(name), $(nick)]
+  several-combinations-in-the-short-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+      - [rdfs:label, $(name)]
+  template-object-is-a-literal-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:homepage, http://example.org/$(id)]
+  object-with-iri-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:homepage, http://example.org/$(id)~iri]
+  object-with-type-iri-person:
+    sources: object-with-type-iri/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:homepage
+        objects:
+          value: $(page)
+          type: iri
+  object-with-blank-person:
+    sources: object-with-blank/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:knows, $(friend)~blank]
+  object-with-type-blank-without-a-value-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        objects:
+          type: blank
+  object-of-a-person:
+    sources: object-of-a/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, $(kind)]
+  object-of-rdf-type-person:
+    sources: object-of-rdf-type/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [rdf:type, $(kind)]
+  object-of-rdf-type-with-another-prefix-person:
+    sources: object-of-rdf-type-with-another-prefix/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [r:type, $(kind)]
+  object-of-rdf-type-as-a-full-iri-person:
+    sources: object-of-rdf-type-as-a-full-iri/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [http://www.w3.org/1999/02/22-rdf-syntax-ns#type, $(kind)]
+  literal-object-of-rdf-type-with-literal-person:
+    sources: literal-object-of-rdf-type-with-literal/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, $(kind)~literal]
+  literal-object-of-rdf-type-with-type-lit-person:
+    sources: literal-object-of-rdf-type-with-type-lit/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: a
+        objects:
+          value: $(kind)
+          type: literal
+  yaml-integer-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, 42]
+  yaml-number-with-a-fraction-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, 1.50]
+  yaml-boolean-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, true]
+  quoted-number-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [schema:age, "1.50"]
+  yaml-integer-in-the-long-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: schema:age
+        objects:
+          value: 42
+  decimal-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: schema:age
+        objects:
+          value: "1.5"
+          datatype: xsd:decimal
+  inversepredicates-in-the-long-form-person:
+    sources: inversepredicates-in-the-long-form/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects: http://example.org/$(friend)~iri
+  inverse-predicate-with-a-blank-node-subj-person:
+    sources: inverse-predicate-with-a-blank-node-subj/data.csv~csv
+    subjects:
+      value: $(id)
+      type: blank
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects: http://example.org/$(friend)~iri

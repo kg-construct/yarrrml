@@ -299,7 +299,8 @@ def page(title, subtitle, short_name, abstract, body):
 
 # ------------------------------------------------------------------ pages
 
-def compliance_page(limits, folder_name="yarrrml-compliance", bis=False):
+def compliance_page(limits, folder_name="yarrrml-compliance", version=None):
+    bis = version is not None
     base = ROOT / folder_name
     body, counts = [], {}
     for folder, title in COMPLIANCE_SECTIONS:
@@ -320,16 +321,23 @@ def compliance_page(limits, folder_name="yarrrml-compliance", bis=False):
                 parts += [case_block(f"YARRRMLTC-{d.name}", d, readme_fields(d / "README.md"), limits, 4) for d in ds]
                 parts.append("</section>")
             else:
-                parts += [case_block(f"YARRRMLTC-{'BIS-' if bis else ''}{d.name}", d, readme_fields(d / "README.md"), limits, 3)
+                parts += [case_block(f"YARRRMLTC-{version.upper() + '-' if version else ''}{d.name}", d, readme_fields(d / "README.md"), limits, 3)
                           for d in ds]
         parts.append("</section>")
         body.append("".join(parts))
-    if bis:
-        return page("YARRRML: Test Cases – Compliance (grouped)", "", "yarrrml-test-cases-compliance-grouped",
-                    f"The test cases of the YARRRML compliance ({spec_version()}) in the grouped version: the atomic cases "
-                    "that test the values of one feature are one case, with one mapping per atomic case. "
+    if version == "bis":
+        return page("YARRRML: Test Cases – Compliance (grouped per feature)", "", "yarrrml-test-cases-compliance-bis",
+                    f"The test cases of the YARRRML compliance ({spec_version()}) grouped per feature (version bis): the atomic "
+                    "cases that test the values of one feature are one case, with one mapping per atomic case. "
                     "Cases that expect an error or a warning, and cases whose feature is the whole document, are as in the "
                     "atomic version.", "".join(body)), counts
+    if version == "ter":
+        return page("YARRRML: Test Cases – Compliance (grouped per spec subsection)", "", "yarrrml-test-cases-compliance-ter",
+                    f"The test cases of the YARRRML compliance ({spec_version()}) grouped per spec subsection (version ter): "
+                    "the atomic cases of one subsection (or section) are as few cases as possible, with one mapping per atomic "
+                    "case; the cases that BURP cannot check or that have no output are grouped apart. Cases that expect an error "
+                    "or a warning, and cases whose feature is the whole document, are as in the atomic version.",
+                    "".join(body)), counts
     return page("YARRRML: Test Cases – Compliance", "Compliance", "yarrrml-test-cases-compliance",
                 f"Test cases for every key, short key and syntax form of {spec_version()}, "
                 "one section per section of the spec, each case testing one feature with one value (the atomic version).",
@@ -398,11 +406,13 @@ def rml_coverage_page(limits):
                  "".join(body)), n_cases, sum(r["representative"] == "yes" for r in rows))
 
 
-def index_page(counts, n_examples, n_rml, n_rml_total, counts_bis=None):
+def index_page(counts, n_examples, n_rml, n_rml_total, counts_bis=None, counts_ter=None):
     rows = (f'<tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, '
             f'per section of the spec; one feature with one value per case (atomic version)</td><td>{sum(counts.values())}</td></tr>'
-            + (f'<tr><td><a href="yarrrml-compliance-bis.html">YARRRML compliance (grouped)</a></td><td>The same cases, with the values of '
-               f'one feature in one case (grouped version)</td><td>{sum(counts_bis.values())}</td></tr>' if counts_bis else "") +
+            + (f'<tr><td><a href="yarrrml-compliance-bis.html">YARRRML compliance (bis)</a></td><td>The same cases, grouped per feature '
+               f'(the values of one feature in one case)</td><td>{sum(counts_bis.values())}</td></tr>' if counts_bis else "")
+            + (f'<tr><td><a href="yarrrml-compliance-ter.html">YARRRML compliance (ter)</a></td><td>The same cases, grouped per spec '
+               f'subsection</td><td>{sum(counts_ter.values())}</td></tr>' if counts_ter else "") +
             f'<tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>{n_examples}</td></tr>'
             f'<tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td>'
             f'<td>{n_rml} (of {n_rml_total} RML test cases; the others are not expressible)</td></tr>')
@@ -435,12 +445,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     limits = burp_limits()
     compliance, counts = compliance_page(limits)
-    grouped, counts_bis = compliance_page(limits, "yarrrml-compliance-bis", bis=True)
+    grouped, counts_bis = compliance_page(limits, "yarrrml-compliance-bis", version="bis")
+    grouped_ter, counts_ter = compliance_page(limits, "yarrrml-compliance-ter", version="ter")
     examples, n_examples = spec_examples_page(limits)
     rml, n_rml, n_rml_total = rml_coverage_page(limits)
     for name, text in (("yarrrml-compliance.html", compliance), ("yarrrml-compliance-bis.html", grouped),
+                       ("yarrrml-compliance-ter.html", grouped_ter),
                        ("spec-examples.html", examples), ("rml-coverage.html", rml),
-                       ("index.html", index_page(counts, n_examples, n_rml, n_rml_total, counts_bis))):
+                       ("index.html", index_page(counts, n_examples, n_rml, n_rml_total, counts_bis, counts_ter))):
         (out / name).write_text(text, encoding="utf-8")
         print(f"{out / name}: {len(text) // 1024} KiB")
 

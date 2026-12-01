@@ -1,0 +1,424 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# FN-001: Function on an object
+<#function-on-an-object-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-002: Parameter in the short form
+<#parameter-in-the-short-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-003: Parameter value with a template
+<#parameter-value-with-a-template-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [
+            rml:template "dr. {name}" ;
+            rml:termType rml:Literal
+          ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-004: Parameter value with a constant
+<#parameter-value-with-a-constant-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:constant "bob" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-005: Function on a subject
+<#function-on-a-subject-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:functionExecution [
+      rml:functionMap [ rml:constant grel:string_trim ] ;
+      rml:input [
+        rml:parameterMap [ rml:constant grel:valueParam ] ;
+        rml:inputValueMap [
+          rml:template " http://example.org/{id} " ;
+          rml:termType rml:Literal
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# FN-006: Function on a predicate
+<#function-on-a-predicate-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "function-on-a-predicate/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:string_trim ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [
+            rml:template " http://example.org/{prop} " ;
+            rml:termType rml:Literal
+          ]
+        ]
+      ]
+    ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# FN-007: Datatype of a function result
+<#datatype-of-a-function-result-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:datatypeMap [ rml:constant xsd:string ]
+    ]
+  ] .
+
+# FN-008: Nested functions
+<#nested-functions-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "nested-functions/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant grel:string_trim ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant grel:valueParam ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-009: One-line syntax
+<#one-line-syntax-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-010: One-line syntax without the prefix of the parameter
+<#one-line-syntax-without-the-prefix-of-th-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-011: One-line syntax with a quoted value
+<#one-line-syntax-with-a-quoted-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "one-line-syntax-with-a-quoted-value/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:string_replace ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ], [
+          rml:parameterMap [ rml:constant grel:param_find ] ;
+          rml:inputValueMap [ rml:constant "," ]
+        ], [
+          rml:parameterMap [ rml:constant grel:param_replace ] ;
+          rml:inputValueMap [ rml:constant "=" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-012: One-line syntax with a nested function
+<#one-line-syntax-with-a-nested-function-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "one-line-syntax-with-a-nested-function/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant grel:string_trim ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant grel:valueParam ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-013: One-line syntax with a quoted call
+<#one-line-syntax-with-a-quoted-call-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:constant "grel:string_trim(x)" ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-014: return
+<#return-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant grel:stringOut ]
+    ]
+  ] .
+
+# FN-015: Function and output as a YAML sequence
+<#function-and-output-as-a-yaml-sequence-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant grel:stringOut ]
+    ]
+  ] .
+
+# FN-016: Function on a graph
+<#function-on-a-graph-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ] ;
+    rml:graphMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:string_trim ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:constant " http://example.org/g " ]
+        ]
+      ]
+    ]
+  ] .

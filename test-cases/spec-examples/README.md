@@ -13,7 +13,7 @@ spec-examples/<case>/
   README.md            title, spec section and anchor, notes
 ```
 
-The folders are generated; do not edit them by hand. To rebuild after a change of the spec:
+The folders are generated; do not edit them. To rebuild after a change of the spec:
 
 ```sh
 pip install -r tools/requirements.txt
