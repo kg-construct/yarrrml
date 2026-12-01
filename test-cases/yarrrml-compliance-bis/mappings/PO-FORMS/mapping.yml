@@ -1,0 +1,19 @@
+mappings:
+  long-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+  several-predicates-and-objects-person:
+    sources: several-predicates-and-objects/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: [foaf:name, rdfs:label]
+        objects: [$(name), $(nick)]
+  several-combinations-in-the-short-form-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+      - [rdfs:label, $(name)]

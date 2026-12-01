@@ -1,0 +1,20 @@
+mappings:
+  TM:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $.*
+    subjects: e/$($.id)
+    predicateobjects:
+    - predicates: http://example.com/ns#with
+      objects:
+        gather:
+        - type: null
+          gather:
+          - $($.v1.*)
+          gatherAs: bag
+        - type: null
+          gather:
+          - $($.v2.*)
+          gatherAs: bag
+        gatherAs: list

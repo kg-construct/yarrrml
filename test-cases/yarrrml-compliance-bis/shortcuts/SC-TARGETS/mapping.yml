@@ -1,0 +1,18 @@
+targets:
+  short-key-target-t: short-key-target/dump.nq
+  short-key-t-t: short-key-t/dump.nq
+mappings:
+  short-key-target-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      target: short-key-target-t
+    po:
+      - [foaf:name, $(name)]
+  short-key-t-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      t: short-key-t-t
+    po:
+      - [foaf:name, $(name)]

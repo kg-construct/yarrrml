@@ -1,0 +1,86 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# VIEW-001: View on a source under a key
+<#view-on-a-source-under-a-key-person> a rml:TriplesMap ;
+  rml:logicalSource <#view-on-a-source-under-a-key-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#view-on-a-source-under-a-key-v> a rml:LogicalView ;
+  rml:viewOn <#view-on-a-source-under-a-key-s> ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] .
+
+<#view-on-a-source-under-a-key-s> a rml:LogicalSource ;
+  rml:source   [
+    a rml:FilePath ;
+    rml:path "data.csv" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:CSV .
+
+# VIEW-002: View on a view
+<#view-on-a-view-person> a rml:TriplesMap ;
+  rml:logicalSource <#view-on-a-view-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{key}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#view-on-a-view-v> a rml:LogicalView ;
+  rml:viewOn <#view-on-a-view-v1> ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "key" ;
+    rml:reference "id"
+  ] .
+
+<#view-on-a-view-v1> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] .
+
+# VIEW-003: View on an inline source (long form)
+<#view-on-an-inline-source-long-form-person> a rml:TriplesMap ;
+  rml:logicalSource <#view-on-an-inline-source-long-form-v> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#view-on-an-inline-source-long-form-v> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "id" ;
+    rml:reference "id"
+  ] .

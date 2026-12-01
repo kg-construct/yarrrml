@@ -1,0 +1,61 @@
+mappings:
+  constant-expression-person:
+    sources: data.csv~csv
+    subjects: http://example.org/alice
+    po:
+      - [a, foaf:Person]
+  reference-expression-person:
+    sources: reference-expression/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  constant-and-reference-person:
+    sources: constant-and-reference/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, Dr. $(name)]
+  several-references-person:
+    sources: several-references/data.csv~csv
+    subjects: http://example.org/$(a)/$(b)
+    po:
+      - [a, foaf:Person]
+  escaped-colon-outside-a-reference-plain-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, foaf\:abc]
+  escaped-colon-in-a-double-quoted-yaml-st-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, "foaf\\:abc"]
+  escaped-colon-in-a-single-quoted-yaml-st-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, 'foaf\:abc']
+  escaped-parentheses-inside-a-reference-person:
+    sources: escaped-parentheses-inside-a-reference/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(a\(b\))]
+  escaped-colon-inside-a-reference-person:
+    sources: escaped-colon-inside-a-reference/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(a\:b)]
+  prefixed-name-at-the-start-of-an-express-person:
+    sources: data.csv~csv
+    subjects: foaf:$(id)
+    po:
+      - [a, foaf:Person]
+  reference-is-never-expanded-person:
+    sources: reference-is-never-expanded/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(foaf:name)]
+  prefixed-name-not-at-the-start-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, see foaf:name]

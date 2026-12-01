@@ -1,0 +1,39 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+
+# DS-016: Delimiter
+<#delimiter-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:Source, csvw:Table ;
+      csvw:url "data.csv" ;
+      csvw:dialect [
+        a csvw:Dialect ;
+        csvw:delimiter ";"
+      ]
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+# DS-017: Default delimiter
+<#default-delimiter-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "default-delimiter/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .

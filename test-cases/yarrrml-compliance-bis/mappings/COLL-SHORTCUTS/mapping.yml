@@ -1,0 +1,31 @@
+prefixes:
+  ex: http://example.org/
+mappings:
+  shortcut-list-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: ex:names
+        objects:
+          list: [$(first), $(last)]
+  shortcut-bag-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: ex:names
+        objects:
+          bag: [$(first), $(last)]
+  shortcut-seq-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: ex:names
+        objects:
+          seq: [$(first), $(last)]
+  shortcut-alt-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: ex:names
+        objects:
+          alt: [$(first), $(last)]

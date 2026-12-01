@@ -1,0 +1,30 @@
+mappings:
+  several-graphs-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graphs: [http://example.org/g, http://example.org/h]
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+  graph-from-an-expression-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graphs: http://example.org/graph/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+  defaultgraph-with-a-named-graph-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graphs: defaultGraph
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+        graphs: http://example.org/g
+  defaultgraph-and-a-named-graph-on-a-mapp-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graphs: [defaultGraph, http://example.org/g]
+    po:
+      - predicates: foaf:name
+        objects: $(name)

@@ -1,0 +1,50 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# EXPR-005: Escaped colon outside a reference (plain YAML string)
+<#escaped-colon-outside-a-reference-plain-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .
+
+# EXPR-006: Escaped colon in a double-quoted YAML string
+<#escaped-colon-in-a-double-quoted-yaml-st-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .
+
+# EXPR-007: Escaped colon in a single-quoted YAML string
+<#escaped-colon-in-a-single-quoted-yaml-st-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:constant "foaf:abc" ]
+  ] .

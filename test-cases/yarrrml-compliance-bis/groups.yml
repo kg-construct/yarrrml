@@ -1,0 +1,283 @@
+# Groups of the grouped version of yarrrml-compliance (see README.md).
+# Every group becomes one case: the atomic cases (in yarrrml-compliance/) that test the values of one feature,
+# merged into one YARRRML document. Cases that are in no group are copied as they are.
+# section: folder of the section; id: id of the grouped case; cases: the atomic cases, in order.
+
+- section: expressions
+  id: EXPR-KINDS
+  title: Kinds of expressions
+  cases: [EXPR-001, EXPR-002, EXPR-003, EXPR-004]
+- section: expressions
+  id: EXPR-ESCAPED-COLON
+  title: Escaped colon outside a reference, in the YAML string styles
+  cases: [EXPR-005, EXPR-006, EXPR-007]
+- section: expressions
+  id: EXPR-ESCAPES-IN-REFERENCES
+  title: Escapes inside a reference
+  cases: [EXPR-008, EXPR-009, EXPR-010]
+- section: expressions
+  id: EXPR-PREFIXED-NAMES
+  title: Prefixed names in expressions
+  cases: [EXPR-011, EXPR-012, EXPR-013]
+
+- section: base-iri
+  id: BASE-TRIPLES-MAP-NAMES
+  title: Names of the triples maps of a mapping
+  cases: [BASE-007, BASE-008, BASE-009, BASE-010]
+- section: base-iri
+  id: BASE-RULES-UNDER-A-KEY
+  title: Names of sources, targets and views under a key
+  cases: [BASE-011, BASE-012, BASE-013]
+- section: base-iri
+  id: BASE-LOCAL-NAMES
+  title: Characters of local names
+  cases: [BASE-014, BASE-015]
+
+- section: prefixes-and-namespaces
+  id: PFX-PREFIX-NAMES
+  title: Prefix names
+  cases: [PFX-005, PFX-006, PFX-008]
+- section: prefixes-and-namespaces
+  id: PFX-NOT-PREFIXED-NAMES
+  title: Values that are not prefixed names
+  cases: [PFX-009, PFX-010, PFX-011]
+
+- section: data-sources
+  id: DS-TYPE
+  title: Type of a source
+  cases: [DS-001, DS-002]
+- section: data-sources
+  id: DS-REFERENCE-FORMULATIONS
+  title: Reference formulations
+  cases: [DS-006, DS-007]
+- section: data-sources
+  id: DS-DEFAULT-REFERENCE-FORMULATIONS
+  title: Default reference formulations
+  cases: [DS-010, DS-011, DS-012]
+- section: data-sources
+  id: DS-DATABASES
+  title: Databases
+  cases: [DS-008, DS-009, DS-013, DS-031]
+- section: data-sources
+  id: DS-DELIMITER
+  title: Delimiter
+  cases: [DS-016, DS-017]
+- section: data-sources
+  id: DS-ENCODING
+  title: Encoding of a source
+  cases: [DS-018, DS-019]
+- section: data-sources
+  id: DS-NULL-VALUES
+  title: Null values
+  cases: [DS-020, DS-021, DS-022]
+- section: data-sources
+  id: DS-ROOT
+  title: Root of a source
+  cases: [DS-023, DS-024, DS-025]
+- section: data-sources
+  id: DS-COMPRESSION
+  title: Compression of a source
+  cases: [DS-026, DS-027, DS-028, DS-029]
+- section: data-sources
+  id: DS-SHORT-FORMS
+  title: Short forms of a source
+  cases: [DS-033, DS-034, DS-035, DS-036, DS-037]
+- section: data-sources
+  id: VIEW-VIEW-ON
+  title: What a view is on
+  cases: [VIEW-001, VIEW-002, VIEW-003]
+- section: data-sources
+  id: VIEW-FIELDS
+  title: Fields of a view
+  cases: [VIEW-006, VIEW-007, VIEW-008, VIEW-009, VIEW-010, VIEW-035]
+- section: data-sources
+  id: VIEW-JOINS
+  title: Joins of a view
+  cases: [VIEW-013, VIEW-014, VIEW-015, VIEW-016]
+- section: data-sources
+  id: VIEW-ANNOTATIONS
+  title: Annotations of a view
+  cases: [VIEW-020, VIEW-021, VIEW-022, VIEW-023, VIEW-024, VIEW-025]
+
+- section: targets
+  id: TGT-TYPE
+  title: Type of a target
+  cases: [TGT-001, TGT-002]
+- section: targets
+  id: TGT-SERIALIZATION
+  title: Serialization formats
+  cases: [TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016,
+          TGT-017, TGT-018, TGT-019, TGT-020, TGT-021, TGT-022, TGT-023, TGT-024, TGT-025, TGT-026, TGT-027]
+- section: targets
+  id: TGT-COMPRESSION
+  title: Compression of a target
+  cases: [TGT-028, TGT-029, TGT-030, TGT-031]
+- section: targets
+  id: TGT-ENCODING
+  title: Encoding of a target
+  cases: [TGT-033, TGT-034]
+- section: targets
+  id: TGT-MODE
+  title: Modes of a target
+  cases: [TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040]
+- section: targets
+  id: TGT-ROOT
+  title: Root of a target
+  cases: [TGT-041, TGT-042]
+- section: targets
+  id: TGT-SHORT-FORMS
+  title: Short forms of a target
+  cases: [TGT-043, TGT-044, TGT-045, TGT-046, TGT-047]
+
+- section: mappings
+  id: MAP-SOURCES
+  title: Sources of a mapping
+  cases: [MAP-004, MAP-005, MAP-006]
+- section: mappings
+  id: SUBJ-FORMS
+  title: Subjects as a YAML mapping
+  cases: [SUBJ-001, SUBJ-002]
+- section: mappings
+  id: SUBJ-BLANK-NODES
+  title: Blank-node subjects
+  cases: [SUBJ-003, SUBJ-004, SUBJ-005, SUBJ-006]
+- section: mappings
+  id: PO-FORMS
+  title: Forms of predicates and objects
+  cases: [PO-001, PO-002, PO-003]
+- section: mappings
+  id: PO-TERM-TYPES
+  title: Term types of objects
+  cases: [PO-004, PO-005, PO-006, PO-007, PO-008]
+- section: mappings
+  id: PO-RDF-TYPE
+  title: Objects of rdf:type
+  cases: [PO-009, PO-010, PO-011, PO-012, PO-013, PO-014]
+- section: mappings
+  id: PO-YAML-SCALARS
+  title: YAML numbers and booleans as objects
+  cases: [PO-015, PO-016, PO-017, PO-018, PO-019, PO-020]
+- section: mappings
+  id: PO-INVERSE-PREDICATES
+  title: Inverse predicates
+  cases: [PO-021, PO-023]
+- section: mappings
+  id: DT-DATATYPES
+  title: Datatypes
+  cases: [DT-001, DT-002, DT-003, DT-004, DT-005, DT-006]
+- section: mappings
+  id: LANG-LANGUAGES
+  title: Languages
+  cases: [LANG-001, LANG-002, LANG-003, LANG-004]
+- section: mappings
+  id: JOIN-CONDITIONS
+  title: Forms of join conditions
+  cases: [JOIN-001, JOIN-002, JOIN-003, JOIN-004]
+- section: mappings
+  id: JOIN-PARENTS
+  title: Parent mappings of a join
+  cases: [JOIN-005, JOIN-006, JOIN-007, JOIN-008]
+- section: mappings
+  id: GRAPH-PLACES
+  title: Graphs of a mapping and of a predicate-object combination
+  cases: [GRAPH-001, GRAPH-002, GRAPH-003]
+- section: mappings
+  id: GRAPH-VALUES
+  title: Several graphs, graph expressions and the default graph
+  cases: [GRAPH-004, GRAPH-005, GRAPH-006, GRAPH-007]
+- section: mappings
+  id: COLL-GATHER-AS
+  title: Kinds of RDF collections and containers
+  cases: [COLL-001, COLL-002, COLL-003, COLL-004]
+- section: mappings
+  id: COLL-MEMBERS
+  title: Members of a collection
+  cases: [COLL-005, COLL-006, COLL-007, COLL-008]
+- section: mappings
+  id: COLL-STRATEGY
+  title: Strategies and empty collections
+  cases: [COLL-009, COLL-010, COLL-011]
+- section: mappings
+  id: COLL-IDENTITY
+  title: Identity of a collection
+  cases: [COLL-012, COLL-013, COLL-014]
+- section: mappings
+  id: COLL-SHORTCUTS
+  title: Shortcuts of collections and containers
+  cases: [COLL-015, COLL-016, COLL-017, COLL-018]
+- section: mappings
+  id: TERMT-TERMS
+  title: Targets of terms
+  cases: [TERMT-001, TERMT-002, TERMT-003, TERMT-004, TERMT-005]
+- section: mappings
+  id: TERMT-FORMS
+  title: Forms of the targets of a term
+  cases: [TERMT-006, TERMT-007, TERMT-008, TERMT-009]
+
+- section: functions
+  id: FN-PARAMETERS
+  title: Parameters of a function
+  cases: [FN-001, FN-002, FN-003, FN-004]
+- section: functions
+  id: FN-POSITIONS
+  title: Functions on subjects, predicates and graphs
+  cases: [FN-005, FN-006, FN-016]
+- section: functions
+  id: FN-ONE-LINE
+  title: One-line syntax of functions
+  cases: [FN-009, FN-010, FN-011, FN-012, FN-013]
+- section: functions
+  id: FN-RESULTS
+  title: Datatypes, nesting and outputs of functions
+  cases: [FN-007, FN-008, FN-014, FN-015]
+
+- section: conditions
+  id: COND-PLACES
+  title: Conditions on combinations, objects and mappings
+  cases: [COND-001, COND-002, COND-003]
+- section: conditions
+  id: COND-SEVERAL
+  title: Several conditions and conditions with only parameters
+  cases: [COND-004, COND-005]
+
+- section: shortcuts
+  id: SC-SUBJECTS
+  title: Short keys of subjects
+  cases: [SC-004, SC-005]
+- section: shortcuts
+  id: SC-PREDICATEOBJECTS
+  title: Short keys of predicateobjects
+  cases: [SC-006, SC-007]
+- section: shortcuts
+  id: SC-PREDICATES
+  title: Short keys of predicates
+  cases: [SC-008, SC-009]
+- section: shortcuts
+  id: SC-OBJECTS
+  title: Short keys of objects
+  cases: [SC-010, SC-011]
+- section: shortcuts
+  id: SC-INVERSEPREDICATES
+  title: Short keys of inversepredicates
+  cases: [SC-012, SC-013]
+- section: shortcuts
+  id: SC-GRAPHS
+  title: Short keys of graphs
+  cases: [SC-014, SC-015]
+- section: shortcuts
+  id: SC-FUNCTIONS
+  title: Short keys of functions and parameters
+  cases: [SC-016, SC-017, SC-018, SC-019, SC-020, SC-021]
+- section: shortcuts
+  id: SC-CONDITIONS
+  title: Short keys of conditions
+  cases: [SC-022, SC-023]
+- section: shortcuts
+  id: SC-TARGETS
+  title: Short keys of targets
+  cases: [SC-024, SC-025]
+
+- section: extensions
+  id: EXT-SPARQL-TARGETS
+  title: SPARQL endpoints as target
+  cases: [EXT-001, EXT-002]

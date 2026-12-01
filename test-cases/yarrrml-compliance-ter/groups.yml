@@ -1,0 +1,100 @@
+# Groups of the third version of yarrrml-compliance (see ../yarrrml-compliance-bis/README.md).
+# One group per spec subsection (or section): greedy packing (tools/build_compliance_grouped.py --version ter) leaves out
+# the cases that expect an error or a warning or cannot be merged, packs the cases that BURP cannot check or that have
+# no output apart, and starts a new pack when a case cannot be merged with the others.
+
+- section: expressions
+  id: EXPRESSIONS
+  title: "Expressions"
+  greedy: true
+  cases: [EXPR-001, EXPR-002, EXPR-003, EXPR-004, EXPR-005, EXPR-006, EXPR-007, EXPR-008, EXPR-009, EXPR-010, EXPR-011, EXPR-012, EXPR-013]
+- section: base-iri
+  id: BASE-IRI-OF-THE-MAPPINGS
+  title: "Base IRI of the mappings"
+  greedy: true
+  cases: [BASE-001, BASE-002, BASE-003, BASE-004, BASE-005, BASE-006]
+- section: base-iri
+  id: BASE-IRI-OF-THE-RULES
+  title: "IRIs of the generated rules"
+  greedy: true
+  cases: [BASE-007, BASE-008, BASE-009, BASE-010, BASE-011, BASE-012, BASE-013, BASE-014, BASE-015, BASE-016, BASE-017, BASE-018, BASE-019]
+- section: prefixes-and-namespaces
+  id: PREFIXES
+  title: "Prefixes and namespaces"
+  greedy: true
+  cases: [PFX-001, PFX-002, PFX-003, PFX-004, PFX-005, PFX-006, PFX-007, PFX-008, PFX-009, PFX-010, PFX-011, PFX-012]
+- section: data-sources
+  id: DATA-SOURCES-KEYS
+  title: "Data sources: keys and short forms"
+  greedy: true
+  cases: [DS-001, DS-002, DS-003, DS-004, DS-005, DS-006, DS-007, DS-008, DS-009, DS-010, DS-011, DS-012, DS-013, DS-014, DS-015, DS-016, DS-017, DS-018, DS-019, DS-020, DS-021, DS-022, DS-023, DS-024, DS-025, DS-026, DS-027, DS-028, DS-029, DS-030, DS-031, DS-032, DS-033, DS-034, DS-035, DS-036, DS-037, DS-038]
+- section: data-sources
+  id: DATA-SOURCES-VIEWS
+  title: "Data sources: views (fields, joins, annotations)"
+  greedy: true
+  cases: [VIEW-001, VIEW-002, VIEW-003, VIEW-004, VIEW-005, VIEW-006, VIEW-007, VIEW-008, VIEW-009, VIEW-010, VIEW-011, VIEW-012, VIEW-013, VIEW-014, VIEW-015, VIEW-016, VIEW-017, VIEW-018, VIEW-019, VIEW-020, VIEW-021, VIEW-022, VIEW-023, VIEW-024, VIEW-025, VIEW-026, VIEW-027, VIEW-028, VIEW-029, VIEW-030, VIEW-031, VIEW-032, VIEW-033, VIEW-034, VIEW-035]
+- section: targets
+  id: TARGETS
+  title: "Targets: keys and short forms"
+  greedy: true
+  cases: [TGT-001, TGT-002, TGT-003, TGT-004, TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016, TGT-017, TGT-018, TGT-019, TGT-020, TGT-021, TGT-022, TGT-023, TGT-024, TGT-025, TGT-026, TGT-027, TGT-028, TGT-029, TGT-030, TGT-031, TGT-032, TGT-033, TGT-034, TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040, TGT-041, TGT-042, TGT-043, TGT-044, TGT-045, TGT-046, TGT-047]
+- section: mappings
+  id: MAPPINGS-GENERAL
+  title: "Mappings and their sources"
+  greedy: true
+  cases: [MAP-001, MAP-002, MAP-003, MAP-004, MAP-005, MAP-006]
+- section: mappings
+  id: MAPPINGS-SUBJECTS
+  title: "Subjects"
+  greedy: true
+  cases: [SUBJ-001, SUBJ-002, SUBJ-003, SUBJ-004, SUBJ-005, SUBJ-006]
+- section: mappings
+  id: MAPPINGS-PREDICATES-AND-OBJECTS
+  title: "Predicates and objects"
+  greedy: true
+  cases: [PO-001, PO-002, PO-003, PO-004, PO-005, PO-006, PO-007, PO-008, PO-009, PO-010, PO-011, PO-012, PO-013, PO-014, PO-015, PO-016, PO-017, PO-018, PO-019, PO-020, PO-021, PO-022, PO-023]
+- section: mappings
+  id: MAPPINGS-DATATYPES-AND-LANGUAGES
+  title: "Datatypes and languages"
+  greedy: true
+  cases: [DT-001, DT-002, DT-003, DT-004, DT-005, DT-006, LANG-001, LANG-002, LANG-003, LANG-004]
+- section: mappings
+  id: MAPPINGS-JOINS
+  title: "Joins"
+  greedy: true
+  cases: [JOIN-001, JOIN-002, JOIN-003, JOIN-004, JOIN-005, JOIN-006, JOIN-007, JOIN-008, JOIN-009, JOIN-010, JOIN-011]
+- section: mappings
+  id: MAPPINGS-GRAPHS
+  title: "Graphs"
+  greedy: true
+  cases: [GRAPH-001, GRAPH-002, GRAPH-003, GRAPH-004, GRAPH-005, GRAPH-006, GRAPH-007]
+- section: mappings
+  id: MAPPINGS-COLLECTIONS
+  title: "Collections and containers"
+  greedy: true
+  cases: [COLL-001, COLL-002, COLL-003, COLL-004, COLL-005, COLL-006, COLL-007, COLL-008, COLL-009, COLL-010, COLL-011, COLL-012, COLL-013, COLL-014, COLL-015, COLL-016, COLL-017, COLL-018]
+- section: mappings
+  id: MAPPINGS-TARGETS
+  title: "Targets of terms"
+  greedy: true
+  cases: [TERMT-001, TERMT-002, TERMT-003, TERMT-004, TERMT-005, TERMT-006, TERMT-007, TERMT-008, TERMT-009, TERMT-010]
+- section: functions
+  id: FUNCTIONS
+  title: "Functions"
+  greedy: true
+  cases: [FN-001, FN-002, FN-003, FN-004, FN-005, FN-006, FN-007, FN-008, FN-009, FN-010, FN-011, FN-012, FN-013, FN-014, FN-015, FN-016]
+- section: conditions
+  id: CONDITIONS
+  title: "Conditions"
+  greedy: true
+  cases: [COND-001, COND-002, COND-003, COND-004, COND-005]
+- section: shortcuts
+  id: SHORTCUTS
+  title: "Shortcuts"
+  greedy: true
+  cases: [SC-001, SC-002, SC-003, SC-004, SC-005, SC-006, SC-007, SC-008, SC-009, SC-010, SC-011, SC-012, SC-013, SC-014, SC-015, SC-016, SC-017, SC-018, SC-019, SC-020, SC-021, SC-022, SC-023, SC-024, SC-025, SC-026, SC-027]
+- section: extensions
+  id: EXTENSIONS
+  title: "Extensions"
+  greedy: true
+  cases: [EXT-001, EXT-002, EXT-003, EXT-004, EXT-005, EXT-006, EXT-007, EXT-008, EXT-009, EXT-010, EXT-011, EXT-012, EXT-013, EXT-014]

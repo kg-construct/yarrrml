@@ -1,0 +1,91 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+# PO-004: Template object is a literal
+<#template-object-is-a-literal-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [
+      rml:template "http://example.org/{id}" ;
+      rml:termType rml:Literal
+    ]
+  ] .
+
+# PO-005: Object with ~iri
+<#object-with-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ]
+  ] .
+
+# PO-006: Object with type: iri
+<#object-with-type-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-with-type-iri/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [
+      rml:reference "page" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-007: Object with ~blank
+<#object-with-blank-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-with-blank/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [
+      rml:reference "friend" ;
+      rml:termType rml:BlankNode
+    ]
+  ] .
+
+# PO-008: Object with type: blank without a value
+<#object-with-type-blank-without-a-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:termType rml:BlankNode ]
+  ] .

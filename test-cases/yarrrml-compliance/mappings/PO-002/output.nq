@@ -1,0 +1,4 @@
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "Alice" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "Al" .
+<http://example.org/1> <http://www.w3.org/2000/01/rdf-schema#label> "Alice" .
+<http://example.org/1> <http://www.w3.org/2000/01/rdf-schema#label> "Al" .

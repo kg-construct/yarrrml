@@ -1,0 +1,42 @@
+targets:
+  short-form-with-type-serialization-and-c-t: [dump.ttl.gz~localfile, turtle, gzip]
+  short-form-with-serialization-t: [dump.ttl, turtle]
+  short-form-with-only-access-t: [short-form-with-only-access/dump.nq]
+  that-is-part-of-the-path-t: that-is-part-of-the-path/dump~v1.nq
+  followed-by-a-type-t: followed-by-a-type/dump.nq~localfile
+mappings:
+  short-form-with-type-serialization-and-c-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: short-form-with-type-serialization-and-c-t
+    po:
+      - [a, foaf:Person]
+  short-form-with-serialization-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: short-form-with-serialization-t
+    po:
+      - [a, foaf:Person]
+  short-form-with-only-access-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: short-form-with-only-access-t
+    po:
+      - [a, foaf:Person]
+  that-is-part-of-the-path-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: that-is-part-of-the-path-t
+    po:
+      - [a, foaf:Person]
+  followed-by-a-type-person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: followed-by-a-type-t
+    po:
+      - [a, foaf:Person]

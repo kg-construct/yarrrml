@@ -1,0 +1,5 @@
+targets:
+  person-target:
+    access: data/dump.nq
+    encoding: utf-16
+    mode: append

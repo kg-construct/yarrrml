@@ -1,0 +1,5 @@
+authors:
+  - name: John Doe
+    email: john@doe.com
+  - Jane Doe (https://janedoe.com)
+  - http://example.org/alice#me

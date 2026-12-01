@@ -1,0 +1,25 @@
+mappings:
+  nullvalues-with-one-value-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      nullValues:
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  nullvalues-with-a-yaml-sequence-person:
+    sources:
+      access: nullvalues-with-a-yaml-sequence/data.csv
+      referenceFormulation: csv
+      nullValues: ["", null]
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  nullvalue-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      nullValue:
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]

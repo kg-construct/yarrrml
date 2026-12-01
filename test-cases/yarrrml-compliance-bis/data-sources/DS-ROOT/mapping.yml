@@ -1,0 +1,26 @@
+mappings:
+  root-mapping-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      root: mapping
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  root-cwd-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      root: cwd
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  root-on-a-csvw-table-person:
+    sources:
+      access: root-on-a-csvw-table/data.csv
+      referenceFormulation: csv
+      delimiter: ";"
+      root: cwd
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

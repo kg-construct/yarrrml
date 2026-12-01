@@ -1,0 +1,13 @@
+mappings:
+  short-key-predicate-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicate: foaf:name
+        objects: $(name)
+  short-key-p-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - p: foaf:name
+        objects: $(name)

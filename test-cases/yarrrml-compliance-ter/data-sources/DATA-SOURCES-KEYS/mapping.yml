@@ -1,0 +1,184 @@
+sources:
+  source-with-access-and-referenceformulat-s:
+    access: data.csv
+    referenceFormulation: csv
+  type-localfile-s:
+    type: localfile
+    access: data.csv
+    referenceFormulation: csv
+  default-reference-formulation-of-csv-s: data.csv
+  default-reference-formulation-of-json-s: [data.json, "$.people[*]"]
+  default-reference-formulation-of-xml-s: [data.xml, /people/person]
+  short-form-at-the-root-without-reference-s: [data.json, "$.people[*]"]
+mappings:
+  source-with-access-and-referenceformulat-person:
+    sources: source-with-access-and-referenceformulat-s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  type-localfile-person:
+    sources: type-localfile-s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  access-as-a-yaml-sequence-person:
+    sources:
+      access: [a.csv, b.csv]
+      referenceFormulation: csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  referenceformulation-jsonpath-person:
+    sources:
+      access: data.json
+      referenceFormulation: jsonpath
+      iterator: $.people[*]
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]
+  referenceformulation-xpath-person:
+    sources:
+      access: data.xml
+      referenceFormulation: xpath
+      iterator: /people/person
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  default-reference-formulation-of-csv-person:
+    sources: default-reference-formulation-of-csv-s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  default-reference-formulation-of-json-person:
+    sources: default-reference-formulation-of-json-s
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]
+  default-reference-formulation-of-xml-person:
+    sources: default-reference-formulation-of-xml-s
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  default-delimiter-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      delimiter: ","
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  encoding-utf-16-person:
+    sources:
+      access: encoding-utf-16/data.csv
+      referenceFormulation: csv
+      encoding: utf-16
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  encoding-utf-8-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      encoding: utf-8
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  nullvalues-with-one-value-person:
+    sources:
+      access: nullvalues-with-one-value/data.csv
+      referenceFormulation: csv
+      nullValues:
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  nullvalues-with-a-yaml-sequence-person:
+    sources:
+      access: nullvalues-with-a-yaml-sequence/data.csv
+      referenceFormulation: csv
+      nullValues: ["", null]
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  nullvalue-person:
+    sources:
+      access: nullvalue/data.csv
+      referenceFormulation: csv
+      nullValue:
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  root-mapping-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      root: mapping
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  root-cwd-person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      root: cwd
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  compression-gzip-person:
+    sources:
+      access: data.csv.gz
+      referenceFormulation: csv
+      compression: gzip
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  compression-zip-person:
+    sources:
+      access: data.csv.zip
+      referenceFormulation: csv
+      compression: zip
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  compression-targz-person:
+    sources:
+      access: data.csv.tar.gz
+      referenceFormulation: csv
+      compression: targz
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  compression-tarxz-person:
+    sources:
+      access: data.csv.tar.xz
+      referenceFormulation: csv
+      compression: tarxz
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  short-form-with-iterator-person:
+    sources:
+      - [data.json~jsonpath, "$.people[*]"]
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]
+  short-form-without-iterator-person:
+    sources:
+      - [data.csv~csv]
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  short-form-as-a-string-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  access-with-a-person:
+    sources: my~data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  short-form-at-the-root-without-reference-person:
+    sources: short-form-at-the-root-without-reference-s
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]

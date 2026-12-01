@@ -1,0 +1,17 @@
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(ID)
+    predicateobjects:
+      - predicates: foaf:worksFor
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(projectID)]
+              - [str2, $(ID)]
+  project:
+    sources: data/project.csv~csv
+    subjects: http://example.org/project/$(ID)

@@ -1,0 +1,30 @@
+sources:
+  short-form-at-the-root-without-reference-s: [data.json, "$.people[*]"]
+mappings:
+  short-form-with-iterator-person:
+    sources:
+      - [data.json~jsonpath, "$.people[*]"]
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]
+  short-form-without-iterator-person:
+    sources:
+      - [data.csv~csv]
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  short-form-as-a-string-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  access-with-a-person:
+    sources: my~data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  short-form-at-the-root-without-reference-person:
+    sources: short-form-at-the-root-without-reference-s
+    subjects: http://example.org/$($.id)
+    po:
+      - [a, foaf:Person]

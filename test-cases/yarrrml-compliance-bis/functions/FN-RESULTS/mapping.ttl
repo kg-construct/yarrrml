@@ -1,0 +1,111 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+
+# FN-007: Datatype of a function result
+<#datatype-of-a-function-result-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:datatypeMap [ rml:constant xsd:string ]
+    ]
+  ] .
+
+# FN-008: Nested functions
+<#nested-functions-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "nested-functions/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant grel:string_trim ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant grel:valueParam ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ] .
+
+# FN-014: return
+<#return-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant grel:stringOut ]
+    ]
+  ] .
+
+# FN-015: Function and output as a YAML sequence
+<#function-and-output-as-a-yaml-sequence-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant grel:stringOut ]
+    ]
+  ] .

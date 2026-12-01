@@ -1,0 +1,8 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+[] foaf:name "Alice", "Smith" ;
+  rdfs:label "Alice", "Smith" .
+
+[] foaf:name "Bob", "Jones" ;
+  rdfs:label "Bob", "Jones" .

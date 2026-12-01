@@ -1,0 +1,52 @@
+targets:
+  target-of-predicates-t: target-of-predicates/dump.nq
+  target-of-objects-t: target-of-objects/dump.nq
+  target-of-graphs-t: target-of-graphs/dump.nq
+  target-of-datatypes-t: target-of-datatypes/dump.nq
+  target-of-languages-t: target-of-languages/dump.nq
+mappings:
+  target-of-predicates-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates:
+          value: foaf:name
+          targets: target-of-predicates-t
+        objects: $(name)
+  target-of-objects-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          value: $(name)
+          targets: target-of-objects-t
+  target-of-graphs-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+        graphs:
+          value: http://example.org/g
+          targets: target-of-graphs-t
+  target-of-datatypes-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          value: $(name)
+          datatype:
+            value: xsd:string
+            targets: target-of-datatypes-t
+  target-of-languages-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          value: $(name)
+          language:
+            value: en
+            targets: target-of-languages-t

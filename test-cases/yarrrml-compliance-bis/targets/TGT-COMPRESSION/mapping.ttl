@@ -1,0 +1,116 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+# TGT-028: compression: gzip
+<#compression-gzip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-gzip-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-gzip-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+# TGT-029: compression: zip
+<#compression-zip-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-zip-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-zip-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.zip" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:zip
+  ] .
+
+# TGT-030: compression: targz
+<#compression-targz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-targz-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-targz-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.tar.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:targz
+  ] .
+
+# TGT-031: compression: tarxz
+<#compression-tarxz-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#compression-tarxz-t>
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+<#compression-tarxz-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "dump.nq.tar.xz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:tarxz
+  ] .

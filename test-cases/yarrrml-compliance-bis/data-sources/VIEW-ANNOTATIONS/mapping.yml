@@ -1,0 +1,90 @@
+sources:
+  annotation-irisafe-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - iriSafe: id
+  annotation-notnull-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - notNull: [id, name]
+  annotation-unique-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - unique: id
+  annotation-primarykey-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - primaryKey: [id, name]
+  annotation-inclusion-t:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+    annotations:
+      - unique: id
+  annotation-inclusion-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - inclusion: id
+        targetView: annotation-inclusion-t
+        targetFields: id
+  annotation-foreignkey-t:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+    annotations:
+      - unique: id
+  annotation-foreignkey-v:
+    viewOn: data.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    annotations:
+      - foreignKey: id
+        targetView: annotation-foreignkey-t
+        targetFields: id
+mappings:
+  annotation-irisafe-person:
+    sources: annotation-irisafe-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-notnull-person:
+    sources: annotation-notnull-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-unique-person:
+    sources: annotation-unique-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-primarykey-person:
+    sources: annotation-primarykey-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-inclusion-person:
+    sources: annotation-inclusion-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  annotation-foreignkey-person:
+    sources: annotation-foreignkey-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]

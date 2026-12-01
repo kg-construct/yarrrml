@@ -1,0 +1,425 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+
+# PO-001: Long form
+<#long-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# PO-002: Several predicates and objects
+<#several-predicates-and-objects-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "several-predicates-and-objects/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ], [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "name" ], [ rml:reference "nick" ]
+  ] .
+
+# PO-003: Several combinations in the short form
+<#several-combinations-in-the-short-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdfs:label ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# PO-004: Template object is a literal
+<#template-object-is-a-literal-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [
+      rml:template "http://example.org/{id}" ;
+      rml:termType rml:Literal
+    ]
+  ] .
+
+# PO-005: Object with ~iri
+<#object-with-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ]
+  ] .
+
+# PO-006: Object with type: iri
+<#object-with-type-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-with-type-iri/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [
+      rml:reference "page" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-007: Object with ~blank
+<#object-with-blank-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-with-blank/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [
+      rml:reference "friend" ;
+      rml:termType rml:BlankNode
+    ]
+  ] .
+
+# PO-008: Object with type: blank without a value
+<#object-with-type-blank-without-a-value-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:termType rml:BlankNode ]
+  ] .
+
+# PO-009: Object of a
+<#object-of-a-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-of-a/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-010: Object of rdf:type
+<#object-of-rdf-type-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-of-rdf-type/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-011: Object of rdf:type with another prefix
+<#object-of-rdf-type-with-another-prefix-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-of-rdf-type-with-another-prefix/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-012: Object of rdf:type as a full IRI
+<#object-of-rdf-type-as-a-full-iri-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "object-of-rdf-type-as-a-full-iri/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:IRI
+    ]
+  ] .
+
+# PO-013: Literal object of rdf:type with ~literal
+<#literal-object-of-rdf-type-with-literal-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "literal-object-of-rdf-type-with-literal/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:Literal
+    ]
+  ] .
+
+# PO-014: Literal object of rdf:type with type: literal
+<#literal-object-of-rdf-type-with-type-lit-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "literal-object-of-rdf-type-with-type-lit/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [
+      rml:reference "kind" ;
+      rml:termType rml:Literal
+    ]
+  ] .
+
+# PO-015: YAML integer
+<#yaml-integer-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "42"^^xsd:integer ]
+  ] .
+
+# PO-016: YAML number with a fraction
+<#yaml-number-with-a-fraction-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "1.5"^^xsd:double ]
+  ] .
+
+# PO-017: YAML boolean
+<#yaml-boolean-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "true"^^xsd:boolean ]
+  ] .
+
+# PO-018: Quoted number
+<#quoted-number-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "1.50" ]
+  ] .
+
+# PO-019: YAML integer in the long form
+<#yaml-integer-in-the-long-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "42"^^xsd:integer ]
+  ] .
+
+# PO-020: Decimal
+<#decimal-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant schema:age ] ;
+    rml:objectMap [ rml:constant "1.5"^^xsd:decimal ]
+  ] .
+
+# PO-021: inversepredicates in the long form
+<#inversepredicates-in-the-long-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "inversepredicates-in-the-long-form/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{friend}" ]
+  ] .
+
+<#inversepredicates-in-the-long-form-person_inverse_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "inversepredicates-in-the-long-form/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{friend}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{id}" ]
+  ] .
+
+# PO-023: Inverse predicate with a blank-node subject with a value
+<#inverse-predicate-with-a-blank-node-subj-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "inverse-predicate-with-a-blank-node-subj/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:reference "id" ;
+    rml:termType rml:BlankNode
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [ rml:template "http://example.org/{friend}" ]
+  ] .
+
+<#inverse-predicate-with-a-blank-node-subj-person_inverse_0> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "inverse-predicate-with-a-blank-node-subj/data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{friend}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [
+      rml:reference "id" ;
+      rml:termType rml:BlankNode
+    ]
+  ] .

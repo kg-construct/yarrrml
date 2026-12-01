@@ -1,0 +1,13 @@
+mappings:
+  short-key-graph-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graph: http://example.org/g
+    po:
+      - [foaf:name, $(name)]
+  short-key-g-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    g: http://example.org/g
+    po:
+      - [foaf:name, $(name)]

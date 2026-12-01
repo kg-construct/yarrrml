@@ -1,0 +1,83 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+sources:
+  field-in-the-long-form-v:
+    viewOn: data.csv~csv
+    fields:
+      id:
+        value: $(id)
+  iterable-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+  iterable-field-with-a-reference-formulat-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        referenceFormulation: jsonpath
+        fields:
+          type: $($.type)
+  nested-fields-over-the-value-of-a-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      pets:
+        value: $($.pets)
+        fields:
+          pet:
+            referenceFormulation: csv
+            fields:
+              species: $(species)
+  index-of-a-field-v:
+    viewOn: [data.json~jsonpath, "$.people[*]"]
+    fields:
+      id: $($.id)
+      item:
+        iterator: $.items[*]
+        fields:
+          type: $($.type)
+  field-with-a-function-v:
+    viewOn: field-with-a-function/data.csv~csv
+    fields:
+      id: $(id)
+      up:
+        function: grel:toUpperCase
+        parameters:
+          - [grel:valueParam, $(name)]
+mappings:
+  field-in-the-long-form-person:
+    sources: field-in-the-long-form-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+  iterable-field-person:
+    sources: iterable-field-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(item.type)]
+  iterable-field-with-a-reference-formulat-person:
+    sources: iterable-field-with-a-reference-formulat-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(item.type)]
+  nested-fields-over-the-value-of-a-field-person:
+    sources: nested-fields-over-the-value-of-a-field-v
+    subjects: http://example.org/$(id)
+    po:
+      - [rdfs:label, $(pets.pet.species)]
+  index-of-a-field-person:
+    sources: index-of-a-field-v
+    subjects: http://example.org/$(id)/item/$(item.#)
+    po:
+      - [rdfs:label, $(item.type)]
+  field-with-a-function-person:
+    sources: field-with-a-function-v
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(up)]

@@ -1,0 +1,70 @@
+sources:
+  leftjoin-mail:
+    viewOn: mail.csv~csv
+    fields:
+      who: $(who)
+      email: $(email)
+  leftjoin-v:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    leftJoin:
+      - parent: leftjoin-mail
+        condition: [$(name), $(who)]
+        fields:
+          email: $(email)
+  several-join-conditions-mail:
+    viewOn: several-join-conditions/mail.csv~csv
+    fields:
+      who: $(who)
+      nr: $(nr)
+      email: $(email)
+  several-join-conditions-v:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    leftJoin:
+      - parent: several-join-conditions-mail
+        condition: [[$(name), $(who)], [$(id), $(nr)]]
+        fields:
+          email: $(email)
+  several-joins-mail:
+    viewOn: mail.csv~csv
+    fields:
+      who: $(who)
+      email: $(email)
+  several-joins-v:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+    leftJoin:
+      - parent: several-joins-mail
+        condition: [$(name), $(who)]
+        fields:
+          email: $(email)
+      - parent: several-joins-mail
+        condition: [$(name), $(who)]
+        fields:
+          address: $(email)
+mappings:
+  leftjoin-person:
+    sources: leftjoin-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+      - [foaf:mbox, $(email)]
+  several-join-conditions-person:
+    sources: several-join-conditions-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+      - [foaf:mbox, $(email)]
+  several-joins-person:
+    sources: several-joins-v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+      - [foaf:mbox, $(email)]

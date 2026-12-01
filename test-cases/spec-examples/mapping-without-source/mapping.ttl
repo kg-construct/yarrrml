@@ -1,0 +1,12 @@
+@prefix ex: <http://example.org/> .
+@prefix rml: <http://w3id.org/rml/> .
+
+<#dataset> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:constant ex:persons ;
+    rml:class ex:Dataset
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:title ;
+    rml:object "Persons"
+  ] .

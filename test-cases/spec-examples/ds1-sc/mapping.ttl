@@ -1,0 +1,10 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person-source> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data/person.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$" .

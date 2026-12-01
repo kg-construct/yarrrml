@@ -1,0 +1,177 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+
+# COND-001: Condition on a predicate-object combination
+<#condition-on-a-predicate-object-combinat-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant grel:string_contains ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant grel:valueParam ] ;
+            rml:inputValueMap [ rml:reference "name" ]
+          ], [
+            rml:parameterMap [ rml:constant grel:string_sub ] ;
+            rml:inputValueMap [ rml:constant "a" ]
+          ]
+        ]
+      ]
+    ]
+  ] .
+
+# COND-002: Condition on an object
+<#condition-on-an-object-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "name" ;
+      rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant grel:string_contains ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant grel:valueParam ] ;
+            rml:inputValueMap [ rml:reference "name" ]
+          ], [
+            rml:parameterMap [ rml:constant grel:string_sub ] ;
+            rml:inputValueMap [ rml:constant "a" ]
+          ]
+        ]
+      ]
+    ], [ rml:reference "id" ]
+  ] .
+
+# COND-003: Condition on a mapping
+<#condition-on-a-mapping-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:string_contains ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ], [
+          rml:parameterMap [ rml:constant grel:string_sub ] ;
+          rml:inputValueMap [ rml:constant "a" ]
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# COND-004: Several conditions
+<#several-conditions-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant grel:boolean_and ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant grel:string_contains ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant grel:valueParam ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ], [
+                rml:parameterMap [ rml:constant grel:string_sub ] ;
+                rml:inputValueMap [ rml:constant "a" ]
+              ]
+            ]
+          ]
+        ], [
+          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant grel:string_contains ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant grel:valueParam ] ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ], [
+                rml:parameterMap [ rml:constant grel:string_sub ] ;
+                rml:inputValueMap [ rml:constant "l" ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# COND-005: Condition with only parameters
+<#condition-with-only-parameters-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant idlab-fn:equal ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant idlab-fn:str ] ;
+          rml:inputValueMap [ rml:reference "name" ]
+        ], [
+          rml:parameterMap [ rml:constant idlab-fn:otherStr ] ;
+          rml:inputValueMap [ rml:constant "alice" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant idlab-fn:_boolOut ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .

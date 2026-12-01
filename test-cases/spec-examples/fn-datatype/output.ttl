@@ -1,0 +1,5 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+
+# ex:double is illustrative: this output assumes that it returns twice its input.
+[] ex:age "42"^^xsd:integer .

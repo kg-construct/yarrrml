@@ -1,0 +1,38 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+mappings:
+  one-line-syntax-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          - function: grel:toUpperCase(grel:valueParam = $(name))
+  one-line-syntax-without-the-prefix-of-th-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          - function: grel:toUpperCase(valueParam = $(name))
+  one-line-syntax-with-a-quoted-value-person:
+    sources: one-line-syntax-with-a-quoted-value/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          - function: 'grel:string_replace(valueParam = $(name), param_find = ",", param_replace = "=")'
+  one-line-syntax-with-a-nested-function-person:
+    sources: one-line-syntax-with-a-nested-function/data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          - function: grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))
+  one-line-syntax-with-a-quoted-call-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          - function: 'grel:toUpperCase(valueParam = "grel:string_trim(x)")'

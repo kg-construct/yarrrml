@@ -1,0 +1,127 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+# TERMT-006: Inline target in the long form
+<#inline-target-in-the-long-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget [
+      a rml:LogicalTarget ;
+      rml:serialization formats:Turtle ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "inline-target-in-the-long-form/dump.ttl" ;
+        rml:root rml:MappingDirectory
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# TERMT-007: Inline target in the short form
+<#inline-target-in-the-short-form-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget [
+      a rml:LogicalTarget ;
+      rml:serialization formats:Turtle ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "inline-target-in-the-short-form/dump.ttl" ;
+        rml:root rml:MappingDirectory
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# TERMT-008: Several targets
+<#several-targets-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget [
+      a rml:LogicalTarget ;
+      rml:serialization formats:N-Quads ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "several-targets/a.nq" ;
+        rml:root rml:MappingDirectory
+      ]
+    ], [
+      a rml:LogicalTarget ;
+      rml:serialization formats:N-Quads ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "several-targets/b.nq" ;
+        rml:root rml:MappingDirectory
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+# TERMT-009: A target name and an inline target
+<#a-target-name-and-an-inline-target-person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#a-target-name-and-an-inline-target-t>, [
+      a rml:LogicalTarget ;
+      rml:serialization formats:N-Quads ;
+      rml:target   [
+        a rml:FilePath ;
+        rml:path "a-target-name-and-an-inline-target/b.nq" ;
+        rml:root rml:MappingDirectory
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .
+
+<#a-target-name-and-an-inline-target-t> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path "a-target-name-and-an-inline-target/dump.nq" ;
+    rml:root rml:MappingDirectory
+  ] .

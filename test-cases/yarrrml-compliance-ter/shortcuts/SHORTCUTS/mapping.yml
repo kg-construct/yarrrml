@@ -1,0 +1,140 @@
+prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+mappings:
+  short-key-source-person:
+    source: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  short-key-subject-person:
+    sources: data.csv~csv
+    subject: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  short-key-s-person:
+    sources: data.csv~csv
+    s: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  short-key-predicateobject-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    predicateobject:
+      - [foaf:name, $(name)]
+  short-key-po-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+  short-key-predicate-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicate: foaf:name
+        objects: $(name)
+  short-key-p-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - p: foaf:name
+        objects: $(name)
+  short-key-object-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        object: $(name)
+  short-key-o-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        o: $(name)
+  short-key-inversepredicate-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        inversepredicate: foaf:knows
+        objects: http://example.org/$(friend)~iri
+  short-key-i-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        i: foaf:knows
+        objects: http://example.org/$(friend)~iri
+  short-key-graph-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graph: http://example.org/g
+    po:
+      - [foaf:name, $(name)]
+  short-key-g-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    g: http://example.org/g
+    po:
+      - [foaf:name, $(name)]
+  short-key-fn-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          fn: grel:toUpperCase
+          parameters:
+            - parameter: grel:valueParam
+              value: $(name)
+  short-key-f-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          f: grel:toUpperCase
+          parameters:
+            - parameter: grel:valueParam
+              value: $(name)
+  short-key-pms-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          function: grel:toUpperCase
+          pms:
+            - parameter: grel:valueParam
+              value: $(name)
+  short-key-pm-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          function: grel:toUpperCase
+          parameters:
+            - pm: grel:valueParam
+              value: $(name)
+  short-key-v-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          function: grel:toUpperCase
+          parameters:
+            - parameter: grel:valueParam
+              v: $(name)
+  short-key-v-2-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          v: $(name)
+  short-form-a-of-rdf-type-person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
