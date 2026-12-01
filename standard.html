@@ -3134,7 +3134,7 @@
           for every object <code>o</code> of the predicate-object combination, every subject <code>s</code> of the mapping, and every inverse predicate <code>ip</code>,
           the triple <code>o ip s</code> is generated, next to the triples <code>s p o</code>.
           The objects must be IRIs or blank nodes, and a blank-node subject needs a <code>value</code>, so that the same blank node is generated for both triples.
-          When the object refers to another mapping (see <a href="#referring-to-other-mappings">Referring to other mappings</a>),
+          When the object refers to another mapping (see <a href="#joins">Joins</a>),
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
         </p>
 
@@ -3769,22 +3769,25 @@
         </aside>
       </section>
 
-      <section>
-        <h2>Referring to other mappings</h2>
+      <section id="joins">
+        <h2>Joins</h2>
 
         <p>
           In certain use cases triples need to be generated between the records of two mappings.
-          For example, in the following example we have two mappings: persons and projects.
+          This is done with a join: an object of a mapping (the child mapping) refers to another mapping (the parent mapping),
+          whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
+          The key <code>objects</code> then has an object with the key <code>mapping</code>, whose value is the name of the parent mapping.
+          A condition on the join says which records of both mappings are linked.
+          For example, in the following example we have two mappings: <code>person</code> and <code>project</code>.
           In the existing data there is for every person a field <code>projectID</code> referring to the project
           on which the person is working.
           Therefore, we want to generate triples between every person and their project.
-          The key <code>objects</code> has an object with the key <code>mapping</code>.
-          The value of this key refers to the mapping whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
-          Furthermore, a condition is added, so that only persons and projects are linked when they are actually related, based on the <code>projectID</code>
-          of the person and the <code>ID</code> of the project.
-          A parameter of the condition can get an extra value, <code>s</code> or <code>o</code>:
-          <code>s</code> means that the value of the parameter is coming from the subject of the relationship, while
-          <code>o</code> means that the value is coming from the object of the relationship.
+          The object of <code>person</code> refers to the mapping <code>project</code>,
+          with a condition so that a person is only linked to a project when the <code>projectID</code>
+          of the person is the <code>ID</code> of the project.
+          The name of a parameter says on which data it is evaluated:
+          the value of <code>str1</code> comes from the data of the child mapping (<code>person</code>),
+          and the value of <code>str2</code> comes from the data of the parent mapping (<code>project</code>).
           In this example it would result in relationships between every person and their projects.
         </p>
 
@@ -3809,8 +3812,8 @@
                         condition:
                           function: equal
                           parameters:
-                            - [str1, $(projectID), s]
-                            - [str2, $(ID), o]
+                            - [str1, $(projectID)]
+                            - [str2, $(ID)]
                 project:
                   sources: data/project.csv~csv
                   subjects: http://example.org/project/$(ID)
@@ -3881,17 +3884,23 @@
 
         <p>
           The key <code>condition</code> (or <code>conditions</code>) has as value one condition or a YAML sequence of conditions, which all have to hold.
-          A condition is always <code>equal</code>, with the parameters <code>str1</code> and <code>str2</code>,
-          whose values are expressions other than functions.
-          A parameter of a condition is written as <code>[parameter, value]</code> or <code>[parameter, value, from]</code>,
-          or as a YAML mapping with the keys <code>parameter</code>, <code>value</code>, and <code>from</code>.
-          The value of <code>from</code> is <code>s</code> (or <code>subject</code>) for the data of this mapping,
-          and <code>o</code> (or <code>object</code>) for the data of the other mapping.
-          It is <code>s</code> by default for <code>str1</code>, and <code>o</code> for <code>str2</code>.
-          The shortcut of an <code>equal</code> condition is a <code>[subject expression, object expression]</code> pair,
-          with the subject expression on the data of this mapping, and the object expression on the data of the other mapping,
-          as <code>s</code> and <code>o</code> in the long form.
-          A YAML sequence of conditions can have both forms.
+          A condition is always an equality of two expressions: a child expression, evaluated on the data of the child mapping,
+          and a parent expression, evaluated on the data of the parent mapping.
+          It is written in one of two forms:
+        </p>
+        <ul>
+          <li>
+            the function <code>equal</code>: a YAML mapping with the keys <code>function</code>, with the value <code>equal</code>,
+            and <code>parameters</code>, with the parameters <code>str1</code> (the child expression) and <code>str2</code> (the parent expression).
+            A parameter is written as <code>[parameter, value]</code>,
+            or as a YAML mapping with the keys <code>parameter</code> and <code>value</code>;
+          </li>
+          <li>
+            the shortcut: a <code>[child expression, parent expression]</code> pair.
+          </li>
+        </ul>
+        <p>
+          A YAML sequence of conditions can include both forms.
           The key <code>mapping</code> has as value the name of a mapping, or a YAML sequence of names;
           a YAML sequence is the same as one object per mapping, with the same conditions.
           In the following example, with short conditions, a person works for the internal or partner project
@@ -4131,8 +4140,8 @@
                         condition:
                           function: equal
                           parameters:
-                            - [str1, $(projectID), s]
-                            - [str2, $(ID), o]
+                            - [str1, $(projectID)]
+                            - [str2, $(ID)]
                 project:
                   sources: data/project.csv~csv
                   subjects: http://example.org/project/$(ID)
@@ -5801,10 +5810,10 @@
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
-        a <code>[subject expression, object expression]</code> condition on an object that does not refer to another mapping,
+        a <code>[child expression, parent expression]</code> condition on an object that does not refer to another mapping,
         a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
-        a field name that is not alphanumeric,
-        or a value that this specification does not allow (such as <code>from: x</code>).
+        a field name that is not alphanumeric, a parameter of a join condition with a third value (such as <code>[str1, $(ID), s]</code>),
+        or a value that this specification does not allow (such as <code>type: x</code> on a term).
       </p>
 
       <p>

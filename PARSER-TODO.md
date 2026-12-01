@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed ten things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed eleven things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -174,6 +174,15 @@ mappings:
 - [ ] Add tests: `defaultGraph` on a mapping, on a predicate-object combination, and together with a named graph.
 
 The other points of issue 18 need nothing in the parser: it already gives every triples map of a mapping a referencing object map to every triples map of the other mapping (`generateReferencingObjectMap`, `lib/rmlkgc-generator.js:553`), and a new blank node per record without subjects.
+
+## 11. Join conditions have no `from` (issue 1)
+
+A parameter of a join condition is `[str1, value]` or `[str2, value]` (or a YAML mapping with `parameter` and `value`): `str1` is on the data of this mapping (`rml:child`), `str2` on the data of the other mapping (`rml:parent`).
+The third value `s`/`o` (`subject`/`object`) and the key `from` are no longer in the spec.
+
+- [ ] Report an error for a third value or a `from` key in a parameter of a join condition (`lib/expander/functions.js:54` and `:71`, which now accept `s`, `subject`, `o`, and `object`); decide on an error or a deprecation warning, as for item 1.
+- [ ] Stop writing `s` and `o` in the conditions that `lib/yarrrml-generator.js:134-135` generates from RML.
+- [ ] Update the test inputs with `, s]` and `, o]` in join conditions.
 
 ## After the changes
 
