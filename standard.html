@@ -1969,6 +1969,8 @@
             <p>
               This key's value defines the encoding of the exported RDF:
               <code>utf-8</code> (the default) or <code>utf-16</code>.
+              The encoding SHOULD be one that the serialization format allows; for example, N-Quads is always UTF-8.
+              Otherwise, the output may not be valid in that format.
             </p>
           </dd>
 
@@ -1989,6 +1991,11 @@
               <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
               <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
             </table>
+
+            <p>
+              The modes <code>append</code> and <code>appendread</code> SHOULD only be used when the result is valid in the serialization format.
+              For example, adding one JSON-LD document at the end of another does not give a valid JSON-LD document.
+            </p>
           </dd>
 
           <dt><dfn>root</dfn></dt>
