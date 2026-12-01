@@ -48,6 +48,9 @@ const IMPLIED_LOGICAL_SOURCE = `rml:logicalSource [
     rml:referenceFormulation rml:CSV
   ] ;`;
 
+// Files can have Windows line endings (git with core.autocrlf); the script works with \n.
+const readText = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+
 const unescapeHTML = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -196,18 +199,33 @@ function formatGraph(quads, shared, labels) {
 
 function toTurtle(nquads) {
   const quads = parseNQuads(nquads);
-  const graphOf = q => (q.graph ? q.graph.value : '');
-  const graphs = [...new Set(quads.map(graphOf))].sort(naturalCompare);
+  const graphOf = q => key(q.graph);
+  const graphs = new Map();
+  quads.forEach(q => {
+    if (!graphs.has(graphOf(q))) graphs.set(graphOf(q), { name: q.graph, quads: [] });
+    graphs.get(graphOf(q)).quads.push(q);
+  });
   const graphsOfBlank = new Map();
   quads.forEach(q => [q.subject, q.object].filter(t => t.type === 'blank').forEach(t => {
     if (!graphsOfBlank.has(key(t))) graphsOfBlank.set(key(t), new Set());
     graphsOfBlank.get(key(t)).add(graphOf(q));
   }));
   const shared = new Set([...graphsOfBlank].filter(([, gs]) => gs.size > 1).map(([k]) => k));
+  // A blank node that is the name of a graph always has a label.
+  graphs.forEach(({ name }, k) => { if (name && name.type === 'blank') shared.add(k); });
+  // The default graph first, then IRIs, in the order of their IRI, then blank nodes, in the order of their triples:
+  // the identifiers that BURP generates differ in every run.
+  const sortKey = ({ name, quads: graphQuads }) => {
+    if (!name) return '';
+    return name.type === 'iri' ? `0 ${name.value}` : `1 ${formatGraph(graphQuads, shared, new Map())}`;
+  };
+  const sorted = [...graphs.values()].sort((a, b) => naturalCompare(sortKey(a), sortKey(b)));
   const labels = new Map();
-  return graphs.map(graph => {
-    const body = formatGraph(quads.filter(q => graphOf(q) === graph), shared, labels);
-    return graph ? `${iri(graph)} {\n${body.split('\n').map(l => (l ? '  ' + l : l)).join('\n')}\n}` : body;
+  return sorted.map(({ name, quads: graphQuads }) => {
+    if (name && name.type === 'blank' && !labels.has(key(name))) labels.set(key(name), `_:b${labels.size}`);
+    const graph = name && (name.type === 'blank' ? labels.get(key(name)) : iri(name.value));
+    const body = formatGraph(graphQuads, shared, labels);
+    return graph ? `${graph} {\n${body.split('\n').map(l => (l ? '  ' + l : l)).join('\n')}\n}` : body;
   }).join('\n\n');
 }
 
@@ -232,7 +250,7 @@ function withIOTabs(html, file, manifest, cache, report) {
     let output;
     const handWritten = folder && path.join(EXAMPLES, folder, 'output.ttl');
     if (handWritten && fs.existsSync(handWritten)) {
-      output = fs.readFileSync(handWritten, 'utf8').trim();
+      output = readText(handWritten).trim();
     } else {
       const cacheKey = `${folder}\n${rules}`;
       if (!cache.has(cacheKey)) {
@@ -256,7 +274,7 @@ function withIOTabs(html, file, manifest, cache, report) {
       `${escapeHTML(body).split('\n').map(l => (l ? contentIndent + l : l)).join('\n')}\n${preIndent}</pre>`;
 
     const inputs = files.map((f, i) => `${preIndent}<p class="input-file"><code>${escapeHTML(f)}</code></p>\n` +
-      pre(`${exampleID}-input-${i + 1}`, 'nohighlight', `${title} (input: ${f})`, fs.readFileSync(path.join(EXAMPLES, folder, f), 'utf8').trim()));
+      pre(`${exampleID}-input-${i + 1}`, 'nohighlight', `${title} (input: ${f})`, readText(path.join(EXAMPLES, folder, f)).trim()));
     const tabs = [
       files.length && { id: `${base}-input`, label: 'Input', content: inputs.join('\n') },
       { id: `${base}-output`, label: 'Output', content: pre(`${exampleID}-output`, '', `${title} (output)`, output || '# no triples') },
@@ -283,7 +301,8 @@ function main() {
   const report = [];
   const file = 'standard.html';
   const full = path.join(SPEC_DIR, file);
-  fs.writeFileSync(full, withIOTabs(fs.readFileSync(full, 'utf8'), file, manifest, cache, report));
+  const eol = fs.readFileSync(full, 'utf8').includes('\r\n') ? '\r\n' : '\n';
+  fs.writeFileSync(full, withIOTabs(readText(full), file, manifest, cache, report).replace(/\n/g, eol));
   report.forEach(line => console.log(line));
   const done = new Set(report.filter(l => !/failed|: no -rml/.test(l)).map(l => l.split(' ')[1].replace(/:$/, '')));
   const missing = Object.keys(manifest).filter(id => !done.has(id));
