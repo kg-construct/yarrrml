@@ -1969,6 +1969,8 @@
             <p>
               This key's value defines the encoding of the exported RDF:
               <code>utf-8</code> (the default) or <code>utf-16</code>.
+              The encoding SHOULD be one that the serialization format allows; for example, N-Quads is always UTF-8.
+              Otherwise, the output may not be valid in that format.
             </p>
           </dd>
 
@@ -1989,6 +1991,11 @@
               <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
               <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
             </table>
+
+            <p>
+              The modes <code>append</code> and <code>appendread</code> SHOULD only be used when the result is valid in the serialization format.
+              For example, adding one JSON-LD document at the end of another does not give a valid JSON-LD document.
+            </p>
           </dd>
 
           <dt><dfn>root</dfn></dt>
@@ -2076,7 +2083,7 @@
         The last <code>~</code> separates the access from the type, unless what follows it is part of a path (it has a <code>/</code> or a <code>.</code>), so the access may contain <code>~</code> itself.
         A target can also be written as a string: <code>person-target: data/dump.nq</code> is a local file.</p>
 
-        <p>The following target adds UTF-16 encoded RDF to the end of a file.</p>
+        <p>The following target adds UTF-8 encoded RDF to the end of a file.</p>
 
         <aside class="example" title="target with an encoding and a mode">
         <div id="tabs-37e" class="nanotabs">
@@ -2089,7 +2096,7 @@
               targets:
                 person-target:
                   access: data/dump.nq
-                  encoding: utf-16
+                  encoding: utf-8
                   mode: append
             </pre>
           </div>
@@ -2101,7 +2108,7 @@
                   a rml:FilePath ;
                   rml:path "data/dump.nq" ;
                   rml:root rml:MappingDirectory ;
-                  rml:encoding rml:UTF-16 ;
+                  rml:encoding rml:UTF-8 ;
                   rml:mode rml:Append
                 ] .
             </pre>
