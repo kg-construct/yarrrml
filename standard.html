@@ -5543,6 +5543,9 @@
         with the parameters <code>str1</code> and <code>str2</code>:
         it returns true when both values are the same string, compared character by character, whatever their term type or datatype,
         and false otherwise, also when a value is missing.
+        A YAML sequence of two expressions is the shortcut of such a condition:
+        <code>[$(type), student]</code> is the same as <code>parameters</code> with <code>[str1, $(type)]</code> and <code>[str2, student]</code>.
+        It is not a YAML sequence of conditions, whose items are YAML mappings or such pairs.
         On a predicate-object combination, a condition applies to all its objects, and on an object, to that object only;
         several conditions are combined in the same way there.
         On an object that refers to another mapping (<code>mapping</code>), a condition states whether the link to a subject of that mapping is generated:
@@ -5568,13 +5571,13 @@
               mappings:
                 person:
                   predicateobjects:
-                   - predicates: foaf:firstName
-                     objects: $(firstname)
-                     condition:
-                      function: notEqual
-                      parameters:
-                       - [str1, $(firstname)]
-                       - [str2, unknown]
+                    - predicates: foaf:firstName
+                      objects: $(firstname)
+                      condition:
+                        function: notEqual
+                        parameters:
+                          - [str1, $(firstname)]
+                          - [str2, unknown]
             </pre>
           </div>
           <div id="tab103-2">
@@ -5632,13 +5635,9 @@
               mappings:
                 person:
                   subjects: http://example.org/$(ID)
-                  condition:
-                      parameters:
-                       - [str1, $(type)]
-                       - [str2, student]
+                  condition: [$(type), student]
                   predicateobjects:
-                   - predicates: foaf:firstName
-                     objects: $(firstname)
+                    - [foaf:firstName, $(firstname)]
             </pre>
           </div>
           <div id="tab104-2">
@@ -5697,16 +5696,13 @@
                 person:
                   subjects: http://example.org/$(ID)
                   conditions:
-                    - parameters:
-                        - [str1, $(type)]
-                        - [str2, student]
+                    - [$(type), student]
                     - function: notEqual
                       parameters:
                         - [str1, $(firstname)]
                         - [str2, unknown]
                   predicateobjects:
-                    - predicates: foaf:firstName
-                      objects: $(firstname)
+                    - [foaf:firstName, $(firstname)]
             </pre>
           </div>
           <div id="tab118-2">
@@ -5897,7 +5893,6 @@
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
-        a <code>[child expression, parent expression]</code> condition on an object that does not refer to another mapping,
         a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
         a field name that is not alphanumeric,
         or a value that this specification does not allow (such as <code>type: x</code> on a term).
