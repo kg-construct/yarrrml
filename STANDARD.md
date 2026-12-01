@@ -46,5 +46,9 @@ Every edit of it follows the rules below.
    The serialization formats are all kept (issue 17).
 7. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).
+8. **Only the functions of RML** (decided by Ben, issue 19):
+   every function is one of `https://w3id.org/rml/fnml/functions#` (prefix `rmlfn`), proposed in `../rml-fnml-functions.ttl` of the YARRRML workspace, or the YARRRML function `equal`;
+   also the functions that YARRRML adds (`rmlfn:equal`, `rmlfn:and`), and a condition on an object is an `rml:condition` on the object map.
+   There is no one-line syntax of functions (`ex:fn(p = v)`).
 
 When a description seems irrelevant for a standardization effort, but no rule covers it, ask Ben before leaving it out, and add the decision to the rules.

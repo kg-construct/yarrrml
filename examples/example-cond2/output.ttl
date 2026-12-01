@@ -1,2 +1,1 @@
-# ex:isSet is illustrative: this output assumes that it is false for an empty ID.
 <http://example.org/1> foaf:firstName "Alice" .

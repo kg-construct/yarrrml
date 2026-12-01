@@ -5,7 +5,7 @@
  * so every collection here is written once, in the form { key: value, ... } or [ item, ... ].
  *
  * Scalars are not parsed further here. Their content (expressions with $(...),
- * prefixed names, ~iri / ~lang / ~csv suffixes, one-line functions, author short forms)
+ * prefixed names, ~iri / ~lang / ~csv suffixes, author short forms)
  * is parsed with YarrrmlExpressionParser.g4.
  *
  * Some short forms can only be told apart with the names in the document, which a context-free
@@ -372,7 +372,7 @@ expression
     | termMap
     ;
 
-// A function IRI, a one-line function (ex:fn(p = v, ...)), or [function IRI, return IRI].
+// A function IRI, or [function IRI, return IRI].
 functionReference
     : scalar
     | LBRACK scalar COMMA scalar COMMA? RBRACK

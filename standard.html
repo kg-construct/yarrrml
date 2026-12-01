@@ -21,6 +21,11 @@
             publisher: "Freie Universität Berlin - DERI",
             date: "12 March 2012",
           },
+          "FnO": {
+            title: "The Function Ontology",
+            href: "https://w3id.org/function/spec",
+            status: "Unofficial Draft",
+          },
           "RML": {
             title: "RDF Mapping Language (RML)",
             href: "https://w3id.org/rml/portal/",
@@ -331,7 +336,6 @@
         <tr><td><code>\)</code></td><td>inside a reference</td><td><code>)</code></td></tr>
         <tr><td><code>\:</code></td><td>inside a reference</td><td>a colon; not needed, because a reference is never expanded</td></tr>
         <tr><td><code>\\</code></td><td>inside a reference</td><td>a backslash</td></tr>
-        <tr><td><code>"…"</code></td><td>a parameter value in the one-line syntax of a function</td><td>the value without the quotes, which may contain commas and equal signs, and is kept as text (see <a href="#functions">Functions</a>)</td></tr>
       </table>
 
       <p>
@@ -737,8 +741,7 @@
           in Turtle, or TriG when there are named graphs, with the prefixes below.
           A mapping that leaves out its sources reads the file <code>data/person.csv</code> of its Input tab,
           as if it had <code>sources: data/person.csv~csv</code>.
-          The functions with the prefix <code>ex</code> are illustrative:
-          the output of their examples starts with a comment that says what each function is assumed to return.
+          The functions of the examples are described with [[FnO]] in <a href="https://w3id.org/rml/fnml/functions">the functions of RML</a>, with the prefix <code>rmlfn</code>.
         </p>
         <table class="values">
           <caption>Prefixes of the examples</caption>
@@ -747,7 +750,7 @@
           <tr><td><code>rml</code></td><td><code>http://w3id.org/rml/</code></td></tr>
           <tr><td><code>d2rq</code></td><td><code>http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#</code></td></tr>
           <tr><td><code>formats</code></td><td><code>http://www.w3.org/ns/formats/</code></td></tr>
-          <tr><td><code>idlab-fn</code></td><td><code>https://w3id.org/imec/idlab/function#</code></td></tr>
+          <tr><td><code>rmlfn</code></td><td><code>https://w3id.org/rml/fnml/functions#</code></td></tr>
           <tr><td><code>hctl</code></td><td><code>https://www.w3.org/2019/wot/hypermedia#</code></td></tr>
           <tr><td><code>td</code></td><td><code>https://www.w3.org/2019/wot/td#</code></td></tr>
           <tr><td><code>wotsec</code></td><td><code>https://www.w3.org/2019/wot/security#</code></td></tr>
@@ -3781,10 +3784,9 @@
           The key <code>objects</code> has an object with the key <code>mapping</code>.
           The value of this key refers to the mapping whose subjects (IRIs or blank nodes) serve as the objects of the predicate-object combination.
           Furthermore, a condition is added, so that only persons and projects are linked when they are actually related, based on the <code>projectID</code>
-          of the person and the <code>ID</code> of the project.
-          A parameter of the condition can get an extra value, <code>s</code> or <code>o</code>:
-          <code>s</code> means that the value of the parameter is coming from the subject of the relationship, while
-          <code>o</code> means that the value is coming from the object of the relationship.
+          of the person and the <code>ID</code> of the project:
+          the first value of the condition comes from the subject of the relationship (the person), and
+          the second value from the object of the relationship (the project).
           In this example it would result in relationships between every person and their projects.
         </p>
 
@@ -3806,11 +3808,7 @@
                     - predicates: foaf:worksFor
                       objects:
                       - mapping: project
-                        condition:
-                          function: equal
-                          parameters:
-                            - [str1, $(projectID), s]
-                            - [str2, $(ID), o]
+                        condition: [$(projectID), $(ID)]
                 project:
                   sources: data/project.csv~csv
                   subjects: http://example.org/project/$(ID)
@@ -5105,8 +5103,17 @@
       <p>
         A function is an expression (see <a href="#expressions">Expressions</a>): a YAML mapping with <code>function</code> and <code>parameters</code>.
         Its parameter values are expressions too.
+        When a parameter value gives several values for a record, the function is executed once for each value:
+        on a JSON array <code>friends</code>, <code>$(friends[*])</code> gives every element of the array, so the function is executed once per friend,
+        while <code>$(friends)</code> gives one value, the whole array, so the function is executed once with that array.
         In a YAML mapping with the key <code>value</code>, such as a subject or an object, the keys <code>function</code> and <code>parameters</code> can take the place of <code>value</code>.
-        In the following example, the first name is written in lower case.
+        In the following example, the first name is written in upper case.
+      </p>
+
+      <p class="note">
+        A processor passes the values of the parameters to the function as they are.
+        It is up to the author of the mappings to use a function whose parameters fit these values:
+        for example, a function that expects a single string for <code>$(friends[*])</code>, and a function that expects a list for <code>$(friends)</code>.
       </p>
 
       <aside class="example" title="mapping with function on firstname">
@@ -5124,9 +5131,9 @@
                 predicateobjects:
                  - predicates: foaf:firstName
                    objects:
-                    - function: ex:toLowerCase
+                    - function: rmlfn:toUpperCase
                       parameters:
-                       - parameter: ex:input
+                       - parameter: rmlfn:input
                          value: $(firstname)
           </pre>
         </div>
@@ -5138,9 +5145,9 @@
                 rml:predicate foaf:firstName ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function ex:toLowerCase ;
+                    rml:function rmlfn:toUpperCase ;
                     rml:input [
-                      rml:parameter ex:input ;
+                      rml:parameter rmlfn:input ;
                       rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ]
@@ -5158,10 +5165,9 @@
         </div>
         <div id="tab29-output">
           <pre id="example-fn-output" title="mapping with function on firstname (output)">
-            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
-            [] foaf:firstName "alice" .
+            [] foaf:firstName "ALICE" .
 
-            [] foaf:firstName "bob" .
+            [] foaf:firstName "BOB" .
           </pre>
         </div>
       </div>
@@ -5184,9 +5190,9 @@
                 predicateobjects:
                  - predicates: foaf:firstName
                    objects:
-                    - function: ex:toLowerCase
+                    - function: rmlfn:toUpperCase
                       parameters:
-                       - [ex:input, $(firstname)]
+                       - [rmlfn:input, $(firstname)]
           </pre>
         </div>
         <div id="tab30-2">
@@ -5197,9 +5203,9 @@
                 rml:predicate foaf:firstName ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function ex:toLowerCase ;
+                    rml:function rmlfn:toUpperCase ;
                     rml:input [
-                      rml:parameter ex:input ;
+                      rml:parameter rmlfn:input ;
                       rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ]
@@ -5217,10 +5223,9 @@
         </div>
         <div id="tab30-output">
           <pre id="example-fn-sc-output" title="mapping with function on firstname using shortcuts (output)">
-            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
-            [] foaf:firstName "alice" .
+            [] foaf:firstName "ALICE" .
 
-            [] foaf:firstName "bob" .
+            [] foaf:firstName "BOB" .
           </pre>
         </div>
       </div>
@@ -5228,7 +5233,7 @@
 
       Datatypes can also be assigned to the results of functions.
 
-      <aside class="example" title="mapping with function on age and setting datatype to integer">
+      <aside class="example" title="mapping with function on firstname and setting datatype to integer">
       <div id="tabs-36" class="nanotabs">
         <ul>
           <li><a href="#tab36-1" class="selected">YARRRML</a></li>
@@ -5237,30 +5242,30 @@
           <li><a href="#tab36-output">Output</a></li>
         </ul>
         <div id="tab36-1">
-          <pre id="example-fn-datatype" class="nohighlight" title="mapping with function on age and setting datatype to integer">
+          <pre id="example-fn-datatype" class="nohighlight" title="mapping with function on firstname and setting datatype to integer">
             mappings:
               person:
                 predicateobjects:
-                 - predicates: ex:age
+                 - predicates: ex:firstNameLength
                    objects:
-                    - function: ex:double
+                    - function: rmlfn:length
                       parameters:
-                       - [ex:input, $(age)]
+                       - [rmlfn:input, $(firstname)]
                       datatype: xsd:integer
           </pre>
         </div>
         <div id="tab36-2">
-          <pre id="example-fn-datatype-rml" title="mapping with function on age and setting datatype to integer (RML)">
+          <pre id="example-fn-datatype-rml" title="mapping with function on firstname and setting datatype to integer (RML)">
             &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [ rml:termType rml:BlankNode ] ;
               rml:predicateObjectMap [
-                rml:predicate ex:age ;
+                rml:predicate ex:firstNameLength ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function ex:double ;
+                    rml:function rmlfn:length ;
                     rml:input [
-                      rml:parameter ex:input ;
-                      rml:inputValueMap [ rml:reference "age" ]
+                      rml:parameter rmlfn:input ;
+                      rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ] ;
                   rml:datatype xsd:integer
@@ -5270,15 +5275,14 @@
         </div>
         <div id="tab36-input">
           <p class="input-file"><code>data/person.csv</code></p>
-          <pre id="example-fn-datatype-input-1" class="nohighlight" title="mapping with function on age and setting datatype to integer (input: data/person.csv)">
-            age
-            21
+          <pre id="example-fn-datatype-input-1" class="nohighlight" title="mapping with function on firstname and setting datatype to integer (input: data/person.csv)">
+            firstname
+            Alice
           </pre>
         </div>
         <div id="tab36-output">
-          <pre id="example-fn-datatype-output" title="mapping with function on age and setting datatype to integer (output)">
-            # ex:double is illustrative: this output assumes that it returns twice its input.
-            [] ex:age "42"^^xsd:integer .
+          <pre id="example-fn-datatype-output" title="mapping with function on firstname and setting datatype to integer (output)">
+            [] ex:firstNameLength "5"^^xsd:integer .
           </pre>
         </div>
       </div>
@@ -5286,7 +5290,7 @@
 
       <p>
         A function can also generate the subject.
-        In the following example the subject is the IRI that the function <code>ex:toIRI</code> returns for the <code>id</code> of each person.
+        In the following example the subject is the IRI that the function <code>rmlfn:schema</code> returns for the <code>type</code> of each record.
       </p>
 
       <aside class="example" title="mapping with a function on the subject">
@@ -5298,22 +5302,22 @@
         <div id="tab101-1">
           <pre id="example-subject-fn" class="nohighlight" title="mapping with a function on the subject">
             mappings:
-              person:
+              type:
                 subjects:
-                  function: ex:toIRI
+                  function: rmlfn:schema
                   parameters:
-                    - [ex:input, $(id)]
+                    - [rmlfn:input, $(type)]
           </pre>
         </div>
         <div id="tab101-2">
           <pre id="example-subject-fn-rml" title="mapping with a function on the subject (RML)">
-            &lt;#person&gt; a rml:TriplesMap ;
+            &lt;#type&gt; a rml:TriplesMap ;
               rml:subjectMap [
                 rml:functionExecution [
-                  rml:function ex:toIRI ;
+                  rml:function rmlfn:schema ;
                   rml:input [
-                    rml:parameter ex:input ;
-                    rml:inputValueMap [ rml:reference "id" ]
+                    rml:parameter rmlfn:input ;
+                    rml:inputValueMap [ rml:reference "type" ]
                   ]
                 ]
               ] .
@@ -5339,14 +5343,14 @@
                 predicateobjects:
                  - predicates: schema:name
                    objects:
-                    - function: ex:escape
+                    - function: rmlfn:escape
                       parameters:
-                       - parameter: ex:valueParameter
+                       - parameter: rmlfn:input
                          value:
-                           function: ex:toUpperCase
+                           function: rmlfn:toUpperCase
                            parameters:
-                             - [ex:valueParameter, $(name)]
-                       - [ex:modeParameter, html]
+                             - [rmlfn:input, $(name)]
+                       - [rmlfn:mode, html]
           </pre>
         </div>
         <div id="tab31-2">
@@ -5357,20 +5361,20 @@
                 rml:predicate schema:name ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function ex:escape ;
+                    rml:function rmlfn:escape ;
                     rml:input [
-                      rml:parameter ex:valueParameter ;
+                      rml:parameter rmlfn:input ;
                       rml:inputValueMap [
                         rml:functionExecution [
-                          rml:function ex:toUpperCase ;
+                          rml:function rmlfn:toUpperCase ;
                           rml:input [
-                            rml:parameter ex:valueParameter ;
+                            rml:parameter rmlfn:input ;
                             rml:inputValueMap [ rml:reference "name" ]
                           ]
                         ]
                       ]
                     ], [
-                      rml:parameter ex:modeParameter ;
+                      rml:parameter rmlfn:mode ;
                       rml:inputValue "html"
                     ]
                   ]
@@ -5387,216 +5391,156 @@
         </div>
         <div id="tab31-output">
           <pre id="example-fn-recursive-output" title="mapping with multiple functions (output)">
-            # ex:toUpperCase and ex:escape are illustrative: this output assumes that they return their input in upper case,
-            # and escaped for the mode html.
             [] schema:name "TOM &amp;amp; JERRY" .
           </pre>
         </div>
       </div>
       </aside>
 
-      Additionally, it is possible to combine the function and its parameters in one line.
-      The function is followed by brackets (<code>(...)</code>),
-      every parameter-value pair is separated by a comma (<code>,</code>), and
-      parameters are separated from their value by an equal sign (<code>=</code>).
-
-      <aside class="example" title="mapping with function on firstname using one line">
-      <div id="tabs-34" class="nanotabs">
-        <ul>
-          <li><a href="#tab34-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab34-2">RML</a></li>
-          <li><a href="#tab34-input">Input</a></li>
-          <li><a href="#tab34-output">Output</a></li>
-        </ul>
-        <div id="tab34-1">
-          <pre id="example-fn-oneline" class="nohighlight" title="mapping with function on firstname using one line">
-            mappings:
-              person:
-                predicateobjects:
-                 - predicates: foaf:firstName
-                   objects:
-                    - function: ex:toLowerCase(ex:input = $(firstname))
-          </pre>
-        </div>
-        <div id="tab34-2">
-          <pre id="example-fn-oneline-rml" title="mapping with function on firstname using one line (RML)">
-            &lt;#person&gt; a rml:TriplesMap ;
-              rml:subjectMap [ rml:termType rml:BlankNode ] ;
-              rml:predicateObjectMap [
-                rml:predicate foaf:firstName ;
-                rml:objectMap [
-                  rml:functionExecution [
-                    rml:function ex:toLowerCase ;
-                    rml:input [
-                      rml:parameter ex:input ;
-                      rml:inputValueMap [ rml:reference "firstname" ]
-                    ]
-                  ]
-                ]
-              ] .
-          </pre>
-        </div>
-        <div id="tab34-input">
-          <p class="input-file"><code>data/person.csv</code></p>
-          <pre id="example-fn-oneline-input-1" class="nohighlight" title="mapping with function on firstname using one line (input: data/person.csv)">
-            firstname
-            Alice
-            Bob
-          </pre>
-        </div>
-        <div id="tab34-output">
-          <pre id="example-fn-oneline-output" title="mapping with function on firstname using one line (output)">
-            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
-            [] foaf:firstName "alice" .
-
-            [] foaf:firstName "bob" .
-          </pre>
-        </div>
-      </div>
-      </aside>
-
-      Note that it is possible to exclude the prefix of the parameters
-      if it is the same as the prefix of the function:
-
-      <aside class="example" title="mapping with function on firstname using one line without prefix">
-      <div id="tabs-35" class="nanotabs">
-        <ul>
-          <li><a href="#tab35-1" class="selected">YARRRML</a></li>
-          <li><a href="#tab35-2">RML</a></li>
-          <li><a href="#tab35-input">Input</a></li>
-          <li><a href="#tab35-output">Output</a></li>
-        </ul>
-        <div id="tab35-1">
-          <pre id="example-fn-oneline-no-prefix" class="nohighlight" title="mapping with function on firstname using one line without prefix">
-            mappings:
-              person:
-                predicateobjects:
-                 - predicates: foaf:firstName
-                   objects:
-                    - function: ex:toLowerCase(input = $(firstname))
-          </pre>
-        </div>
-        <div id="tab35-2">
-          <pre id="example-fn-oneline-no-prefix-rml" title="mapping with function on firstname using one line without prefix (RML)">
-            &lt;#person&gt; a rml:TriplesMap ;
-              rml:subjectMap [ rml:termType rml:BlankNode ] ;
-              rml:predicateObjectMap [
-                rml:predicate foaf:firstName ;
-                rml:objectMap [
-                  rml:functionExecution [
-                    rml:function ex:toLowerCase ;
-                    rml:input [
-                      rml:parameter ex:input ;
-                      rml:inputValueMap [ rml:reference "firstname" ]
-                    ]
-                  ]
-                ]
-              ] .
-          </pre>
-        </div>
-        <div id="tab35-input">
-          <p class="input-file"><code>data/person.csv</code></p>
-          <pre id="example-fn-oneline-no-prefix-input-1" class="nohighlight" title="mapping with function on firstname using one line without prefix (input: data/person.csv)">
-            firstname
-            Alice
-            Bob
-          </pre>
-        </div>
-        <div id="tab35-output">
-          <pre id="example-fn-oneline-no-prefix-output" title="mapping with function on firstname using one line without prefix (output)">
-            # ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
-            [] foaf:firstName "alice" .
-
-            [] foaf:firstName "bob" .
-          </pre>
-        </div>
-      </div>
-      </aside>
-
-      <p>
-        In the one-line syntax, a value between double quotes may contain commas and equal signs, and the quotes are removed,
-        as in <code>grel:string_split(p_string_sep = ",", s = $(list))</code>.
-        Every parameter has an equal sign.
-        A value that is itself a call of a function, a prefixed name or IRI followed by its parameters in parentheses,
-        is a nested function, as in <code>grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))</code>;
-        put the value between double quotes to keep it as text.
-      </p>
-
       <p>
         A function with several outputs selects the output to use with the key <code>return</code>,
         or by writing the function as <code>[functionIRI, returnIRI]</code>.
-        Without <code>return</code>, the first output of the function is used.
-        In the following example, the object is the output <code>ex:firstOutput</code> of <code>ex:split</code>.
+        Without <code>return</code>, the first output of the function is used:
+        the first element of the list of outputs of its description in [[FnO]].
+        In the following example, the object is the output <code>rmlfn:domainOutput</code> of <code>rmlfn:parseURL</code>.
       </p>
 
-        <aside class="example" title="mapping with a function that has several outputs">
-        <div id="tabs-112" class="nanotabs">
-          <ul>
-            <li><a href="#tab112-1" class="selected">YARRRML</a></li>
-            <li><a href="#tab112-2">RML</a></li>
-            <li><a href="#tab112-input">Input</a></li>
-            <li><a href="#tab112-output">Output</a></li>
-          </ul>
-          <div id="tab112-1">
-            <pre id="example-fn-return" class="nohighlight" title="mapping with a function that has several outputs">
-              mappings:
-                person:
-                  sources: [data/person.json~jsonpath, $]
-                  subjects: http://example.org/$(id)
-                  predicateobjects:
-                    - predicates: ex:firstPart
-                      objects:
-                        function: ex:split
-                        return: ex:firstOutput
-                        parameters:
-                          - [ex:input, $(name)]
-            </pre>
-          </div>
-          <div id="tab112-2">
-            <pre id="example-fn-return-rml" title="mapping with a function that has several outputs (RML)">
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
-                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
-                rml:predicateObjectMap [
-                  rml:predicate ex:firstPart ;
-                  rml:objectMap [
-                    rml:functionExecution [
-                      rml:function ex:split ;
-                      rml:input [
-                        rml:parameter ex:input ;
-                        rml:inputValueMap [ rml:reference "name" ]
-                      ]
-                    ] ;
-                    rml:return ex:firstOutput
-                  ]
-                ] .
-            </pre>
-          </div>
-          <div id="tab112-input">
-            <p class="input-file"><code>data/person.json</code></p>
-            <pre id="example-fn-return-input-1" class="nohighlight" title="mapping with a function that has several outputs (input: data/person.json)">
-              {
-                "id": "alice",
-                "name": "Alice Smith"
-              }
-            </pre>
-          </div>
-          <div id="tab112-output">
-            <pre id="example-fn-return-output" title="mapping with a function that has several outputs (output)">
-              # ex:split is illustrative: this output assumes that its output ex:firstOutput is the part before the first space.
-              ex:alice ex:firstPart "Alice" .
-            </pre>
-          </div>
+      <aside class="example" title="mapping with a function that has several outputs">
+      <div id="tabs-112" class="nanotabs">
+        <ul>
+          <li><a href="#tab112-1" class="selected">YARRRML</a></li>
+          <li><a href="#tab112-2">RML</a></li>
+          <li><a href="#tab112-input">Input</a></li>
+          <li><a href="#tab112-output">Output</a></li>
+        </ul>
+        <div id="tab112-1">
+          <pre id="example-fn-return" class="nohighlight" title="mapping with a function that has several outputs">
+            mappings:
+              person:
+                sources: [data/person.json~jsonpath, $]
+                subjects: http://example.org/$(id)
+                predicateobjects:
+                  - predicates: ex:domain
+                    objects:
+                      function: rmlfn:parseURL
+                      return: rmlfn:domainOutput
+                      parameters:
+                        - [rmlfn:input, $(homepage)]
+          </pre>
         </div>
-        </aside>
+        <div id="tab112-2">
+          <pre id="example-fn-return-rml" title="mapping with a function that has several outputs (RML)">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:logicalSource [
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$"
+              ] ;
+              rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+              rml:predicateObjectMap [
+                rml:predicate ex:domain ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function rmlfn:parseURL ;
+                    rml:input [
+                      rml:parameter rmlfn:input ;
+                      rml:inputValueMap [ rml:reference "homepage" ]
+                    ]
+                  ] ;
+                  rml:return rmlfn:domainOutput
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab112-input">
+          <p class="input-file"><code>data/person.json</code></p>
+          <pre id="example-fn-return-input-1" class="nohighlight" title="mapping with a function that has several outputs (input: data/person.json)">
+            {
+              "id": "alice",
+              "homepage": "https://alice.example.org/about"
+            }
+          </pre>
+        </div>
+        <div id="tab112-output">
+          <pre id="example-fn-return-output" title="mapping with a function that has several outputs (output)">
+            ex:alice ex:domain "alice.example.org" .
+          </pre>
+        </div>
+      </div>
+      </aside>
+
+      A shortcut version of this example looks as follows.
+
+      <aside class="example" title="mapping with a function that has several outputs using shortcuts">
+      <div id="tabs-117" class="nanotabs">
+        <ul>
+          <li><a href="#tab117-1" class="selected">YARRRML</a></li>
+          <li><a href="#tab117-2">RML</a></li>
+          <li><a href="#tab117-input">Input</a></li>
+          <li><a href="#tab117-output">Output</a></li>
+        </ul>
+        <div id="tab117-1">
+          <pre id="example-fn-return-sc" class="nohighlight" title="mapping with a function that has several outputs using shortcuts">
+            mappings:
+              person:
+                sources: [data/person.json~jsonpath, $]
+                subjects: http://example.org/$(id)
+                predicateobjects:
+                  - predicates: ex:domain
+                    objects:
+                      function: [rmlfn:parseURL, rmlfn:domainOutput]
+                      parameters:
+                        - [rmlfn:input, $(homepage)]
+          </pre>
+        </div>
+        <div id="tab117-2">
+          <pre id="example-fn-return-sc-rml" title="mapping with a function that has several outputs using shortcuts (RML)">
+            &lt;#person&gt; a rml:TriplesMap ;
+              rml:logicalSource [
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$"
+              ] ;
+              rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+              rml:predicateObjectMap [
+                rml:predicate ex:domain ;
+                rml:objectMap [
+                  rml:functionExecution [
+                    rml:function rmlfn:parseURL ;
+                    rml:input [
+                      rml:parameter rmlfn:input ;
+                      rml:inputValueMap [ rml:reference "homepage" ]
+                    ]
+                  ] ;
+                  rml:return rmlfn:domainOutput
+                ]
+              ] .
+          </pre>
+        </div>
+        <div id="tab117-input">
+          <p class="input-file"><code>data/person.json</code></p>
+          <pre id="example-fn-return-sc-input-1" class="nohighlight" title="mapping with a function that has several outputs using shortcuts (input: data/person.json)">
+            {
+              "id": "alice",
+              "homepage": "https://alice.example.org/about"
+            }
+          </pre>
+        </div>
+        <div id="tab117-output">
+          <pre id="example-fn-return-sc-output" title="mapping with a function that has several outputs using shortcuts (output)">
+            ex:alice ex:domain "alice.example.org" .
+          </pre>
+        </div>
+      </div>
+      </aside>
     </section>
 
     <section>
@@ -5604,15 +5548,23 @@
 
       <p>
         A condition is a function that returns a boolean, written with the key <code>condition</code> (or <code>conditions</code>, <code>c</code>).
+        Its function MUST return a boolean: the condition holds when the function returns true, and does not hold when it returns false.
         On a mapping, it applies to the subjects: no triples are generated for a record for which the condition is false.
-        Several conditions all have to hold: a YAML sequence of conditions is combined with the function <code>grel:boolean_and</code>, whose inputs are all the parameter <code>grel:param_rep_b</code>.
+        Several conditions all have to hold: a YAML sequence of conditions is combined with the function <code>rmlfn:and</code>, whose inputs are all the parameter <code>rmlfn:booleans</code>.
         A condition on a mapping with only <code>parameters</code> uses the function <code>equal</code>.
+        The function <code>equal</code> is <code>rmlfn:equal</code>, with the parameters <code>str1</code> and <code>str2</code> for its inputs <code>rmlfn:input</code> and <code>rmlfn:otherInput</code>:
+        it returns true when both values are the same string, compared character by character, whatever their term type or datatype,
+        and false otherwise, also when a value is missing.
         On a predicate-object combination, a condition applies to all its objects, and on an object, to that object only;
         several conditions are combined in the same way there.
+        On an object that refers to another mapping (<code>mapping</code>), a condition states whether the link to a subject of that mapping is generated:
+        it is a join condition (see <a href="#referring-to-other-mappings">Referring to other mappings</a>).
+        In the same way, the <code>condition</code> of a join of a view (<code>leftJoin</code> or <code>innerJoin</code>) is a join condition,
+        which states whether the fields of a record of the parent view are added (see <a href="#view-joins">Joins</a>).
       </p>
 
       <p>
-        In the following example, the predicate-object is only generated when the <code>firstname</code> is valid.
+        In the following example, the predicate-object is only generated when the <code>firstname</code> is not the value <code>"unknown"</code>.
       </p>
 
         <aside class="example" title="mapping with condition on predicate object">
@@ -5631,9 +5583,10 @@
                    - predicates: foaf:firstName
                      objects: $(firstname)
                      condition:
-                      function: ex:isValid
+                      function: rmlfn:notEqual
                       parameters:
-                       - [ex:input, $(firstname)]
+                       - [rmlfn:input, $(firstname)]
+                       - [rmlfn:otherInput, unknown]
             </pre>
           </div>
           <div id="tab103-2">
@@ -5643,22 +5596,17 @@
                 rml:predicateObjectMap [
                   rml:predicate foaf:firstName ;
                   rml:objectMap [
-                    rml:functionExecution [
-                      rml:function idlab-fn:trueCondition ;
-                      rml:input [
-                        rml:parameter idlab-fn:strBoolean ;
-                        rml:inputValueMap [
-                          rml:functionExecution [
-                            rml:function ex:isValid ;
-                            rml:input [
-                              rml:parameter ex:input ;
-                              rml:inputValueMap [ rml:reference "firstname" ]
-                            ]
-                          ]
+                    rml:reference "firstname" ;
+                    rml:condition [
+                      rml:functionExecution [
+                        rml:function rmlfn:notEqual ;
+                        rml:input [
+                          rml:parameter rmlfn:input ;
+                          rml:inputValueMap [ rml:reference "firstname" ]
+                        ], [
+                          rml:parameter rmlfn:otherInput ;
+                          rml:inputValue "unknown"
                         ]
-                      ], [
-                        rml:parameter idlab-fn:str ;
-                        rml:inputValueMap [ rml:reference "firstname" ]
                       ]
                     ]
                   ]
@@ -5670,19 +5618,18 @@
             <pre id="example-cond-input-1" class="nohighlight" title="mapping with condition on predicate object (input: data/person.csv)">
               firstname
               Alice
-              123
+              unknown
             </pre>
           </div>
           <div id="tab103-output">
             <pre id="example-cond-output" title="mapping with condition on predicate object (output)">
-              # ex:isValid is illustrative: this output assumes that it is true for "Alice" and false for "123".
               [] foaf:firstName "Alice" .
             </pre>
           </div>
         </div>
         </aside>
 
-        In the following example, the mapping is only executed for every record that has set its <code>ID</code>.
+        In the following example, the mapping is only executed for the records whose <code>type</code> is the value <code>"student"</code>.
 
         <aside class="example" title="mapping with condition">
         <div id="tabs-104" class="nanotabs">
@@ -5698,9 +5645,10 @@
                 person:
                   subjects: http://example.org/$(ID)
                   condition:
-                      function: ex:isSet
+                      function: rmlfn:equal
                       parameters:
-                       - [ex:input, $(ID)]
+                       - [rmlfn:input, $(type)]
+                       - [rmlfn:otherInput, student]
                   predicateobjects:
                    - predicates: foaf:firstName
                      objects: $(firstname)
@@ -5713,10 +5661,13 @@
                   rml:template "http://example.org/{ID}" ;
                   rml:condition [
                     rml:functionExecution [
-                      rml:function ex:isSet ;
+                      rml:function rmlfn:equal ;
                       rml:input [
-                        rml:parameter ex:input ;
-                        rml:inputValueMap [ rml:reference "ID" ]
+                        rml:parameter rmlfn:input ;
+                        rml:inputValueMap [ rml:reference "type" ]
+                      ], [
+                        rml:parameter rmlfn:otherInput ;
+                        rml:inputValue "student"
                       ]
                     ]
                   ]
@@ -5730,15 +5681,174 @@
           <div id="tab104-input">
             <p class="input-file"><code>data/person.csv</code></p>
             <pre id="example-cond2-input-1" class="nohighlight" title="mapping with condition (input: data/person.csv)">
-              ID,firstname
-              1,Alice
-              ,Bob
+              ID,type,firstname
+              1,student,Alice
+              2,teacher,Bob
             </pre>
           </div>
           <div id="tab104-output">
             <pre id="example-cond2-output" title="mapping with condition (output)">
-              # ex:isSet is illustrative: this output assumes that it is false for an empty ID.
               &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+            </pre>
+          </div>
+        </div>
+        </aside>
+
+        In the following example, with several conditions, the mapping is only executed for the students whose <code>firstname</code> is not the value <code>"unknown"</code>.
+
+        <aside class="example" title="mapping with several conditions">
+        <div id="tabs-118" class="nanotabs">
+          <ul>
+            <li><a href="#tab118-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab118-2">RML</a></li>
+            <li><a href="#tab118-input">Input</a></li>
+            <li><a href="#tab118-output">Output</a></li>
+          </ul>
+          <div id="tab118-1">
+            <pre id="example-cond-several" class="nohighlight" title="mapping with several conditions">
+              mappings:
+                person:
+                  subjects: http://example.org/$(ID)
+                  conditions:
+                    - function: rmlfn:equal
+                      parameters:
+                        - [rmlfn:input, $(type)]
+                        - [rmlfn:otherInput, student]
+                    - function: rmlfn:notEqual
+                      parameters:
+                        - [rmlfn:input, $(firstname)]
+                        - [rmlfn:otherInput, unknown]
+                  predicateobjects:
+                    - predicates: foaf:firstName
+                      objects: $(firstname)
+            </pre>
+          </div>
+          <div id="tab118-2">
+            <pre id="example-cond-several-rml" title="mapping with several conditions (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [
+                  rml:template "http://example.org/{ID}" ;
+                  rml:condition [
+                    rml:functionExecution [
+                      rml:function rmlfn:and ;
+                      rml:input [
+                        rml:parameter rmlfn:booleans ;
+                        rml:inputValueMap [
+                          rml:functionExecution [
+                            rml:function rmlfn:equal ;
+                            rml:input [
+                              rml:parameter rmlfn:input ;
+                              rml:inputValueMap [ rml:reference "type" ]
+                            ], [
+                              rml:parameter rmlfn:otherInput ;
+                              rml:inputValue "student"
+                            ]
+                          ]
+                        ]
+                      ], [
+                        rml:parameter rmlfn:booleans ;
+                        rml:inputValueMap [
+                          rml:functionExecution [
+                            rml:function rmlfn:notEqual ;
+                            rml:input [
+                              rml:parameter rmlfn:input ;
+                              rml:inputValueMap [ rml:reference "firstname" ]
+                            ], [
+                              rml:parameter rmlfn:otherInput ;
+                              rml:inputValue "unknown"
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:firstName ;
+                  rml:objectMap [ rml:reference "firstname" ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab118-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-cond-several-input-1" class="nohighlight" title="mapping with several conditions (input: data/person.csv)">
+              ID,type,firstname
+              1,student,Alice
+              2,teacher,Bob
+              3,student,unknown
+            </pre>
+          </div>
+          <div id="tab118-output">
+            <pre id="example-cond-several-output" title="mapping with several conditions (output)">
+              &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+            </pre>
+          </div>
+        </div>
+        </aside>
+
+        In the following example, the condition is on one object: the nickname is only generated when it is not the value <code>"none"</code>, and the first name is always generated.
+
+        <aside class="example" title="mapping with condition on an object">
+        <div id="tabs-119" class="nanotabs">
+          <ul>
+            <li><a href="#tab119-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab119-2">RML</a></li>
+            <li><a href="#tab119-input">Input</a></li>
+            <li><a href="#tab119-output">Output</a></li>
+          </ul>
+          <div id="tab119-1">
+            <pre id="example-cond-object" class="nohighlight" title="mapping with condition on an object">
+              mappings:
+                person:
+                  predicateobjects:
+                    - predicates: foaf:name
+                      objects:
+                        - $(firstname)
+                        - value: $(nickname)
+                          condition:
+                            function: rmlfn:notEqual
+                            parameters:
+                              - [rmlfn:input, $(nickname)]
+                              - [rmlfn:otherInput, none]
+            </pre>
+          </div>
+          <div id="tab119-2">
+            <pre id="example-cond-object-rml" title="mapping with condition on an object (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:subjectMap [ rml:termType rml:BlankNode ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name ;
+                  rml:objectMap [ rml:reference "firstname" ], [
+                    rml:reference "nickname" ;
+                    rml:condition [
+                      rml:functionExecution [
+                        rml:function rmlfn:notEqual ;
+                        rml:input [
+                          rml:parameter rmlfn:input ;
+                          rml:inputValueMap [ rml:reference "nickname" ]
+                        ], [
+                          rml:parameter rmlfn:otherInput ;
+                          rml:inputValue "none"
+                        ]
+                      ]
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+          <div id="tab119-input">
+            <p class="input-file"><code>data/person.csv</code></p>
+            <pre id="example-cond-object-input-1" class="nohighlight" title="mapping with condition on an object (input: data/person.csv)">
+              firstname,nickname
+              Alice,Ally
+              Bob,none
+            </pre>
+          </div>
+          <div id="tab119-output">
+            <pre id="example-cond-object-output" title="mapping with condition on an object (output)">
+              [] foaf:name "Alice", "Ally" .
+
+              [] foaf:name "Bob" .
             </pre>
           </div>
         </div>

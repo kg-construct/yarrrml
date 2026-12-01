@@ -2,7 +2,7 @@
 
 ## Now
 
-- simplify language: `triples maps` are RML-specific concepts (and there are more like that) --> the text should only use yarrrml-specific concepts (in this case it would be `mappings`), and relevant RML-specific stuff should move to a note
+- I don't want a separate non-prefixed 'equal': all functions of rmlfn can also be used without prefix, period.
 
 ## Release 1.5.0
 
