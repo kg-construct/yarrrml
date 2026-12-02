@@ -608,12 +608,11 @@ def expected_rules(g: Graph, names):
 
 # ------------------------------------------------------------------ cases
 
-def problem(error_expected):
-    """Whether a missing YARRRML version is a problem: an RML test case that expects an error tests invalid RML."""
-    if error_expected == "yes":
-        return ("no: the RML test case expects an error for invalid RML; YARRRML cannot write this RML, "
-                "so the error cannot occur in YARRRML")
-    return "yes: valid RML that YARRRML cannot express (todo.csv #47)"
+def expressivity_needed(error_expected):
+    """Whether YARRRML needs the expressivity of an RML test case it cannot express. An RML test case that expects an
+    error tests invalid RML: YARRRML need not be able to write that RML, so the error cannot occur in YARRRML.
+    Valid RML that YARRRML cannot express is expressivity that YARRRML lacks (todo.csv #47)."""
+    return "no" if error_expected == "yes" else "yes"
 
 
 def readme_meta(d: Path):
@@ -690,9 +689,10 @@ def main(src_root):
         n += 1
     with open(ROOT / "rml-coverage" / "not-expressible.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["module", "rml_test_case", "title", "error_expected", "reason", "problem"])
+        w.writerow(["module", "rml_test_case", "title", "error_expected", "expressivity_needed", "reason"])
         errors = {r["rml_test_case"]: r["error_expected"] for r in rows}
-        w.writerows([(mod, case, title, errors[case], reason, problem(errors[case])) for mod, case, title, reason in not_expressible])
+        w.writerows([(mod, case, title, errors[case], expressivity_needed(errors[case]), reason)
+                     for mod, case, title, reason in not_expressible])
     lim_path = ROOT / "tools" / "burp-limitations.csv"
     old = [l for l in csv.DictReader(open(lim_path, encoding="utf-8")) if not l["reason"].startswith(("database:", "logical target:", "known:"))]
     with open(lim_path, "w", newline="", encoding="utf-8") as fh:

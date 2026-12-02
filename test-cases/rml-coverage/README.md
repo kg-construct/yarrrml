@@ -69,24 +69,25 @@ reference as `rml:reference`. BURP checks that the expected RML gives the output
 python tools/build_rml_coverage.py <dir-with-module-clones>
 ```
 
-| Module | Representative RML test cases | Cases | Not expressible in YARRRML |
-| --- | ---: | ---: | ---: |
-| rml-core | 78 | 72 | 6 |
-| rml-io | 66 | 64 | 2 |
-| rml-io-registry | 99 | 86 | 13 |
-| rml-cc | 28 | 28 | 0 |
-| rml-fnml | 22 | 22 | 0 |
-| rml-lv | 40 | 39 | 1 |
-| **total** | 333 | 311 | 22 |
+| Module | Representative RML test cases | Cases | Not expressible in YARRRML: expressivity needed | Invalid RML: expressivity not needed |
+| --- | ---: | ---: | ---: | ---: |
+| rml-core | 78 | 72 | 0 | 6 |
+| rml-io | 66 | 64 | 2 | 0 |
+| rml-io-registry | 99 | 86 | 13 | 0 |
+| rml-cc | 28 | 28 | 0 | 0 |
+| rml-fnml | 22 | 22 | 0 | 0 |
+| rml-lv | 40 | 39 | 0 | 1 |
+| **total** | 333 | 311 | 15 | 7 |
 
-Not expressible: invalid RML that YARRRML cannot write (a literal subject or graph, two or no subject maps, a mapping that
-does not parse), XPath namespaces, the reference formulation `SPARQL_Results_CSV`, CSVW options other than the delimiter,
-and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
-RMLLVTC0008d needs no YARRRML version: it expects an error for a cycle of nested fields, which a YAML tree cannot form.
+[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (22), with the reason. Its column
+`expressivity_needed` separates two kinds:
 
-[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (22), with the reason and whether
-that is a problem (column `problem`): **no** for the 7 RML test cases that expect an error for invalid RML (YARRRML cannot write
-that RML, so the error cannot occur in YARRRML); **yes** for the 15 with valid RML that YARRRML cannot express (todo.csv #47).
+- **Expressivity needed** (`yes`, 15): valid RML that YARRRML cannot express, so YARRRML lacks this expressivity
+  (todo.csv #47): XPath namespaces, the reference formulation `SPARQL_Results_CSV`, CSVW options other than the delimiter,
+  and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
+- **Expressivity not needed** (`no`, 7): RML test cases that expect an error for invalid RML (a literal subject or graph,
+  two or no subject maps, a mapping that does not parse, a cycle of nested fields). YARRRML need not be able to write
+  that RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.
 
 ## Default base IRI
 

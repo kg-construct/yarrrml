@@ -10,7 +10,7 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 | [yarrrml-compliance-bis/](yarrrml-compliance-bis/) | The same, grouped per feature (generated from the atomic version) | Section of the YARRRML spec | 138 |
 | [yarrrml-compliance-ter/](yarrrml-compliance-ter/) | The same, grouped per spec subsection (generated from the atomic version) | Section of the YARRRML spec | 88 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` | 75 |
-| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 311 |
+| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 311 (of 333; 15 not expressible in YARRRML: expressivity needed; 7 invalid RML: expressivity not needed) |
 
 rml-star is deprecated and not covered.
 
