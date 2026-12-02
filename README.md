@@ -16,3 +16,11 @@ a human readable text-based representation for declarative generation rules.
 - copy the folder `./resources` into your `dist` folder.
 
 The `dist` folder contents should mimic the contents on `https://w3id.org/yarrrml/spec`
+
+## License
+
+YARRRML is licensed under a
+Creative Commons Attribution-ShareAlike 4.0 International License.
+
+You should have received a copy of the license along with this
+work.  If not, see <http://creativecommons.org/licenses/by-sa/4.0/>.
