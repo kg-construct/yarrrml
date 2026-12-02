@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-01",
+  "publishDate": "2026-12-02",
   "latestVersion": null
 };</script>
 <style>
@@ -38,7 +38,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>The test cases of the YARRRML compliance (the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/8297dfbec249eb4dbc06edfd86fc9d41cc72d6ed"><code>8297dfb</code></a> (2026-12-01)) grouped per feature (version bis): the atomic cases that test the values of one feature are one case, with one mapping per atomic case. Cases that expect an error or a warning, and cases whose feature is the whole document, are as in the atomic version.</p></section>
+<section id="abstract"><p>The test cases of the YARRRML compliance (the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/907779794593ef6b85b043a34ad8145019a0cf7a"><code>9077797</code></a> (2026-12-01)) grouped per feature (version bis): the atomic cases that test the values of one feature are one case, with one mapping per atomic case. Cases that expect an error or a warning, and cases whose feature is the whole document, are as in the atomic version.</p></section>
 <section id="sotd"></section>
 <section id="expressions"><h2>Expressions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#expressions">Expressions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/expressions/README.md">expressions/README.md</a>. 4 cases.</p><section class="case" id="YARRRMLTC-BIS-EXPR-ESCAPED-COLON"><h3>YARRRMLTC-BIS-EXPR-ESCAPED-COLON</h3><dl class="case-meta"><dt>Title</dt><dd>Escaped colon outside a reference, in the YAML string styles</dd><dt>Description</dt><dd>The atomic cases EXPR-005, EXPR-006, EXPR-007 in one document: every case keeps its own mapping, sources and targets, named after its label.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Cases</dt><dd><ul><li><code>escaped-colon-outside-a-reference-plain</code> (EXPR-005): Escaped colon outside a reference (plain YAML string)</li><li><code>escaped-colon-in-a-double-quoted-yaml-st</code> (EXPR-006): Escaped colon in a double-quoted YAML string</li><li><code>escaped-colon-in-a-single-quoted-yaml-st</code> (EXPR-007): Escaped colon in a single-quoted YAML string</li></ul></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-BIS-EXPR-ESCAPED-COLON-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-BIS-EXPR-ESCAPED-COLON-rml">RML</a></li><li><a href="#YARRRMLTC-BIS-EXPR-ESCAPED-COLON-input">Input</a></li><li><a href="#YARRRMLTC-BIS-EXPR-ESCAPED-COLON-output">Output</a></li></ul><div id="YARRRMLTC-BIS-EXPR-ESCAPED-COLON-yarrrml"><pre>mappings:
   escaped-colon-outside-a-reference-plain-person:
@@ -4121,7 +4121,8 @@ mappings:
 1
 </pre></div></div></section><section class="case" id="YARRRMLTC-BIS-TGT-ENCODING"><h3>YARRRMLTC-BIS-TGT-ENCODING</h3><p><span class="badge unchecked" title="contains [bis] TGT-033, TGT-034: BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Encoding of a target</dd><dt>Description</dt><dd>The atomic cases TGT-033, TGT-034 in one document: every case keeps its own mapping, sources and targets, named after its label.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Cases</dt><dd><ul><li><code>encoding-utf-16</code> (TGT-033): encoding: utf-16 — files in <code>encoding-utf-16/</code></li><li><code>encoding-utf-8</code> (TGT-034): encoding: utf-8 — files in <code>encoding-utf-8/</code></li></ul></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-BIS-TGT-ENCODING-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-BIS-TGT-ENCODING-rml">RML</a></li><li><a href="#YARRRMLTC-BIS-TGT-ENCODING-input">Input</a></li><li><a href="#YARRRMLTC-BIS-TGT-ENCODING-output">Output</a></li></ul><div id="YARRRMLTC-BIS-TGT-ENCODING-yarrrml"><pre>targets:
   encoding-utf-16-t:
-    access: encoding-utf-16/dump.nq
+    access: encoding-utf-16/dump.rdf
+    serialization: rdfxml
     encoding: utf-16
   encoding-utf-8-t:
     access: encoding-utf-8/dump.nq
@@ -4166,10 +4167,10 @@ mappings:
   ] .
 
 &lt;#encoding-utf-16-t&gt; a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+  rml:serialization formats:RDF_XML ;
   rml:target   [
     a rml:FilePath ;
-    rml:path &quot;encoding-utf-16/dump.nq&quot; ;
+    rml:path &quot;encoding-utf-16/dump.rdf&quot; ;
     rml:root rml:MappingDirectory ;
     rml:encoding rml:UTF-16
   ] .
@@ -4203,7 +4204,14 @@ mappings:
   ] .
 </pre></div><div id="YARRRMLTC-BIS-TGT-ENCODING-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
-</pre></div><div id="YARRRMLTC-BIS-TGT-ENCODING-output"><p class="input-file"><code>encoding-utf-16/dump.nq</code></p><p class="file-note">UTF-16</p><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
+</pre></div><div id="YARRRMLTC-BIS-TGT-ENCODING-output"><p class="input-file"><code>encoding-utf-16/dump.rdf</code></p><p class="file-note">UTF-16</p><pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-16&quot;?&gt;
+&lt;rdf:RDF
+   xmlns:rdf=&quot;http://www.w3.org/1999/02/22-rdf-syntax-ns#&quot;
+&gt;
+  &lt;rdf:Description rdf:about=&quot;http://example.org/1&quot;&gt;
+    &lt;rdf:type rdf:resource=&quot;http://xmlns.com/foaf/0.1/Person&quot;/&gt;
+  &lt;/rdf:Description&gt;
+&lt;/rdf:RDF&gt;
 </pre><p class="input-file"><code>encoding-utf-8/dump.nq</code></p><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
 </pre></div></div></section><section class="case" id="YARRRMLTC-BIS-TGT-MODE"><h3>YARRRMLTC-BIS-TGT-MODE</h3><p><span class="badge unchecked" title="contains [bis] TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040: BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Modes of a target</dd><dt>Description</dt><dd>The atomic cases TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040 in one document: every case keeps its own mapping, sources and targets, named after its label.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Cases</dt><dd><ul><li><code>mode-write</code> (TGT-035): mode: write — files in <code>mode-write/</code></li><li><code>mode-append</code> (TGT-036): mode: append — files in <code>mode-append/</code></li><li><code>mode-read</code> (TGT-037): mode: read — files in <code>mode-read/</code></li><li><code>mode-readwrite</code> (TGT-038): mode: readwrite — files in <code>mode-readwrite/</code></li><li><code>mode-writeread</code> (TGT-039): mode: writeread — files in <code>mode-writeread/</code></li><li><code>mode-appendread</code> (TGT-040): mode: appendread — files in <code>mode-appendread/</code></li></ul></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-BIS-TGT-MODE-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-BIS-TGT-MODE-rml">RML</a></li><li><a href="#YARRRMLTC-BIS-TGT-MODE-input">Input</a></li><li><a href="#YARRRMLTC-BIS-TGT-MODE-output">Output</a></li></ul><div id="YARRRMLTC-BIS-TGT-MODE-yarrrml"><pre>targets:
   mode-write-t:

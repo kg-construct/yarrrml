@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-01",
+  "publishDate": "2026-12-02",
   "latestVersion": null
 };</script>
 <style>
@@ -38,7 +38,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/8297dfbec249eb4dbc06edfd86fc9d41cc72d6ed"><code>8297dfb</code></a> (2026-12-01), as in the spec. Some examples show only part of a document or of the rules: see the note of each case.</p></section>
+<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/907779794593ef6b85b043a34ad8145019a0cf7a"><code>9077797</code></a> (2026-12-01), as in the spec. Some examples show only part of a document or of the rules: see the note of each case.</p></section>
 <section id="sotd"></section>
 <section id="ex-introduction"><h2>Introduction</h2><section class="case" id="YARRRMLTC-EX-overview"><h3>YARRRMLTC-EX-overview</h3><dl class="case-meta"><dt>Title</dt><dd>a mapping and its rules</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#introduction">Introduction , example `example-overview`</a></dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-overview-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-overview-rml">RML</a></li><li><a href="#YARRRMLTC-EX-overview-input">Input</a></li><li><a href="#YARRRMLTC-EX-overview-output">Output</a></li></ul><div id="YARRRMLTC-EX-overview-yarrrml"><pre>mappings:
   person:
@@ -680,7 +680,7 @@ carol,2001
 </pre></div></div></section><section class="case" id="YARRRMLTC-EX-target-encoding-mode"><h3>YARRRMLTC-EX-target-encoding-mode</h3><dl class="case-meta"><dt>Title</dt><dd>target with an encoding and a mode</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#examples-0">Targets &gt; Examples , example `example-target-encoding-mode`</a></dd><dt>Note</dt><dd>The YARRRML is not a complete document (no <code>mappings</code>, or <code>...</code>): the example shows part of a document.</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-target-encoding-mode-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-target-encoding-mode-rml">RML</a></li></ul><div id="YARRRMLTC-EX-target-encoding-mode-yarrrml"><pre>targets:
   person-target:
     access: data/dump.nq
-    encoding: utf-16
+    encoding: utf-8
     mode: append
 </pre></div><div id="YARRRMLTC-EX-target-encoding-mode-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
@@ -691,7 +691,7 @@ carol,2001
     a rml:FilePath ;
     rml:path &quot;data/dump.nq&quot; ;
     rml:root rml:MappingDirectory ;
-    rml:encoding rml:UTF-16 ;
+    rml:encoding rml:UTF-8 ;
     rml:mode rml:Append
   ] .
 </pre></div></div></section></section><section id="ex-mappings"><h2>Mappings</h2><section class="case" id="YARRRMLTC-EX-mappings"><h3>YARRRMLTC-EX-mappings</h3><dl class="case-meta"><dt>Title</dt><dd>two mappings</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#mappings">Mappings , example `example-mappings-yarrrrml`</a></dd><dt>Note</dt><dd>The YARRRML is not a complete document (no <code>mappings</code>, or <code>...</code>): the example shows part of a document.</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-mappings-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-mappings-rml">RML</a></li></ul><div id="YARRRMLTC-EX-mappings-yarrrml"><pre>mappings:
