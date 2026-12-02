@@ -20,7 +20,7 @@ The `dist` folder contents should mimic the contents on `https://w3id.org/yarrrm
 ## License
 
 YARRRML is licensed under a
-Creative Commons Attribution-ShareAlike 4.0 International License.
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You should have received a copy of the license along with this
-work.  If not, see <http://creativecommons.org/licenses/by-sa/4.0/>.
+work.  If not, see <https://creativecommons.org/licenses/by/4.0/>.
