@@ -81,7 +81,12 @@ python tools/build_rml_coverage.py <dir-with-module-clones>
 
 Not expressible: invalid RML that YARRRML cannot write (a literal subject or graph, two or no subject maps, a mapping that
 does not parse), XPath namespaces, the reference formulation `SPARQL_Results_CSV`, CSVW options other than the delimiter,
-sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL), and a cycle of nested fields.
+and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
+RMLLVTC0008d needs no YARRRML version: it expects an error for a cycle of nested fields, which a YAML tree cannot form.
+
+[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (22), with the reason and whether
+that is a problem (column `problem`): **no** for the 7 RML test cases that expect an error for invalid RML (YARRRML cannot write
+that RML, so the error cannot occur in YARRRML); **yes** for the 15 with valid RML that YARRRML cannot express (todo.csv #47).
 
 ## Default base IRI
 

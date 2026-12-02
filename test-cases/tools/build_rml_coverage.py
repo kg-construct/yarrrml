@@ -70,6 +70,14 @@ BURP_KNOWN = {
 }
 
 
+# RML test cases that need no YARRRML version (listed in not-expressible.csv with the reason, no case folder).
+NO_YARRRML_NEEDED = {
+    "RMLLVTC0008d": "The RML test case expects an error: the fields of the view form a cycle (a field contains a field that "
+                    "contains the first one). YARRRML writes the nested fields of a view as a YAML tree, which cannot form a "
+                    "cycle, so this error cannot occur in YARRRML: the case needs no YARRRML version.",
+}
+
+
 class Unsupported(Exception):
     pass
 
@@ -600,6 +608,14 @@ def expected_rules(g: Graph, names):
 
 # ------------------------------------------------------------------ cases
 
+def problem(error_expected):
+    """Whether a missing YARRRML version is a problem: an RML test case that expects an error tests invalid RML."""
+    if error_expected == "yes":
+        return ("no: the RML test case expects an error for invalid RML; YARRRML cannot write this RML, "
+                "so the error cannot occur in YARRRML")
+    return "yes: valid RML that YARRRML cannot express (todo.csv #47)"
+
+
 def readme_meta(d: Path):
     text = (d / "README.md").read_text(encoding="utf-8") if (d / "README.md").exists() else ""
     def f(name):
@@ -628,6 +644,9 @@ def main(src_root):
         dst = ROOT / "rml-coverage" / mod / case
         if dst.exists():
             shutil.rmtree(dst)
+        if case in NO_YARRRML_NEEDED:
+            not_expressible.append((mod, case, r["title"], "no YARRRML version needed: " + NO_YARRRML_NEEDED[case]))
+            continue
         g = Graph()
         try:
             for m in sorted(src.glob("mapping*.ttl")):
@@ -671,8 +690,9 @@ def main(src_root):
         n += 1
     with open(ROOT / "rml-coverage" / "not-expressible.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["module", "rml_test_case", "title", "reason"])
-        w.writerows(not_expressible)
+        w.writerow(["module", "rml_test_case", "title", "error_expected", "reason", "problem"])
+        errors = {r["rml_test_case"]: r["error_expected"] for r in rows}
+        w.writerows([(mod, case, title, errors[case], reason, problem(errors[case])) for mod, case, title, reason in not_expressible])
     lim_path = ROOT / "tools" / "burp-limitations.csv"
     old = [l for l in csv.DictReader(open(lim_path, encoding="utf-8")) if not l["reason"].startswith(("database:", "logical target:", "known:"))]
     with open(lim_path, "w", newline="", encoding="utf-8") as fh:

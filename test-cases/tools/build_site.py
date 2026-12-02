@@ -380,14 +380,14 @@ def rml_coverage_page(limits):
         for r in mrows:
             if r["representative"] != "yes":
                 covered.setdefault(r["representative"], []).append(r["rml_test_case"])
-        n_mod = sum((base / mod / r["rml_test_case"]).is_dir() for r in reps)
+        n_mod = sum((base / mod / r["rml_test_case"] / "mapping.yml").exists() for r in reps)
         parts = [f'<section id="{mod}"><h2>{mod}</h2><p>{len(mrows)} <a href="https://github.com/kg-construct/{mod}/tree/main/test-cases">'
                  f'RML test cases</a>, {len(reps)} after removing duplicates: {n_mod} in YARRRML, '
-                 f'{len(reps) - n_mod} not expressible in YARRRML.</p>']
+                 f'{len(reps) - n_mod} without YARRRML version.</p>']
         done = 0
         for r in reps:
             d = base / mod / r["rml_test_case"]
-            if d.is_dir():
+            if (d / "mapping.yml").exists():
                 done += 1
                 also = covered.get(r["rml_test_case"], [])
                 extra = f'<dt>Also covers</dt><dd>{E(", ".join(also))}</dd>' if also else ""
@@ -395,8 +395,10 @@ def rml_coverage_page(limits):
         missing = [x for x in not_expressible if x["module"] == mod]
         if missing:
             items = "".join(f'<li><a href="https://github.com/kg-construct/{mod}/tree/main/test-cases/{E(x["rml_test_case"])}">'
-                            f'{E(x["rml_test_case"])}</a> ({E(x["title"])}): {E(x["reason"])}</li>' for x in missing)
-            parts.append(f'<section id="{mod}-not-expressible"><h3>Not expressible in YARRRML</h3><ul>{items}</ul></section>')
+                            f'{E(x["rml_test_case"])}</a> ({E(x["title"])}): {E(x["reason"])}. '
+                            f'<strong>Problem:</strong> {E(x.get("problem", ""))}</li>' for x in missing)
+            parts.append(f'<section id="{mod}-not-expressible"><h3>Without YARRRML version</h3>'
+                         f'<p>The RML test cases that have no YARRRML case, why, and whether that is a problem:</p><ul>{items}</ul></section>')
         parts.append("</section>")
         n_cases += done
         body.append("".join(parts))

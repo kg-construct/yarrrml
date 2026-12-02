@@ -75,7 +75,7 @@ def main():
     manifest = list(csv.DictReader(open(ROOT / "rml-coverage" / "manifest.csv", encoding="utf-8")))
     for r in manifest:
         d = ROOT / "rml-coverage" / r["module"] / r["rml_test_case"]
-        if r["representative"] == "yes" and d.is_dir():
+        if r["representative"] == "yes" and (d / "mapping.yml").exists():
             rows.append(row(f"YARRRMLTC-RML-{r['rml_test_case']}", "rml-coverage", r["module"], d, limits))
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS, lineterminator="\n")
