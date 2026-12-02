@@ -122,6 +122,7 @@ YARRRML-Parser names the rules after `base` when `ruleBase` is missing, with a w
 - [ ] Without `base`, write no `rml:baseIRI` and no default base IRI; in R2RML and RML, leave `base` out.
 - [ ] Check that the local names follow the spec ("IRIs of the generated rules"): `_0` numbering over sources and then subjects, `_inverse_0` in the order of the predicate-object combinations, `wot_0` and `propertyAffordance_0` numbered over the document (YARRRML-Parser writes `wot_000`), `rules` for the authors, and percent-encoding of characters outside `iunreserved`.
 - [ ] Report two rules with the same local name as an error (such as a mapping `person_0` next to a mapping `person` with two sources).
+- [ ] In the readable output, keep the IRI of a source, view, or target that is defined under a key (`rml:logicalSource <#person-source>`), also when it is referred to once; only rules without a key (a source, view, or target written in a mapping, term maps, authors) are nested blank nodes. Now `nestGenerated` (`lib/pretty-turtle.js:21`, at commit `f849818`) nests every generated rule that is referred to once, except triples maps. The spec's `tools/generate-examples.js` (`specTurtle`) uses it with `keep` only for an example with only views: change it with the parser, or the next run writes these rules as blank nodes again.
 - [ ] Update the tests whose expected output names the rules after `base`, `ruleBase` without `#`, or a default IRI.
 
 ## 8. A colon followed by `//` never ends a prefix (issue 15)
