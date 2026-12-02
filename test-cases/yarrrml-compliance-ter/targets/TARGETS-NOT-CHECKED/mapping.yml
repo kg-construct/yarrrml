@@ -50,7 +50,7 @@ targets:
     access: dump.rj
     serialization: rdfjson
   serialization-rdfxml-t:
-    access: dump.rdf
+    access: serialization-rdfxml/dump.rdf
     serialization: rdfxml
   serialization-rifxml-t:
     access: dump.rif
@@ -86,7 +86,8 @@ targets:
     access: dump.nq.tar.xz
     compression: tarxz
   encoding-utf-16-t:
-    access: encoding-utf-16/dump.nq
+    access: encoding-utf-16/dump.rdf
+    serialization: rdfxml
     encoding: utf-16
   encoding-utf-8-t:
     access: encoding-utf-8/dump.nq

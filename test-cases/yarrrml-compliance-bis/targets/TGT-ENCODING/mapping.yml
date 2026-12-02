@@ -1,6 +1,7 @@
 targets:
   encoding-utf-16-t:
-    access: encoding-utf-16/dump.nq
+    access: encoding-utf-16/dump.rdf
+    serialization: rdfxml
     encoding: utf-16
   encoding-utf-8-t:
     access: encoding-utf-8/dump.nq

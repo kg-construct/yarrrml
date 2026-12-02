@@ -24,7 +24,7 @@ spec subsection (ter). [compliance-versions.md](compliance-versions.md) describe
 The test cases are based on:
 
 - the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
-  commit [`8297dfb`](https://github.com/RMLio/yarrrml-spec/tree/8297dfbec249eb4dbc06edfd86fc9d41cc72d6ed) (2026-12-01);
+  commit [`9077797`](https://github.com/RMLio/yarrrml-spec/tree/907779794593ef6b85b043a34ad8145019a0cf7a) (2026-12-01);
 - the test cases of the RML modules:
 
 | RML module | Commit | Date |

@@ -7,6 +7,6 @@
     a rml:FilePath ;
     rml:path "data/dump.nq" ;
     rml:root rml:MappingDirectory ;
-    rml:encoding rml:UTF-16 ;
+    rml:encoding rml:UTF-8 ;
     rml:mode rml:Append
   ] .

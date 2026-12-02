@@ -22,10 +22,10 @@
   ] .
 
 <#t> a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+  rml:serialization formats:RDF_XML ;
   rml:target   [
     a rml:FilePath ;
-    rml:path "dump.nq" ;
+    rml:path "dump.rdf" ;
     rml:root rml:MappingDirectory ;
     rml:encoding rml:UTF-16
   ] .

@@ -1,6 +1,7 @@
 targets:
   t:
-    access: dump.nq
+    access: dump.rdf
+    serialization: rdfxml
     encoding: utf-16
 mappings:
   person:

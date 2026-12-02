@@ -29,7 +29,7 @@
 - `serialization-prov-xml` (TGT-017): serialization: prov-xml
 - `serialization-rdfa` (TGT-018): serialization: rdfa — files in `serialization-rdfa/`
 - `serialization-rdfjson` (TGT-019): serialization: rdfjson
-- `serialization-rdfxml` (TGT-020): serialization: rdfxml
+- `serialization-rdfxml` (TGT-020): serialization: rdfxml — files in `serialization-rdfxml/`
 - `serialization-rifxml` (TGT-021): serialization: rifxml
 - `serialization-sparqlxml` (TGT-022): serialization: sparqlxml
 - `serialization-sparqljson` (TGT-023): serialization: sparqljson

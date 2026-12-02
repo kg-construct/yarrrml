@@ -485,7 +485,7 @@
   rml:serialization formats:RDF_XML ;
   rml:target   [
     a rml:FilePath ;
-    rml:path "dump.rdf" ;
+    rml:path "serialization-rdfxml/dump.rdf" ;
     rml:root rml:MappingDirectory
   ] .
 
@@ -810,10 +810,10 @@
   ] .
 
 <#encoding-utf-16-t> a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+  rml:serialization formats:RDF_XML ;
   rml:target   [
     a rml:FilePath ;
-    rml:path "encoding-utf-16/dump.nq" ;
+    rml:path "encoding-utf-16/dump.rdf" ;
     rml:root rml:MappingDirectory ;
     rml:encoding rml:UTF-16
   ] .
