@@ -1,12 +1,20 @@
-@prefix ex: <http://example.org/> .
 @prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
 
 <#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:function ex:toIRI ;
+      rml:functionMap [ rml:constant ex:toIRI ] ;
       rml:input [
-        rml:parameter ex:input ;
+        rml:parameterMap [ rml:constant ex:input ] ;
         rml:inputValueMap [ rml:reference "id" ]
       ]
     ]

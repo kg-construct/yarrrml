@@ -2,11 +2,20 @@
 
 **Title**: mapping with SPARQL endpoint as target
 
+**Description**: The example `example-sparql-target-yarrrrml` of the spec as a test case.
+
 **Spec**: Extensions > SPARQL endpoints (<https://w3id.org/yarrrml/spec#sparql-endpoints>), example `example-sparql-target-yarrrrml`
 
-**Files**: `mapping.yml`, `mapping.ttl`
+**Error expected?** No
+
+**Warning expected?** No
+
+**Default Base IRI**: http://example.org/
 
 **Notes**:
 
-- The RML shows only the part of the rules that the example is about (e.g. no logical source): compare it as a part of the generated rules.
-- Prefix declarations of `mapping.ttl` and the output are added; the spec leaves them out.
+- Added `sources: data/person.csv~csv` to the mapping `person`: the example leaves out its source, which the spec reads from that file.
+- Added the input `data/person.csv`: the spec gives no input for this example.
+- Every triple goes to a target: the default output is empty (the content of the targets is not checked).
+- The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.
+- The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.

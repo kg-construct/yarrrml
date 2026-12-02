@@ -1,12 +1,13 @@
-@prefix ex: <http://example.org/> .
 @prefix rml: <http://w3id.org/rml/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <http://example.org/> .
 
 <#dataset> a rml:TriplesMap ;
-  rml:subjectMap [
-    rml:constant ex:persons ;
-    rml:class ex:Dataset
-  ] ;
+  rml:subjectMap [ rml:constant ex:persons ] ;
   rml:predicateObjectMap [
-    rml:predicate ex:title ;
-    rml:object "Persons"
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant ex:Dataset ]
+  ], [
+    rml:predicateMap [ rml:constant ex:title ] ;
+    rml:objectMap [ rml:constant "Persons" ]
   ] .

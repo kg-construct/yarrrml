@@ -1,0 +1,5 @@
+<http://example.org/person/alice> <http://example.org/birthYear> "1995"^^<http://www.w3.org/2001/XMLSchema#gYear> <urn:x-rdflib:default> .
+<http://example.org/person/alice> <http://example.org/email> "alice@example.org" <urn:x-rdflib:default> .
+<http://example.org/person/bob> <http://example.org/birthYear> "1999"^^<http://www.w3.org/2001/XMLSchema#gYear> <urn:x-rdflib:default> .
+<http://example.org/person/bob> <http://example.org/email> "bob@example.org" <urn:x-rdflib:default> .
+<http://example.org/person/carol> <http://example.org/birthYear> "2001"^^<http://www.w3.org/2001/XMLSchema#gYear> <urn:x-rdflib:default> .

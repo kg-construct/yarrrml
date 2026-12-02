@@ -10,3 +10,17 @@
     rml:encoding rml:UTF-8 ;
     rml:mode rml:Append
   ] .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{id}" ;
+    rml:logicalTarget <#person-target>
+  ] .

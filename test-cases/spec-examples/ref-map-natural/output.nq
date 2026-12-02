@@ -1,0 +1,2 @@
+<http://example.org/person/1> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p1> <urn:x-rdflib:default> .
+<http://example.org/person/2> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p2> <urn:x-rdflib:default> .

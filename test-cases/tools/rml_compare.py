@@ -48,7 +48,9 @@ def shortcuts_in(g):
     return sorted({str(p)[len(RML):] for p in g.predicates() if p in SHORTCUT_PROPERTIES})
 
 
-def canonical(g: Graph) -> Graph:
+def expand_shortcuts(g: Graph) -> Graph:
+    """The rules with every shortcut of the RML specs written as the expression map it stands for, and rml:class as a
+    predicate-object map with rdf:type (the form of the expected RML of the cases)."""
     g = Graph() + g
     for s, p, o in list(g):
         if p in SHORTCUTS:
@@ -70,6 +72,11 @@ def canonical(g: Graph) -> Graph:
             g.add((pm, RML.constant, RDF_TYPE))
             g.add((pom, RML.objectMap, om))
             g.add((om, RML.constant, c))
+    return g
+
+
+def canonical(g: Graph) -> Graph:
+    g = expand_shortcuts(g)
     for s, o in list(g.subject_objects(RDF_TYPE)):
         if o in INFERABLE_TYPES:
             g.remove((s, RDF_TYPE, o))
@@ -149,6 +156,7 @@ def diff_rules(expected: Graph, actual: Graph, limit=12):
 
 
 Q = Namespace("urn:quad:")
+XSD_STRING = URIRef("http://www.w3.org/2001/XMLSchema#string")
 
 
 def quads_as_graph(path_or_data, fmt="nquads", data=False):
@@ -160,6 +168,8 @@ def quads_as_graph(path_or_data, fmt="nquads", data=False):
         ds.parse(path_or_data, format=fmt)
     g = Graph()
     for s, p, o, c in ds.quads((None, None, None, None)):
+        if isinstance(o, Literal) and o.datatype == XSD_STRING:
+            o = Literal(str(o))  # RDF 1.1: a simple literal is an xsd:string; "Alice" and "Alice"^^xsd:string are one literal
         q = BNode()
         g.add((q, Q.s, s))
         g.add((q, Q.p, p))

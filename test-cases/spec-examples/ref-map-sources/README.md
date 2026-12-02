@@ -2,10 +2,17 @@
 
 **Title**: interlinking two mappings with several sources
 
+**Description**: The example `example-ref-map-sources` of the spec as a test case.
+
 **Spec**: Mappings > Joins (<https://w3id.org/yarrrml/spec#joins>), example `example-ref-map-sources`
 
-**Files**: `mapping.yml`, `mapping.ttl`, `data/person.csv`, `data/person2.csv`, `data/project.csv`, `data/project2.csv`, `output.ttl`
+**Error expected?** No
+
+**Warning expected?** No
+
+**Default Base IRI**: http://example.org/
 
 **Notes**:
 
-- Prefix declarations of `mapping.ttl` and the output are added; the spec leaves them out.
+- `output.nq` is the Output tab of the spec as N-Quads.
+- The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.

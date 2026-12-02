@@ -1,0 +1,7 @@
+sources:
+  person-source:
+    access: data/person.csv
+    referenceFormulation: csv
+    encoding: utf-16
+    delimiter: ";"
+    nullValues: ["", "NULL"]

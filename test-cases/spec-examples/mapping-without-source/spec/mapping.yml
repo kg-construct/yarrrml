@@ -1,0 +1,6 @@
+mappings:
+  dataset:
+    subjects: ex:persons
+    predicateobjects:
+      - [a, ex:Dataset]
+      - [ex:title, Persons]

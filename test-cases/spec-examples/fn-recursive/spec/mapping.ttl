@@ -1,0 +1,29 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicate schema:name ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:function ex:escape ;
+        rml:input [
+          rml:parameter ex:valueParameter ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:function ex:toUpperCase ;
+              rml:input [
+                rml:parameter ex:valueParameter ;
+                rml:inputValueMap [ rml:reference "name" ]
+              ]
+            ]
+          ]
+        ], [
+          rml:parameter ex:modeParameter ;
+          rml:inputValue "html"
+        ]
+      ]
+    ]
+  ] .

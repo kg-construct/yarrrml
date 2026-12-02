@@ -2,7 +2,7 @@
 
 Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `907779794593ef6b85b043a34ad8145019a0cf7a`.
 
-| Spec section | Case | Title | Complete YARRRML | Input | Output |
+| Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |
 | Introduction | [overview](overview/) | a mapping and its rules | ✓ | ✓ | ✓ |
 | Base IRI | [base-mapping](base-mapping/) | base IRIs | ✓ |  |  |

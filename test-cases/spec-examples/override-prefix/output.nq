@@ -1,0 +1,2 @@
+<http://example.org/person/1> <http://example.org/myschema/name> "Alice" <urn:x-rdflib:default> .
+<http://example.org/person/2> <http://example.org/myschema/name> "Bob" <urn:x-rdflib:default> .

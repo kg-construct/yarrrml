@@ -1,0 +1,13 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:functionExecution [
+      rml:function ex:toIRI ;
+      rml:input [
+        rml:parameter ex:input ;
+        rml:inputValueMap [ rml:reference "id" ]
+      ]
+    ]
+  ] .

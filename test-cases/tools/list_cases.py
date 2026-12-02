@@ -30,9 +30,7 @@ def row(case_id, section, group, d: Path, limits):
     also = re.search(r"\*\*Also covers\*\*:?\s*(.+)", readme)
     _, outputs = case_files(d)
     spec_url = re.search(r"<(https?://[^>]+)>", meta.get("spec", ""))
-    if section == "spec-examples":
-        checks, note = "no", "spec example: the output is the one of the spec"
-    elif meta["error"]:
+    if meta["error"]:
         checks, note = "no", "error expected: no output"
     elif d.name in limits:
         checks, note = "no", limits[d.name]
@@ -46,8 +44,8 @@ def row(case_id, section, group, d: Path, limits):
         "id": case_id, "section": section, "group": group, "folder": d.relative_to(ROOT).as_posix(),
         "title": meta.get("title", ""), "description": meta.get("description", ""),
         "spec": spec_url.group(1) if spec_url else meta.get("spec", ""),
-        "error_expected": "" if section == "spec-examples" else yes(meta["error"]),
-        "warning_expected": "" if section == "spec-examples" else yes(meta["warning"]),
+        "error_expected": yes(meta["error"]),
+        "warning_expected": yes(meta["warning"]),
         "error_expected_when_running_rules": yes(meta.get("run_error")) if section == "rml-coverage" else "",
         "default_base_iri": meta.get("base", ""), "rml_test_case": meta.get("rml_case", ""),
         "also_covers": also.group(1).strip() if also else "",

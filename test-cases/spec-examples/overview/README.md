@@ -2,10 +2,17 @@
 
 **Title**: a mapping and its rules
 
+**Description**: The example `example-overview` of the spec as a test case.
+
 **Spec**: Introduction (<https://w3id.org/yarrrml/spec#introduction>), example `example-overview`
 
-**Files**: `mapping.yml`, `mapping.ttl`, `data/person.csv`, `output.ttl`
+**Error expected?** No
+
+**Warning expected?** No
+
+**Default Base IRI**: http://example.org/
 
 **Notes**:
 
-- Prefix declarations of `mapping.ttl` and the output are added; the spec leaves them out.
+- `output.nq` is the Output tab of the spec as N-Quads.
+- The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.

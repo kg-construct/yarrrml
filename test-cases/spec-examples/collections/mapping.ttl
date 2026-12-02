@@ -1,6 +1,6 @@
+@prefix rml: <http://w3id.org/rml/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix ex: <http://example.org/> .
-@prefix rml: <http://w3id.org/rml/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -14,18 +14,18 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicate ex:names ;
-    rml:objectMap [
-      rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
-      rml:gatherAs rdf:List
-    ]
-  ], [
-    rml:predicate ex:knows ;
+    rml:predicateMap [ rml:constant ex:knows ] ;
     rml:objectMap [
       rml:gather ( [
         rml:reference "friends[*]" ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
+    ]
+  ], [
+    rml:predicateMap [ rml:constant ex:names ] ;
+    rml:objectMap [
+      rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+      rml:gatherAs rdf:List
     ]
   ] .

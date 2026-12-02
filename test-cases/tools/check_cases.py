@@ -62,7 +62,8 @@ def run_burp(burp, case: Path, targets=()):
         tmp = Path(tmp)
         for f in case.rglob("*"):
             rel = f.relative_to(case)
-            if f.is_file() and rel.name not in ("mapping.yml", "README.md", "output.nq") and rel.as_posix() not in targets:
+            if f.is_file() and rel.name not in ("mapping.yml", "README.md", "output.nq") and rel.as_posix() not in targets \
+                    and rel.parts[0] != "spec":
                 (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(f, tmp / rel)
         rules = (tmp / "mapping.ttl").read_text(encoding="utf-8")
@@ -210,7 +211,9 @@ def main():
     ap.add_argument("--parser")
     ap.add_argument("folders", nargs="+")
     a = ap.parse_args()
-    cases = sorted({p.parent for f in a.folders for p in Path(f).rglob("mapping.yml")})
+    # spec/ of a spec example holds the spec's own tabs, for reference: not a case.
+    cases = sorted({p.parent for f in a.folders for p in Path(f).rglob("mapping.yml")
+                    if not (p.parent.name == "spec" and (p.parent.parent / "mapping.yml").exists())})
     failed = 0
     for case in cases:
         problems, info = check(case, a.burp, a.parser)

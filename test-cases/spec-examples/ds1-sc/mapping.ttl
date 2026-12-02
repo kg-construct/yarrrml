@@ -8,3 +8,7 @@
   ] ;
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator "$" .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#person-source> ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] .

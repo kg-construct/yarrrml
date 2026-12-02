@@ -1,0 +1,11 @@
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, "$.people[*]"]
+    subjects: http://example.org/$(id)
+    predicateobjects:
+      - predicates: ex:names
+        objects:
+          list: [$(firstname), $(lastname)]
+      - predicates: ex:knows
+        objects:
+          bag: $(friends[*])~iri

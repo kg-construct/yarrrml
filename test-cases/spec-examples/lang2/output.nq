@@ -1,0 +1,4 @@
+_:nfcbb10c063394302a54a73373291c046b1 <http://xmlns.com/foaf/0.1/name> "Alice"@en <urn:x-rdflib:default> .
+_:nfcbb10c063394302a54a73373291c046b1 <http://xmlns.com/foaf/0.1/name> "Smith"@nl <urn:x-rdflib:default> .
+_:nfcbb10c063394302a54a73373291c046b2 <http://xmlns.com/foaf/0.1/name> "Bob"@en <urn:x-rdflib:default> .
+_:nfcbb10c063394302a54a73373291c046b2 <http://xmlns.com/foaf/0.1/name> "Jones"@nl <urn:x-rdflib:default> .

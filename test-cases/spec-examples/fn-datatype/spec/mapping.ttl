@@ -1,0 +1,19 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:age ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:function ex:double ;
+        rml:input [
+          rml:parameter ex:input ;
+          rml:inputValueMap [ rml:reference "age" ]
+        ]
+      ] ;
+      rml:datatype xsd:integer
+    ]
+  ] .

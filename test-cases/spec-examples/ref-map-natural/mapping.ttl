@@ -1,5 +1,5 @@
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -12,7 +12,7 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
   rml:predicateObjectMap [
-    rml:predicate foaf:worksFor ;
+    rml:predicateMap [ rml:constant foaf:worksFor ] ;
     rml:objectMap [
       a rml:RefObjectMap ;
       rml:parentTriplesMap <#project>

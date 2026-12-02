@@ -1,8 +1,16 @@
-@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix rml: <http://w3id.org/rml/> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
 @prefix formats: <http://www.w3.org/ns/formats/> .
 
 <#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
   rml:subjectMap [
     rml:template "http://example.org/{id}" ;
     rml:logicalTarget [
@@ -10,8 +18,8 @@
       rml:serialization formats:N-Quads ;
       rml:target [
         a sd:Service ;
-        sd:supportedLanguage sd:SPARQL11Update ;
-        sd:endpoint <http://localhost/sparql>
+        sd:endpoint <http://localhost/sparql> ;
+        sd:supportedLanguage sd:SPARQL11Update
       ]
     ]
   ] .

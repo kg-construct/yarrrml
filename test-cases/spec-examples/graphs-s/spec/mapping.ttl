@@ -1,0 +1,8 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:termType rml:BlankNode ;
+    rml:graph ex:myGraph
+  ] .

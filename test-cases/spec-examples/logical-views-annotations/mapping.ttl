@@ -62,3 +62,11 @@
     rml:targetView <#people-view> ;
     rml:targetFields ( "name" "birthyear" )
   ] .
+
+<#item> a rml:TriplesMap ;
+  rml:logicalSource <#items-view> ;
+  rml:subjectMap [ rml:template "http://example.org/item/{id}" ] .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource <#people-view> ;
+  rml:subjectMap [ rml:template "http://example.org/person/{name}" ] .

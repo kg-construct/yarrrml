@@ -1,0 +1,9 @@
+prefixes:
+  ex: http://example.org/
+  test: http://www.test.com/
+
+mappings:
+  person:
+    subjects: test:$(id)
+    predicateobjects:
+      - [ex:name, $(name)]

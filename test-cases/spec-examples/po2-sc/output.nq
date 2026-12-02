@@ -1,0 +1,8 @@
+_:nb7b68f5215fc41c199386113009ee821b1 <http://www.w3.org/2000/01/rdf-schema#label> "Alice" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b1 <http://www.w3.org/2000/01/rdf-schema#label> "Smith" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b1 <http://xmlns.com/foaf/0.1/name> "Alice" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b1 <http://xmlns.com/foaf/0.1/name> "Smith" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b2 <http://www.w3.org/2000/01/rdf-schema#label> "Bob" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b2 <http://www.w3.org/2000/01/rdf-schema#label> "Jones" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b2 <http://xmlns.com/foaf/0.1/name> "Bob" <urn:x-rdflib:default> .
+_:nb7b68f5215fc41c199386113009ee821b2 <http://xmlns.com/foaf/0.1/name> "Jones" <urn:x-rdflib:default> .

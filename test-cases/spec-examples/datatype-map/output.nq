@@ -1,0 +1,3 @@
+_:na7ecfba34e6d4b5da9499b8cf6ff9331b1 <http://example.org/value> "3.14"^^<http://www.w3.org/2001/XMLSchema#double> <urn:x-rdflib:default> .
+_:na7ecfba34e6d4b5da9499b8cf6ff9331b2 <http://example.org/value> "42"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:x-rdflib:default> .
+_:na7ecfba34e6d4b5da9499b8cf6ff9331b3 <http://example.org/value> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <urn:x-rdflib:default> .

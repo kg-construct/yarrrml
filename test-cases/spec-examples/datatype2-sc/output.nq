@@ -1,0 +1,4 @@
+_:ndbb7d63b78b744a1824cf4cd93b77aa4b1 <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://example.org/string> <urn:x-rdflib:default> .
+_:ndbb7d63b78b744a1824cf4cd93b77aa4b1 <http://xmlns.com/foaf/0.1/name> "Smith"^^<http://example.org/anotherString> <urn:x-rdflib:default> .
+_:ndbb7d63b78b744a1824cf4cd93b77aa4b2 <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://example.org/string> <urn:x-rdflib:default> .
+_:ndbb7d63b78b744a1824cf4cd93b77aa4b2 <http://xmlns.com/foaf/0.1/name> "Jones"^^<http://example.org/anotherString> <urn:x-rdflib:default> .

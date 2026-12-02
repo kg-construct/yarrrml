@@ -1,0 +1,17 @@
+<http://example.org/alice> <http://example.org/knows> _:n275639f6b3e04821bd101b01d7d1874eb1 <urn:x-rdflib:default> .
+<http://example.org/alice> <http://example.org/names> _:n275639f6b3e04821bd101b01d7d1874eb2 <urn:x-rdflib:default> .
+<http://example.org/bob> <http://example.org/knows> _:n275639f6b3e04821bd101b01d7d1874eb4 <urn:x-rdflib:default> .
+<http://example.org/bob> <http://example.org/names> _:n275639f6b3e04821bd101b01d7d1874eb5 <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.org/bob> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> <http://example.org/carol> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Bag> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "Alice" <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n275639f6b3e04821bd101b01d7d1874eb3 <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "Smith" <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb3 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> <http://example.org/alice> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb4 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Bag> <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "Bob" <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb5 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> _:n275639f6b3e04821bd101b01d7d1874eb6 <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> "Jones" <urn:x-rdflib:default> .
+_:n275639f6b3e04821bd101b01d7d1874eb6 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> <urn:x-rdflib:default> .

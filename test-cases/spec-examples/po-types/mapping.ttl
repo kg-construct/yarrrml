@@ -1,7 +1,8 @@
+@prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex: <http://example.org/> .
-@prefix rml: <http://w3id.org/rml/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -13,24 +14,24 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$"
   ] ;
-  rml:subjectMap [
-    rml:template "http://example.org/{id}" ;
-    rml:class foaf:Person
-  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicate ex:page ;
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ], [
+    rml:predicateMap [ rml:constant ex:page ] ;
     rml:objectMap [
       rml:template "http://example.org/{id}" ;
       rml:termType rml:Literal
     ]
   ], [
-    rml:predicate foaf:homepage ;
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
     rml:objectMap [ rml:template "http://example.org/{id}" ]
   ], [
-    rml:predicate ex:active ;
-    rml:object "true"^^xsd:boolean
+    rml:predicateMap [ rml:constant ex:active ] ;
+    rml:objectMap [ rml:constant "true"^^xsd:boolean ]
   ], [
-    rml:predicate ex:address ;
+    rml:predicateMap [ rml:constant ex:address ] ;
     rml:objectMap [
       rml:reference "address_id" ;
       rml:termType rml:BlankNode

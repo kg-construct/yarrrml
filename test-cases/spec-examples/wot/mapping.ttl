@@ -1,5 +1,5 @@
-@prefix schema: <http://schema.org/> .
 @prefix rml: <http://w3id.org/rml/> .
+@prefix schema: <http://schema.org/> .
 @prefix hctl: <https://www.w3.org/2019/wot/hypermedia#> .
 @prefix td: <https://www.w3.org/2019/wot/td#> .
 @prefix wotsec: <https://www.w3.org/2019/wot/security#> .
@@ -12,7 +12,7 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/station/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicate schema:name ;
+    rml:predicateMap [ rml:constant schema:name ] ;
     rml:objectMap [ rml:reference "name" ]
   ] .
 
@@ -23,7 +23,7 @@
 <#propertyAffordance_0> a td:PropertyAffordance ;
   td:hasForm [
     a td:Form ;
-    hctl:hasTarget "http://api.irail.be/stations?format=json" ;
     hctl:forContentType "application/json" ;
-    hctl:hasOperationType td:readproperty
+    hctl:hasOperationType td:readproperty ;
+    hctl:hasTarget "http://api.irail.be/stations?format=json"
   ] .

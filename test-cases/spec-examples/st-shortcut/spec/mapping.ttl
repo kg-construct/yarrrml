@@ -1,0 +1,11 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix formats: <http://www.w3.org/ns/formats/> .
+
+<#person-target> a rml:LogicalTarget ;
+  rml:serialization formats:Turtle ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path "data/dump.ttl.gz" ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .

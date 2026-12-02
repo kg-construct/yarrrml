@@ -222,3 +222,29 @@ MAPPINGS-GRAPHS-NOT-CHECKED,"contains [ter] GRAPH-004, GRAPH-007: RML Core shape
 MAPPINGS-TARGETS-NOT-CHECKED,"contains [ter] TERMT-001, TERMT-002, TERMT-003, TERMT-004, TERMT-005, TERMT-006, TERMT-007, TERMT-008, TERMT-009: BURP does not write logical targets (RML-IO)"
 CONDITIONS-NOT-CHECKED,"contains [ter] COND-001, COND-002, COND-003, COND-004, COND-005: BURP does not implement rml:condition (RML-FNML)"
 SHORTCUTS-NOT-CHECKED,"contains [ter] SC-022, SC-023, SC-024, SC-025: BURP does not implement rml:condition (RML-FNML); BURP does not write logical targets (RML-IO)"
+csv-keys,spec example: BURP downloads the relative csvw:url of a CSVW table
+db,spec example: database: no database server runs where BURP checks the cases
+logical-views,spec example: BURP fails on these views (NullPointerException); the output of the spec is written by hand
+singletarget,spec example: BURP does not write logical targets (RML-IO)
+st-shortcut,spec example: BURP does not write logical targets (RML-IO)
+target-encoding-mode,spec example: BURP does not write logical targets (RML-IO)
+mapping-without-source,spec example: BURP needs a logical source in every triples map (RML Core does not)
+t,spec example: BURP does not write logical targets (RML-IO)
+ts,spec example: BURP does not write logical targets (RML-IO)
+tt,spec example: BURP does not write logical targets (RML-IO)
+tts,spec example: BURP does not write logical targets (RML-IO)
+oto,spec example: BURP does not write logical targets (RML-IO)
+otts,spec example: BURP does not write logical targets (RML-IO)
+otc,spec example: BURP does not write logical targets (RML-IO)
+fn,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+fn-sc,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+fn-datatype,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+subject-fn,spec example: the function ex:toIRI is an example: no processor defines it
+fn-recursive,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+fn-oneline,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+fn-oneline-no-prefix,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+fn-return,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
+cond,spec example: BURP does not implement rml:condition (RML-FNML)
+cond2,spec example: BURP does not implement rml:condition (RML-FNML)
+sparql-target,spec example: BURP does not write logical targets (RML-IO)
+wot,spec example: Web API (Web of Things): BURP does not read it

@@ -5,3 +5,9 @@ sources:
     encoding: utf-16
     delimiter: ";"
     nullValues: ["", "NULL"]
+
+# Not in the spec: a mapping that uses the example.
+mappings:
+  person:
+    sources: person-source
+    subjects: http://example.org/$(id)

@@ -1,6 +1,6 @@
+@prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix ex: <http://example.org/> .
-@prefix rml: <http://w3id.org/rml/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -13,13 +13,13 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/person/{ID}" ] ;
   rml:predicateObjectMap [
-    rml:predicate foaf:worksFor ;
+    rml:predicateMap [ rml:constant foaf:worksFor ] ;
     rml:objectMap [
       a rml:RefObjectMap ;
       rml:parentTriplesMap <#project> ;
       rml:joinCondition [
-        rml:child "projectID" ;
-        rml:parent "ID"
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "ID" ]
       ]
     ]
   ] .
@@ -46,13 +46,13 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/project/{ID}" ] ;
   rml:predicateObjectMap [
-    rml:predicate ex:hasMember ;
+    rml:predicateMap [ rml:constant ex:hasMember ] ;
     rml:objectMap [
       a rml:RefObjectMap ;
       rml:parentTriplesMap <#person> ;
       rml:joinCondition [
-        rml:parent "projectID" ;
-        rml:child "ID"
+        rml:childMap [ rml:reference "ID" ] ;
+        rml:parentMap [ rml:reference "projectID" ]
       ]
     ]
   ] .

@@ -9,7 +9,7 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 | [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case (atomic version) | 320 |
 | [yarrrml-compliance-bis/](yarrrml-compliance-bis/) | The same, grouped per feature (generated from the atomic version) | Section of the YARRRML spec | 138 |
 | [yarrrml-compliance-ter/](yarrrml-compliance-ter/) | The same, grouped per spec subsection (generated from the atomic version) | Section of the YARRRML spec | 88 |
-| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` | 75 |
+| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 75 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 311 (of 333; 15 not expressible in YARRRML: expressivity needed; 7 invalid RML: expressivity not needed) |
 
 rml-star is deprecated and not covered.
@@ -79,7 +79,7 @@ the case.
 
 ```sh
 pip install -r tools/requirements.txt
-python tools/check_cases.py --burp <burp.jar> [--parser <yarrrml-parser dir>] yarrrml-compliance rml-coverage
+python tools/check_cases.py --burp <burp.jar> [--parser <yarrrml-parser dir>] yarrrml-compliance spec-examples rml-coverage
 ```
 
 For every case, [tools/check_cases.py](tools/check_cases.py) checks the README fields, that `mapping.ttl` has no RML shortcuts,
@@ -93,7 +93,7 @@ With `--parser`, it also reports where [YARRRML-Parser](https://github.com/RMLio
 
 | Tool | Generates |
 | --- | --- |
-| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `standard.html` of the spec |
+| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `standard.html` of the spec: each example completed into a case by [tools/spec_example_cases.py](tools/spec_example_cases.py), with what an example needs beyond the automatic completion in [tools/spec-examples-completions.yml](tools/spec-examples-completions.yml) |
 | [tools/rml_coverage.py](tools/rml_coverage.py) | `rml-coverage/manifest.csv`: the RML test cases, grouped after normalization |
 | [tools/build_rml_coverage.py](tools/build_rml_coverage.py) | `rml-coverage/<module>/<case>/` from the RML test cases (YARRRML converted from their RML) |
 | [tools/build_site.py](tools/build_site.py) | `docs/`: the web pages (editor's draft) |

@@ -1,0 +1,15 @@
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+
+<#rules> a void:Dataset ;
+  dc:contributor [
+    a foaf:Person ;
+    rdfs:label "John Doe" ;
+    foaf:mbox <mailto:john@doe.com>
+  ], [
+    a foaf:Person ;
+    rdfs:label "Jane Doe" ;
+    foaf:homepage <https://janedoe.com>
+  ], <http://example.org/alice#me> .

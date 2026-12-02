@@ -86,7 +86,7 @@ def case_files(d: Path):
     targets = target_paths(d)
     for f in sorted(p for p in d.rglob("*") if p.is_file()):
         rel = f.relative_to(d).as_posix()
-        if rel in RULES_FILES:
+        if rel in RULES_FILES or rel.startswith("spec/"):  # spec/: the spec's own tabs of a spec example
             continue
         (outputs if rel in OUTPUT_FILES or rel in targets else inputs).append(rel)
     outputs.sort(key=lambda r: (r not in OUTPUT_FILES, r))
@@ -115,6 +115,9 @@ def tabs(case_id, d: Path, inputs, outputs):
         many = len(outputs) > 1
         items.append(("Output", [((rel if rel not in OUTPUT_FILES else "default output") if many else None, d / rel)
                                  for rel in outputs]))
+    if (d / "spec").is_dir() and (d / "mapping.yml").exists():
+        items.append(("In the spec", [(f"spec/{f.name}", f) for f in sorted((d / "spec").iterdir(),
+                                      key=lambda f: ("mapping.yml", "mapping.ttl").index(f.name) if f.name.startswith("mapping.") else 2)]))
     if not items:
         return ""
     head, panes = [], []
@@ -141,7 +144,7 @@ def tabs(case_id, d: Path, inputs, outputs):
 
 def badges(meta, d: Path, outputs, limits):
     """Notes on the output that BURP could not check (shown only when it is not checked)."""
-    if meta.get("error") or "spec-examples" in d.parts:
+    if meta.get("error"):
         return ""
     if d.name in limits:
         return f'<span class="badge unchecked" title="{E(limits[d.name])}">output not checked by BURP</span>'
@@ -177,12 +180,11 @@ def case_block(case_id, d: Path, meta, limits, level, extra=""):
         rows.append(f'<dt>RML test case</dt><dd><a href="{E(meta["rml_case"])}">{E(meta["rml_case"].rsplit("/", 1)[-1])}</a></dd>')
     if meta.get("base"):
         rows.append(f'<dt>Default base IRI</dt><dd><code>{E(meta["base"])}</code></dd>')
-    if "spec-examples" not in d.parts:
-        rows.append(f'<dt>Error expected?</dt><dd>{"Yes" if meta.get("error") else "No"}</dd>')
-        if "rml-coverage" in d.parts:
-            rows.append(f'<dt>Error expected when running the rules?</dt><dd>{"Yes" if meta.get("run_error") else "No"}</dd>')
-        if meta.get("warning"):
-            rows.append("<dt>Warning expected?</dt><dd>Yes</dd>")
+    rows.append(f'<dt>Error expected?</dt><dd>{"Yes" if meta.get("error") else "No"}</dd>')
+    if "rml-coverage" in d.parts:
+        rows.append(f'<dt>Error expected when running the rules?</dt><dd>{"Yes" if meta.get("run_error") else "No"}</dd>')
+    if meta.get("warning"):
+        rows.append("<dt>Warning expected?</dt><dd>Yes</dd>")
     b = badges(meta, d, outputs, limits)
     return (f'<section class="case" id="{case_id}"><h{level}>{case_id}</h{level}>'
             + (f"<p>{b}</p>" if b else "") + f'<dl class="case-meta">{"".join(rows)}</dl>'
@@ -360,8 +362,10 @@ def spec_examples_page(limits):
             current = section
         body.append(case_block(f"YARRRMLTC-EX-{name}", base / name, readme_fields(base / name / "README.md"), limits, 3))
     body.append("</section>")
-    abstract = (f"Every example of {spec_version()}, as in the spec. "
-                "Some examples show only part of a document or of the rules: see the note of each case.")
+    abstract = (f"Every example of {spec_version()} as a test case. The spec shows what an example is about, not always a "
+                "complete document: each case completes it with as little as possible (marked “Not in the spec” in the "
+                "YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as "
+                "N-Quads. The tab “In the spec” shows the example as the spec has it.")
     return page("YARRRML: Test Cases – Spec Examples", "Spec Examples", "yarrrml-test-cases-spec-examples",
                 abstract, "".join(body)), len(order)
 
