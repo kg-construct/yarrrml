@@ -2462,14 +2462,14 @@
 
           If you describe a data source outside of the mappings, you can include it via its unique key.
 
-        <aside class="example" title="mapping with one data sources">
+        <aside class="example" title="mapping with one data source">
         <div id="tabs-9" class="nanotabs">
           <ul>
             <li><a href="#tab9-1" class="selected">YARRRML</a></li>
             <li><a href="#tab9-2">RML</a></li>
           </ul>
           <div id="tab9-1">
-            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data sources">
+            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data source">
               sources:
                 person-source: [data/person.json~jsonpath, $]
 
@@ -2479,7 +2479,7 @@
             </pre>
           </div>
           <div id="tab9-2">
-            <pre id="example-ds3-yarrrml-rml" title="mapping with one data sources (RML)">
+            <pre id="example-ds3-yarrrml-rml" title="mapping with one data source (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
@@ -5068,14 +5068,14 @@
 
         <p>A combination of both targets defined outside and inside a mapping is possible.</p>
 
-        <aside class="example" title=" mapping with two targets for subject">
+        <aside class="example" title="mapping with two targets for subject">
         <div id="tabs-46" class="nanotabs">
           <ul>
             <li><a href="#tab46-1" class="selected">YARRRML</a></li>
             <li><a href="#tab46-2">RML</a></li>
           </ul>
           <div id="tab46-1">
-            <pre id="example-otc-yarrrrml" class="nohighlight" title=" mapping with two targets for subject">
+            <pre id="example-otc-yarrrrml" class="nohighlight" title="mapping with two targets for subject">
               targets:
                 person-target: data/dump1.nq
 
@@ -5089,7 +5089,7 @@
             </pre>
           </div>
           <div id="tab46-2">
-            <pre id="example-otc-yarrrrml-rml" title=" mapping with two targets for subject (RML)">
+            <pre id="example-otc-yarrrrml-rml" title="mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
