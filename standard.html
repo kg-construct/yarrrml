@@ -421,9 +421,17 @@
           </li>
           <li>
             The triples maps of a mapping for its inverse predicates (<code>inversepredicates</code>)
-            have the key of the mapping, <code>_inverse_</code>, and their number,
-            counted from <code>0</code> in the order of the predicate-object combinations of the mapping,
-            such as <code>person_inverse_0</code>.
+            have the key of the mapping, <code>_inverse_</code>, and the number of their object, such as <code>person_inverse_0</code>.
+            The objects of the predicate-object combinations with inverse predicates are numbered one after the other, from <code>0</code>:
+            the combinations in the order they are written, and within a combination its objects in the order they are written.
+            Combinations without inverse predicates are skipped and do not use a number.
+            An object has one such triples map per combination of a source and a subject of the inverse triples:
+            for an object that refers to another mapping (see <a href="#joins">Joins</a>), the sources and subjects of the other mapping,
+            so one per triples map of the other mapping;
+            for any other object, the sources of the mapping, with the object as subject.
+            When an object has more than one such triples map, they have an underscore and their number,
+            counted from <code>0</code> as the triples maps of a mapping,
+            such as <code>person_inverse_0_1</code>.
           </li>
           <li>
             A source, a target, or a view that is defined under a key has that key, such as <code>person-source</code>.
@@ -442,6 +450,185 @@
           Without <code>ruleBase</code>, the relative IRI is written without a base IRI (<code>@base</code>),
           so it is resolved against the base IRI of the document with the rules, such as its location.
         </p>
+        <p>
+          In the following example, the combination with <code>foaf:name</code> has no inverse predicates and is skipped.
+          The two objects of <code>foaf:knows</code> are numbered <code>0</code> and <code>1</code>:
+          <code>person_inverse_0</code> and <code>person_inverse_1</code>.
+          The object of <code>ex:worksOn</code>, number <code>2</code>, refers to <code>project</code>, which has two sources,
+          so it has two triples maps, one per triples map of <code>project</code>:
+          <code>person_inverse_2_0</code> and <code>person_inverse_2_1</code>.
+        </p>
+        <aside class="example" title="names of the triples maps for inverse predicates">
+        <div id="tabs-120" class="nanotabs">
+          <ul>
+            <li><a href="#tab120-1" class="selected">YARRRML</a></li>
+            <li><a href="#tab120-2">RML</a></li>
+          </ul>
+          <div id="tab120-1">
+            <pre id="example-base-inverse" class="nohighlight" title="names of the triples maps for inverse predicates">
+              mappings:
+                person:
+                  sources: data/person.csv~csv
+                  subjects: http://example.org/person/$(id)
+                  predicateobjects:
+                    - [foaf:name, $(name)]
+                    - predicates: foaf:knows
+                      inversepredicates: ex:knownBy
+                      objects: [$(friend)~iri, $(colleague)~iri]
+                    - predicates: ex:worksOn
+                      inversepredicates: ex:hasMember
+                      objects:
+                        mapping: project
+                        condition: [$(projectID), $(id)]
+                project:
+                  sources:
+                    - data/project.csv~csv
+                    - data/old-project.csv~csv
+                  subjects: http://example.org/project/$(id)
+            </pre>
+          </div>
+          <div id="tab120-2">
+            <pre id="example-base-inverse-rml" title="names of the triples maps for inverse predicates (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate foaf:name ;
+                  rml:objectMap [ rml:reference "name" ]
+                ], [
+                  rml:predicate foaf:knows ;
+                  rml:objectMap [
+                    rml:reference "friend" ;
+                    rml:termType rml:IRI
+                  ], [
+                    rml:reference "colleague" ;
+                    rml:termType rml:IRI
+                  ]
+                ], [
+                  rml:predicate ex:worksOn ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_0&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "id"
+                    ]
+                  ], [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#project_1&gt; ;
+                    rml:joinCondition [
+                      rml:child "projectID" ;
+                      rml:parent "id"
+                    ]
+                  ]
+                ] .
+
+              &lt;#project_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{id}" ] .
+
+              &lt;#project_1&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/old-project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{id}" ] .
+
+              &lt;#person_inverse_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:reference "friend" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:knownBy ;
+                  rml:objectMap [ rml:template "http://example.org/person/{id}" ]
+                ] .
+
+              &lt;#person_inverse_1&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:reference "colleague" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:knownBy ;
+                  rml:objectMap [ rml:template "http://example.org/person/{id}" ]
+                ] .
+
+              &lt;#person_inverse_2_0&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:hasMember ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#person&gt; ;
+                    rml:joinCondition [
+                      rml:parent "projectID" ;
+                      rml:child "id"
+                    ]
+                  ]
+                ] .
+
+              &lt;#person_inverse_2_1&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/old-project.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/project/{id}" ] ;
+                rml:predicateObjectMap [
+                  rml:predicate ex:hasMember ;
+                  rml:objectMap [
+                    a rml:RefObjectMap ;
+                    rml:parentTriplesMap &lt;#person&gt; ;
+                    rml:joinCondition [
+                      rml:parent "projectID" ;
+                      rml:child "id"
+                    ]
+                  ]
+                ] .
+            </pre>
+          </div>
+        </div>
+        </aside>
       </section>
 
       <p>
