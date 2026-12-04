@@ -153,12 +153,12 @@ sources:
 - [ ] Read `sql2008query` and `sql2008table` in `_formulationAndIterator` (`lib/logical-sources-and-targets.js:333`), which now takes the SQL from `query` or `table`: in RML Core and RML-IO `rml:SQL2008Query` or `rml:SQL2008Table` with the iterator, in RML of rml.io and R2RML `rml:query`/`rr:sqlQuery` or `rr:tableName`. This also settles item 5: `sql2008table` replaces `table`.
 - [ ] Add tests: a source without `~` at the root, a database with each value, and a mismatch in `access`.
 
-## 10. The keyword `defaultGraph` (issue 18)
+## 10. Graphs: the keyword `defaultGraph` and blank nodes (issue 18)
 
 The value `defaultGraph` of `graphs` is the default graph: `rml:defaultGraph` in RML Core and RML-IO, `rr:defaultGraph` in RML of rml.io and R2RML.
 The triples of a predicate-object combination are in the graphs of the mapping and of the combination, so `graphs: defaultGraph` on a mapping keeps them in the default graph when the combination has a named graph.
 YARRRML-Parser has no such keyword: it makes a constant IRI of the text `defaultGraph`.
-`graphs: null` is not the default graph.
+`graphs: null`, or `graphs` without a value, is not the default graph, but the same as `type: blank` without a value (see below).
 
 ```yaml
 mappings:
@@ -172,6 +172,14 @@ mappings:
 
 - [ ] Give `rml:graph rml:defaultGraph` (`rr:graph rr:defaultGraph`) for the value `defaultGraph` in `generateGraphMap` (`lib/rmlkgc-generator.js`, and the generator of RML of rml.io), on a mapping and on a predicate-object combination, also in a YAML sequence of graphs.
 - [ ] Add tests: `defaultGraph` on a mapping, on a predicate-object combination, and together with a named graph.
+
+A graph name can be a blank node: `$(id)~blank`, `type: blank` with a `value` or a function, or `type: blank` without a value, also written `null` (a graph map with `rml:termType rml:BlankNode` and no expression: a new blank node for every record).
+A blank node with a constant value, such as `value: abc` with `type: blank`, or `abc~blank`, is an error, for all terms.
+What YARRRML-Parser does in these cases has not been checked yet.
+
+- [ ] Check that graphs with `~blank`, `type: blank`, or `null` (also in a YAML sequence of graphs) give a graph map with `rml:termType rml:BlankNode`, with or without a value, and that graphs can have `targets`.
+- [ ] Check that a blank node with a constant value gives an error, for all terms.
+- [ ] Add tests: a graph name that is a blank node, with a reference, a template, and a function, and without a value (`type: blank`, `null`, and `graphs` without a value); the error for a constant value.
 
 The other points of issue 18 need nothing in the parser: it already gives every triples map of a mapping a referencing object map to every triples map of the other mapping (`generateReferencingObjectMap`, `lib/rmlkgc-generator.js:553`), and a new blank node per record without subjects.
 
