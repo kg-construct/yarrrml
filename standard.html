@@ -553,6 +553,8 @@
         Unlike the values of <code>base</code> and <code>ruleBase</code>, a namespace may be a relative IRI:
         a prefixed name then expands to a relative IRI, which is resolved against the <a href="#base-iri">base IRI</a> like any other relative IRI that the mappings generate.
         The name of a prefix follows the production <code>PN_PREFIX</code> of Turtle [[TURTLE]].
+        The name of a prefix MUST NOT be empty: unlike Turtle, YARRRML has no empty prefix, so a key <code>""</code> under <code>prefixes</code> is an error,
+        and a value such as <code>:name</code> is not a prefixed name.
         The key is a YAML string, so a name that YAML reads as another type, such as <code>true</code> or <code>null</code>, is quoted: <code>"true": http://example.org/true/</code>.
       </p>
 
