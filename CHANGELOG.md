@@ -77,6 +77,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Examples use `mappings` instead of `mapping`, with a note that `mapping` and `m` are short keys.
 - The compression `targzip` is called `targz`, as in RML-IO and YARRRML-Parser, which never supported `targzip`.
 - The database types `mssqlserver`, `sapase`, and `sapsqlanywhere` are called `mssql`, `sybasease`, and `sybasesqlanywhere`, as in YARRRML-Parser, which never supported the old names.
+- The RML of the examples names a source, view, or target that is defined under a key after its key (`<#person-source>`; issue 41), as "IRIs of the generated rules" says, also when a mapping refers to it: `example-views-fields`, `example-logical-views`, `example-ds3-yarrrml`, `example-ds4`, `example-ds5`, and `example-otc-yarrrrml` wrote it as a blank node, unlike `example-ds1` and `example-singletarget`.
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26

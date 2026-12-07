@@ -1312,47 +1312,7 @@
           <div id="tablvfields-2">
             <pre id="example-views-fields-rml" title="mapping with a view with nested fields (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  a rml:LogicalView ;
-                  rml:viewOn [
-                    a rml:LogicalSource ;
-                    rml:source [
-                      a rml:FilePath ;
-                      rml:path "people.json" ;
-                      rml:root rml:MappingDirectory
-                    ] ;
-                    rml:referenceFormulation rml:JSONPath ;
-                    rml:iterator "$.people[*]"
-                  ] ;
-                  rml:field [
-                    a rml:ExpressionField ;
-                    rml:fieldName "name" ;
-                    rml:reference "$.name"
-                  ], [
-                    a rml:IterableField ;
-                    rml:fieldName "item" ;
-                    rml:iterator "$.items[*]" ;
-                    rml:field [
-                      a rml:ExpressionField ;
-                      rml:fieldName "type" ;
-                      rml:reference "$.type"
-                    ]
-                  ], [
-                    a rml:ExpressionField ;
-                    rml:fieldName "pets" ;
-                    rml:reference "$.pets" ;
-                    rml:field [
-                      a rml:IterableField ;
-                      rml:fieldName "pet" ;
-                      rml:referenceFormulation rml:CSV ;
-                      rml:field [
-                        a rml:ExpressionField ;
-                        rml:fieldName "species" ;
-                        rml:reference "species"
-                      ]
-                    ]
-                  ]
-                ] ;
+                rml:logicalSource &lt;#people-view&gt; ;
                 rml:subjectMap [ rml:template "http://example.org/person/{name}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:itemType ;
@@ -1360,6 +1320,46 @@
                 ], [
                   rml:predicate ex:petSpecies ;
                   rml:objectMap [ rml:reference "pets.pet.species" ]
+                ] .
+
+              &lt;#people-json&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "people.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$.people[*]" .
+
+              &lt;#people-view&gt; a rml:LogicalView ;
+                rml:viewOn &lt;#people-json&gt; ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "name" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:IterableField ;
+                  rml:fieldName "item" ;
+                  rml:iterator "$.items[*]" ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type"
+                  ]
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "pets" ;
+                  rml:reference "$.pets" ;
+                  rml:field [
+                    a rml:IterableField ;
+                    rml:fieldName "pet" ;
+                    rml:referenceFormulation rml:CSV ;
+                    rml:field [
+                      a rml:ExpressionField ;
+                      rml:fieldName "species" ;
+                      rml:reference "species"
+                    ]
+                  ]
                 ] .
             </pre>
           </div>
@@ -1593,60 +1593,7 @@
           <div id="tab115-2">
             <pre id="example-logical-views-rml" title="mapping with a view that joins two sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  a rml:LogicalView ;
-                  rml:viewOn [
-                    a rml:LogicalSource ;
-                    rml:source [
-                      a rml:FilePath ;
-                      rml:path "people.csv" ;
-                      rml:root rml:MappingDirectory
-                    ] ;
-                    rml:referenceFormulation rml:CSV
-                  ] ;
-                  rml:field [
-                    a rml:ExpressionField ;
-                    rml:fieldName "nameCsv" ;
-                    rml:reference "name"
-                  ], [
-                    a rml:ExpressionField ;
-                    rml:fieldName "birthyear" ;
-                    rml:reference "birthyear"
-                  ] ;
-                  rml:leftJoin [
-                    rml:parentLogicalView [
-                      a rml:LogicalView ;
-                      rml:viewOn [
-                        a rml:LogicalSource ;
-                        rml:source [
-                          a rml:FilePath ;
-                          rml:path "people.json" ;
-                          rml:root rml:MappingDirectory
-                        ] ;
-                        rml:referenceFormulation rml:JSONPath ;
-                        rml:iterator "$.people[*]"
-                      ] ;
-                      rml:field [
-                        a rml:ExpressionField ;
-                        rml:fieldName "nameJson" ;
-                        rml:reference "$.name"
-                      ], [
-                        a rml:ExpressionField ;
-                        rml:fieldName "email" ;
-                        rml:reference "$.email"
-                      ]
-                    ] ;
-                    rml:joinCondition [
-                      rml:child "nameCsv" ;
-                      rml:parent "nameJson"
-                    ] ;
-                    rml:field [
-                      a rml:ExpressionField ;
-                      rml:fieldName "email" ;
-                      rml:reference "email"
-                    ]
-                  ]
-                ] ;
+                rml:logicalSource &lt;#csv-view&gt; ;
                 rml:subjectMap [ rml:template "http://example.org/person/{nameCsv}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:birthYear ;
@@ -1657,6 +1604,59 @@
                 ], [
                   rml:predicate ex:email ;
                   rml:objectMap [ rml:reference "email" ]
+                ] .
+
+              &lt;#json-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.people[*]"
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "nameJson" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "email" ;
+                  rml:reference "$.email"
+                ] .
+
+              &lt;#csv-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "nameCsv" ;
+                  rml:reference "name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "birthyear" ;
+                  rml:reference "birthyear"
+                ] ;
+                rml:leftJoin [
+                  rml:parentLogicalView &lt;#json-view&gt; ;
+                  rml:joinCondition [
+                    rml:child "nameCsv" ;
+                    rml:parent "nameJson"
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "email" ;
+                    rml:reference "email"
+                  ]
                 ] .
             </pre>
           </div>
@@ -2466,14 +2466,14 @@
 
           If you describe a data source outside of the mappings, you can include it via its unique key.
 
-        <aside class="example" title="mapping with one data sources">
+        <aside class="example" title="mapping with one data source">
         <div id="tabs-9" class="nanotabs">
           <ul>
             <li><a href="#tab9-1" class="selected">YARRRML</a></li>
             <li><a href="#tab9-2">RML</a></li>
           </ul>
           <div id="tab9-1">
-            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data sources">
+            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data source">
               sources:
                 person-source: [data/person.json~jsonpath, $]
 
@@ -2483,18 +2483,19 @@
             </pre>
           </div>
           <div id="tab9-2">
-            <pre id="example-ds3-yarrrml-rml" title="mapping with one data sources (RML)">
+            <pre id="example-ds3-yarrrml-rml" title="mapping with one data source (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
             </pre>
           </div>
         </div>
@@ -2524,28 +2525,30 @@
           <div id="tab10-2">
             <pre id="example-ds4-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
               &lt;#person_1&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person2.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$.persons[*]"
-                ] ;
+                rml:logicalSource &lt;#person-source2&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
+
+              &lt;#person-source2&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person2.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$.persons[*]" .
             </pre>
           </div>
         </div>
@@ -2574,15 +2577,7 @@
           <div id="tab11-2">
             <pre id="example-ds5-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
               &lt;#person_1&gt; a rml:TriplesMap ;
@@ -2596,6 +2591,15 @@
                   rml:iterator "$.persons[*]"
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
             </pre>
           </div>
         </div>
@@ -5481,14 +5485,14 @@
 
         <p>A combination of both targets defined outside and inside a mapping is possible.</p>
 
-        <aside class="example" title=" mapping with two targets for subject">
+        <aside class="example" title="mapping with two targets for subject">
         <div id="tabs-46" class="nanotabs">
           <ul>
             <li><a href="#tab46-1" class="selected">YARRRML</a></li>
             <li><a href="#tab46-2">RML</a></li>
           </ul>
           <div id="tab46-1">
-            <pre id="example-otc-yarrrrml" class="nohighlight" title=" mapping with two targets for subject">
+            <pre id="example-otc-yarrrrml" class="nohighlight" title="mapping with two targets for subject">
               targets:
                 person-target: data/dump1.nq
 
@@ -5502,19 +5506,11 @@
             </pre>
           </div>
           <div id="tab46-2">
-            <pre id="example-otc-yarrrrml-rml" title=" mapping with two targets for subject (RML)">
+            <pre id="example-otc-yarrrrml-rml" title="mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump1.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ], [
+                  rml:logicalTarget &lt;#person-target&gt;, [
                     a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
@@ -5523,6 +5519,14 @@
                       rml:root rml:MappingDirectory
                     ]
                   ]
+                ] .
+
+              &lt;#person-target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:N-Quads ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump1.nq" ;
+                  rml:root rml:MappingDirectory
                 ] .
             </pre>
           </div>
