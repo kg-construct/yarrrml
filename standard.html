@@ -195,7 +195,7 @@
         <tr><td><code>predicates</code></td><td>the predicates</td><td><a href="https://w3id.org/rml/core/spec#dfn-predicate-map">predicate map</a></td></tr>
         <tr><td><code>objects</code></td><td>the objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-object-map">object map</a></td></tr>
         <tr><td><code>objects</code> with <code>mapping</code></td><td>the subjects of another mapping as objects</td><td><a href="https://w3id.org/rml/core/spec#dfn-referencing-object-map">referencing object map</a> with a <a href="https://w3id.org/rml/core/spec#dfn-join">join condition</a></td></tr>
-        <tr><td><code>graphs</code></td><td>the named graphs of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-graph-maps">graph map</a></td></tr>
+        <tr><td><code>graphs</code></td><td>the graphs of the triples</td><td><a href="https://w3id.org/rml/core/spec#dfn-graph-maps">graph map</a></td></tr>
       </table>
 
       <p>
@@ -557,6 +557,8 @@
         Unlike the values of <code>base</code> and <code>ruleBase</code>, a namespace may be a relative IRI:
         a prefixed name then expands to a relative IRI, which is resolved against the <a href="#base-iri">base IRI</a> like any other relative IRI that the mappings generate.
         The name of a prefix follows the production <code>PN_PREFIX</code> of Turtle [[TURTLE]].
+        The name of a prefix MUST NOT be empty: unlike Turtle, YARRRML has no empty prefix, so a key <code>""</code> under <code>prefixes</code> is an error,
+        and a value such as <code>:name</code> is not a prefixed name.
         The key is a YAML string, so a name that YAML reads as another type, such as <code>true</code> or <code>null</code>, is quoted: <code>"true": http://example.org/true/</code>.
       </p>
 
@@ -1313,47 +1315,7 @@
           <div id="tablvfields-2">
             <pre id="example-views-fields-rml" title="mapping with a view with nested fields (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  a rml:LogicalView ;
-                  rml:viewOn [
-                    a rml:LogicalSource ;
-                    rml:source [
-                      a rml:FilePath ;
-                      rml:path "people.json" ;
-                      rml:root rml:MappingDirectory
-                    ] ;
-                    rml:referenceFormulation rml:JSONPath ;
-                    rml:iterator "$.people[*]"
-                  ] ;
-                  rml:field [
-                    a rml:ExpressionField ;
-                    rml:fieldName "name" ;
-                    rml:reference "$.name"
-                  ], [
-                    a rml:IterableField ;
-                    rml:fieldName "item" ;
-                    rml:iterator "$.items[*]" ;
-                    rml:field [
-                      a rml:ExpressionField ;
-                      rml:fieldName "type" ;
-                      rml:reference "$.type"
-                    ]
-                  ], [
-                    a rml:ExpressionField ;
-                    rml:fieldName "pets" ;
-                    rml:reference "$.pets" ;
-                    rml:field [
-                      a rml:IterableField ;
-                      rml:fieldName "pet" ;
-                      rml:referenceFormulation rml:CSV ;
-                      rml:field [
-                        a rml:ExpressionField ;
-                        rml:fieldName "species" ;
-                        rml:reference "species"
-                      ]
-                    ]
-                  ]
-                ] ;
+                rml:logicalSource &lt;#people-view&gt; ;
                 rml:subjectMap [ rml:template "http://example.org/person/{name}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:itemType ;
@@ -1361,6 +1323,46 @@
                 ], [
                   rml:predicate ex:petSpecies ;
                   rml:objectMap [ rml:reference "pets.pet.species" ]
+                ] .
+
+              &lt;#people-json&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "people.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$.people[*]" .
+
+              &lt;#people-view&gt; a rml:LogicalView ;
+                rml:viewOn &lt;#people-json&gt; ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "name" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:IterableField ;
+                  rml:fieldName "item" ;
+                  rml:iterator "$.items[*]" ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type"
+                  ]
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "pets" ;
+                  rml:reference "$.pets" ;
+                  rml:field [
+                    a rml:IterableField ;
+                    rml:fieldName "pet" ;
+                    rml:referenceFormulation rml:CSV ;
+                    rml:field [
+                      a rml:ExpressionField ;
+                      rml:fieldName "species" ;
+                      rml:reference "species"
+                    ]
+                  ]
                 ] .
             </pre>
           </div>
@@ -1594,60 +1596,7 @@
           <div id="tab115-2">
             <pre id="example-logical-views-rml" title="mapping with a view that joins two sources (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  a rml:LogicalView ;
-                  rml:viewOn [
-                    a rml:LogicalSource ;
-                    rml:source [
-                      a rml:FilePath ;
-                      rml:path "people.csv" ;
-                      rml:root rml:MappingDirectory
-                    ] ;
-                    rml:referenceFormulation rml:CSV
-                  ] ;
-                  rml:field [
-                    a rml:ExpressionField ;
-                    rml:fieldName "nameCsv" ;
-                    rml:reference "name"
-                  ], [
-                    a rml:ExpressionField ;
-                    rml:fieldName "birthyear" ;
-                    rml:reference "birthyear"
-                  ] ;
-                  rml:leftJoin [
-                    rml:parentLogicalView [
-                      a rml:LogicalView ;
-                      rml:viewOn [
-                        a rml:LogicalSource ;
-                        rml:source [
-                          a rml:FilePath ;
-                          rml:path "people.json" ;
-                          rml:root rml:MappingDirectory
-                        ] ;
-                        rml:referenceFormulation rml:JSONPath ;
-                        rml:iterator "$.people[*]"
-                      ] ;
-                      rml:field [
-                        a rml:ExpressionField ;
-                        rml:fieldName "nameJson" ;
-                        rml:reference "$.name"
-                      ], [
-                        a rml:ExpressionField ;
-                        rml:fieldName "email" ;
-                        rml:reference "$.email"
-                      ]
-                    ] ;
-                    rml:joinCondition [
-                      rml:child "nameCsv" ;
-                      rml:parent "nameJson"
-                    ] ;
-                    rml:field [
-                      a rml:ExpressionField ;
-                      rml:fieldName "email" ;
-                      rml:reference "email"
-                    ]
-                  ]
-                ] ;
+                rml:logicalSource &lt;#csv-view&gt; ;
                 rml:subjectMap [ rml:template "http://example.org/person/{nameCsv}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:birthYear ;
@@ -1658,6 +1607,59 @@
                 ], [
                   rml:predicate ex:email ;
                   rml:objectMap [ rml:reference "email" ]
+                ] .
+
+              &lt;#json-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.people[*]"
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "nameJson" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "email" ;
+                  rml:reference "$.email"
+                ] .
+
+              &lt;#csv-view&gt; a rml:LogicalView ;
+                rml:viewOn [
+                  a rml:LogicalSource ;
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "nameCsv" ;
+                  rml:reference "name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "birthyear" ;
+                  rml:reference "birthyear"
+                ] ;
+                rml:leftJoin [
+                  rml:parentLogicalView &lt;#json-view&gt; ;
+                  rml:joinCondition [
+                    rml:child "nameCsv" ;
+                    rml:parent "nameJson"
+                  ] ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "email" ;
+                    rml:reference "email"
+                  ]
                 ] .
             </pre>
           </div>
@@ -1972,6 +1974,8 @@
             <p>
               This key's value defines the encoding of the exported RDF:
               <code>utf-8</code> (the default) or <code>utf-16</code>.
+              The encoding SHOULD be one that the serialization format allows; for example, N-Quads is always UTF-8.
+              Otherwise, the output may not be valid in that format.
             </p>
           </dd>
 
@@ -1992,6 +1996,11 @@
               <tr><td><code>writeread</code></td><td>As <code>write</code>, and the target can also be read.</td></tr>
               <tr><td><code>appendread</code></td><td>As <code>append</code>, and the target can also be read.</td></tr>
             </table>
+
+            <p>
+              The modes <code>append</code> and <code>appendread</code> SHOULD only be used when the result is valid in the serialization format.
+              For example, adding one JSON-LD document at the end of another does not give a valid JSON-LD document.
+            </p>
           </dd>
 
           <dt><dfn>root</dfn></dt>
@@ -2079,7 +2088,7 @@
         The last <code>~</code> separates the access from the type, unless what follows it is part of a path (it has a <code>/</code> or a <code>.</code>), so the access may contain <code>~</code> itself.
         A target can also be written as a string: <code>person-target: data/dump.nq</code> is a local file.</p>
 
-        <p>The following target adds UTF-16 encoded RDF to the end of a file.</p>
+        <p>The following target adds UTF-8 encoded RDF to the end of a file.</p>
 
         <aside class="example" title="target with an encoding and a mode">
         <div id="tabs-37e" class="nanotabs">
@@ -2092,7 +2101,7 @@
               targets:
                 person-target:
                   access: data/dump.nq
-                  encoding: utf-16
+                  encoding: utf-8
                   mode: append
             </pre>
           </div>
@@ -2104,7 +2113,7 @@
                   a rml:FilePath ;
                   rml:path "data/dump.nq" ;
                   rml:root rml:MappingDirectory ;
-                  rml:encoding rml:UTF-16 ;
+                  rml:encoding rml:UTF-8 ;
                   rml:mode rml:Append
                 ] .
             </pre>
@@ -2245,12 +2254,14 @@
           </dd>
 
           <dt><dfn>graphs</dfn></dt>
-          <dd>Named graphs of all triples of the mapping. <br />
+          <dd>Graphs of all triples of the mapping. <br />
             Short keys: <code>graph</code>, <code>g</code>. <br />
             Datatype: string, YAML mapping, or YAML sequence.
             <p>
-              This key's value is an expression, a function, the keyword <code>defaultGraph</code>, or a YAML sequence of these.
-              Without it, the triples are in the default graph.
+              This key's value is an expression, a YAML mapping with a <code>value</code> (or a function), <code>type: blank</code>, or both,
+              the keyword <code>defaultGraph</code>, <code>null</code>, or a YAML sequence of these.
+              Without this key, the triples are in the default graph,
+              except those of predicate-object combinations with their own <code>graphs</code>.
               See <a href="#graphs">Graphs</a>.
             </p>
           </dd>
@@ -2458,14 +2469,14 @@
 
           If you describe a data source outside of the mappings, you can include it via its unique key.
 
-        <aside class="example" title="mapping with one data sources">
+        <aside class="example" title="mapping with one data source">
         <div id="tabs-9" class="nanotabs">
           <ul>
             <li><a href="#tab9-1" class="selected">YARRRML</a></li>
             <li><a href="#tab9-2">RML</a></li>
           </ul>
           <div id="tab9-1">
-            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data sources">
+            <pre id="example-ds3-yarrrml" class="nohighlight" title="mapping with one data source">
               sources:
                 person-source: [data/person.json~jsonpath, $]
 
@@ -2475,18 +2486,19 @@
             </pre>
           </div>
           <div id="tab9-2">
-            <pre id="example-ds3-yarrrml-rml" title="mapping with one data sources (RML)">
+            <pre id="example-ds3-yarrrml-rml" title="mapping with one data source (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
             </pre>
           </div>
         </div>
@@ -2516,28 +2528,30 @@
           <div id="tab10-2">
             <pre id="example-ds4-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
               &lt;#person_1&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person2.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$.persons[*]"
-                ] ;
+                rml:logicalSource &lt;#person-source2&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
+
+              &lt;#person-source2&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person2.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$.persons[*]" .
             </pre>
           </div>
         </div>
@@ -2566,15 +2580,7 @@
           <div id="tab11-2">
             <pre id="example-ds5-rml" title="mapping with two data sources (RML)">
               &lt;#person_0&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$"
-                ] ;
+                rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
               &lt;#person_1&gt; a rml:TriplesMap ;
@@ -2588,6 +2594,15 @@
                   rml:iterator "$.persons[*]"
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+              &lt;#person-source&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "data/person.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$" .
             </pre>
           </div>
         </div>
@@ -3020,10 +3035,16 @@
           <tr><td>Predicate</td><td>IRI</td><td>&ndash;</td></tr>
           <tr><td>Object</td><td>literal</td><td>IRI: <code>~iri</code> or <code>type: iri</code>; blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code>, as for subjects</td></tr>
           <tr><td>Object of <code>rdf:type</code>, written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI</td><td>IRI</td><td>literal: <code>~literal</code> or <code>type: literal</code>; blank node as for other objects</td></tr>
-          <tr><td>Graph</td><td>IRI</td><td>&ndash;</td></tr>
+          <tr><td>Graph</td><td>IRI; a blank node when the graph is <code>null</code></td><td>blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code>, as for subjects</td></tr>
           <tr><td>Member of an RDF collection or container (see <a href="#collections-and-containers">Collections and containers</a>)</td><td>literal</td><td>as for objects</td></tr>
           <tr><td>Parameter value of a function</td><td>literal</td><td>as for objects</td></tr>
         </table>
+
+        <p>
+          When a blank node has a value, that value has at least one reference or is a function.
+          A blank node with a constant value, such as <code>value: abc</code> with <code>type: blank</code>, or <code>abc~blank</code>, is an error:
+          in RML, <code>rml:termType</code> has no effect on a constant.
+        </p>
 
         <p class="note">
            The default term type of an object in YARRRML differs from RML, where a constant or template object map (or member) is an IRI by default,
@@ -4369,46 +4390,114 @@
         <h2>Graphs</h2>
 
         <p>
-          The key <code>graphs</code> (or <code>graph</code>, <code>g</code>) gives the named graphs of the generated triples.
+          The key <code>graphs</code> (or <code>graph</code>, <code>g</code>) gives the graphs of the generated triples:
+          named graphs, the default graph, or both.
           On a mapping, it applies to all triples of the mapping;
           on a predicate-object combination, it applies to the triples of that combination.
           The triples of a predicate-object combination are in the graphs of the mapping and in the graphs of the combination.
-          Its value is an expression, or a YAML sequence of expressions for several graphs.
-          Without graphs, the triples are in the default graph.
+          Triples for which neither gives a graph are in the default graph.
           The examples use the prefix <code>ex</code> for <code>http://example.org/</code>.
         </p>
 
         <p>
-          The keyword <code>defaultGraph</code> is the default graph (<code>rml:defaultGraph</code> in RML).
-          It is needed when triples are in the default graph and in named graphs.
-          <code>defaultGraph</code> is a keyword, not an expression:
+          The value of <code>graphs</code> is one of the following, or a YAML sequence of these:
+        </p>
+
+        <ul>
+          <li>an expression, optionally with <code>~blank</code>;</li>
+          <li>a YAML mapping with a <code>value</code> (or a function), <code>type: blank</code>, or both,
+            and optionally <code>targets</code> (see <a href="#mapping-targets">Targets</a>);</li>
+          <li>the keyword <code>defaultGraph</code>, which is the default graph (<code>rml:defaultGraph</code> in RML);</li>
+          <li><code>null</code>, which is the same as <code>type: blank</code> without a value.</li>
+        </ul>
+
+        <p>
+          An expression, a YAML mapping, or <code>null</code> gives the names of named graphs.
+          A graph name is an IRI by default, and a blank node with <code>~blank</code>, <code>type: blank</code>, or <code>null</code>.
+          With a value, the blank node is generated from that value, so the same value gives the same graph name;
+          the value cannot be a constant (see the <a href="#term-types">term types</a>).
+          Without a value, every record gets a new blank node as graph name:
+          in RML, the graph map has the term type <code>rml:BlankNode</code> and no expression.
+        </p>
+
+        <p>
+          The keyword <code>defaultGraph</code> is needed when triples are in the default graph and in named graphs.
+          It is not an expression:
           a graph with the relative IRI <code>defaultGraph</code> is written as an absolute IRI.
-          <code>graphs: null</code> is not the default graph.
+          <code>graphs: null</code>, or <code>graphs</code> without a value, is not the default graph, and not the same as leaving out <code>graphs</code>:
+          every record gets a new blank node as graph name.
         </p>
 
         <section>
           <h3>All triples</h3>
+
+          <p>
+            In the following example, all triples of the mapping <code>person</code> are in the named graph <code>ex:myGraph</code>.
+          </p>
 
           <aside class="example" title="mapping with graph for all triples">
           <div id="tabs-32" class="nanotabs">
             <ul>
               <li><a href="#tab32-1" class="selected">YARRRML</a></li>
               <li><a href="#tab32-2">RML</a></li>
+              <li><a href="#tab32-input">Input</a></li>
+              <li><a href="#tab32-output">Output</a></li>
             </ul>
             <div id="tab32-1">
               <pre id="example-graphs-s" class="nohighlight" title="mapping with graph for all triples">
                 mappings:
                   person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
                     graphs: ex:myGraph
+                    predicateobjects:
+                      - [a, foaf:Person]
+                      - [foaf:firstName, $(firstname)]
               </pre>
             </div>
             <div id="tab32-2">
               <pre id="example-graphs-s-rml" title="mapping with graph for all triples (RML)">
                 &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
                   rml:subjectMap [
-                    rml:termType rml:BlankNode ;
+                    rml:template "http://example.org/{ID}" ;
+                    rml:class foaf:Person ;
                     rml:graph ex:myGraph
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
                   ] .
+              </pre>
+            </div>
+            <div id="tab32-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-s-input-1" class="nohighlight" title="mapping with graph for all triples (input: data/person.csv)">
+                ID,firstname,department
+                1,Alice,sales
+                2,Bob,sales
+                3,Carol,research
+              </pre>
+            </div>
+            <div id="tab32-output">
+              <pre id="example-graphs-s-output" title="mapping with graph for all triples (output)">
+                ex:myGraph {
+                  &lt;http://example.org/1&gt; a foaf:Person ;
+                    foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; a foaf:Person ;
+                    foaf:firstName "Bob" .
+
+                  &lt;http://example.org/3&gt; a foaf:Person ;
+                    foaf:firstName "Carol" .
+                }
               </pre>
             </div>
           </div>
@@ -4469,12 +4558,184 @@
         </section>
 
         <section>
+          <h3>Graph names from the data</h3>
+
+          <p>
+            In the following example, the name of the graph is generated from the <code>department</code> of every person,
+            so the triples of persons of the same department are in the same graph.
+          </p>
+
+          <aside class="example" title="mapping with graph names from the data">
+          <div id="tabs-graphdata" class="nanotabs">
+            <ul>
+              <li><a href="#tabgraphdata-1" class="selected">YARRRML</a></li>
+              <li><a href="#tabgraphdata-2">RML</a></li>
+              <li><a href="#tabgraphdata-input">Input</a></li>
+              <li><a href="#tabgraphdata-output">Output</a></li>
+            </ul>
+            <div id="tabgraphdata-1">
+              <pre id="example-graphs-data" class="nohighlight" title="mapping with graph names from the data">
+                mappings:
+                  person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
+                    graphs: ex:department/$(department)
+                    predicateobjects:
+                      - [foaf:firstName, $(firstname)]
+              </pre>
+            </div>
+            <div id="tabgraphdata-2">
+              <pre id="example-graphs-data-rml" title="mapping with graph names from the data (RML)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:subjectMap [
+                    rml:template "http://example.org/{ID}" ;
+                    rml:graphMap [ rml:template "http://example.org/department/{department}" ]
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
+                  ] .
+              </pre>
+            </div>
+            <div id="tabgraphdata-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-data-input-1" class="nohighlight" title="mapping with graph names from the data (input: data/person.csv)">
+                ID,firstname,department
+                1,Alice,sales
+                2,Bob,sales
+                3,Carol,research
+              </pre>
+            </div>
+            <div id="tabgraphdata-output">
+              <pre id="example-graphs-data-output" title="mapping with graph names from the data (output)">
+                &lt;http://example.org/department/research&gt; {
+                  &lt;http://example.org/3&gt; foaf:firstName "Carol" .
+                }
+
+                &lt;http://example.org/department/sales&gt; {
+                  &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; foaf:firstName "Bob" .
+                }
+              </pre>
+            </div>
+          </div>
+          </aside>
+        </section>
+
+        <section>
+          <h3>Several graphs</h3>
+
+          <p>
+            The graphs of a predicate-object combination are added to the graphs of the mapping; they do not replace them.
+            In the following example, the triples with the predicate <code>rdf:type</code> are only in the graph <code>ex:people</code>,
+            and the triples with the predicate <code>foaf:firstName</code> are in the graphs <code>ex:people</code>, <code>ex:names</code>, and <code>ex:public</code>.
+          </p>
+
+          <aside class="example" title="mapping with several graphs">
+          <div id="tabs-graphseveral" class="nanotabs">
+            <ul>
+              <li><a href="#tabgraphseveral-1" class="selected">YARRRML</a></li>
+              <li><a href="#tabgraphseveral-2">RML</a></li>
+              <li><a href="#tabgraphseveral-input">Input</a></li>
+              <li><a href="#tabgraphseveral-output">Output</a></li>
+            </ul>
+            <div id="tabgraphseveral-1">
+              <pre id="example-graphs-several" class="nohighlight" title="mapping with several graphs">
+                mappings:
+                  person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
+                    graphs: ex:people
+                    predicateobjects:
+                      - [a, foaf:Person]
+                      - predicates: foaf:firstName
+                        objects: $(firstname)
+                        graphs: [ex:names, ex:public]
+              </pre>
+            </div>
+            <div id="tabgraphseveral-2">
+              <pre id="example-graphs-several-rml" title="mapping with several graphs (RML)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:subjectMap [
+                    rml:template "http://example.org/{ID}" ;
+                    rml:class foaf:Person ;
+                    rml:graph ex:people
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:graph ex:names, ex:public ;
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
+                  ] .
+              </pre>
+            </div>
+            <div id="tabgraphseveral-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-several-input-1" class="nohighlight" title="mapping with several graphs (input: data/person.csv)">
+                ID,firstname,department
+                1,Alice,sales
+                2,Bob,sales
+                3,Carol,research
+              </pre>
+            </div>
+            <div id="tabgraphseveral-output">
+              <pre id="example-graphs-several-output" title="mapping with several graphs (output)">
+                ex:names {
+                  &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; foaf:firstName "Bob" .
+
+                  &lt;http://example.org/3&gt; foaf:firstName "Carol" .
+                }
+
+                ex:people {
+                  &lt;http://example.org/1&gt; a foaf:Person ;
+                    foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; a foaf:Person ;
+                    foaf:firstName "Bob" .
+
+                  &lt;http://example.org/3&gt; a foaf:Person ;
+                    foaf:firstName "Carol" .
+                }
+
+                ex:public {
+                  &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; foaf:firstName "Bob" .
+
+                  &lt;http://example.org/3&gt; foaf:firstName "Carol" .
+                }
+              </pre>
+            </div>
+          </div>
+          </aside>
+        </section>
+
+        <section>
           <h3>The default graph and named graphs</h3>
 
           <p>
             In the following example, all triples of the mapping <code>person</code> are in the default graph,
             and the triples with the predicate <code>foaf:firstName</code> are also in the named graph <code>ex:names</code>.
             Without <code>graphs: defaultGraph</code> on the mapping, the triples with <code>foaf:firstName</code> would only be in <code>ex:names</code>.
+            Without <code>graphs</code> on the mapping, but with <code>graphs: [defaultGraph, ex:names]</code> on the combination, the triples are in the same graphs.
           </p>
 
           <aside class="example" title="mapping with triples in the default graph and a named graph">
@@ -4489,6 +4750,8 @@
               <pre id="example-graphs-default" class="nohighlight" title="mapping with triples in the default graph and a named graph">
                 mappings:
                   person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
                     graphs: defaultGraph
                     predicateobjects:
                      - [a, foaf:Person]
@@ -4500,8 +4763,16 @@
             <div id="tabgraphdefault-2">
               <pre id="example-graphs-default-rml" title="mapping with triples in the default graph and a named graph (RML)">
                 &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
                   rml:subjectMap [
-                    rml:termType rml:BlankNode ;
+                    rml:template "http://example.org/{ID}" ;
                     rml:class foaf:Person ;
                     rml:graph rml:defaultGraph
                   ] ;
@@ -4515,23 +4786,180 @@
             <div id="tabgraphdefault-input">
               <p class="input-file"><code>data/person.csv</code></p>
               <pre id="example-graphs-default-input-1" class="nohighlight" title="mapping with triples in the default graph and a named graph (input: data/person.csv)">
-                firstname
-                Alice
-                Bob
+                ID,firstname
+                1,Alice
+                2,Bob
               </pre>
             </div>
             <div id="tabgraphdefault-output">
               <pre id="example-graphs-default-output" title="mapping with triples in the default graph and a named graph (output)">
-                _:b0 a foaf:Person ;
+                &lt;http://example.org/1&gt; a foaf:Person ;
                   foaf:firstName "Alice" .
 
-                _:b1 a foaf:Person ;
+                &lt;http://example.org/2&gt; a foaf:Person ;
                   foaf:firstName "Bob" .
 
                 ex:names {
-                  _:b0 foaf:firstName "Alice" .
+                  &lt;http://example.org/1&gt; foaf:firstName "Alice" .
 
-                  _:b1 foaf:firstName "Bob" .
+                  &lt;http://example.org/2&gt; foaf:firstName "Bob" .
+                }
+              </pre>
+            </div>
+          </div>
+          </aside>
+        </section>
+
+        <section>
+          <h3>Blank nodes as graph names</h3>
+
+          <p>
+            In the following example, the name of the graph is a blank node that is generated from the <code>department</code> of every person,
+            so the triples of persons of the same department are in the same graph.
+            Instead of <code>$(department)~blank</code>, the graph can be a YAML mapping with <code>value: $(department)</code> and <code>type: blank</code>.
+          </p>
+
+          <aside class="example" title="mapping with blank-node graph names generated from a value">
+          <div id="tabs-graphblank" class="nanotabs">
+            <ul>
+              <li><a href="#tabgraphblank-1" class="selected">YARRRML</a></li>
+              <li><a href="#tabgraphblank-2">RML</a></li>
+              <li><a href="#tabgraphblank-input">Input</a></li>
+              <li><a href="#tabgraphblank-output">Output</a></li>
+            </ul>
+            <div id="tabgraphblank-1">
+              <pre id="example-graphs-blank" class="nohighlight" title="mapping with blank-node graph names generated from a value">
+                mappings:
+                  person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
+                    graphs: $(department)~blank
+                    predicateobjects:
+                      - [foaf:firstName, $(firstname)]
+              </pre>
+            </div>
+            <div id="tabgraphblank-2">
+              <pre id="example-graphs-blank-rml" title="mapping with blank-node graph names generated from a value (RML)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:subjectMap [
+                    rml:template "http://example.org/{ID}" ;
+                    rml:graphMap [
+                      rml:reference "department" ;
+                      rml:termType rml:BlankNode
+                    ]
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
+                  ] .
+              </pre>
+            </div>
+            <div id="tabgraphblank-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-blank-input-1" class="nohighlight" title="mapping with blank-node graph names generated from a value (input: data/person.csv)">
+                ID,firstname,department
+                1,Alice,sales
+                2,Bob,sales
+                3,Carol,research
+              </pre>
+            </div>
+            <div id="tabgraphblank-output">
+              <pre id="example-graphs-blank-output" title="mapping with blank-node graph names generated from a value (output)">
+                _:b0 {
+                  &lt;http://example.org/1&gt; foaf:firstName "Alice" .
+
+                  &lt;http://example.org/2&gt; foaf:firstName "Bob" .
+                }
+
+                _:b1 {
+                  &lt;http://example.org/3&gt; foaf:firstName "Carol" .
+                }
+              </pre>
+            </div>
+          </div>
+          </aside>
+
+          <p>
+            With <code>graphs: null</code>, every record gets a new blank node as graph name.
+            In the following example, both triples of a person are in the same graph, and every person has their own graph,
+            even when they are in the same department.
+            Instead of <code>null</code>, the graph can be a YAML mapping with only <code>type: blank</code>.
+          </p>
+
+          <aside class="example" title="mapping with a new blank-node graph name for every record">
+          <div id="tabs-graphnull" class="nanotabs">
+            <ul>
+              <li><a href="#tabgraphnull-1" class="selected">YARRRML</a></li>
+              <li><a href="#tabgraphnull-2">RML</a></li>
+              <li><a href="#tabgraphnull-input">Input</a></li>
+              <li><a href="#tabgraphnull-output">Output</a></li>
+            </ul>
+            <div id="tabgraphnull-1">
+              <pre id="example-graphs-null" class="nohighlight" title="mapping with a new blank-node graph name for every record">
+                mappings:
+                  person:
+                    sources: data/person.csv~csv
+                    subjects: ex:$(ID)
+                    graphs: null
+                    predicateobjects:
+                      - [a, foaf:Person]
+                      - [foaf:firstName, $(firstname)]
+              </pre>
+            </div>
+            <div id="tabgraphnull-2">
+              <pre id="example-graphs-null-rml" title="mapping with a new blank-node graph name for every record (RML)">
+                &lt;#person&gt; a rml:TriplesMap ;
+                  rml:logicalSource [
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "data/person.csv" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation rml:CSV
+                  ] ;
+                  rml:subjectMap [
+                    rml:template "http://example.org/{ID}" ;
+                    rml:class foaf:Person ;
+                    rml:graphMap [ rml:termType rml:BlankNode ]
+                  ] ;
+                  rml:predicateObjectMap [
+                    rml:predicate foaf:firstName ;
+                    rml:objectMap [ rml:reference "firstname" ]
+                  ] .
+              </pre>
+            </div>
+            <div id="tabgraphnull-input">
+              <p class="input-file"><code>data/person.csv</code></p>
+              <pre id="example-graphs-null-input-1" class="nohighlight" title="mapping with a new blank-node graph name for every record (input: data/person.csv)">
+                ID,firstname,department
+                1,Alice,sales
+                2,Bob,sales
+                3,Carol,research
+              </pre>
+            </div>
+            <div id="tabgraphnull-output">
+              <pre id="example-graphs-null-output" title="mapping with a new blank-node graph name for every record (output)">
+                _:b0 {
+                  &lt;http://example.org/1&gt; a foaf:Person ;
+                    foaf:firstName "Alice" .
+                }
+
+                _:b1 {
+                  &lt;http://example.org/2&gt; a foaf:Person ;
+                    foaf:firstName "Bob" .
+                }
+
+                _:b2 {
+                  &lt;http://example.org/3&gt; a foaf:Person ;
+                    foaf:firstName "Carol" .
                 }
               </pre>
             </div>
@@ -4752,7 +5180,7 @@
         </aside>
       </section>
 
-      <section>
+      <section id="mapping-targets">
         <h2>Targets</h2>
 
         <p>The key <code>targets</code> (or <code>target</code>, <code>t</code>) of a term
@@ -5032,14 +5460,14 @@
 
         <p>A combination of both targets defined outside and inside a mapping is possible.</p>
 
-        <aside class="example" title=" mapping with two targets for subject">
+        <aside class="example" title="mapping with two targets for subject">
         <div id="tabs-46" class="nanotabs">
           <ul>
             <li><a href="#tab46-1" class="selected">YARRRML</a></li>
             <li><a href="#tab46-2">RML</a></li>
           </ul>
           <div id="tab46-1">
-            <pre id="example-otc-yarrrrml" class="nohighlight" title=" mapping with two targets for subject">
+            <pre id="example-otc-yarrrrml" class="nohighlight" title="mapping with two targets for subject">
               targets:
                 person-target: data/dump1.nq
 
@@ -5053,19 +5481,11 @@
             </pre>
           </div>
           <div id="tab46-2">
-            <pre id="example-otc-yarrrrml-rml" title=" mapping with two targets for subject (RML)">
+            <pre id="example-otc-yarrrrml-rml" title="mapping with two targets for subject (RML)">
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:N-Quads ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump1.nq" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ], [
+                  rml:logicalTarget &lt;#person-target&gt;, [
                     a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
@@ -5074,6 +5494,14 @@
                       rml:root rml:MappingDirectory
                     ]
                   ]
+                ] .
+
+              &lt;#person-target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:N-Quads ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump1.nq" ;
+                  rml:root rml:MappingDirectory
                 ] .
             </pre>
           </div>
@@ -5886,7 +6314,8 @@
         A processor SHOULD reject a YARRRML document that cannot give valid rules:
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
-        an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair, an inverse predicate with a literal object,
+        a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
+        an unknown compression, a join condition other than <code>equal</code>, an inverse predicate with a literal object,
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
         target fields that the target view does not have, or not as many as the fields of the annotation,
