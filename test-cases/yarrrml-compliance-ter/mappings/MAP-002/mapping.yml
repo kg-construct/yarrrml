@@ -1,5 +1,0 @@
-mappings:
-  dataset:
-    subjects: http://example.org/persons
-    po:
-      - [rdfs:label, Persons]

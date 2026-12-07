@@ -1,5 +1,0 @@
-mappings:
-  person:
-    subjects: http://example.org/$(id)
-    po:
-      - [a, foaf:Person]

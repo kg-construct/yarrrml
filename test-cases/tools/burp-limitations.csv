@@ -196,32 +196,6 @@ RMLFNMLTC0032-CSV,known: BURP output differs from the RML test case also for the
 RMLFNMLTC0081-CSV,known: BURP output differs from the RML test case also for the original RML
 RMLFNMLTC0200,known: BURP needs a logical source in every triples map (RML Core does not)
 RMLLVTC0010b,known: BURP output differs from the RML test case also for the original RML
-EXPR-ESCAPES-IN-REFERENCES,contains [bis] EXPR-010: BURP's CSV reader drops the backslash of the column a\b
-BASE-RULES-UNDER-A-KEY,contains [bis] BASE-012: BURP does not write logical targets (RML-IO)
-DS-DELIMITER,contains [bis] DS-016: BURP downloads the relative csvw:url of a CSVW table
-DS-ROOT,contains [bis] DS-025: BURP downloads the relative csvw:url of a CSVW table
-VIEW-JOINS,"contains [bis] VIEW-013, VIEW-015, VIEW-016: BURP fails on a left join with a record without match; BURP fails on two joins with the same parent view"
-TGT-TYPE,"contains [bis] TGT-001, TGT-002: BURP does not write logical targets (RML-IO)"
-TGT-SERIALIZATION,"contains [bis] TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016, TGT-017, TGT-018, TGT-019, TGT-020, TGT-021, TGT-022, TGT-023, TGT-024, TGT-025, TGT-026, TGT-027: BURP does not write logical targets (RML-IO)"
-TGT-COMPRESSION,"contains [bis] TGT-028, TGT-029, TGT-030, TGT-031: BURP does not write logical targets (RML-IO)"
-TGT-ENCODING,"contains [bis] TGT-033, TGT-034: BURP does not write logical targets (RML-IO)"
-TGT-MODE,"contains [bis] TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040: BURP does not write logical targets (RML-IO)"
-TGT-ROOT,"contains [bis] TGT-041, TGT-042: BURP does not write logical targets (RML-IO)"
-TGT-SHORT-FORMS,"contains [bis] TGT-043, TGT-044, TGT-045, TGT-046, TGT-047: BURP does not write logical targets (RML-IO)"
-GRAPH-VALUES,"contains [bis] GRAPH-004, GRAPH-007: RML Core shapes allow one graph map per subject map (see todo.csv)"
-TERMT-TERMS,"contains [bis] TERMT-001, TERMT-002, TERMT-003, TERMT-004, TERMT-005: BURP does not write logical targets (RML-IO)"
-TERMT-FORMS,"contains [bis] TERMT-006, TERMT-007, TERMT-008, TERMT-009: BURP does not write logical targets (RML-IO)"
-COND-PLACES,"contains [bis] COND-001, COND-002, COND-003: BURP does not implement rml:condition (RML-FNML)"
-COND-SEVERAL,"contains [bis] COND-004, COND-005: BURP does not implement rml:condition (RML-FNML)"
-SC-CONDITIONS,"contains [bis] SC-022, SC-023: BURP does not implement rml:condition (RML-FNML)"
-SC-TARGETS,"contains [bis] SC-024, SC-025: BURP does not write logical targets (RML-IO)"
-DATA-SOURCES-KEYS-NOT-CHECKED,"contains [ter] DS-016, DS-025: BURP downloads the relative csvw:url of a CSVW table"
-DATA-SOURCES-VIEWS-NOT-CHECKED,"contains [ter] VIEW-013, VIEW-015, VIEW-016: BURP fails on a left join with a record without match; BURP fails on two joins with the same parent view"
-TARGETS-NOT-CHECKED,"contains [ter] TGT-001, TGT-002, TGT-005, TGT-006, TGT-007, TGT-008, TGT-009, TGT-010, TGT-011, TGT-012, TGT-013, TGT-014, TGT-015, TGT-016, TGT-017, TGT-018, TGT-019, TGT-020, TGT-021, TGT-022, TGT-023, TGT-024, TGT-025, TGT-026, TGT-027, TGT-028, TGT-029, TGT-030, TGT-031, TGT-033, TGT-034, TGT-035, TGT-036, TGT-037, TGT-038, TGT-039, TGT-040, TGT-041, TGT-042, TGT-043, TGT-044, TGT-045, TGT-046, TGT-047: BURP does not write logical targets (RML-IO)"
-MAPPINGS-GRAPHS-NOT-CHECKED,"contains [ter] GRAPH-004, GRAPH-007: RML Core shapes allow one graph map per subject map (see todo.csv)"
-MAPPINGS-TARGETS-NOT-CHECKED,"contains [ter] TERMT-001, TERMT-002, TERMT-003, TERMT-004, TERMT-005, TERMT-006, TERMT-007, TERMT-008, TERMT-009: BURP does not write logical targets (RML-IO)"
-CONDITIONS-NOT-CHECKED,"contains [ter] COND-001, COND-002, COND-003, COND-004, COND-005: BURP does not implement rml:condition (RML-FNML)"
-SHORTCUTS-NOT-CHECKED,"contains [ter] SC-022, SC-023, SC-024, SC-025: BURP does not implement rml:condition (RML-FNML); BURP does not write logical targets (RML-IO)"
 csv-keys,spec example: BURP downloads the relative csvw:url of a CSVW table
 db,spec example: database: no database server runs where BURP checks the cases
 logical-views,spec example: BURP fails on these views (NullPointerException); the output of the spec is written by hand

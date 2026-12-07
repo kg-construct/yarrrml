@@ -1,9 +1,0 @@
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "ALICE" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "DR. ALICE" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "BOB" .
-<http://example.org/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
-<http://example.org/1> <http://example.org/name> "alice" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "ALICE"^^<http://www.w3.org/2001/XMLSchema#string> .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "a=b" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "GREL:STRING_TRIM(X)" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "alice" <http://example.org/g> .

@@ -1,5 +1,0 @@
-<http://example.org/1> <http://xmlns.com/foaf/0.1/homepage> "http://example.org/1" .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/homepage> <http://example.org/1> .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/homepage> <http://example.org/alice> .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/knows> _:v3b1 .
-<http://example.org/1> <http://xmlns.com/foaf/0.1/knows> _:v4b1 .

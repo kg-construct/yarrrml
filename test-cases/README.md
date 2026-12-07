@@ -6,16 +6,11 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case (atomic version) | 320 |
-| [yarrrml-compliance-bis/](yarrrml-compliance-bis/) | The same, grouped per feature (generated from the atomic version) | Section of the YARRRML spec | 138 |
-| [yarrrml-compliance-ter/](yarrrml-compliance-ter/) | The same, grouped per spec subsection (generated from the atomic version) | Section of the YARRRML spec | 88 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 320 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 75 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 311 (of 333; 15 not expressible in YARRRML: expressivity needed; 7 invalid RML: expressivity not needed) |
 
 rml-star is deprecated and not covered.
-
-The YARRRML compliance cases exist in three versions, to choose from: atomic, grouped per feature (bis), and grouped per
-spec subsection (ter). [compliance-versions.md](compliance-versions.md) describes the principles of the three and compares them.
 
 [test-cases.csv](test-cases.csv) lists all cases in one table (id, section, title, spec, what is expected, whether BURP checks the output).
 
@@ -97,11 +92,10 @@ With `--parser`, it also reports where [YARRRML-Parser](https://github.com/RMLio
 | [tools/rml_coverage.py](tools/rml_coverage.py) | `rml-coverage/manifest.csv`: the RML test cases, grouped after normalization |
 | [tools/build_rml_coverage.py](tools/build_rml_coverage.py) | `rml-coverage/<module>/<case>/` from the RML test cases (YARRRML converted from their RML) |
 | [tools/build_site.py](tools/build_site.py) | `docs/`: the web pages (editor's draft) |
-| [tools/build_compliance_grouped.py](tools/build_compliance_grouped.py) | `yarrrml-compliance-bis/` and `yarrrml-compliance-ter/` (`--version bis` / `ter`): the grouped versions, from the atomic cases and their `groups.yml` |
 | [tools/list_cases.py](tools/list_cases.py) | `test-cases.csv`: all cases in one table |
 | [tools/snapshot.py](tools/snapshot.py) | `docs/YYYYMMDD/`: a static snapshot of the web pages |
 
-The cases of `yarrrml-compliance/` (the atomic version) are the source: they are edited directly; the grouped versions are generated from them.
+The cases of `yarrrml-compliance/` are edited directly.
 
 ## Web pages
 
