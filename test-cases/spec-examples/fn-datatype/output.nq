@@ -1,1 +1,1 @@
-_:n1197210e6e764ee4acc2409936654328b1 <http://example.org/age> "42"^^<http://www.w3.org/2001/XMLSchema#integer> <urn:x-rdflib:default> .
+_:b0 <http://example.org/age> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .

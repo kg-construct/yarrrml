@@ -17,14 +17,14 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 ### Subjects (`#subjects`)
 - [x] expression — every case; YAML mapping with `value` — SUBJ-001; `type: iri` — SUBJ-002
 - [x] several subjects: one triples map per subject — BASE-008
-- [x] `type: blank` with `value` — SUBJ-003, without — SUBJ-004
+- [x] `type: blank` with `value` — SUBJ-003, without — SUBJ-004; constant value: error — SUBJ-007
 - [x] no `subjects` — SUBJ-005; `subjects: null` — SUBJ-006
 - [x] function on a subject — FN-005
 
 ### Predicates and objects (`#predicates-and-objects`)
 - [x] long form `predicates`/`objects` — PO-001; several predicates and objects — PO-002; several combinations — PO-003
 - [x] object literal by default, explicit `rml:Literal` for a template — PO-004
-- [x] `~iri` — PO-005, `type: iri` — PO-006, `~blank` — PO-007, `type: blank` without value — PO-008
+- [x] `~iri` — PO-005, `type: iri` — PO-006, `~blank` — PO-007, `type: blank` without value — PO-008; `~blank` with a constant value: error — PO-024
 - [x] object of `rdf:type` is an IRI: `a` — PO-009, `rdf:type` — PO-010, other prefix — PO-011, full IRI — PO-012
 - [x] `~literal` — PO-013, `type: literal` — PO-014 on the object of `rdf:type`
 - [x] YAML numbers and booleans: integer — PO-015, fraction — PO-016, boolean — PO-017, quoted — PO-018, long form — PO-019
@@ -53,6 +53,10 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 - [x] on a mapping — GRAPH-001; on a predicate-object — GRAPH-002; both — GRAPH-003
 - [x] several graphs — GRAPH-004; graph from an expression — GRAPH-005
 - [x] `defaultGraph` with a named graph — GRAPH-006, GRAPH-007
+- [x] YAML mapping with `value` — GRAPH-014; function — FN-016
+- [x] blank-node graph name from a value: `~blank` — GRAPH-008, `type: blank` with `value` — GRAPH-009
+- [x] new blank-node graph name per record: `type: blank` without a value — GRAPH-010, `null` — GRAPH-011, `graphs` without a value — GRAPH-012, `null` in a YAML sequence — GRAPH-013
+- [x] blank-node graph name with a constant value: error — GRAPH-015
 
 ### Collections and containers (`#collections-and-containers`)
 - [x] `gatherAs`: `list` — COLL-001, `bag` — COLL-002, `seq` — COLL-003, `alt` — COLL-004
@@ -72,4 +76,4 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 
 ### Not checked by BURP
 - MAP-002: BURP needs a logical source in every triples map (RML Core does not).
-- GRAPH-004, GRAPH-007: RML Core shapes allow one graph map (see todo.csv).
+- GRAPH-004, GRAPH-007, GRAPH-013: RML Core shapes allow one graph map (see todo.csv).

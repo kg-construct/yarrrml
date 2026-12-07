@@ -1,8 +1,8 @@
-_:n365e9cc5538941bca61e320ed93afb40b1 <http://www.w3.org/2000/01/rdf-schema#label> "Alice" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b1 <http://www.w3.org/2000/01/rdf-schema#label> "Smith" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b1 <http://xmlns.com/foaf/0.1/name> "Alice" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b1 <http://xmlns.com/foaf/0.1/name> "Smith" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b2 <http://www.w3.org/2000/01/rdf-schema#label> "Bob" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b2 <http://www.w3.org/2000/01/rdf-schema#label> "Jones" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b2 <http://xmlns.com/foaf/0.1/name> "Bob" <urn:x-rdflib:default> .
-_:n365e9cc5538941bca61e320ed93afb40b2 <http://xmlns.com/foaf/0.1/name> "Jones" <urn:x-rdflib:default> .
+_:b0 <http://www.w3.org/2000/01/rdf-schema#label> "Alice" .
+_:b0 <http://www.w3.org/2000/01/rdf-schema#label> "Smith" .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Alice" .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Smith" .
+_:b1 <http://www.w3.org/2000/01/rdf-schema#label> "Bob" .
+_:b1 <http://www.w3.org/2000/01/rdf-schema#label> "Jones" .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Bob" .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Jones" .

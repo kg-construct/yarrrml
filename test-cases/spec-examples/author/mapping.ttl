@@ -5,15 +5,15 @@
 @prefix void: <http://rdfs.org/ns/void#> .
 
 <#rules> a void:Dataset ;
-  dc:contributor <http://example.org/alice#me>, [
-    a foaf:Person ;
-    rdfs:label "John Doe" ;
-    foaf:mbox <mailto:john@doe.com>
-  ], [
+  dc:contributor [
     a foaf:Person ;
     rdfs:label "Jane Doe" ;
     foaf:homepage <https://janedoe.com>
-  ] .
+  ], [
+    a foaf:Person ;
+    rdfs:label "John Doe" ;
+    foaf:mbox <mailto:john@doe.com>
+  ], <http://example.org/alice#me> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [

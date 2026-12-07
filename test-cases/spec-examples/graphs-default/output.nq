@@ -1,6 +1,6 @@
-_:n32dd82a86bad4c0eac32a972205a1771b1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> <urn:x-rdflib:default> .
-_:n32dd82a86bad4c0eac32a972205a1771b1 <http://xmlns.com/foaf/0.1/firstName> "Alice" <http://example.org/names> .
-_:n32dd82a86bad4c0eac32a972205a1771b1 <http://xmlns.com/foaf/0.1/firstName> "Alice" <urn:x-rdflib:default> .
-_:n32dd82a86bad4c0eac32a972205a1771b2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> <urn:x-rdflib:default> .
-_:n32dd82a86bad4c0eac32a972205a1771b2 <http://xmlns.com/foaf/0.1/firstName> "Bob" <http://example.org/names> .
-_:n32dd82a86bad4c0eac32a972205a1771b2 <http://xmlns.com/foaf/0.1/firstName> "Bob" <urn:x-rdflib:default> .
+<http://example.org/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/firstName> "Alice" .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/firstName> "Alice" <http://example.org/names> .
+<http://example.org/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/firstName> "Bob" .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/firstName> "Bob" <http://example.org/names> .

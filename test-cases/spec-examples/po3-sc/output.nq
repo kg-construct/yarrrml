@@ -1,2 +1,2 @@
-_:n89e1970b48054023ad92622597491ca1b1 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/1> <urn:x-rdflib:default> .
-_:n89e1970b48054023ad92622597491ca1b2 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/2> <urn:x-rdflib:default> .
+_:b0 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/1> .
+_:b1 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/2> .

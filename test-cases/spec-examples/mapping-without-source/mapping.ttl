@@ -5,9 +5,9 @@
 <#dataset> a rml:TriplesMap ;
   rml:subjectMap [ rml:constant ex:persons ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant rdf:type ] ;
-    rml:objectMap [ rml:constant ex:Dataset ]
-  ], [
     rml:predicateMap [ rml:constant ex:title ] ;
     rml:objectMap [ rml:constant "Persons" ]
+  ], [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant ex:Dataset ]
   ] .

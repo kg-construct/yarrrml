@@ -7,7 +7,8 @@ Spec: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
 - [x] custom prefix overrides a predefined one (`schema`) — PFX-003
 - [x] relative namespace: prefixed name expands to a relative IRI, resolved against the base IRI — PFX-004
 - [x] prefix names per `PN_PREFIX`: `my-vocab`, `v2.core` — PFX-005; non-ASCII letter (`café`) — PFX-006
-- [x] prefix name ending in `.`: error — PFX-007
+- [x] prefix name ending in `.`: error — PFX-007; empty prefix name (`""`): error — PFX-013
+- [x] `:name` is not a prefixed name: kept as it is — PFX-014
 - [x] prefix key YAML reads as another type: quoted `"true"` — PFX-008
 - [x] prefixes are not copied into the rules: template gets the full IRI — PFX-002
 - [x] undeclared, non-predefined prefix: value kept as is — PFX-009

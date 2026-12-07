@@ -1,6 +1,6 @@
-<http://example.org/person/1> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p1> <urn:x-rdflib:default> .
-<http://example.org/person/2> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p2> <urn:x-rdflib:default> .
-<http://example.org/person/3> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p1> <urn:x-rdflib:default> .
-<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/1> <urn:x-rdflib:default> .
-<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/3> <urn:x-rdflib:default> .
-<http://example.org/project/p2> <http://example.org/hasMember> <http://example.org/person/2> <urn:x-rdflib:default> .
+<http://example.org/person/1> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p1> .
+<http://example.org/person/2> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p2> .
+<http://example.org/person/3> <http://xmlns.com/foaf/0.1/worksFor> <http://example.org/project/p1> .
+<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/1> .
+<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/3> .
+<http://example.org/project/p2> <http://example.org/hasMember> <http://example.org/person/2> .

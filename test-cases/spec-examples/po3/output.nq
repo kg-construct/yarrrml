@@ -1,2 +1,2 @@
-_:ndb4d71cd5d5b458f8b45e8bf6d50b364b1 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/1> <urn:x-rdflib:default> .
-_:ndb4d71cd5d5b458f8b45e8bf6d50b364b2 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/2> <urn:x-rdflib:default> .
+_:b0 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/1> .
+_:b1 <http://xmlns.com/foaf/0.1/knows> <http://example.org/person/2> .

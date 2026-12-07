@@ -53,12 +53,12 @@ The base IRI is `http://example.org/` (**Default Base IRI**), with which the spe
 
 | Output | Cases |
 | --- | ---: |
-| The Output tab of the spec, as N-Quads | 43 |
-| BURP's output of `mapping.ttl` (the spec has no Output tab) | 17 |
+| The Output tab of the spec, as N-Quads | 48 |
+| BURP's output of `mapping.ttl` (the spec has no Output tab) | 16 |
 | Empty: every triple goes to a target (the targets are not checked) | 11 |
 | None: a database, a Web API, a CSVW table BURP cannot read, a function no processor defines | 4 |
 
-BURP checks the output of 49 cases. It does not check 26 (listed in [tools/burp-limitations.csv](../tools/burp-limitations.csv)
+BURP checks the output of 53 cases. It does not check 26 (listed in [tools/burp-limitations.csv](../tools/burp-limitations.csv)
 with the reason, starting with `spec example:`): logical targets, functions with the prefix `ex` (examples that no processor
 defines; the spec writes their output by hand), conditions, a mapping without a source, the views of `logical-views`,
 a CSVW table, a database and a Web API.

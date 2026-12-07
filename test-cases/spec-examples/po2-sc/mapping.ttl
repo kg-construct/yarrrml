@@ -13,6 +13,6 @@
   ] ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant rdfs:label ], [ rml:constant foaf:name ] ;
+    rml:predicateMap [ rml:constant foaf:name ], [ rml:constant rdfs:label ] ;
     rml:objectMap [ rml:reference "firstname" ], [ rml:reference "lastname" ]
   ] .

@@ -212,7 +212,9 @@ def turtle(g: Graph, prefixes: dict, order=()):
         return f"_:{t}"
 
     def props(n):
-        return sorted(g.predicate_objects(n), key=lambda po: (RANK.get(po[0], len(RANK)), str(po[0]), str(po[1])))
+        # a nested blank node sorts by its printed form: its label differs on every run
+        return sorted(g.predicate_objects(n), key=lambda po: (RANK.get(po[0], len(RANK)), str(po[0]),
+                                                              obj(po[1], "") if isinstance(po[1], BNode) else str(po[1])))
 
     def obj(o, ind):
         if isinstance(o, BNode) and refs.get(o, 0) == 1:
@@ -251,10 +253,28 @@ def subject_order(spec_rml):
 # ------------------------------------------------------------------ output
 
 def output_as_nquads(path: Path):
+    """The spec's output as N-Quads: triples of the default graph without a graph, blank nodes labelled b0, b1, ...
+    in the order of the sorted lines, so that the file does not change from one run to the next."""
     ds = Dataset()
-    ds.parse(path, format="trig" if path.suffix == ".trig" else "turtle")
-    lines = ds.serialize(format="nquads").splitlines()
-    return "".join(sorted(set(l + "\n" for l in lines if l.strip())))
+    ds.parse(path, format={".trig": "trig", ".nq": "nquads"}.get(path.suffix, "turtle"))
+    default = ds.default_context.identifier
+    quads = set()
+    for s, p, o, c in ds.quads((None, None, None, None)):
+        graph = None if c is None or c == default or str(c) == "urn:x-rdflib:default" else c
+        quads.add((s, p, o) if graph is None else (s, p, o, graph))
+    return label_blank_nodes(quads)
+
+
+def label_blank_nodes(quads):
+    """N-Quads lines, sorted, with the blank nodes labelled b0, b1, ... in order of appearance."""
+    def line(q, names):
+        return " ".join(("_:" + names.get(t, "?")) if isinstance(t, BNode) else t.n3() for t in q) + " .\n"
+    names = {}
+    for q in sorted(quads, key=lambda q: line(q, {})):
+        for t in q:
+            if isinstance(t, BNode) and t not in names:
+                names[t] = f"b{len(names)}"
+    return "".join(sorted({line(q, names) for q in quads}))
 
 
 def burp_output(burp, case: Path):
@@ -274,4 +294,4 @@ def burp_output(burp, case: Path):
         if r.returncode != 0 or not out.exists():
             msg = [l for l in (r.stdout + r.stderr).splitlines() if l.strip() and "SLF4J" not in l]
             return None, " | ".join(msg[-2:])
-        return "".join(sorted(set(l + "\n" for l in out.read_text(encoding="utf-8").splitlines() if l.strip()))), None
+        return output_as_nquads(out), None

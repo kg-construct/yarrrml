@@ -1,2 +1,2 @@
-_:n0701ad80af9b407084e5612df534774fb1 <http://xmlns.com/foaf/0.1/firstName> "Alice" <urn:x-rdflib:default> .
-_:n0701ad80af9b407084e5612df534774fb2 <http://xmlns.com/foaf/0.1/firstName> "Bob" <urn:x-rdflib:default> .
+_:b0 <http://xmlns.com/foaf/0.1/firstName> "Alice" .
+_:b1 <http://xmlns.com/foaf/0.1/firstName> "Bob" .

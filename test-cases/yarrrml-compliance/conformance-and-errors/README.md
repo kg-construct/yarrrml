@@ -18,7 +18,8 @@ Errors (processor SHOULD reject):
 - [x] non-alphanumeric field name — VIEW-011
 - [x] parameter of a join condition with a third value — JOIN-009
 - [x] value the spec does not allow (`type: x` on a term) — CONF-002
-- [x] other errors in their sections: relative `base`/`ruleBase` — BASE-004…BASE-006; two rules with the same local name — BASE-016; prefix name ending in `.` — PFX-007; value without `~` that is not a source — DS-038, VIEW-005
+- [x] blank node with a constant value — SUBJ-007, PO-024, GRAPH-015
+- [x] other errors in their sections: relative `base`/`ruleBase` — BASE-004…BASE-006; two rules with the same local name — BASE-016; prefix name ending in `.` — PFX-007; empty prefix name — PFX-013; value without `~` that is not a source — DS-038, VIEW-005
 
 Warnings (rules still generated):
 - [x] document without `mappings` — CONF-003

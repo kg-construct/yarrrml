@@ -1,4 +1,4 @@
-<http://example.org/person/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> <urn:x-rdflib:default> .
-<http://example.org/person/1> <http://xmlns.com/foaf/0.1/name> "Alice" <urn:x-rdflib:default> .
-<http://example.org/person/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> <urn:x-rdflib:default> .
-<http://example.org/person/2> <http://xmlns.com/foaf/0.1/name> "Bob" <urn:x-rdflib:default> .
+<http://example.org/person/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://example.org/person/1> <http://xmlns.com/foaf/0.1/name> "Alice" .
+<http://example.org/person/2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://example.org/person/2> <http://xmlns.com/foaf/0.1/name> "Bob" .

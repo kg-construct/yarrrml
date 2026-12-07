@@ -1,25 +1,27 @@
 @prefix rml: <http://w3id.org/rml/> .
 
 <#person_0> a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path "data/person.json" ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:iterator "$"
-  ] ;
+  rml:logicalSource <#person-source> ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
 <#person_1> a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path "data/person2.json" ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:iterator "$.persons[*]"
-  ] ;
+  rml:logicalSource <#person-source2> ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
+
+<#person-source> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data/person.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$" .
+
+<#person-source2> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "data/person2.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.persons[*]" .

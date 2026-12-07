@@ -3,60 +3,7 @@
 @prefix ex: <http://example.org/> .
 
 <#person> a rml:TriplesMap ;
-  rml:logicalSource [
-    a rml:LogicalView ;
-    rml:viewOn [
-      a rml:LogicalSource ;
-      rml:source [
-        a rml:FilePath ;
-        rml:path "people.csv" ;
-        rml:root rml:MappingDirectory
-      ] ;
-      rml:referenceFormulation rml:CSV
-    ] ;
-    rml:field [
-      a rml:ExpressionField ;
-      rml:fieldName "nameCsv" ;
-      rml:reference "name"
-    ], [
-      a rml:ExpressionField ;
-      rml:fieldName "birthyear" ;
-      rml:reference "birthyear"
-    ] ;
-    rml:leftJoin [
-      rml:parentLogicalView [
-        a rml:LogicalView ;
-        rml:viewOn [
-          a rml:LogicalSource ;
-          rml:source [
-            a rml:FilePath ;
-            rml:path "people.json" ;
-            rml:root rml:MappingDirectory
-          ] ;
-          rml:referenceFormulation rml:JSONPath ;
-          rml:iterator "$.people[*]"
-        ] ;
-        rml:field [
-          a rml:ExpressionField ;
-          rml:fieldName "nameJson" ;
-          rml:reference "$.name"
-        ], [
-          a rml:ExpressionField ;
-          rml:fieldName "email" ;
-          rml:reference "$.email"
-        ]
-      ] ;
-      rml:joinCondition [
-        rml:child "nameCsv" ;
-        rml:parent "nameJson"
-      ] ;
-      rml:field [
-        a rml:ExpressionField ;
-        rml:fieldName "email" ;
-        rml:reference "email"
-      ]
-    ]
-  ] ;
+  rml:logicalSource <#csv-view> ;
   rml:subjectMap [ rml:template "http://example.org/person/{nameCsv}" ] ;
   rml:predicateObjectMap [
     rml:predicate ex:birthYear ;
@@ -67,4 +14,57 @@
   ], [
     rml:predicate ex:email ;
     rml:objectMap [ rml:reference "email" ]
+  ] .
+
+<#json-view> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "nameJson" ;
+    rml:reference "$.name"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "email" ;
+    rml:reference "$.email"
+  ] .
+
+<#csv-view> a rml:LogicalView ;
+  rml:viewOn [
+    a rml:LogicalSource ;
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "nameCsv" ;
+    rml:reference "name"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "birthyear" ;
+    rml:reference "birthyear"
+  ] ;
+  rml:leftJoin [
+    rml:parentLogicalView <#json-view> ;
+    rml:joinCondition [
+      rml:child "nameCsv" ;
+      rml:parent "nameJson"
+    ] ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "email" ;
+      rml:reference "email"
+    ]
   ] .

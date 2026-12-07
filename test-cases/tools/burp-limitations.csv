@@ -14,6 +14,7 @@ VIEW-015,BURP fails on a left join with a record without match
 VIEW-016,BURP fails on two joins with the same parent view
 MAP-002,BURP needs a logical source in every triples map (RML Core does not)
 GRAPH-004,RML Core shapes allow one graph map per subject map (see todo.csv)
+GRAPH-013,RML Core shapes allow one graph map per subject map (see todo.csv)
 GRAPH-007,RML Core shapes allow one graph map per subject map (see todo.csv)
 BASE-012,BURP does not write logical targets (RML-IO)
 TERMT-001,BURP does not write logical targets (RML-IO)

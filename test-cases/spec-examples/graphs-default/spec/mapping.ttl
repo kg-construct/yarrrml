@@ -3,8 +3,16 @@
 @prefix ex: <http://example.org/> .
 
 <#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
   rml:subjectMap [
-    rml:termType rml:BlankNode ;
+    rml:template "http://example.org/{ID}" ;
     rml:class foaf:Person ;
     rml:graph rml:defaultGraph
   ] ;

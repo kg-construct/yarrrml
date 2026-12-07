@@ -1,6 +1,6 @@
 # Spec examples
 
-Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `907779794593ef6b85b043a34ad8145019a0cf7a`.
+Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `3a34c8b208d26da24f1ee926f57fa871ddf324f8`.
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |
@@ -25,7 +25,7 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `907779794593ef6b85b04
 | Mappings > Data sources | [ds-sc](ds-sc/) | mapping with one data source using shortcuts | ✓ |  |  |
 | Mappings > Data sources | [ds2](ds2/) | mapping with two data sources | ✓ |  |  |
 | Mappings > Data sources | [ds2-sc](ds2-sc/) | mapping with two data sources using shortcuts | ✓ |  |  |
-| Mappings > Data sources | [ds3](ds3/) | mapping with one data sources | ✓ |  |  |
+| Mappings > Data sources | [ds3](ds3/) | mapping with one data source | ✓ |  |  |
 | Mappings > Data sources | [ds4](ds4/) | mapping with two data sources | ✓ |  |  |
 | Mappings > Data sources | [ds5](ds5/) | mapping with two data sources | ✓ |  |  |
 | Mappings > Subjects | [subject](subject/) | mapping with one subject | ✓ |  |  |
@@ -54,9 +54,13 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `907779794593ef6b85b04
 | Mappings > Joins | [ref-map-natural](ref-map-natural/) | interlinking two mappings with the same sources | ✓ | ✓ | ✓ |
 | Mappings > Joins | [ref-map-inverse](ref-map-inverse/) | interlinking two mappings in both directions | ✓ | ✓ | ✓ |
 | Mappings > Joins | [ref-map-sources](ref-map-sources/) | interlinking two mappings with several sources | ✓ | ✓ | ✓ |
-| Mappings > Graphs > All triples | [graphs-s](graphs-s/) | mapping with graph for all triples | ✓ |  |  |
+| Mappings > Graphs > All triples | [graphs-s](graphs-s/) | mapping with graph for all triples | ✓ | ✓ | ✓ |
 | Mappings > Graphs > All triples with a specific predicate and object | [graphs-po](graphs-po/) | mapping with graph for all triples with a specific predicate and object | ✓ | ✓ | ✓ |
+| Mappings > Graphs > Graph names from the data | [graphs-data](graphs-data/) | mapping with graph names from the data | ✓ | ✓ | ✓ |
+| Mappings > Graphs > Several graphs | [graphs-several](graphs-several/) | mapping with several graphs | ✓ | ✓ | ✓ |
 | Mappings > Graphs > The default graph and named graphs | [graphs-default](graphs-default/) | mapping with triples in the default graph and a named graph | ✓ | ✓ | ✓ |
+| Mappings > Graphs > Blank nodes as graph names | [graphs-blank](graphs-blank/) | mapping with blank-node graph names generated from a value | ✓ | ✓ | ✓ |
+| Mappings > Graphs > Blank nodes as graph names | [graphs-null](graphs-null/) | mapping with a new blank-node graph name for every record | ✓ | ✓ | ✓ |
 | Mappings > Collections and containers | [collections-long](collections-long/) | mapping with an RDF list and an RDF bag (long form) | ✓ | ✓ | ✓ |
 | Mappings > Collections and containers | [collections](collections/) | mapping with an RDF list and an RDF bag | ✓ | ✓ | ✓ |
 | Mappings > Targets | [t](t/) | mapping with one target | ✓ |  |  |
@@ -65,7 +69,7 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `907779794593ef6b85b04
 | Mappings > Targets | [tts](tts/) | mapping with two targets for subject using shortcuts | ✓ |  |  |
 | Mappings > Targets | [oto](oto/) | mapping with one target for subject | ✓ |  |  |
 | Mappings > Targets | [otts](otts/) | mapping with two targets for subject | ✓ |  |  |
-| Mappings > Targets | [otc](otc/) |  mapping with two targets for subject | ✓ |  |  |
+| Mappings > Targets | [otc](otc/) | mapping with two targets for subject | ✓ |  |  |
 | Functions | [fn](fn/) | mapping with function on firstname | ✓ | ✓ | ✓ |
 | Functions | [fn-sc](fn-sc/) | mapping with function on firstname using shortcuts | ✓ | ✓ | ✓ |
 | Functions | [fn-datatype](fn-datatype/) | mapping with function on age and setting datatype to integer | ✓ | ✓ | ✓ |

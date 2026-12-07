@@ -1,0 +1,7 @@
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: ex:$(ID)
+    graphs: ex:department/$(department)
+    predicateobjects:
+      - [foaf:firstName, $(firstname)]

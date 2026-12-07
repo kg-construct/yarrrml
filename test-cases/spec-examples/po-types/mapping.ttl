@@ -16,8 +16,14 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant rdf:type ] ;
-    rml:objectMap [ rml:constant foaf:Person ]
+    rml:predicateMap [ rml:constant ex:active ] ;
+    rml:objectMap [ rml:constant "true"^^xsd:boolean ]
+  ], [
+    rml:predicateMap [ rml:constant ex:address ] ;
+    rml:objectMap [
+      rml:reference "address_id" ;
+      rml:termType rml:BlankNode
+    ]
   ], [
     rml:predicateMap [ rml:constant ex:page ] ;
     rml:objectMap [
@@ -28,12 +34,6 @@
     rml:predicateMap [ rml:constant foaf:homepage ] ;
     rml:objectMap [ rml:template "http://example.org/{id}" ]
   ], [
-    rml:predicateMap [ rml:constant ex:active ] ;
-    rml:objectMap [ rml:constant "true"^^xsd:boolean ]
-  ], [
-    rml:predicateMap [ rml:constant ex:address ] ;
-    rml:objectMap [
-      rml:reference "address_id" ;
-      rml:termType rml:BlankNode
-    ]
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
   ] .

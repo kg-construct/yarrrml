@@ -1,2 +1,2 @@
-_:n1ec5f7be93944a0bbeb0111c98146161b2 <http://xmlns.com/foaf/0.1/firstName> "Alice" <http://example.org/myGraph> .
-_:n1ec5f7be93944a0bbeb0111c98146161b4 <http://xmlns.com/foaf/0.1/firstName> "Bob" <http://example.org/myGraph> .
+_:b0 <http://xmlns.com/foaf/0.1/firstName> "Alice" <http://example.org/myGraph> .
+_:b1 <http://xmlns.com/foaf/0.1/firstName> "Bob" <http://example.org/myGraph> .

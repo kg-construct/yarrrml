@@ -17,16 +17,16 @@
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
-        rml:path "data/dump1.nq" ;
-        rml:root rml:MappingDirectory
-      ]
-    ], [
-      a rml:LogicalTarget ;
-      rml:serialization formats:N-Quads ;
-      rml:target [
-        a rml:FilePath ;
         rml:path "data/dump2.nq" ;
         rml:root rml:MappingDirectory
       ]
-    ]
+    ], <#person-target>
+  ] .
+
+<#person-target> a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path "data/dump1.nq" ;
+    rml:root rml:MappingDirectory
   ] .

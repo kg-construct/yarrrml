@@ -1,4 +1,4 @@
-_:nf42da1aab9c340dd803e7441c190609bb1 <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://example.org/string> <urn:x-rdflib:default> .
-_:nf42da1aab9c340dd803e7441c190609bb1 <http://xmlns.com/foaf/0.1/name> "Smith"^^<http://example.org/anotherString> <urn:x-rdflib:default> .
-_:nf42da1aab9c340dd803e7441c190609bb2 <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://example.org/string> <urn:x-rdflib:default> .
-_:nf42da1aab9c340dd803e7441c190609bb2 <http://xmlns.com/foaf/0.1/name> "Jones"^^<http://example.org/anotherString> <urn:x-rdflib:default> .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://example.org/string> .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Smith"^^<http://example.org/anotherString> .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://example.org/string> .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Jones"^^<http://example.org/anotherString> .

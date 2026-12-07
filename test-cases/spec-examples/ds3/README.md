@@ -1,6 +1,6 @@
 # ds3
 
-**Title**: mapping with one data sources
+**Title**: mapping with one data source
 
 **Description**: The example `example-ds3-yarrrml` of the spec as a test case.
 

@@ -17,11 +17,11 @@
       a rml:RefObjectMap ;
       rml:parentTriplesMap <#internalProject> ;
       rml:joinCondition [
-        rml:childMap [ rml:reference "projectID" ] ;
-        rml:parentMap [ rml:reference "ID" ]
-      ], [
         rml:childMap [ rml:reference "organisationID" ] ;
         rml:parentMap [ rml:reference "organisationID" ]
+      ], [
+        rml:childMap [ rml:reference "projectID" ] ;
+        rml:parentMap [ rml:reference "ID" ]
       ]
     ], [
       a rml:RefObjectMap ;
