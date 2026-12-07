@@ -6,7 +6,7 @@
  *   expressionValue   an expression                     foo-$(id), ex:$(id)/test\:hello, $(simres:SimModelType)
  *   termValue         an expression with a suffix       $(colleague)~iri, en~lang, ex:$(id)~blank
  *   accessValue       an access with a suffix           data/person.json~jsonpath, data/dump.nq~sparql
- *   functionValue     the value of the key function     ex:toLowerCase, ex:toLowerCase(input = $(firstname))
+ *   functionValue     the value of the key function     rmlfn:toUpperCase, equal
  *   authorValue       an author in the short form       John Doe <john@doe.com> (https://johndoe.com), a WebID
  *
  * Whether a candidate prefix (rule `prefix`) is a prefixed name depends on the declared
@@ -36,7 +36,7 @@ accessValue
     ;
 
 functionValue
-    : WS? ( functionCall | iri ) WS? EOF
+    : WS? iri WS? EOF
     ;
 
 authorValue
@@ -92,46 +92,11 @@ constant
     | DQ_STRING
     ;
 
-// ================================================================ one-line functions
-
-// ex:fn(p1 = v1, p2 = v2): parameters without a prefix have the prefix of the function
-functionCall
-    : iri WS? LPAREN WS? ( parameterAssignment ( WS? COMMA WS? parameterAssignment )* )? WS? RPAREN
-    ;
-
-parameterAssignment
-    : iri WS? EQUALS WS? parameterValue
-    ;
-
-parameterValue
-    : DQ_STRING           // may contain , and =; the quotes are removed
-    | functionCall        // a nested function
-    | inlineValue
-    ;
-
-// An expression without unquoted , = ( and )
-inlineValue
-    : inlineAtom ( WS? inlineAtom )*
-    ;
-
-inlineAtom
-    : reference
-    | NAME
-    | TEXT
-    | PNAME_NS
-    | COLON
-    | ESC_COLON
-    | ABSOLUTE_IRI_START
-    | TILDE
-    | DOLLAR
-    | BACKSLASH
-    | LT
-    | GT
-    ;
+// ================================================================ functions
 
 iri
     : PNAME_NS NAME?      // prefixed name
-    | NAME                // a parameter without prefix
+    | NAME                // a name of rmlfn without its prefix, such as equal
     | absoluteIri
     ;
 

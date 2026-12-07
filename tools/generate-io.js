@@ -8,8 +8,8 @@
  * (TriG when there are named graphs), without prefix declarations.
  * - A triples map without a logical source reads data/person.csv of the folder, as if the mapping had
  *   `sources: data/person.csv~csv` ("an example leaves out the sources of a mapping when they are not its topic").
- * - A folder with output.ttl has a hand-written output, which is shown instead: for functions that no processor
- *   defines, such as those with the prefix ex.
+ * - A folder with output.ttl has a hand-written output, which is shown instead: for functions that BURP does not
+ *   implement, such as those with the prefix rmlfn.
  * - BURP reads a file as rml:RelativePathSource, the older name of rml:FilePath, so the copy of the rules uses that name.
  *
  * The tabs are replaced every time the script runs. The Input tab has the input files under each other, each with its path.
@@ -35,11 +35,10 @@ const PREFIXES = {
   rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
   xsd: 'http://www.w3.org/2001/XMLSchema#',
   schema: 'http://schema.org/',
-  'idlab-fn': 'https://w3id.org/imec/idlab/function#',
-  grel: 'http://users.ugent.be/~bjdmeest/function/grel.ttl#',
+  rmlfn: 'https://w3id.org/rml/fnml/functions#',
 };
 // The prefixes of the output: those of the examples, without those of the rules.
-const OUTPUT_PREFIXES = Object.entries(PREFIXES).filter(([prefix]) => !['rml', 'idlab-fn', 'grel'].includes(prefix));
+const OUTPUT_PREFIXES = Object.entries(PREFIXES).filter(([prefix]) => !['rml', 'rmlfn'].includes(prefix));
 const RDF = PREFIXES.rdf;
 
 const IMPLIED_SOURCE = 'data/person.csv';

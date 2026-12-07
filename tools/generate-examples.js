@@ -39,8 +39,8 @@ const { prettyTurtle } = require(path.join(PARSER, 'lib', 'pretty-turtle.js'));
 const N3 = require(path.join(PARSER, 'node_modules', 'n3'));
 const YAML = require(path.join(PARSER, 'node_modules', 'yaml'));
 
-// The prefix that the examples use without declaring it (see "Graphs").
-const EXAMPLE_PREFIXES = { ex: 'http://example.org/' };
+// The prefixes that the examples use without declaring them (see "Graphs", and "Prefixes of the examples").
+const EXAMPLE_PREFIXES = { ex: 'http://example.org/', rmlfn: 'https://w3id.org/rml/fnml/functions#' };
 
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const RDFS_LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';

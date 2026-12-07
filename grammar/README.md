@@ -4,9 +4,9 @@ An [ANTLR 4](https://www.antlr.org/) grammar for YARRRML, as specified in [stand
 
 > **Status:** tested with ANTLR 4.13.2 and Java 21.
 > The grammars generate without warnings.
-> 71 of the 72 YARRRML examples in `standard.html` parse without errors, and their scalars parse with the expression grammar.
+> 74 of the 75 YARRRML examples in `standard.html` parse without errors, and their scalars parse with the expression grammar.
 > The one that fails is the placeholder `person: ...` (see [Limitations](#limitations)).
-> The value examples from the text of the specification parse too: prefixes, escaped colons, suffixes, one-line functions, and authors.
+> The value examples from the text of the specification parse too: prefixes, escaped colons, suffixes, function names, and authors.
 
 ## Files
 
@@ -16,7 +16,7 @@ An [ANTLR 4](https://www.antlr.org/) grammar for YARRRML, as specified in [stand
 | [YarrrmlLexerBase.java](YarrrmlLexerBase.java) | The superclass of the lexer. It turns YAML indentation into tokens (see below). |
 | [YarrrmlParser.g4](YarrrmlParser.g4) | The structure of a YARRRML document. The start rule is `document`. |
 | [YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4) | The tokens inside a scalar value. |
-| [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The content of a scalar value: expressions, suffixes, one-line functions, authors. |
+| [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The content of a scalar value: expressions, suffixes, function names, authors. |
 | [test/](test/) | The test: it parses every YARRRML example of the specification (see [Testing](#testing)). |
 
 ## How it works
@@ -69,13 +69,13 @@ that fits where the scalar is in the document:
 | `expressionValue` | an expression | `foo-$(id)`, `ex:$(id)/test\:hello`, `$(simres:SimModelType)` |
 | `termValue` | an expression with a term-type or language suffix | `$(colleague)~iri`, `en~lang` |
 | `accessValue` | an access with a reference formulation or target type | `data/person.json~jsonpath` |
-| `functionValue` | the value of the key `function` | `ex:toLowerCase`, `ex:toLowerCase(input = $(firstname))` |
+| `functionValue` | the value of the key `function` | `rmlfn:toUpperCase`, `equal` |
 | `authorValue` | an author in the short form, or a WebID | `John Doe <john@doe.com> (https://johndoe.com)` |
 
 This grammar covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
 a candidate prefix at the start of an expression (a reference is never expanded),
 absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`,
-one-line functions with quoted and nested parameter values, and the author short form.
+function names, and the author short form.
 
 ## Limitations
 
@@ -139,7 +139,7 @@ a suffix such as `~iri` is only a suffix at the very end of the text.
 printf '%s' 'ex:$(id)~iri' \
   | java -cp "$ANTLR:build" org.antlr.v4.gui.TestRig YarrrmlExpression termValue -tree
 
-printf '%s' 'grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))' \
+printf '%s' 'rmlfn:toUpperCase' \
   | java -cp "$ANTLR:build" org.antlr.v4.gui.TestRig YarrrmlExpression functionValue -tree
 ```
 
@@ -174,7 +174,7 @@ It does the following:
    Then it parses every scalar in it with the expression grammar,
    with `functionValue` for the value of `function`, `authorValue` for an author, and `termValue` for the others.
 3. It also parses a list of values from the text of the specification
-   (the table of prefixes and escaped colons, suffixes, one-line functions, and authors).
+   (the table of prefixes and escaped colons, suffixes, function names, and authors).
 
 The test fails (exit code 1) when an example or a value has a syntax error.
 The placeholder example `example-mappings-yarrrrml` is an expected failure.

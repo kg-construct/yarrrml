@@ -154,7 +154,6 @@ PMS        : 'pms' ;
 PARAMETER  : 'parameter' ;
 PM         : 'pm' ;
 RETURN     : 'return' ;
-FROM       : 'from' ;
 
 // authors
 EMAIL   : 'email' ;
