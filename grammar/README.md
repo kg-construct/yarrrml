@@ -4,8 +4,11 @@ An [ANTLR 4](https://www.antlr.org/) grammar for YARRRML, as specified in [stand
 
 > **Status:** tested with ANTLR 4.13.2 and Java 21.
 > The grammars generate without warnings.
-> 71 of the 72 YARRRML examples in `standard.html` parse without errors, and their scalars parse with the expression grammar.
-> The one that fails is the placeholder `person: ...` (see [Limitations](#limitations)).
+> The 78 YARRRML examples in `standard.html` parse without errors, and their scalars parse with the expression grammar.
+> The placeholder `person: ...` is the one example that fails, as expected (see [Limitations](#limitations)).
+>
+> The document grammar is to be replaced by a JSON Schema ([schema/](schema/)), checked by the [validator](#validator);
+> the expression grammar stays. See `TODO.md`, "Grammar".
 > The value examples from the text of the specification parse too: prefixes, escaped colons, suffixes, one-line functions, and authors.
 
 ## Files
@@ -168,7 +171,8 @@ ANTLR_JAR=antlr-4.13.2-complete.jar test/run.sh
 
 It does the following:
 
-1. [test/extract-examples.py](test/extract-examples.py) writes every YARRRML example in `../standard.html` to its own file in `build/examples`.
+1. [test/extract-examples.py](test/extract-examples.py) writes every YARRRML example in `../standard.html` to its own file in `build/examples`
+   (not the RML of the examples, nor their data: ids ending in `-input` or `-output`).
    The examples are read from the specification at every run, so the test follows changes to the specification.
 2. [test/RunTests.java](test/RunTests.java) parses every example with the document grammar.
    Then it parses every scalar in it with the expression grammar,
@@ -187,6 +191,52 @@ Options:
 - `test/run.sh ../standard.html -v` prints the tokens of a document that fails, and the parse tree of every value case.
 
 The generated code goes to `build/`, which git ignores, as it does `*.jar`.
+
+## Validator
+
+[validator/](validator/) validates YARRRML documents in three layers, and names the layer of every error:
+
+| Layer | Checks |
+| --- | --- |
+| `yaml` | the document is one YAML 1.2 document (core schema, unique keys) |
+| `schema` | what YAML reads conforms to [schema/yarrrml.schema.yml](schema/yarrrml.schema.yml) (JSON Schema 2020-12) |
+| `expression` | the strings that the schema marks with a format parse with the expression grammar: `yarrrml-expression`, `yarrrml-term`, `yarrrml-access`, `yarrrml-function`, and `yarrrml-author`, for the start rules `expressionValue`, `termValue`, `accessValue`, `functionValue`, and `authorValue` |
+
+What these cannot check, such as a source or a target that is not defined, is left to the processor.
+The schema is a stub for now: it is written section by section (see `TODO.md`, "Grammar").
+
+It needs Node 20 or later, Java, and the ANTLR jar (to generate the JavaScript parser of the expression grammar):
+
+```sh
+git submodule update --init      # the YARRRML test cases, in test/yarrrml-test-cases
+cd validator
+npm install
+ANTLR_JAR=../antlr-4.13.2-complete.jar npm run build
+node validate.mjs mapping.yml    # file:line:column: [layer] path message
+npm test
+```
+
+`npm test` ([validator/test.mjs](validator/test.mjs)) runs the validator on five sets of cases:
+
+| Set | Cases |
+| --- | --- |
+| `values` | the value cases of the expression grammar (the same as in `RunTests.java`) |
+| `examples` | the YARRRML examples of `../standard.html` |
+| `compliance` | the YARRRML compliance cases (atomic version) of the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases) |
+| `spec` | the spec examples of the YARRRML test cases |
+| `rml` | the RML coverage cases of the YARRRML test cases |
+
+A valid document must give no error.
+A case that expects an error ("Error expected? Yes" in its README) has a layer in [test/error-layers.csv](test/error-layers.csv):
+with `yaml`, `schema`, or `expression`, the validator must give an error of that layer;
+with `processor`, the validator must accept it, as the processor rejects it.
+A new case that expects an error and is not in the CSV fails until it gets a layer.
+
+Options: `--set compliance,spec` runs some sets, `--filter '^DS-'` the cases whose id matches,
+`--spec file.html` the examples of another specification file, and `-v` prints all errors of a failing case.
+
+The test cases are a submodule at a fixed commit: to test against newer test cases,
+run `git -C test/yarrrml-test-cases pull` and commit the new commit of the submodule.
 
 ## Notes
 

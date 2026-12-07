@@ -1,0 +1,12 @@
+# The structure of a YARRRML document, as a JSON Schema (2020-12) over what a YAML 1.2 parser reads.
+# The strings that are expressions are marked with a format, which the validator checks with the expression grammar:
+#   yarrrml-expression  an expression                                   (start rule expressionValue)
+#   yarrrml-term        an expression with a suffix such as ~iri         (start rule termValue)
+#   yarrrml-access      an access with ~referenceFormulation or ~type    (start rule accessValue)
+#   yarrrml-function    the value of the key function                    (start rule functionValue)
+#   yarrrml-author      an author in the short form, or a WebID          (start rule authorValue)
+#
+# Work in progress: written section by section (see TODO.md, "Grammar").
+$schema: https://json-schema.org/draft/2020-12/schema
+title: YARRRML document
+type: object
