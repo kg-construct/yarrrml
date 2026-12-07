@@ -267,7 +267,16 @@
     <section>
       <h2>Terminology</h2>
 
-      <p>A YARRRML document is written in YAML [[YAML]]. The spec uses the following terms of YAML.</p>
+      <p>
+        A YARRRML document is a YAML 1.2 document [[YAML]], and its plain scalars are read with the core schema of YAML 1.2:
+        <code>true</code> and <code>false</code> are booleans, a number such as <code>12</code> or <code>1.5</code> is a number,
+        <code>null</code> and <code>~</code> are null (also as a key), and every other plain scalar is a string.
+        So <code>yes</code>, <code>no</code>, <code>on</code>, and <code>off</code> are strings, not booleans as in YAML 1.1.
+        A YAML mapping or a YAML sequence can be written in the block style or the flow style, and a key or a value can be quoted:
+        the YARRRML document is the same.
+      </p>
+
+      <p>The spec uses the following terms of YAML.</p>
 
       <dl>
         <dt><dfn>YAML mapping</dfn></dt>
@@ -6249,6 +6258,7 @@
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source that uses references,
         a rule that uses a key together with its short key (the last one is used),
+        a key that neither this specification nor an extension defines, such as a misspelled key (the key is ignored),
         or a feature that the generated rules cannot express.
       </p>
     </section>
@@ -6257,8 +6267,17 @@
       <h2>Grammar</h2>
 
       <p class="ednote">
-        This section will give the grammar of YARRRML: the structure of a YARRRML document and the syntax of its expressions.
-        A first draft of the grammar is in the folder <code>grammar</code> of the repository of this specification.
+        This section will give the grammar of YARRRML in two parts.
+        The structure of a YARRRML document (which keys a YAML mapping can have, and which values) will be given as a JSON Schema,
+        which applies to the YAML mappings, YAML sequences, and scalars that a YAML parser reads, whatever their style:
+        it describes every key and short key, the short forms of values, the keys that are required or that require other keys,
+        and the values that are allowed.
+        Its YAML mappings are closed: a key that neither this specification nor an extension defines does not conform.
+        The syntax of the strings that are expressions (references, prefixes, suffixes such as <code>~iri</code>, functions on one line, and authors)
+        will be given in EBNF.
+        What a schema and a grammar cannot check, such as a source or a target that is not defined,
+        is left to the processor (see <a href="#conformance-and-errors">Conformance and errors</a>).
+        A first draft of the grammar (in ANTLR) is in the folder <code>grammar</code> of the repository of this specification.
       </p>
     </section>
 

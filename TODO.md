@@ -4,6 +4,21 @@
 
 - simplify language: `triples maps` are RML-specific concepts (and there are more like that) --> the text should only use yarrrml-specific concepts (in this case it would be `mappings`), and relevant RML-specific stuff should move to a note
 
+## Grammar (branch `yarrrml-kgc-grammar-v2`)
+
+The decisions are in `standard.html` (Terminology, Conformance and errors, Grammar):
+YAML 1.2 with the core schema; the structure of a document as a JSON Schema (2020-12, written in YAML) with closed YAML mappings, which lists the keys of the extensions;
+the syntax of expressions in EBNF, with the ANTLR expression grammar as its implementation; checks across the document left to the processor.
+The validator runs in Node with the packages `yaml` (YAML 1.2) and `ajv`, and needs Node 20 or later (`yaml` 2 does not run on Node 12).
+
+1. Test harness: the YARRRML test cases ([RMLio/yarrrml-test-cases](https://github.com/RMLio/yarrrml-test-cases)) at a pinned commit;
+   `grammar/test/extract-examples.py` skips the input data of the examples (ids ending in `-input-N`);
+   a CSV with, for every case that expects an error, the layer that catches it (`schema`, `expression`, or `processor`);
+   a validator script: YAML parser, then the schema, then the expression grammar on the strings that the schema marks with a format (`yarrrml-term`, `yarrrml-access`, `yarrrml-function`, …).
+2. The schema, section by section in the order of the compliance cases (base and prefixes, data sources, targets, mappings and term maps, functions and conditions, extensions), each tested before the next. First milestone: data sources.
+3. When the schema accepts every valid case and spec example, and rejects the cases of layer `schema`: remove the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`).
+4. The Grammar section of the spec: the schema, the EBNF of expressions, and the list of checks left to the processor; publish the schema at a w3id URL and register it at schemastore.org (`*.yarrrml.yml`).
+
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
