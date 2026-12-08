@@ -34,6 +34,7 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 - A build of RML coverage gives the same files every time: triples in canonical order, `_:b` for a blank node in `not-expressible.csv`, and `tools/burp-limitations.csv` sorted by reason and case.
 - RML coverage: 305 cases, 15 RML test cases not expressible in YARRRML, 13 with invalid RML.
 - `tools/check_cases.py` resolves `--parser`, and reads the warnings of the parser on stderr.
+- `tools/check_cases.py` compares the explicit output of YARRRML-Parser (`-x`): every term map and class written, without shortcuts or nesting.
 - `tools/rml_compare.py` reads a mapping with CRLF line ends with the literals that it has with LF line ends.
 - BURP does not check RMLTC0027b-JSON: its output has an IRI with a space, which is not valid N-Quads.
 - `todo.csv`: the parser rows that YARRRML-Parser handles are done or closed, with the step of its plan; the decisions of rows 1, 2, 20, 26, 34, 35, and 58.

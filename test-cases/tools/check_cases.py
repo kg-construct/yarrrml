@@ -6,7 +6,7 @@ For every case folder (a folder with mapping.yml):
      an error case has neither;
   3. BURP runs mapping.ttl on the input data of the case; its output must equal output.nq
      (this checks that the expected RML and the expected output agree);
-  4. optionally (--parser), YARRRML-Parser translates mapping.yml; a difference with mapping.ttl
+  4. optionally (--parser), YARRRML-Parser translates mapping.yml into explicit RML (-x); a difference with mapping.ttl
      is reported as information only, since the parser may lag behind the spec.
 
 Usage:
@@ -121,7 +121,8 @@ def run_parser(parser_dir, case: Path):
     # -m skips the metadata of the rules, except when the case is about the authors (which are metadata).
     has_authors = re.search(r"^(authors|author|a):", (case / "mapping.yml").read_text(encoding="utf-8"), re.M)
     # Resolved here, because the parser runs in the folder of the case.
-    cmd = ["node", str(Path(parser_dir).resolve() / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC"]
+    # -x writes every term map and class explicitly, without shortcuts or nesting, as the expected RML does.
+    cmd = ["node", str(Path(parser_dir).resolve() / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC", "-x"]
     r = subprocess.run(cmd if has_authors else cmd + ["-m"], cwd=case, capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not r.stdout.strip():
         return None, (r.stderr.strip().splitlines() or ["no output"])[-1]

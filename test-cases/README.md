@@ -83,7 +83,8 @@ and that BURP gives the expected output (and fails when an error is expected whe
 BURP does not check the cases listed in [tools/burp-limitations.csv](tools/burp-limitations.csv):
 cases with a feature that BURP does not implement or gets wrong (with the reason), databases, and logical targets.
 With `--parser`, it also reports where [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) gives other rules
-(information only: the parser may lag behind the spec).
+(its explicit output, `-x`: every term map and class written, without shortcuts or nesting;
+information only: the parser may lag behind the spec).
 
 ## Generating
 
