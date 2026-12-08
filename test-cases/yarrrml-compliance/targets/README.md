@@ -7,8 +7,8 @@ Spec: <https://w3id.org/yarrrml/spec#targets>
 - [x] `access` required; missing: error — TGT-004
 - [x] `serialization`: every value of the table — TGT-005 (`nquads`, default) … TGT-027 (`trig`)
 - [x] `compression`: `gzip` — TGT-028, `zip` — TGT-029, `targz` — TGT-030, `tarxz` — TGT-031; unknown: error — TGT-032
-- [x] `encoding`: `utf-16` (RDF/XML, as N-Quads is always UTF-8) — TGT-033, `utf-8` — TGT-034
-- [x] `mode`: `write` — TGT-035, `append` — TGT-036, `read` — TGT-037, `readwrite` — TGT-038, `writeread` — TGT-039, `appendread` — TGT-040
+- [x] `encoding`: `utf-16` (RDF/XML, as N-Quads is always UTF-8) — TGT-033, `utf-8` — TGT-034; `utf-16` with N-Quads: a warning — TGT-048
+- [x] `mode`: `write` — TGT-035, `append` — TGT-036, `read` — TGT-037, `readwrite` — TGT-038, `writeread` — TGT-039, `appendread` — TGT-040; `append` with JSON-LD: a warning — TGT-049
 - [x] `root`: `mapping` — TGT-041, `cwd` — TGT-042
 
 ### Examples / shortcuts

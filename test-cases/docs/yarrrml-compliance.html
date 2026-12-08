@@ -4323,7 +4323,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-VIEW-035-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,alice
 </pre></div><div id="YARRRMLTC-VIEW-035-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
-</pre></div></div></section></section></section><section id="targets"><h2>Targets</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#targets">Targets</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/targets/README.md">targets/README.md</a>. 47 cases.</p><section class="case" id="YARRRMLTC-TGT-001"><h3>YARRRMLTC-TGT-001</h3><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Target with access and type</dd><dt>Description</dt><dd>A target under <code>targets</code> with <code>access</code> and <code>type: localfile</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TGT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TGT-001-rml">RML</a></li><li><a href="#YARRRMLTC-TGT-001-input">Input</a></li><li><a href="#YARRRMLTC-TGT-001-output">Output</a></li></ul><div id="YARRRMLTC-TGT-001-yarrrml"><pre>targets:
+</pre></div></div></section></section></section><section id="targets"><h2>Targets</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#targets">Targets</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/targets/README.md">targets/README.md</a>. 49 cases.</p><section class="case" id="YARRRMLTC-TGT-001"><h3>YARRRMLTC-TGT-001</h3><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Target with access and type</dd><dt>Description</dt><dd>A target under <code>targets</code> with <code>access</code> and <code>type: localfile</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TGT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TGT-001-rml">RML</a></li><li><a href="#YARRRMLTC-TGT-001-input">Input</a></li><li><a href="#YARRRMLTC-TGT-001-output">Output</a></li></ul><div id="YARRRMLTC-TGT-001-yarrrml"><pre>targets:
   t:
     type: localfile
     access: dump.nq
@@ -6324,6 +6324,102 @@ mappings:
 </pre></div><div id="YARRRMLTC-TGT-047-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-TGT-047-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump.nq</code></p><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-TGT-048"><h3>YARRRMLTC-TGT-048</h3><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>encoding: utf-16 with N-Quads</dd><dt>Description</dt><dd>N-Quads is always UTF-8, so <code>encoding: utf-16</code> with N-Quads gives a warning; the target is <code>rml:UTF-16</code> all the same.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Error expected?</dt><dd>No</dd><dt>Warning expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TGT-048-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TGT-048-rml">RML</a></li><li><a href="#YARRRMLTC-TGT-048-input">Input</a></li><li><a href="#YARRRMLTC-TGT-048-output">Output</a></li></ul><div id="YARRRMLTC-TGT-048-yarrrml"><pre>targets:
+  t:
+    access: dump.nq
+    encoding: utf-16
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: t
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-TGT-048-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:logicalTarget &lt;#t&gt;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+&lt;#t&gt; a rml:LogicalTarget ;
+  rml:serialization formats:N-Quads ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path &quot;dump.nq&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:encoding rml:UTF-16
+  ] .
+</pre></div><div id="YARRRMLTC-TGT-048-input"><p class="input-file"><code>data.csv</code></p><pre>id
+1
+</pre></div><div id="YARRRMLTC-TGT-048-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump.nq</code></p><p class="file-note">UTF-16</p><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-TGT-049"><h3>YARRRMLTC-TGT-049</h3><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mode: append with JSON-LD</dd><dt>Description</dt><dd>Appending to a JSON-LD document does not give a valid JSON-LD document, so <code>mode: append</code> with <code>serialization: jsonld</code> gives a warning; the target is <code>rml:Append</code> all the same.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Error expected?</dt><dd>No</dd><dt>Warning expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TGT-049-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TGT-049-rml">RML</a></li><li><a href="#YARRRMLTC-TGT-049-input">Input</a></li><li><a href="#YARRRMLTC-TGT-049-output">Output</a></li></ul><div id="YARRRMLTC-TGT-049-yarrrml"><pre>targets:
+  t:
+    access: dump.jsonld
+    serialization: jsonld
+    mode: append
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects:
+      value: http://example.org/$(id)
+      targets: t
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-TGT-049-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:logicalTarget &lt;#t&gt;
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+
+&lt;#t&gt; a rml:LogicalTarget ;
+  rml:serialization formats:JSON-LD ;
+  rml:target   [
+    a rml:FilePath ;
+    rml:path &quot;dump.jsonld&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:mode rml:Append
+  ] .
+</pre></div><div id="YARRRMLTC-TGT-049-input"><p class="input-file"><code>data.csv</code></p><pre>id
+1
+</pre></div><div id="YARRRMLTC-TGT-049-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump.jsonld</code></p><pre>{
+  &quot;@id&quot;: &quot;http://example.org/1&quot;,
+  &quot;@type&quot;: &quot;http://xmlns.com/foaf/0.1/Person&quot;
+}
 </pre></div></div></section></section><section id="mappings"><h2>Mappings</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#mappings">Mappings</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/mappings/README.md">mappings/README.md</a>. 100 cases.</p><section id="mappings-coll"><h3>Collections and containers</h3><section class="case" id="YARRRMLTC-COLL-001"><h4>YARRRMLTC-COLL-001</h4><dl class="case-meta"><dt>Title</dt><dd>gatherAs: list</dd><dt>Description</dt><dd><code>gather</code> with <code>gatherAs: list</code> gives an RDF list of the values of the members.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#collections-and-containers">collections-and-containers</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COLL-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COLL-001-rml">RML</a></li><li><a href="#YARRRMLTC-COLL-001-input">Input</a></li><li><a href="#YARRRMLTC-COLL-001-output">Output</a></li></ul><div id="YARRRMLTC-COLL-001-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
