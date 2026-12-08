@@ -78,6 +78,8 @@ TGT-044,BURP does not write logical targets (RML-IO)
 TGT-045,BURP does not write logical targets (RML-IO)
 TGT-046,BURP does not write logical targets (RML-IO)
 TGT-047,BURP does not write logical targets (RML-IO)
+TGT-048,BURP does not write logical targets (RML-IO)
+TGT-049,BURP does not write logical targets (RML-IO)
 RMLTC0027a-JSON,known: BURP output differs from the RML test case also for the original RML
 RMLTC0032a,known: BURP needs a logical source in every triples map (RML Core does not)
 RMLTC0032d,known: BURP needs a logical source in every triples map (RML Core does not)
