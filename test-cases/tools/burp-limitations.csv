@@ -171,6 +171,7 @@ RMLSTC0012c,known: BURP output differs from the RML test case also for the origi
 RMLSTC0012e,known: BURP output differs from the RML test case also for the original RML
 RMLTC-CC-0010-Listb,known: BURP output differs from the RML test case also for the original RML
 RMLTC0027a-JSON,known: BURP output differs from the RML test case also for the original RML
+RMLTC0027b-JSON,"known: the output of the RML test case has an IRI with a space (rml:UnsafeIRI), which is not valid N-Quads and which rdflib does not read"
 RMLTTC0001a,logical target: BURP does not write logical targets
 RMLTTC0001b,logical target: BURP does not write logical targets
 RMLTTC0001c,logical target: BURP does not write logical targets

@@ -69,6 +69,8 @@ BURP_KNOWN = {
         "RMLSTC0012b", "RMLSTC0012c", "RMLSTC0012e", "RMLLVTC0010b")},
     **{c: "BURP needs a logical source in every triples map (RML Core does not)" for c in (
         "RMLTC0032a", "RMLTC0032d", "RMLFNMLTC0200")},
+    "RMLTC0027b-JSON": "the output of the RML test case has an IRI with a space (rml:UnsafeIRI), which is not valid "
+                       "N-Quads and which rdflib does not read",
 }
 
 
