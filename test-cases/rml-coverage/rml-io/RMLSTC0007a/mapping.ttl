@@ -4,6 +4,7 @@
 <#TriplesMap> rml:logicalSource [ rml:iterator "$[*]" ;
             rml:referenceFormulation rml:JSONPath ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path "Friends.json" ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.name" ;

@@ -7,12 +7,12 @@
             rml:source [ a rml:FilePath ;
                     rml:path "persons.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template "{$.fname} {$.lname}" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.amount" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference "$.amount" ;
+            rml:predicateMap [ rml:constant ex:amount ] ],
+        [ rml:objectMap [ rml:template "{$.fname} {$.lname}" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:amount ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template "{$.fname}{$.lname}{$.amount}" ;
             rml:termType rml:BlankNode ] .
 

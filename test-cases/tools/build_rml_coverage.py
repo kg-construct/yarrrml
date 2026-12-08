@@ -4,7 +4,8 @@
 
 For every representative RML test case, rml-coverage/<module>/<RML test case>/ gets:
   mapping.yml   YARRRML, converted from the RML mapping of the test case
-  mapping.ttl   expected RML: the RML mapping of the test case, normalized (tools/rml_compare.py), with the
+  mapping.ttl   expected RML: the RML mapping of the test case, normalized (tools/rml_compare.py; a stated
+                encoding or strategy stays, as the YARRRML states it too), with the
                 rules named as YARRRML names them (<#TriplesMap1>, <#LogicalSource1>, ...)
   input files and expected output of the RML test case, unchanged
   README.md     title and description of the RML test case, link to it, error expected?
@@ -21,6 +22,7 @@ from pathlib import Path
 import yaml
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
+from rdflib.compare import to_canonical_graph
 
 sys.path.insert(0, str(Path(__file__).parent))
 from rml_compare import RULES_BASE, canonical, parse_turtle  # noqa: E402
@@ -75,6 +77,12 @@ NO_YARRRML_NEEDED = {
     "RMLLVTC0008d": "The RML test case expects an error: the fields of the view form a cycle (a field contains a field that "
                     "contains the first one). YARRRML writes the nested fields of a view as a YAML tree, which cannot form a "
                     "cycle, so this error cannot occur in YARRRML: the case needs no YARRRML version.",
+    "RMLLVTC0009a": "The RML test case expects an error: two fields of a view have the same name. YARRRML writes the fields "
+                    "of a view as a YAML mapping, whose keys are their names, so this error cannot occur in YARRRML: the "
+                    "case needs no YARRRML version.",
+    "RMLTC0032b": "The RML test case expects an error: a triples map without a logical source has a template without "
+                  "references, which RML Core does not count as constant-valued. YARRRML writes a template without "
+                  "references as a constant, so this error cannot occur in YARRRML: the case needs no YARRRML version.",
 }
 
 
@@ -193,7 +201,7 @@ class Converter:
                 return escape_constant(str(c)), "literal", c
             raise Unsupported("blank node constant")
         if t is not None:
-            return template_expr(str(t)), ("iri" if position != "object" or True else "iri"), None
+            return template_expr(str(t)), "iri", None
         if r is not None:
             # RML: a reference is a literal by default in an object map, an input value map, and a gather member
             return f"$({escape_reference(str(r))})", ("literal" if position in ("object", "input", "member") else "iri"), None
@@ -606,18 +614,32 @@ def expected_rules(g: Graph, names):
     out = Graph()
     for p, ns in g.namespaces():
         out.bind(p, ns)
-    for s, p, o in g:
-        s, o = rename.get(s, s), rename.get(o, o)
+    # YARRRML gives a template without references as a constant: an IRI, unless its term type is Literal.
+    constant_templates = {s for s, o in g.subject_objects(RML.template) if not re.search(r"(?<!\\)\{", str(o))}
+    for s0, p, o in g:
+        if s0 in constant_templates and p in (RML.template, RML.termType):
+            if p == RML.template:
+                text = re.sub(r"\\([{}\\])", r"\1", str(o))
+                literal_type = (s0, RML.termType, RML.Literal) in g
+                out.add((rename.get(s0, s0), RML.constant, Literal(text) if literal_type else URIRef(text)))
+            continue
+        s, o = rename.get(s0, s0), rename.get(o, o)
         if p == RDF.type and o == RML.RelativePathSource:
             o = RML.FilePath
-        # YARRRML gives an expression with only a reference as rml:reference, never as the template "{ref}".
+        # YARRRML gives an expression with only a reference as rml:reference, never as the template "{ref}";
+        # a template is an IRI by default, so the reference keeps that term type.
         if p == RML.template and re.fullmatch(r"\{[^{}\\]*\}", str(o)):
             p, o = RML.reference, Literal(str(o)[1:-1])
+            if (s0, RML.termType, None) not in g:
+                out.add((s, RML.termType, RML.IRI))
         out.add((s, p, o))
     for src in set(out.subjects(RDF.type, RML.FilePath)):
         if (src, RML.root, None) not in out:
             out.add((src, RML.root, RML.CurrentWorkingDirectory))
-    norm = canonical(out)
+    # Canonical blank node labels, so that the serialization has the same order in every build.
+    norm = Graph()
+    for triple in to_canonical_graph(canonical(out, keep_stated_defaults=True)):
+        norm.add(triple)
     for p, ns in out.namespaces():
         norm.bind(p, ns, override=True)
     norm.bind("rml", RML, override=True)
@@ -672,7 +694,8 @@ def main(src_root):
             conv = Converter(g)
             doc = conv.convert()
         except Unsupported as e:
-            not_expressible.append((mod, case, r["title"], str(e)))
+            # The labels of blank nodes differ in every build, so the reason names a blank node as _:b.
+            not_expressible.append((mod, case, r["title"], re.sub(r"(_:)?n[0-9a-f]{32}b\d+", "_:b", str(e))))
             continue
         except Exception as e:  # noqa: BLE001
             not_expressible.append((mod, case, r["title"], f"mapping does not parse: {str(e).splitlines()[0][:100]}"))
@@ -717,7 +740,7 @@ def main(src_root):
     with open(lim_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["case", "reason"])
-        w.writerows([(l["case"], l["reason"]) for l in old] + limits)
+        w.writerows(sorted([(l["case"], l["reason"]) for l in old] + limits, key=lambda r: (r[1], r[0])))  # stable order, whichever writer runs last
     print(f"{n} cases written, {len(not_expressible)} not expressible (rml-coverage/not-expressible.csv)")
 
 

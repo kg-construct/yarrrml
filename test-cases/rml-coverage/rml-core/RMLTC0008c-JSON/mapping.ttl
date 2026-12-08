@@ -9,8 +9,8 @@
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Name" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:name ],
-                [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ],
+                [ rml:constant ex:name ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Student/{$.ID}/{$.Name}" ;
             rml:termType rml:IRI ] .
 

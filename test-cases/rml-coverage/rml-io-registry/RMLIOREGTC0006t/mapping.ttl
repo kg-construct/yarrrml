@@ -11,12 +11,12 @@
                     d2rq:username "sa" ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:constant <http://example.com/base/IOUs> ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "fname" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#fname> ] ],
         [ rml:objectMap [ rml:reference "amount" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant <http://example.com/base/IOUs#amount> ] ],
+        [ rml:objectMap [ rml:reference "fname" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#fname> ] ],
         [ rml:objectMap [ rml:reference "lname" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant <http://example.com/base/IOUs#lname> ] ] ;
@@ -30,17 +30,17 @@
                     d2rq:jdbcDriver "com.microsoft.sqlserver.jdbc.SQLServerDriver" ;
                     d2rq:password "YourSTRONG!Passw0rd;" ;
                     d2rq:username "sa" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "city" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#city> ] ],
-        [ rml:objectMap [ rml:reference "fname" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "fname" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant <http://example.com/base/IOUs#fname> ] ],
-        [ rml:objectMap [ rml:constant <http://example.com/base/Lives> ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference "lname" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#lname> ] ] ;
+            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#lname> ] ],
+        [ rml:objectMap [ rml:reference "city" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant <http://example.com/base/IOUs#city> ] ],
+        [ rml:objectMap [ rml:constant <http://example.com/base/Lives> ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "{fname}_{lname}_{city}" ;
             rml:termType rml:BlankNode ] .
 

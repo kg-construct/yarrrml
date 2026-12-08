@@ -4,7 +4,7 @@
 
 <#TriplesMap1> rml:predicateObjectMap [ rml:objectMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:toUppercase ] ;
                             rml:input [ rml:inputValueMap [ rml:reference "name" ;
-                                            rml:termType rml:Literal ] ;
+                                            rml:termType rml:IRI ] ;
                                     rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                     rml:languageMap [ rml:constant "fr-BE" ] ;
                     rml:returnMap [ rml:constant grel:stringOut ] ] ;

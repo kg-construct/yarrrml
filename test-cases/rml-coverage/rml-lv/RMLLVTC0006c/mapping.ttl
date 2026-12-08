@@ -3,13 +3,13 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <#triplesMapPerson> rml:logicalSource <#csvView> ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template "http://example.org/person/{csv2Id}/item/{jsonItem}" ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference "birthyear" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template "http://example.org/person/{csv2Id}/item/{jsonItem}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template "http://example.org/person/{csv2Id}" ;
             rml:termType rml:IRI ] .
 
@@ -21,11 +21,11 @@
 
 <#additionalCsvView> a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName "id" ;
-            rml:reference "id" ],
-        [ a rml:ExpressionField ;
             rml:fieldName "name" ;
-            rml:reference "name" ] ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "id" ;
+            rml:reference "id" ] ;
     rml:viewOn <#additionalCsvSource> .
 
 <#csvSource> rml:referenceFormulation rml:CSV ;

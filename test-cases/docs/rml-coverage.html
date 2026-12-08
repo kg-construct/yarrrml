@@ -38,9 +38,9 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>YARRRML cases (the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/903de99ec7b05148e800ff740366314904228579"><code>903de99</code></a> (2026-12-08)) for the test cases of the RML modules, one per distinct RML mapping after normalization. The RML test cases are those of the following commits.</p><table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody><tr><td>rml-core</td><td><a href="https://github.com/kg-construct/rml-core/tree/868f55a950209eebf8320ed08fba57a06a2116a6"><code>868f55a</code></a> (2026-11-30)</td></tr><tr><td>rml-io</td><td><a href="https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439"><code>dee0087</code></a> (2026-11-30)</td></tr><tr><td>rml-io-registry</td><td><a href="https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de"><code>2a9bddf</code></a> (2026-10-20)</td></tr><tr><td>rml-cc</td><td><a href="https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc"><code>3490d90</code></a> (2026-11-30)</td></tr><tr><td>rml-fnml</td><td><a href="https://github.com/kg-construct/rml-fnml/tree/78d3f9a751e90ee27e600d79df9d692cf1a7640b"><code>78d3f9a</code></a> (2026-11-30)</td></tr><tr><td>rml-lv</td><td><a href="https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397"><code>1c5ee80</code></a> (2026-11-30)</td></tr></tbody></table><p></p></section>
+<section id="abstract"><p>YARRRML cases (the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/903de99ec7b05148e800ff740366314904228579"><code>903de99</code></a> (2026-12-08)) for the test cases of the RML modules, one per distinct RML mapping after normalization. The RML test cases are those of the following commits.</p><table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody><tr><td>rml-core</td><td><a href="https://github.com/kg-construct/rml-core/tree/304871a73f1f578f9489b350d8ee8af50c39dcb2"><code>304871a</code></a> (2026-12-02)</td></tr><tr><td>rml-io</td><td><a href="https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439"><code>dee0087</code></a> (2026-11-30)</td></tr><tr><td>rml-io-registry</td><td><a href="https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de"><code>2a9bddf</code></a> (2026-10-20)</td></tr><tr><td>rml-cc</td><td><a href="https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc"><code>3490d90</code></a> (2026-11-30)</td></tr><tr><td>rml-fnml</td><td><a href="https://github.com/kg-construct/rml-fnml/tree/40e8f84a34a1bec72ea82aa6747d4b0837116ed6"><code>40e8f84</code></a> (2026-12-07)</td></tr><tr><td>rml-lv</td><td><a href="https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397"><code>1c5ee80</code></a> (2026-11-30)</td></tr></tbody></table><p></p></section>
 <section id="sotd"></section>
-<section id="rml-core"><h2>rml-core</h2><p>82 <a href="https://github.com/kg-construct/rml-core/tree/main/test-cases">RML test cases</a>, 78 after removing duplicates: 68 in YARRRML, 10 for invalid RML (expressivity that YARRRML does not need).</p><section class="case" id="YARRRMLTC-RML-RMLTC0000-JSON"><h3>YARRRMLTC-RML-RMLTC0000-JSON</h3><dl class="case-meta"><dt>Title</dt><dd>one table, one column, zero rows</dd><dt>Description</dt><dd>Tests if an empty table produces an empty RDF graph</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/core/spec">#https://w3id.org/rml/core/spec</a></dd><dt>Also covers</dt><dd>RMLTC0001a-JSON</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0000-JSON">RMLTC0000-JSON</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLTC0000-JSON-yarrrml"><pre>mappings:
+<section id="rml-core"><h2>rml-core</h2><p>82 <a href="https://github.com/kg-construct/rml-core/tree/main/test-cases">RML test cases</a>, 78 after removing duplicates: 67 in YARRRML, 11 for invalid RML (expressivity that YARRRML does not need).</p><section class="case" id="YARRRMLTC-RML-RMLTC0000-JSON"><h3>YARRRMLTC-RML-RMLTC0000-JSON</h3><dl class="case-meta"><dt>Title</dt><dd>one table, one column, zero rows</dd><dt>Description</dt><dd>Tests if an empty table produces an empty RDF graph</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/core/spec">#https://w3id.org/rml/core/spec</a></dd><dt>Also covers</dt><dd>RMLTC0001a-JSON</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0000-JSON">RMLTC0000-JSON</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLTC0000-JSON-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLTC0000-JSON-yarrrml"><pre>mappings:
   TriplesMap1:
     sources:
       access: student.json
@@ -305,11 +305,11 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student_sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant ex:Student ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Student&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Student&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Student ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{$.Student}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -318,11 +318,11 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student_sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant ex:Sport ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Sport&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Sport&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Sport ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{$.Sport}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -359,11 +359,11 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;ious.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;$.amount&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.amount&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:owes ] ] ;
+            rml:predicateMap [ rml:constant ex:owes ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{$.fname};{$.lname}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -523,12 +523,12 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant ex:Student ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:constant ex:Student ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;$.FirstName&quot; ;
                     rml:termType rml:Literal ] ;
@@ -573,12 +573,12 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant ex:PersonGraph ] ;
@@ -623,11 +623,11 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;$.FirstName&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant ex:PersonGraph ] ;
             rml:template &quot;http://example.com/Student/{$.ID}/{$.FirstName}&quot; ;
             rml:termType rml:IRI ] .
@@ -705,17 +705,17 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Sport&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:Sport ] ],
         [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Sport&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:Sport ] ],
         [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:template &quot;http://example.com/graph/Student/{$.ID}/{$.Name}&quot; ;
                     rml:termType rml:IRI ] ;
             rml:template &quot;http://example.com/Student/{$.ID}/{$.Name}&quot; ;
@@ -770,16 +770,16 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
             rml:predicateMap [ rml:constant ex:Sport ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;$.ID&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Student/{$.ID}/{$.Name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -830,8 +830,8 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:name ],
-                [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ],
+                [ rml:constant ex:name ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Student/{$.ID}/{$.Name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -968,17 +968,17 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:graphMap [ rml:constant &lt;http://example.com/graph/practise&gt; ] ;
-            rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference &quot;$.Sport&quot; ] ;
-                            rml:parentMap [ rml:reference &quot;$.ID&quot; ] ] ;
-                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:graphMap [ rml:constant &lt;http://example.com/graph/students&gt; ] ;
             rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:graphMap [ rml:constant &lt;http://example.com/graph/practise&gt; ] ;
+            rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference &quot;$.Sport&quot; ] ;
+                            rml:parentMap [ rml:reference &quot;$.ID&quot; ] ] ;
+                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant &lt;http://example.com/graph/students&gt; ] ;
             rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
@@ -988,11 +988,11 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant &lt;http://example.com/graph/sports&gt; ] ;
             rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
@@ -1293,12 +1293,12 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
             rml:source [ a rml:FilePath ;
                     rml:path &quot;persons.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;{$.fname} {$.lname}&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.amount&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference &quot;$.amount&quot; ;
+            rml:predicateMap [ rml:constant ex:amount ] ],
+        [ rml:objectMap [ rml:template &quot;{$.fname} {$.lname}&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:amount ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template &quot;{$.fname}{$.lname}{$.amount}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -1736,14 +1736,14 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:string ] ;
-                    rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:int ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:int ] ;
                     rml:reference &quot;$.Age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:age ] ] ;
+            rml:predicateMap [ rml:constant ex:age ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:string ] ;
+                    rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{$.Name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2404,12 +2404,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;data.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant s:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:graphMap [ rml:constant rml:defaultGraph ] ;
+    rml:predicateObjectMap [ rml:graphMap [ rml:constant rml:defaultGraph ] ;
             rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant s:givenName ] ] ;
+            rml:predicateMap [ rml:constant s:givenName ] ],
+        [ rml:objectMap [ rml:constant s:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant &lt;graph:1&gt; ] ;
             rml:template &quot;https://example.org/instances/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -2511,11 +2511,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference &quot;$.Sport&quot; ] ;
                             rml:parentMap [ rml:reference &quot;$.ID&quot; ] ] ;
                     rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
@@ -2528,11 +2528,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2607,15 +2607,15 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:template &quot;http://example.com/{$.Sport}&quot; ] ;
                             rml:parentMap [ rml:template &quot;http://example.com/{$.ID}&quot; ] ] ;
                     rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2624,11 +2624,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2703,15 +2703,15 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference &quot;$.Sport&quot; ] ;
                             rml:parentMap [ rml:constant &quot;100&quot; ] ] ;
                     rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2720,11 +2720,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2800,15 +2800,15 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:template &quot;http://example.com/{$.Sport}&quot; ] ;
-                            rml:parentMap [ rml:constant &quot;http://example.com/100&quot; ] ] ;
-                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:template &quot;http://example.com/{$.Sport}&quot; ] ;
+                            rml:parentMap [ rml:constant &quot;http://example.com/100&quot; ] ] ;
+                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2817,11 +2817,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2897,15 +2897,15 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:constant &quot;100&quot; ] ;
                             rml:parentMap [ rml:reference &quot;$.ID&quot; ] ] ;
                     rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2914,11 +2914,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -2994,15 +2994,15 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:constant &quot;http://example.com/100&quot; ] ;
-                            rml:parentMap [ rml:template &quot;http://example.com/{$.ID}&quot; ] ] ;
-                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Student&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+        [ rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:constant &quot;http://example.com/100&quot; ] ;
+                            rml:parentMap [ rml:template &quot;http://example.com/{$.ID}&quot; ] ] ;
+                    rml:parentTriplesMap &lt;#TriplesMap2&gt; ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/ontology/practises&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/student_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3011,11 +3011,11 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;sport.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;$.Name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/ontology/Sport&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/resource/sport_{$.ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3180,24 +3180,7 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:constant &lt;http://example.com/Gaston&gt; ] .
 
-</pre></div><div id="YARRRMLTC-RML-RMLTC0032a-output"><pre>&lt;http://example.com/Gaston&gt; &lt;http://www.w3.org/2000/01/rdf-schema#label&gt; &quot;Gaston Lagaffe&quot;@fr-BE .</pre></div></div></section><section class="case" id="YARRRMLTC-RML-RMLTC0032b"><h3>YARRRMLTC-RML-RMLTC0032b</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>Constant template mapping cannot omit logical source</dd><dt>Description</dt><dd>Test a Triples Map with only constant template and constant expressions cannot omit logical source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/core/spec">#https://w3id.org/rml/core/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0032b">RMLTC0032b</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC0032b-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0032b-rml">RML</a></li></ul><div id="YARRRMLTC-RML-RMLTC0032b-yarrrml"><pre>mappings:
-  TriplesMap1:
-    subjects: http://example.com/Gaston
-    predicateobjects:
-    - predicates: http://www.w3.org/2000/01/rdf-schema#label
-      objects:
-        value: Gaston Lagaffe
-        language: fr-BE
-</pre></div><div id="YARRRMLTC-RML-RMLTC0032b-rml"><pre>@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix rml: &lt;http://w3id.org/rml/&gt; .
-
-&lt;#TriplesMap1&gt; rml:predicateObjectMap [ rml:objectMap [ rml:constant &quot;Gaston Lagaffe&quot; ;
-                    rml:languageMap [ rml:constant &quot;fr-BE&quot; ] ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ] ;
-    rml:subjectMap [ rml:template &quot;http://example.com/Gaston&quot; ;
-            rml:termType rml:IRI ] .
-
-</pre></div></div></section><section class="case" id="YARRRMLTC-RML-RMLTC0032c"><h3>YARRRMLTC-RML-RMLTC0032c</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>Non constant mapping, while omitting logical source</dd><dt>Description</dt><dd>Test a Triples Map with reference expressions cannot omit logical source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/core/spec">#https://w3id.org/rml/core/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0032c">RMLTC0032c</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC0032c-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0032c-rml">RML</a></li></ul><div id="YARRRMLTC-RML-RMLTC0032c-yarrrml"><pre>mappings:
+</pre></div><div id="YARRRMLTC-RML-RMLTC0032a-output"><pre>&lt;http://example.com/Gaston&gt; &lt;http://www.w3.org/2000/01/rdf-schema#label&gt; &quot;Gaston Lagaffe&quot;@fr-BE .</pre></div></div></section><section class="case" id="YARRRMLTC-RML-RMLTC0032c"><h3>YARRRMLTC-RML-RMLTC0032c</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>Non constant mapping, while omitting logical source</dd><dt>Description</dt><dd>Test a Triples Map with reference expressions cannot omit logical source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/core/spec">#https://w3id.org/rml/core/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0032c">RMLTC0032c</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC0032c-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC0032c-rml">RML</a></li></ul><div id="YARRRMLTC-RML-RMLTC0032c-yarrrml"><pre>mappings:
   TriplesMap1:
     subjects: http://example.com/$(name)
     predicateobjects:
@@ -3268,7 +3251,7 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
 &lt;http://example.com/resource/stop_S2&gt; &lt;http://example.com/ontology/sameTripAs&gt; &lt;http://example.com/resource/stop_S1&gt; .
 &lt;http://example.com/resource/stop_S2&gt; &lt;http://example.com/ontology/sameTripAs&gt; &lt;http://example.com/resource/stop_S2&gt; .
 &lt;http://example.com/resource/stop_S3&gt; &lt;http://example.com/ontology/sameTripAs&gt; &lt;http://example.com/resource/stop_S3&gt; .
-</pre></div></div></section><section id="rml-core-not-needed"><h3>Invalid RML: expressivity not needed</h3><p>RML test cases that expect an error for invalid RML. YARRRML need not be able to write this RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.</p><ul><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0004b-JSON">RMLTC0004b-JSON</a> (One column mapping, presence of rml:termType rml:Literal on rml:subjectMap): subject with term type literal</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0007h-JSON">RMLTC0007h-JSON</a> (Assigning triples to a non-IRI named graph): graph with term type http://w3id.org/rml/Literal</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0012c-JSON">RMLTC0012c-JSON</a> (TriplesMap without subjectMap): triples map without subject map</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0012d-JSON">RMLTC0012d-JSON</a> (TriplesMap with two subjectMap): 2 values of rml:subjectMap</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023a-JSON">RMLTC0023a-JSON</a> (Invalid IRI template 1): invalid RML template &quot;http://example.com/{{Name}}&quot;: { in a reference</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023b-JSON">RMLTC0023b-JSON</a> (Invalid IRI template 2): mapping does not parse: not valid Turtle: \a is not a Turtle escape (in &quot;http://example.com/{N\ame}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023c-JSON">RMLTC0023c-JSON</a> (Invalid IRI template 3): mapping does not parse: not valid Turtle: \} is not a Turtle escape (in &quot;http://example.com/{Name\}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023d-JSON">RMLTC0023d-JSON</a> (Invalid IRI template 4): invalid RML template &quot;http://example.com/{\\{Name\\}}&quot;: { in a reference</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023e-JSON">RMLTC0023e-JSON</a> (Invalid IRI template 5): mapping does not parse: not valid Turtle: \a is not a Turtle escape (in &quot;http://example.com/{N\\\ame}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0024a-JSON">RMLTC0024a-JSON</a> (Usage of constant term maps in combination with explicitly defined term types): subject with term type literal</li></ul></section></section><section id="rml-io"><h2>rml-io</h2><p>73 <a href="https://github.com/kg-construct/rml-io/tree/main/test-cases">RML test cases</a>, 66 after removing duplicates: 64 in YARRRML, 2 not expressible (expressivity that YARRRML lacks).</p><section class="case" id="YARRRMLTC-RML-RMLSTC0001a"><h3>YARRRMLTC-RML-RMLSTC0001a</h3><dl class="case-meta"><dt>Title</dt><dd>Source with UTF-8 encoding</dd><dt>Description</dt><dd>Test source with UTF-8 encoding</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/io/spec">#https://w3id.org/rml/io/spec</a></dd><dt>Also covers</dt><dd>RMLSTC0002a</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0001a">RMLSTC0001a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLSTC0001a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLSTC0001a-yarrrml"><pre>mappings:
+</pre></div></div></section><section id="rml-core-not-needed"><h3>Invalid RML: expressivity not needed</h3><p>RML test cases that expect an error for invalid RML. YARRRML need not be able to write this RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.</p><ul><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0004b-JSON">RMLTC0004b-JSON</a> (One column mapping, presence of rml:termType rml:Literal on rml:subjectMap): subject with term type literal</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0007h-JSON">RMLTC0007h-JSON</a> (Assigning triples to a non-IRI named graph): graph with term type http://w3id.org/rml/Literal</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0012c-JSON">RMLTC0012c-JSON</a> (TriplesMap without subjectMap): triples map without subject map</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0012d-JSON">RMLTC0012d-JSON</a> (TriplesMap with two subjectMap): 2 values of rml:subjectMap</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023a-JSON">RMLTC0023a-JSON</a> (Invalid IRI template 1): invalid RML template &quot;http://example.com/{{Name}}&quot;: { in a reference</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023b-JSON">RMLTC0023b-JSON</a> (Invalid IRI template 2): mapping does not parse: not valid Turtle: \a is not a Turtle escape (in &quot;http://example.com/{N\ame}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023c-JSON">RMLTC0023c-JSON</a> (Invalid IRI template 3): mapping does not parse: not valid Turtle: \} is not a Turtle escape (in &quot;http://example.com/{Name\}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023d-JSON">RMLTC0023d-JSON</a> (Invalid IRI template 4): invalid RML template &quot;http://example.com/{\\{Name\\}}&quot;: { in a reference</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0023e-JSON">RMLTC0023e-JSON</a> (Invalid IRI template 5): mapping does not parse: not valid Turtle: \a is not a Turtle escape (in &quot;http://example.com/{N\\\ame}&quot;)</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0024a-JSON">RMLTC0024a-JSON</a> (Usage of constant term maps in combination with explicitly defined term types): subject with term type literal</li><li><a href="https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0032b">RMLTC0032b</a> (Constant template mapping cannot omit logical source): no YARRRML version needed: The RML test case expects an error: a triples map without a logical source has a template without references, which RML Core does not count as constant-valued. YARRRML writes a template without references as a constant, so this error cannot occur in YARRRML: the case needs no YARRRML version.</li></ul></section></section><section id="rml-io"><h2>rml-io</h2><p>73 <a href="https://github.com/kg-construct/rml-io/tree/main/test-cases">RML test cases</a>, 66 after removing duplicates: 64 in YARRRML, 2 not expressible (expressivity that YARRRML lacks).</p><section class="case" id="YARRRMLTC-RML-RMLSTC0001a"><h3>YARRRMLTC-RML-RMLSTC0001a</h3><dl class="case-meta"><dt>Title</dt><dd>Source with UTF-8 encoding</dd><dt>Description</dt><dd>Test source with UTF-8 encoding</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/io/spec">#https://w3id.org/rml/io/spec</a></dd><dt>Also covers</dt><dd>RMLSTC0002a</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0001a">RMLSTC0001a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLSTC0001a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLSTC0001a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLSTC0001a-yarrrml"><pre>mappings:
   TriplesMap:
     sources:
       access: Friends.json
@@ -3356,12 +3339,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
                     rml:encoding rml:UTF-16 ;
                     rml:path &quot;Friends-UTF16.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3506,12 +3489,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
                     rml:compression rml:tarxz ;
                     rml:path &quot;Friends.json.tar.xz&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3547,12 +3530,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
                     rml:compression rml:targz ;
                     rml:path &quot;Friends.json.tar.gz&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3584,12 +3567,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends-NULL.csv&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3681,12 +3664,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
                         &quot;NULL&quot; ;
                     rml:path &quot;Friends-NULL.csv&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3736,12 +3719,12 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3787,12 +3770,12 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
                         rml:Source ;
                     rml:path &quot;./Friends.csv&quot; ;
                     rml:root rml:CurrentWorkingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3831,6 +3814,7 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
 &lt;#TriplesMap&gt; rml:logicalSource [ rml:iterator &quot;$[*]&quot; ;
             rml:referenceFormulation rml:JSONPath ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
@@ -3897,12 +3881,12 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.csv&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -3942,12 +3926,12 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.xml&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name/text()&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age/text()&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference &quot;age/text()&quot; ;
+            rml:predicateMap [ rml:constant foaf:age ] ],
+        [ rml:objectMap [ rml:reference &quot;name/text()&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{@id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -4014,28 +3998,30 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
 &lt;#TriplesMap&gt; rml:logicalSource [ rml:iterator &quot;$[*]&quot; ;
             rml:referenceFormulation rml:JSONPath ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
 &lt;#TriplesMap2&gt; rml:logicalSource [ rml:iterator &quot;$[*]&quot; ;
             rml:referenceFormulation rml:JSONPath ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path &quot;Friends2.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -4115,6 +4101,7 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
 &lt;#TriplesMap&gt; rml:logicalSource [ rml:iterator &quot;$[*]&quot; ;
             rml:referenceFormulation rml:JSONPath ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
@@ -4128,6 +4115,7 @@ INSERT INTO Friends VALUES (4, &#x27;Ross Geller&#x27;, 37);
 
 &lt;#TriplesMap2&gt; rml:logicalSource [ rml:referenceFormulation rml:CSV ;
             rml:source [ a rml:FilePath ;
+                    rml:encoding rml:UTF-8 ;
                     rml:path &quot;Friends.csv&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;age&quot; ;
@@ -5544,12 +5532,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -5625,13 +5613,13 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ;
-                    rml:logicalTarget &lt;#TargetDump1&gt; ] ] ;
+                    rml:logicalTarget &lt;#TargetDump1&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -5958,14 +5946,14 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
                             rml:logicalTarget &lt;#TargetDump1&gt; ] ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -6150,13 +6138,13 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:age ;
-                    rml:logicalTarget &lt;#TargetDump2&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+                    rml:logicalTarget &lt;#TargetDump2&gt; ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -6249,13 +6237,13 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -6448,14 +6436,14 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
-                    rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ;
-                    rml:logicalTarget &lt;#TargetDump1&gt; ] ] ;
+                    rml:logicalTarget &lt;#TargetDump1&gt; ] ],
+        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
+                    rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump3&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -6561,14 +6549,14 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:graphMap [ rml:constant ex:PeopleGraph ;
+    rml:predicateObjectMap [ rml:graphMap [ rml:constant ex:PeopleGraph ;
                     rml:logicalTarget &lt;#TargetDump2&gt; ] ;
             rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -6859,16 +6847,16 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:graphMap [ rml:constant ex:PeopleGraph ;
-                    rml:logicalTarget &lt;#TargetDump1&gt; ] ;
-            rml:objectMap [ rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
                             rml:logicalTarget &lt;#TargetDump2&gt; ] ;
                     rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:graphMap [ rml:constant ex:PeopleGraph ;
+                    rml:logicalTarget &lt;#TargetDump1&gt; ] ;
+            rml:objectMap [ rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -6957,15 +6945,15 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
-                    rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
                             rml:logicalTarget &lt;#TargetDump2&gt; ] ;
                     rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
+                    rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7059,16 +7047,16 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:graphMap [ rml:constant ex:PeopleGraph ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:graphMap [ rml:constant ex:PeopleGraph ;
                     rml:logicalTarget &lt;#TargetDump1&gt; ] ;
             rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
                             rml:logicalTarget &lt;#TargetDump2&gt; ] ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7165,15 +7153,15 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
+                    rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
                             rml:logicalTarget &lt;#TargetDump2&gt; ] ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
-                    rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7358,14 +7346,14 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
-                    rml:reference &quot;$.age&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
                     rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:logicalTarget &lt;#TargetDump2&gt; ;
+                    rml:reference &quot;$.age&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7566,19 +7554,19 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant &quot;nl&quot; ;
-                            rml:logicalTarget &lt;#TargetDump2&gt; ] ;
-                    rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:languageMap [ rml:constant &quot;en&quot; ;
                             rml:logicalTarget &lt;#TargetDump1&gt; ] ;
                     rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ],
+        [ rml:objectMap [ rml:languageMap [ rml:constant &quot;nl&quot; ;
+                            rml:logicalTarget &lt;#TargetDump2&gt; ] ;
+                    rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7679,7 +7667,10 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
                             rml:logicalTarget &lt;#TargetDump1&gt; ] ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
@@ -7688,10 +7679,7 @@ mappings:
                             rml:logicalTarget &lt;#TargetDump2&gt; ] ;
                     rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -7975,12 +7963,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8095,12 +8083,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8179,12 +8167,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8355,12 +8343,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8533,12 +8521,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8547,6 +8535,7 @@ mappings:
     rml:serialization formats:N-Quads ;
     rml:target [ a rml:FilePath,
                 rml:Target ;
+            rml:encoding rml:UTF-8 ;
             rml:path &quot;./dump1.nq&quot; ;
             rml:root rml:CurrentWorkingDirectory ] .
 
@@ -8774,12 +8763,12 @@ mappings:
             rml:source [ a rml:FilePath ;
                     rml:path &quot;Friends.json&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference &quot;$.name&quot; ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference &quot;$.age&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:logicalTarget &lt;#TargetDump1&gt; ;
             rml:template &quot;http://example.org/{$.id}&quot; ;
             rml:termType rml:IRI ] .
@@ -8967,7 +8956,7 @@ mappings:
     &quot;age&quot;: 37
   }
 ]
-</pre></div><div id="YARRRMLTC-RML-RMLTTC0006e-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump1.nq.tar.gz</code></p><p class="file-note">binary file, 336 bytes: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/rml-coverage/rml-io/RMLTTC0006e/dump1.nq.tar.gz">download</a></p></div></div></section><section id="rml-io-not-expressible"><h3>Not expressible in YARRRML: expressivity needed</h3><p>Valid RML that YARRRML cannot express: YARRRML lacks this expressivity (todo.csv #47).</p><ul><li><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0003">RMLSTC0003</a> (Source with query): reference formulation http://www.w3.org/ns/formats/SPARQL_Results_CSV</li><li><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0007d">RMLSTC0007d</a> (Source with XPath reference formulation with namespaces): reference formulation n796546583cb543808c9275ec13560dfeb3</li></ul></section></section><section id="rml-io-registry"><h2>rml-io-registry</h2><p>102 <a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases">RML test cases</a>, 99 after removing duplicates: 86 in YARRRML, 13 not expressible (expressivity that YARRRML lacks).</p><section class="case" id="YARRRMLTC-RML-RMLIOREGTC0001a"><h3>YARRRMLTC-RML-RMLIOREGTC0001a</h3><dl class="case-meta"><dt>Title</dt><dd>Access CSV file and read column value</dd><dt>Description</dt><dd>Access CSV file in a RML Logical Source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/io-registry/">#https://w3id.org/rml/io-registry/</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0001a">RMLIOREGTC0001a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLIOREGTC0001a-yarrrml"><pre>mappings:
+</pre></div><div id="YARRRMLTC-RML-RMLTTC0006e-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump1.nq.tar.gz</code></p><p class="file-note">binary file, 336 bytes: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/rml-coverage/rml-io/RMLTTC0006e/dump1.nq.tar.gz">download</a></p></div></div></section><section id="rml-io-not-expressible"><h3>Not expressible in YARRRML: expressivity needed</h3><p>Valid RML that YARRRML cannot express: YARRRML lacks this expressivity (todo.csv #47).</p><ul><li><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0003">RMLSTC0003</a> (Source with query): reference formulation http://www.w3.org/ns/formats/SPARQL_Results_CSV</li><li><a href="https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0007d">RMLSTC0007d</a> (Source with XPath reference formulation with namespaces): reference formulation _:b</li></ul></section></section><section id="rml-io-registry"><h2>rml-io-registry</h2><p>102 <a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases">RML test cases</a>, 99 after removing duplicates: 86 in YARRRML, 13 not expressible (expressivity that YARRRML lacks).</p><section class="case" id="YARRRMLTC-RML-RMLIOREGTC0001a"><h3>YARRRMLTC-RML-RMLIOREGTC0001a</h3><dl class="case-meta"><dt>Title</dt><dd>Access CSV file and read column value</dd><dt>Description</dt><dd>Access CSV file in a RML Logical Source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/io-registry/">#https://w3id.org/rml/io-registry/</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0001a">RMLIOREGTC0001a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLIOREGTC0001a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLIOREGTC0001a-yarrrml"><pre>mappings:
   TriplesMap1:
     sources:
       access: student.csv
@@ -9193,11 +9182,11 @@ Venus
             rml:source [ a rml:FilePath ;
                     rml:path &quot;student.xml&quot; ;
                     rml:root rml:CurrentWorkingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;@amount&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;@amount&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:owes ] ] ;
+            rml:predicateMap [ rml:constant ex:owes ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{@fname};{@lname}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -9523,14 +9512,14 @@ INSERT INTO student values (&#x27;10&#x27;, &#x27;Venus&#x27;);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;\&quot;Name\&quot;&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;\&quot;ID\&quot;&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference &quot;\&quot;Name\&quot;&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;\&quot;ID\&quot;&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{\&quot;ID\&quot;}/{\&quot;Name\&quot;}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -9806,17 +9795,17 @@ INSERT INTO student values (&#x27;10&#x27;, &#x27;Venus&#x27;, &#x27;Williams&#x
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;amount&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;amount&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -10024,15 +10013,15 @@ INSERT INTO Student (ID, Name, Sport) VALUES (20,&#x27;Demi Moore&#x27;, NULL);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ],
-        [ rml:objectMap [ rml:template &quot;http://example.com/{Sport_ID}/{Description}&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.com/{Sport_ID}/{Description}&quot; ;
                     rml:termType rml:IRI ] ;
             rml:predicateMap [ rml:constant ex:plays ] ],
         [ rml:objectMap [ rml:reference &quot;LastName&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
         [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ] ;
@@ -10048,12 +10037,12 @@ INSERT INTO Student (ID, Name, Sport) VALUES (20,&#x27;Demi Moore&#x27;, NULL);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;ID&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Description&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;Description&quot; ;
+            rml:predicateMap [ rml:constant ex:description ] ],
+        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:description ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{ID}/{Description}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -10199,12 +10188,12 @@ INSERT INTO Student_Sport (ID_Student, ID_Sport) VALUES (12,111);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Description&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:description ] ],
-        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference &quot;Description&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:description ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/sport/{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -10313,17 +10302,17 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;amount&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}_{amount}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -10334,17 +10323,17 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;city&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#city&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;fname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/base/Lives&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;city&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#city&gt; ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/base/Lives&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}_{city}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -10488,17 +10477,17 @@ INSERT INTO LIKES (id, likeType, likedObj) VALUES (7369, &#x27;Watching&#x27;, &
     rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Sex&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:gender ] ],
-        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;LastName&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
         [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient/{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -10577,12 +10566,12 @@ X&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E50000001
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Weight&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:weight ] ],
-        [ rml:objectMap [ rml:reference &quot;Height&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Height&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:height ] ],
+        [ rml:objectMap [ rml:reference &quot;Weight&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:weight ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
@@ -10656,14 +10645,14 @@ X&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E50000001
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;BirthDate&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;EntranceDate&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:entrancedate ] ],
+        [ rml:objectMap [ rml:reference &quot;BirthDate&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:birthdate ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;EntranceDate&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:entrancedate ] ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -10733,11 +10722,11 @@ X&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E50000001
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;PaidInAdvance&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;PaidInAdvance&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:paid ] ] ;
+            rml:predicateMap [ rml:constant ex:paid ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -10806,11 +10795,11 @@ X&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E50000001
                     d2rq:jdbcDriver &quot;com.mysql.cj.jdbc.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;root&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;data:image/png;hex,{Photo}&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:template &quot;data:image/png;hex,{Photo}&quot; ;
                     rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:photo ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant ex:photo ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -11381,17 +11370,17 @@ INSERT INTO student values (&#x27;10&#x27;, &#x27;Venus&#x27;, &#x27;Williams&#x
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;amount&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;amount&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -11596,18 +11585,18 @@ INSERT INTO Student (ID, Name, Sport) VALUES (20,&#x27;Demi Moore&#x27;, NULL);
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;id&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:lastName ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.com/{sport_id}/{description}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant ex:plays ] ],
         [ rml:objectMap [ rml:reference &quot;firstname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:firstName ] ],
-        [ rml:objectMap [ rml:template &quot;http://example.com/{sport_id}/{description}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:plays ] ] ;
+        [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference &quot;id&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{id}/{firstname};{lastname}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -11752,12 +11741,12 @@ INSERT INTO Student_Sport (ID_Student, ID_Sport) VALUES (12,111);
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;firstname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ],
-        [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
+            rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference &quot;firstname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:lastName ] ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/student/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -11879,17 +11868,17 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;amount&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference &quot;amount&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}_{amount}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -11900,15 +11889,15 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;fname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;city&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#city&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;fname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
         [ rml:objectMap [ rml:constant &lt;http://example.com/base/Lives&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}_{city}&quot; ;
@@ -12049,20 +12038,20 @@ INSERT INTO LIKES (id, likeType, likedObj) VALUES (7369, &#x27;Watching&#x27;, &
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;id&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference &quot;lastname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference &quot;firstname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
         [ rml:objectMap [ rml:reference &quot;sex&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:gender ] ],
-        [ rml:objectMap [ rml:reference &quot;id&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;firstname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient/{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -12366,11 +12355,11 @@ VALUES (12,&#x27;Chandler&#x27;,&#x27;Bing&#x27;,&#x27;male&#x27;,90.31,1.76,&#x
                     d2rq:jdbcDriver &quot;org.postgresql.Driver&quot; ;
                     d2rq:password &quot;&quot; ;
                     d2rq:username &quot;postgres&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:template &quot;data:image/png;hex,{photo}&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;data:image/png;hex,{photo}&quot; ;
                     rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:photo ] ] ;
+            rml:predicateMap [ rml:constant ex:photo ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -12725,12 +12714,12 @@ INSERT INTO student values (&#x27;10&#x27;, &#x27;Venus&#x27;);
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;\&quot;Name\&quot;&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference &quot;\&quot;ID\&quot;&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;\&quot;ID\&quot;&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference &quot;\&quot;Name\&quot;&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{\&quot;ID\&quot;}/{\&quot;Name\&quot;}&quot; ;
@@ -13172,18 +13161,18 @@ INSERT INTO Student (ID, Name, Sport) VALUES (20,&#x27;Demi Moore&#x27;, NULL);
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;ID&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.com/{Sport_ID}/{Description}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant ex:plays ] ],
         [ rml:objectMap [ rml:reference &quot;LastName&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
-        [ rml:objectMap [ rml:template &quot;http://example.com/{Sport_ID}/{Description}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:plays ] ] ;
+        [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
+        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{ID}/{FirstName};{LastName}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -13196,12 +13185,12 @@ INSERT INTO Student (ID, Name, Sport) VALUES (20,&#x27;Demi Moore&#x27;, NULL);
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;ID&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Description&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference &quot;Description&quot; ;
+            rml:predicateMap [ rml:constant ex:description ] ],
+        [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:description ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{ID}/{Description}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -13458,12 +13447,12 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:username &quot;sa&quot; ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:constant &lt;http://example.com/base/IOUs&gt; ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;fname&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;amount&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#amount&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;fname&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
         [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ] ;
@@ -13477,17 +13466,17 @@ INSERT INTO student_sport values (&#x27;12&#x27;,&#x27;111&#x27;);
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;city&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#city&gt; ] ],
-        [ rml:objectMap [ rml:reference &quot;fname&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;fname&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#fname&gt; ] ],
-        [ rml:objectMap [ rml:constant &lt;http://example.com/base/Lives&gt; ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference &quot;lname&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#lname&gt; ] ],
+        [ rml:objectMap [ rml:reference &quot;city&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant &lt;http://example.com/base/IOUs#city&gt; ] ],
+        [ rml:objectMap [ rml:constant &lt;http://example.com/base/Lives&gt; ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;{fname}_{lname}_{city}&quot; ;
             rml:termType rml:BlankNode ] .
 
@@ -13627,18 +13616,18 @@ INSERT INTO LIKES (id, likeType, likedObj) VALUES (7369, &#x27;Watching&#x27;, &
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Sex&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ],
+            rml:predicateMap [ rml:constant ex:gender ] ],
         [ rml:objectMap [ rml:reference &quot;LastName&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
-        [ rml:objectMap [ rml:reference &quot;Sex&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:gender ] ],
         [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference &quot;FirstName&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient/{ID}&quot; ;
@@ -13719,14 +13708,14 @@ CAST(&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E5000
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;Height&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Height&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:height ] ],
         [ rml:objectMap [ rml:reference &quot;Weight&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:weight ] ] ;
+            rml:predicateMap [ rml:constant ex:weight ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -13948,11 +13937,11 @@ CAST(&#x27;89504E470D0A1A0A0000000D49484452000000050000000508060000008D6F26E5000
                     d2rq:jdbcDriver &quot;com.microsoft.sqlserver.jdbc.SQLServerDriver&quot; ;
                     d2rq:password &quot;YourSTRONG!Passw0rd;&quot; ;
                     d2rq:username &quot;sa&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;data:image/png;hex,{Photo}&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:template &quot;data:image/png;hex,{Photo}&quot; ;
                     rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:photo ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant ex:photo ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/Patient{ID}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -14015,14 +14004,14 @@ VALUES (12,&#x27;Chandler&#x27;,&#x27;Bing&#x27;,&#x27;male&#x27;,90.31,1.76,&#x
                     csvw:dialect [ a csvw:Dialect ;
                             csvw:delimiter &quot;;&quot; ] ;
                     csvw:url &quot;student.csv&quot; ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference &quot;Name&quot; ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;Name&quot; ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:reference &quot;ID&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.com/{ID}/{Name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -14074,7 +14063,7 @@ VALUES (12,&#x27;Chandler&#x27;,&#x27;Bing&#x27;,&#x27;male&#x27;,90.31,1.76,&#x
 &lt;http://example.com/10/Venus&gt; &lt;http://example.com/id&gt; &quot;10&quot; .
 &lt;http://example.com/10/Venus&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
 
-</pre></div></div></section><section id="rml-io-registry-not-expressible"><h3>Not expressible in YARRRML: expressivity needed</h3><p>Valid RML that YARRRML cannot express: YARRRML lacks this expressivity (todo.csv #47).</p><ul><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0003d">RMLIOREGTC0003d</a> (XML Namespace): reference formulation n718573adbbca40eeb90f8851bdfc4784b2</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0007a">RMLIOREGTC0007a</a> (Access JSON file as DCAT Dataset): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0008a">RMLIOREGTC0008a</a> (Access JSON API over HTTP): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0009a">RMLIOREGTC0009a</a> (Access a JSON over Kafka): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0010a">RMLIOREGTC0010a</a> (Access a JSON over MQTT): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0011a">RMLIOREGTC0011a</a> (Access a SPARQL triplestore): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012a">RMLIOREGTC0012a</a> (Access a CSVW file): not converted: _:na03e2ebd085c4f7e9d9325d09ec30017b1 csvw:encoding &quot;UTF-8&quot;; _:na03e2ebd085c4f7e9d9325d09ec30017b1 csvw:header &quot;true&quot;^^xsd:boolean</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012b">RMLIOREGTC0012b</a> (CSVW null value): not converted: &lt;http://example.com/base/#CSVW_source&gt; csvw:null &quot;NULL&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012d">RMLIOREGTC0012d</a> (CSVW trim): not converted: _:n109d41a0149e40d68fca10e2adf9458fb7 csvw:trim &quot;true&quot;^^xsd:boolean</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012e">RMLIOREGTC0012e</a> (CSVW comment): not converted: _:n94ca003bc77b4138b4b6967fd93c390fb7 csvw:commentPrefix &quot;#&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012f">RMLIOREGTC0012f</a> (CSVW encoding): not converted: _:n840b1bb9c2154c14bad31b8cd73df188b7 csvw:encoding &quot;UTF-16&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012h">RMLIOREGTC0012h</a> (CSVW BOM): not converted: &lt;http://example.com/ns##LogicalSourceGrant&gt; rdf:type rml:BaseSource</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012i">RMLIOREGTC0012i</a> (CSVW Quote Character): not converted: _:ncbfe10cfda4146aa8a64b6d5651a84d7b7 csvw:quoteChar &quot;&#x27;&quot;</li></ul></section></section><section id="rml-cc"><h2>rml-cc</h2><p>35 <a href="https://github.com/kg-construct/rml-cc/tree/main/test-cases">RML test cases</a>, 28 after removing duplicates: 28 in YARRRML.</p><section class="case" id="YARRRMLTC-RML-RMLTC-CC-0001-Alt"><h3>YARRRMLTC-RML-RMLTC-CC-0001-Alt</h3><dl class="case-meta"><dt>Title</dt><dd>Generate a rdf:Alt as an object</dd><dt>Description</dt><dd>Tests if a rdf:Alt is generated as an object</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/cc/spec">#https://w3id.org/rml/cc/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-cc/tree/main/test-cases/RMLTC-CC-0001-Alt">RMLTC-CC-0001-Alt</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/base/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLTC-CC-0001-Alt-yarrrml"><pre>mappings:
+</pre></div></div></section><section id="rml-io-registry-not-expressible"><h3>Not expressible in YARRRML: expressivity needed</h3><p>Valid RML that YARRRML cannot express: YARRRML lacks this expressivity (todo.csv #47).</p><ul><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0003d">RMLIOREGTC0003d</a> (XML Namespace): reference formulation _:b</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0007a">RMLIOREGTC0007a</a> (Access JSON file as DCAT Dataset): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0008a">RMLIOREGTC0008a</a> (Access JSON API over HTTP): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0009a">RMLIOREGTC0009a</a> (Access a JSON over Kafka): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0010a">RMLIOREGTC0010a</a> (Access a JSON over MQTT): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0011a">RMLIOREGTC0011a</a> (Access a SPARQL triplestore): source that is not a file, a CSVW table or a database</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012a">RMLIOREGTC0012a</a> (Access a CSVW file): not converted: _:b csvw:encoding &quot;UTF-8&quot;; _:b csvw:header &quot;true&quot;^^xsd:boolean</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012b">RMLIOREGTC0012b</a> (CSVW null value): not converted: &lt;http://example.com/base/#CSVW_source&gt; csvw:null &quot;NULL&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012d">RMLIOREGTC0012d</a> (CSVW trim): not converted: _:b csvw:trim &quot;true&quot;^^xsd:boolean</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012e">RMLIOREGTC0012e</a> (CSVW comment): not converted: _:b csvw:commentPrefix &quot;#&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012f">RMLIOREGTC0012f</a> (CSVW encoding): not converted: _:b csvw:encoding &quot;UTF-16&quot;</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012h">RMLIOREGTC0012h</a> (CSVW BOM): not converted: &lt;http://example.com/ns##LogicalSourceGrant&gt; rdf:type rml:BaseSource</li><li><a href="https://github.com/kg-construct/rml-io-registry/tree/main/test-cases/RMLIOREGTC0012i">RMLIOREGTC0012i</a> (CSVW Quote Character): not converted: _:b csvw:quoteChar &quot;&#x27;&quot;</li></ul></section></section><section id="rml-cc"><h2>rml-cc</h2><p>35 <a href="https://github.com/kg-construct/rml-cc/tree/main/test-cases">RML test cases</a>, 28 after removing duplicates: 28 in YARRRML.</p><section class="case" id="YARRRMLTC-RML-RMLTC-CC-0001-Alt"><h3>YARRRMLTC-RML-RMLTC-CC-0001-Alt</h3><dl class="case-meta"><dt>Title</dt><dd>Generate a rdf:Alt as an object</dd><dt>Description</dt><dd>Tests if a rdf:Alt is generated as an object</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/cc/spec">#https://w3id.org/rml/cc/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-cc/tree/main/test-cases/RMLTC-CC-0001-Alt">RMLTC-CC-0001-Alt</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/base/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLTC-CC-0001-Alt-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLTC-CC-0001-Alt-yarrrml"><pre>mappings:
   TM:
     sources:
       access: data.json
@@ -16337,11 +16326,11 @@ _:genidx1 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www
                                                     rml:functionMap [ rml:constant grel:string_replace ] ;
                                                     rml:input [ rml:inputValueMap [ rml:constant &quot;-&quot; ] ;
                                                             rml:parameterMap [ rml:constant grel:param_replace ] ],
-                                                        [ rml:inputValueMap [ rml:constant &quot; &quot; ] ;
-                                                            rml:parameterMap [ rml:constant grel:param_find ] ],
                                                         [ rml:inputValueMap [ rml:reference &quot;Name&quot; ;
                                                                     rml:termType rml:Literal ] ;
-                                                            rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
+                                                            rml:parameterMap [ rml:constant grel:valueParam ] ],
+                                                        [ rml:inputValueMap [ rml:constant &quot; &quot; ] ;
+                                                            rml:parameterMap [ rml:constant grel:param_find ] ] ] ;
                                             rml:returnMap [ rml:constant grel:stringOut ] ] ;
                                     rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                     rml:returnMap [ rml:constant grel:stringOut ] ] ;
@@ -16416,11 +16405,11 @@ _:genidx1 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www
                     rml:path &quot;student.csv&quot; ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:string_substring ] ;
-                                    rml:input [ rml:inputValueMap [ rml:reference &quot;Type&quot; ;
+                                    rml:input [ rml:inputValueMap [ rml:constant &quot;0&quot; ] ;
+                                            rml:parameterMap [ rml:constant grel:p_int_i_from ] ],
+                                        [ rml:inputValueMap [ rml:reference &quot;Type&quot; ;
                                                     rml:termType rml:Literal ] ;
-                                            rml:parameterMap [ rml:constant grel:valueParam ] ],
-                                        [ rml:inputValueMap [ rml:constant &quot;0&quot; ] ;
-                                            rml:parameterMap [ rml:constant grel:p_int_i_from ] ] ] ;
+                                            rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                             rml:returnMap [ rml:constant grel:stringOut ] ] ;
                     rml:reference &quot;Name&quot; ;
                     rml:termType rml:Literal ] ;
@@ -16649,14 +16638,14 @@ _:genidx1 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www
 
 &lt;#TriplesMap1&gt; rml:predicateObjectMap [ rml:objectMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:toUppercase ] ;
                             rml:input [ rml:inputValueMap [ rml:reference &quot;name&quot; ;
-                                            rml:termType rml:Literal ] ;
+                                            rml:termType rml:IRI ] ;
                                     rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                     rml:languageMap [ rml:constant &quot;fr-BE&quot; ] ;
                     rml:returnMap [ rml:constant grel:stringOut ] ] ;
             rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:constant &lt;http://example.com/Gaston&gt; ] .
 
-</pre></div></div></section></section><section id="rml-lv"><h2>rml-lv</h2><p>41 <a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases">RML test cases</a>, 40 after removing duplicates: 39 in YARRRML, 1 for invalid RML (expressivity that YARRRML does not need).</p><section class="case" id="YARRRMLTC-RML-RMLLVTC0000a"><h3>YARRRMLTC-RML-RMLLVTC0000a</h3><dl class="case-meta"><dt>Title</dt><dd>Logical view on JSON source</dd><dt>Description</dt><dd>Test a view on a hierarchical source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/lv/spec">#https://w3id.org/rml/lv/spec</a></dd><dt>Also covers</dt><dd>RMLLVTC0001a</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0000a">RMLLVTC0000a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLLVTC0000a-yarrrml"><pre>sources:
+</pre></div></div></section></section><section id="rml-lv"><h2>rml-lv</h2><p>41 <a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases">RML test cases</a>, 40 after removing duplicates: 38 in YARRRML, 2 for invalid RML (expressivity that YARRRML does not need).</p><section class="case" id="YARRRMLTC-RML-RMLLVTC0000a"><h3>YARRRMLTC-RML-RMLLVTC0000a</h3><dl class="case-meta"><dt>Title</dt><dd>Logical view on JSON source</dd><dt>Description</dt><dd>Test a view on a hierarchical source</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/lv/spec">#https://w3id.org/rml/lv/spec</a></dd><dt>Also covers</dt><dd>RMLLVTC0001a</dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0000a">RMLLVTC0000a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-input">Input</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0000a-output">Output</a></li></ul><div id="YARRRMLTC-RML-RMLLVTC0000a-yarrrml"><pre>sources:
   jsonView:
     viewOn: jsonSource
     fields:
@@ -16879,11 +16868,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:constant &quot;human&quot; ;
-            rml:fieldName &quot;race&quot; ] ;
+            rml:fieldName &quot;race&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0001b-input"><p class="input-file"><code>people.json</code></p><pre>{
@@ -16950,11 +16939,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;fullName&quot; ;
-            rml:template &quot;{$.name} {$.lastName}&quot; ] ;
+            rml:template &quot;{$.name} {$.lastName}&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0001c-input"><p class="input-file"><code>people.json</code></p><pre>{
@@ -17100,15 +17089,15 @@ mappings:
             rml:root rml:MappingDirectory ] .
 
 &lt;#jsonView&gt; a rml:LogicalView ;
-    rml:field [ a rml:IterableField ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ],
+        [ a rml:IterableField ;
             rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;type&quot; ;
                     rml:reference &quot;$.type&quot; ] ;
             rml:fieldName &quot;item&quot; ;
-            rml:iterator &quot;$.items[*]&quot; ],
-        [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ] ;
+            rml:iterator &quot;$.items[*]&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0002a-input"><p class="input-file"><code>people.json</code></p><pre>{
@@ -17281,15 +17270,15 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:IterableField ;
-            rml:field [ a rml:ExpressionField ;
-                    rml:fieldName &quot;type&quot; ;
-                    rml:reference &quot;$.type&quot; ],
-                [ a rml:IterableField ;
+            rml:field [ a rml:IterableField ;
                     rml:field [ a rml:ExpressionField ;
                             rml:fieldName &quot;weight&quot; ;
                             rml:reference &quot;$.weight&quot; ] ;
                     rml:fieldName &quot;measures&quot; ;
-                    rml:iterator &quot;$.measures&quot; ] ;
+                    rml:iterator &quot;$.measures&quot; ],
+                [ a rml:ExpressionField ;
+                    rml:fieldName &quot;type&quot; ;
+                    rml:reference &quot;$.type&quot; ] ;
             rml:fieldName &quot;item&quot; ;
             rml:iterator &quot;$.items[*]&quot; ],
         [ a rml:ExpressionField ;
@@ -17520,11 +17509,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;item&quot; ;
-            rml:reference &quot;$.items[*]&quot; ] ;
+            rml:reference &quot;$.items[*]&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0003c-input"><p class="input-file"><code>people.json</code></p><pre>{
@@ -18179,13 +18168,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{name}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{name}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18197,11 +18186,11 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;birthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;birthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;jsonItem&quot; ;
                     rml:reference &quot;item&quot; ] ;
@@ -18309,13 +18298,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{csv2Id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18327,11 +18316,11 @@ mappings:
 
 &lt;#additionalCsvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;id&quot; ;
-            rml:reference &quot;id&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;id&quot; ;
+            rml:reference &quot;id&quot; ] ;
     rml:viewOn &lt;#additionalCsvSource&gt; .
 
 &lt;#csvSource&gt; rml:referenceFormulation rml:CSV ;
@@ -18466,13 +18455,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{csv2Id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18484,11 +18473,11 @@ mappings:
 
 &lt;#additionalCsvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;id&quot; ;
-            rml:reference &quot;id&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;id&quot; ;
+            rml:reference &quot;id&quot; ] ;
     rml:viewOn &lt;#additionalCsvSource&gt; .
 
 &lt;#csvSource&gt; rml:referenceFormulation rml:CSV ;
@@ -18527,11 +18516,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;item&quot; ;
-            rml:reference &quot;$.items[*]&quot; ] ;
+            rml:reference &quot;$.items[*]&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0006d-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
@@ -18621,13 +18610,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{csv2Id}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{csv2Id}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18639,11 +18628,11 @@ mappings:
 
 &lt;#additionalCsvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;id&quot; ;
-            rml:reference &quot;id&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;id&quot; ;
+            rml:reference &quot;id&quot; ] ;
     rml:viewOn &lt;#additionalCsvSource&gt; .
 
 &lt;#csvSource&gt; rml:referenceFormulation rml:CSV ;
@@ -18654,23 +18643,23 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;birthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;birthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
-                    rml:fieldName &quot;jsonItem&quot; ;
-                    rml:reference &quot;item&quot; ] ;
-            rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
-                    rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
-            rml:parentLogicalView &lt;#jsonView&gt; ],
-        [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;csv2Id&quot; ;
                     rml:reference &quot;id&quot; ] ;
             rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
                     rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
-            rml:parentLogicalView &lt;#additionalCsvView&gt; ] ;
+            rml:parentLogicalView &lt;#additionalCsvView&gt; ],
+        [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName &quot;jsonItem&quot; ;
+                    rml:reference &quot;item&quot; ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
+                    rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
+            rml:parentLogicalView &lt;#jsonView&gt; ] ;
     rml:viewOn &lt;#csvSource&gt; .
 
 &lt;#jsonSource&gt; rml:iterator &quot;$.people[*]&quot; ;
@@ -18682,11 +18671,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;item&quot; ;
-            rml:reference &quot;$.items[*]&quot; ] ;
+            rml:reference &quot;$.items[*]&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0006e-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
@@ -18758,13 +18747,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{#}/item/{jsonItem.#}/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{#}/item/{jsonItem.#}/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{#}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18776,11 +18765,11 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;birthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;birthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;jsonItem&quot; ;
                     rml:reference &quot;item&quot; ] ;
@@ -18798,11 +18787,11 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;item&quot; ;
-            rml:reference &quot;$.items[*]&quot; ] ;
+            rml:reference &quot;$.items[*]&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0006f-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
@@ -18865,13 +18854,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapItem&gt; rml:logicalSource &lt;#mixedCSVView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;items.item.type&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasType ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
                     rml:reference &quot;items.item.weight&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasWeight ] ],
-        [ rml:objectMap [ rml:reference &quot;items.item.type&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasType ] ] ;
+            rml:predicateMap [ rml:constant :hasWeight ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/item_{#}_{items.item.#}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -18960,21 +18949,21 @@ mappings:
 
 &lt;#mixedCSVView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
             rml:field [ a rml:IterableField ;
                     rml:field [ a rml:ExpressionField ;
-                            rml:fieldName &quot;type&quot; ;
-                            rml:reference &quot;$.type&quot; ],
-                        [ a rml:ExpressionField ;
                             rml:fieldName &quot;weight&quot; ;
-                            rml:reference &quot;$.weight&quot; ] ;
+                            rml:reference &quot;$.weight&quot; ],
+                        [ a rml:ExpressionField ;
+                            rml:fieldName &quot;type&quot; ;
+                            rml:reference &quot;$.type&quot; ] ;
                     rml:fieldName &quot;itemJson&quot; ;
                     rml:iterator &quot;$&quot; ;
                     rml:referenceFormulation rml:JSONPath ] ;
             rml:fieldName &quot;item&quot; ;
-            rml:reference &quot;item&quot; ],
-        [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;item&quot; ] ;
     rml:viewOn &lt;#mixedCSVSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0007b-input"><p class="input-file"><code>people.csv</code></p><pre>name,item
@@ -19020,13 +19009,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapItem&gt; rml:logicalSource &lt;#mixedJSONView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;items.item.type&quot; ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant :hasType ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ] ;
                     rml:reference &quot;items.item.weight&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasWeight ] ],
-        [ rml:objectMap [ rml:reference &quot;items.item.type&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasType ] ] ;
+            rml:predicateMap [ rml:constant :hasWeight ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/item_{#}_{items.item.#}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -19039,6 +19028,9 @@ mappings:
 
 &lt;#mixedJSONView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
+            rml:fieldName &quot;name&quot; ;
+            rml:reference &quot;$.name&quot; ],
+        [ a rml:ExpressionField ;
             rml:field [ a rml:IterableField ;
                     rml:field [ a rml:ExpressionField ;
                             rml:fieldName &quot;weight&quot; ;
@@ -19049,10 +19041,7 @@ mappings:
                     rml:fieldName &quot;item&quot; ;
                     rml:referenceFormulation rml:CSV ] ;
             rml:fieldName &quot;items&quot; ;
-            rml:reference &quot;$.items&quot; ],
-        [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.name&quot; ] ;
+            rml:reference &quot;$.items&quot; ] ;
     rml:viewOn &lt;#mixedJSONSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0007c-input"><p class="input-file"><code>people.json</code></p><pre>{
@@ -19161,13 +19150,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{name}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;birthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{name}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{name}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -19201,11 +19190,11 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;birthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;birthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:leftJoin [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;jsonItem&quot; ;
                     rml:reference &quot;item&quot; ] ;
@@ -19313,60 +19302,6 @@ mappings:
     }
   ]
 }
-</pre></div></div></section><section class="case" id="YARRRMLTC-RML-RMLLVTC0009a"><h3>YARRRMLTC-RML-RMLLVTC0009a</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>Name collision: between Fields with the same Parent</dd><dt>Description</dt><dd>Test a name collision between fields with the same parent</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/lv/spec">#https://w3id.org/rml/lv/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0009a">RMLLVTC0009a</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLLVTC0009a-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0009a-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0009a-input">Input</a></li></ul><div id="YARRRMLTC-RML-RMLLVTC0009a-yarrrml"><pre>sources:
-  jsonView:
-    viewOn: jsonSource
-    fields:
-      name: $($.familyName)
-  jsonSource:
-    access: people.json
-    referenceFormulation: jsonpath
-    iterator: $.people[*]
-mappings:
-  triplesMapPerson:
-    sources: jsonView
-    subjects: http://example.org/person/$(name)
-    predicateobjects:
-    - predicates: http://example.org/hasName
-      objects: $(name)
-</pre></div><div id="YARRRMLTC-RML-RMLLVTC0009a-rml"><pre>@prefix : &lt;http://example.org/&gt; .
-@prefix rml: &lt;http://w3id.org/rml/&gt; .
-
-&lt;#triplesMapPerson&gt; rml:logicalSource &lt;#jsonView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference &quot;name&quot; ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasName ] ] ;
-    rml:subjectMap [ rml:template &quot;http://example.org/person/{name}&quot; ;
-            rml:termType rml:IRI ] .
-
-&lt;#jsonSource&gt; rml:iterator &quot;$.people[*]&quot; ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:source [ a rml:FilePath,
-                rml:Source ;
-            rml:path &quot;people.json&quot; ;
-            rml:root rml:MappingDirectory ] .
-
-&lt;#jsonView&gt; a rml:LogicalView ;
-    rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.familyName&quot; ],
-        [ a rml:ExpressionField ;
-            rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;$.givenName&quot; ] ;
-    rml:viewOn &lt;#jsonSource&gt; .
-
-</pre></div><div id="YARRRMLTC-RML-RMLLVTC0009a-input"><p class="input-file"><code>people.json</code></p><pre>{
-  &quot;people&quot;: [
-    {
-      &quot;givenName&quot;: &quot;Alice&quot;,
-      &quot;familyName&quot;: &quot;Smith&quot;
-    },
-    {
-      &quot;givenName&quot;: &quot;Bob&quot;,
-      &quot;familyName&quot;: &quot;Johnson&quot;
-    }
-  ]
-}
 </pre></div></div></section><section class="case" id="YARRRMLTC-RML-RMLLVTC0009b"><h3>YARRRMLTC-RML-RMLLVTC0009b</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>Name collision: caused by Field from a Join</dd><dt>Description</dt><dd>Test a name collision caused by a field from a join</dd><dt>Specification</dt><dd><a href="https://w3id.org/rml/lv/spec">#https://w3id.org/rml/lv/spec</a></dd><dt>RML test case</dt><dd><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0009b">RMLLVTC0009b</a></dd><dt>Default base IRI</dt><dd><code>http://example.com/</code></dd><dt>Error expected?</dt><dd>No</dd><dt>Error expected when running the rules?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-RML-RMLLVTC0009b-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0009b-rml">RML</a></li><li><a href="#YARRRMLTC-RML-RMLLVTC0009b-input">Input</a></li></ul><div id="YARRRMLTC-RML-RMLLVTC0009b-yarrrml"><pre>sources:
   csvView:
     viewOn: csvSource
@@ -19421,11 +19356,11 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;birthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;birthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:leftJoin [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;name&quot; ;
                     rml:reference &quot;familyName&quot; ] ;
@@ -19554,23 +19489,23 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;id&quot; ;
-            rml:reference &quot;id&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;name&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;id&quot; ;
+            rml:reference &quot;id&quot; ] ;
     rml:leftJoin [ rml:field [ a rml:ExpressionField ;
-                    rml:fieldName &quot;item&quot; ;
-                    rml:reference &quot;jsonitem&quot; ] ;
-            rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
-                    rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
-            rml:parentLogicalView &lt;#jsonView&gt; ],
-        [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;item&quot; ;
                     rml:reference &quot;csvitem&quot; ] ;
             rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
                     rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
-            rml:parentLogicalView &lt;#additionalCsvView&gt; ] ;
+            rml:parentLogicalView &lt;#additionalCsvView&gt; ],
+        [ rml:field [ a rml:ExpressionField ;
+                    rml:fieldName &quot;item&quot; ;
+                    rml:reference &quot;jsonitem&quot; ] ;
+            rml:joinCondition [ rml:childMap [ rml:reference &quot;name&quot; ] ;
+                    rml:parentMap [ rml:reference &quot;name&quot; ] ] ;
+            rml:parentLogicalView &lt;#jsonView&gt; ] ;
     rml:viewOn &lt;#csvSource&gt; .
 
 &lt;#jsonSource&gt; rml:iterator &quot;$.people[*]&quot; ;
@@ -19655,13 +19590,13 @@ mappings:
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 &lt;#triplesMapPerson&gt; rml:logicalSource &lt;#csvView&gt; ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template &quot;http://example.org/person/{csvName}/item/{jsonItem}&quot; ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant :hasItem ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:gYear ] ;
                     rml:reference &quot;csvBirthyear&quot; ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant :hasBirthYear ] ] ;
+            rml:predicateMap [ rml:constant :hasBirthYear ] ],
+        [ rml:objectMap [ rml:template &quot;http://example.org/person/{csvName}/item/{jsonItem}&quot; ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant :hasItem ] ] ;
     rml:subjectMap [ rml:template &quot;http://example.org/person/{csvName}&quot; ;
             rml:termType rml:IRI ] .
 
@@ -19793,18 +19728,18 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;csvBirthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;csvName&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;csvBirthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
                     rml:fieldName &quot;jsonItem&quot; ;
                     rml:reference &quot;jsonItem&quot; ] ;
-            rml:joinCondition [ rml:childMap [ rml:reference &quot;csvName&quot; ] ;
-                    rml:parentMap [ rml:reference &quot;jsonName&quot; ] ],
-                [ rml:childMap [ rml:constant &quot;human&quot; ] ;
-                    rml:parentMap [ rml:reference &quot;jsonRace&quot; ] ] ;
+            rml:joinCondition [ rml:childMap [ rml:constant &quot;human&quot; ] ;
+                    rml:parentMap [ rml:reference &quot;jsonRace&quot; ] ],
+                [ rml:childMap [ rml:reference &quot;csvName&quot; ] ;
+                    rml:parentMap [ rml:reference &quot;jsonName&quot; ] ] ;
             rml:parentLogicalView &lt;#jsonView&gt; ] ;
     rml:viewOn &lt;#csvSource&gt; .
 
@@ -19820,11 +19755,11 @@ mappings:
             rml:fieldName &quot;jsonRace&quot; ;
             rml:reference &quot;$.race&quot; ],
         [ a rml:ExpressionField ;
-            rml:fieldName &quot;jsonItem&quot; ;
-            rml:reference &quot;$.items[*]&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;jsonName&quot; ;
-            rml:reference &quot;$.name&quot; ] ;
+            rml:reference &quot;$.name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;jsonItem&quot; ;
+            rml:reference &quot;$.items[*]&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0010b-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
@@ -19941,14 +19876,14 @@ mappings:
 
 &lt;#jsonView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;jsonItem&quot; ;
-            rml:reference &quot;$.items[*]&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;jsonLastName&quot; ;
             rml:reference &quot;$.lastName&quot; ],
         [ a rml:ExpressionField ;
             rml:fieldName &quot;jsonFirstName&quot; ;
-            rml:reference &quot;$.firstName&quot; ] ;
+            rml:reference &quot;$.firstName&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;jsonItem&quot; ;
+            rml:reference &quot;$.items[*]&quot; ] ;
     rml:viewOn &lt;#jsonSource&gt; .
 
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0010c-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
@@ -20137,11 +20072,11 @@ mappings:
 
 &lt;#csvView&gt; a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName &quot;csvBirthyear&quot; ;
-            rml:reference &quot;birthyear&quot; ],
-        [ a rml:ExpressionField ;
             rml:fieldName &quot;csvName&quot; ;
-            rml:reference &quot;name&quot; ] ;
+            rml:reference &quot;name&quot; ],
+        [ a rml:ExpressionField ;
+            rml:fieldName &quot;csvBirthyear&quot; ;
+            rml:reference &quot;birthyear&quot; ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
                     rml:constant &quot;student&quot; ;
                     rml:fieldName &quot;status&quot; ] ;
@@ -20186,7 +20121,7 @@ tobias,2005
 }
 </pre></div><div id="YARRRMLTC-RML-RMLLVTC0010e-output"><pre>&lt;http://example.org/person/alice&gt; &lt;http://example.org/hasStatus&gt; &quot;student&quot; .
 &lt;http://example.org/person/bob&gt; &lt;http://example.org/hasStatus&gt; &quot;student&quot; .
-</pre></div></div></section><section id="rml-lv-not-needed"><h3>Invalid RML: expressivity not needed</h3><p>RML test cases that expect an error for invalid RML. YARRRML need not be able to write this RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.</p><ul><li><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0008d">RMLLVTC0008d</a> (Cycle: Fields): no YARRRML version needed: The RML test case expects an error: the fields of the view form a cycle (a field contains a field that contains the first one). YARRRML writes the nested fields of a view as a YAML tree, which cannot form a cycle, so this error cannot occur in YARRRML: the case needs no YARRRML version.</li></ul></section></section>
+</pre></div></div></section><section id="rml-lv-not-needed"><h3>Invalid RML: expressivity not needed</h3><p>RML test cases that expect an error for invalid RML. YARRRML need not be able to write this RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.</p><ul><li><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0008d">RMLLVTC0008d</a> (Cycle: Fields): no YARRRML version needed: The RML test case expects an error: the fields of the view form a cycle (a field contains a field that contains the first one). YARRRML writes the nested fields of a view as a YAML tree, which cannot form a cycle, so this error cannot occur in YARRRML: the case needs no YARRRML version.</li><li><a href="https://github.com/kg-construct/rml-lv/tree/main/test-cases/RMLLVTC0009a">RMLLVTC0009a</a> (Name collision: between Fields with the same Parent): no YARRRML version needed: The RML test case expects an error: two fields of a view have the same name. YARRRML writes the fields of a view as a YAML mapping, whose keys are their names, so this error cannot occur in YARRRML: the case needs no YARRRML version.</li></ul></section></section>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('.nanotabs > ul a');

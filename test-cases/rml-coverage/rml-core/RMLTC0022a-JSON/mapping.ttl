@@ -8,14 +8,14 @@
             rml:source [ a rml:FilePath ;
                     rml:path "student.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:string ] ;
-                    rml:reference "$.Name" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:int ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:int ] ;
                     rml:reference "$.Age" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:age ] ] ;
+            rml:predicateMap [ rml:constant ex:age ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:string ] ;
+                    rml:reference "$.Name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{$.Name}" ;
             rml:termType rml:IRI ] .
 

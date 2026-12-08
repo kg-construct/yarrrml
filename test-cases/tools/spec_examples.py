@@ -242,7 +242,7 @@ def main():
     with open(LIMITS, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["case", "reason"])
-        w.writerows([(r["case"], r["reason"]) for r in old] + limits)
+        w.writerows(sorted([(r["case"], r["reason"]) for r in old] + limits, key=lambda r: (r[1], r[0])))  # stable order, whichever writer runs last
 
     sha = subprocess.run(["git", "-C", str(spec_dir), "rev-parse", "HEAD"],
                          capture_output=True, text=True).stdout.strip()
