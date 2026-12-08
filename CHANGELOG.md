@@ -89,6 +89,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The lexical form of an `xsd:double` from a YAML number is the number as ECMAScript prints it: `1e3` gives `"1000"`, `1.5e-7` gives `"1.5e-7"`.
 - An inverse predicate in a mapping whose subjects are blank nodes without a value is an error (Conformance and errors).
 - The dataset of the authors describes the rules as a whole and does not list the triples maps.
+- Conformance and errors: a join condition that is not a `[child expression, parent expression]` pair is an error, instead of a join condition other than `equal`, as join conditions no longer name a function.
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26

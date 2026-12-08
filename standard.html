@@ -6533,7 +6533,7 @@
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
         a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
-        an unknown compression, a join condition other than <code>equal</code>, an inverse predicate with a literal object,
+        an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair (such as a function, or three expressions), an inverse predicate with a literal object,
         an inverse predicate in a mapping whose subjects are blank nodes without a value (such as a mapping without <code>subjects</code>),
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
