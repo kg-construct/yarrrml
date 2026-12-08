@@ -284,6 +284,8 @@ When there are authors, the dataset of the rules links to every triples map with
 YARRRML-Parser (`f849818`) does so already (`addMappingIRI`, `lib/abstract-generator.js:501`).
 
 - [ ] Check that the dataset links to every triples map, also to those of a mapping with several sources or subjects and to those for inverse predicates.
+- [ ] Generate the dataset when the document has authors, and only then: the spec has no option for it. YARRRML-Parser now generates it, also without authors, only with the option `includeMetadata` (`lib/abstract-generator.js:133`).
+- [ ] Check that a string author that is an absolute IRI is read as a WebID, and any other string as the short form.
 - [ ] Add a test: authors with a mapping with two sources and inverse predicates.
 
 ## 19. A join condition that is not a pair is an error (todo row 69)

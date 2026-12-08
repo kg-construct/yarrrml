@@ -6825,9 +6825,29 @@
 
         <p>
           The authors describe the rules as a whole: the RML rules are a <code>void:Dataset</code> with the authors as contributors.
-          This dataset has the local name <code>rules</code> (see <a href="#base-iri-rules">IRIs of the generated rules</a>).
-          The dataset links to every triples map of the rules with <code>void:exampleResource</code>,
-          so that a knowledge graph with the rules links every triples map to its authors.
+          This dataset has the local name <code>rules</code> (see <a href="#base-iri-rules">IRIs of the generated rules</a>),
+          written <code>&lt;#rules&gt;</code> below.
+          When the document has authors, a processor that generates RML generates the following triples with the rules:
+        </p>
+
+        <ul>
+          <li><code>&lt;#rules&gt; a void:Dataset</code>;</li>
+          <li>for every author, <code>&lt;#rules&gt; dc:contributor a</code>, where <code>a</code> is:
+            <ul>
+              <li>for a WebID, that IRI;</li>
+              <li>for a YAML mapping or its short form, a new blank node with the triple <code>a a foaf:Person</code>,
+                and, for each of its keys that has a value, <code>a rdfs:label "name"</code> (a literal with the name),
+                <code>a foaf:mbox &lt;mailto:email&gt;</code> (the IRI <code>mailto:</code> followed by the email),
+                and <code>a foaf:homepage &lt;website&gt;</code> (the website as IRI);</li>
+            </ul>
+          </li>
+          <li>for every triples map <code>t</code> of the rules, also those for inverse predicates, <code>&lt;#rules&gt; void:exampleResource t</code>,
+            so that a knowledge graph with the rules links every triples map to its authors.</li>
+        </ul>
+
+        <p>
+          A string that is an absolute IRI is a WebID; any other string is the short form.
+          Without authors, the rules have no dataset.
         </p>
 
         <aside class="example" title="authors">
