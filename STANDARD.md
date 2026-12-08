@@ -43,7 +43,8 @@ Every edit of it follows the rules below.
 5. **No short key `s` for `sources`.**
    `s` is only the short key of `subjects`.
 6. **Left out because it does not help a standard** (decided by Ben):
-   the list of database systems (one row says that the type of a database is its system, such as `mysql`).
+   the list of database systems was left out (one row said that the type of a database is its system, such as `mysql`).
+   It is back as a table of the database types with the JDBC driver of each (`d2rq:jdbcDriver`), so that the RML of a type is defined (row 18 of `todo.csv` in yarrrml-test-cases); to be confirmed by Ben.
    The serialization formats are all kept (issue 17).
 7. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).

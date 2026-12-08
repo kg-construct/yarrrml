@@ -994,10 +994,19 @@
 
             <table class="values">
               <caption>Values of <code>type</code> (data sources)</caption>
-              <tr><th>Value</th><th>Data source type</th></tr>
-              <tr><td><code>localfile</code></td><td>Local file (default)</td></tr>
-              <tr><td>the database system, such as <code>mysql</code> or <code>postgresql</code></td><td>Relational database, described with D2RQ [[D2RQ]]</td></tr>
+              <tr><th>Value</th><th>Data source type</th><th><code>d2rq:jdbcDriver</code></th></tr>
+              <tr><td><code>localfile</code></td><td>Local file (default)</td><td>&ndash;</td></tr>
+              <tr><td><code>mysql</code></td><td>MySQL database</td><td><code>com.mysql.cj.jdbc.Driver</code></td></tr>
+              <tr><td><code>postgresql</code></td><td>PostgreSQL database</td><td><code>org.postgresql.Driver</code></td></tr>
+              <tr><td><code>mssql</code></td><td>Microsoft SQL Server database</td><td><code>com.microsoft.sqlserver.jdbc.SQLServerDriver</code></td></tr>
+              <tr><td><code>oracle</code></td><td>Oracle database</td><td><code>oracle.jdbc.driver.OracleDriver</code></td></tr>
+              <tr><td><code>db2</code></td><td>IBM Db2 database</td><td><code>com.ibm.db2.jcc.DB2Driver</code></td></tr>
             </table>
+
+            <p>
+              A database is described with D2RQ [[D2RQ]], with the JDBC driver of its type as <code>d2rq:jdbcDriver</code>.
+              Another value is a database type too: the processor writes no <code>d2rq:jdbcDriver</code>, and SHOULD warn.
+            </p>
 
             <p>
               Without <code>type</code>, a local file is assumed when the <code>access</code> value is a path such as <code>file.json</code>:
@@ -6550,6 +6559,7 @@
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source that uses references,
         a rule that uses a key together with its short key (the last one is used),
+        a database type that is not in the table of values of <code>type</code> (see <a href="#data-sources">Data sources</a>),
         or a feature that the generated rules cannot express.
       </p>
 
