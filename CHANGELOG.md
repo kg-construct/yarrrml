@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Conditions: The function of a condition must return a boolean; a condition with only `parameters` uses `equal`, on a mapping, a predicate-object combination, or an object. New examples: several conditions, and a condition on an object.
 - External references from outside the document.
 - A section on conformance and errors.
+- Conformance and errors: a YARRRML processor only checks the YARRRML document; whether the generated RML rules are valid and can be executed is checked by the RML processor (issue 45).
 - Mappings without a source, when all their terms are constants or blank nodes without a value; the examples leave out sources that are not their topic.
 - Sources: `access` as a list, `compression`, `nullValues`, and `root` (RML-IO), what a null value is without `nullValues`, the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and examples of `encoding`, `null`, `delimiter`, `table`, and a Web API source described with the Web of Things.
 - Databases: the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a query (`rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
