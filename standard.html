@@ -6329,7 +6329,7 @@
       <h2>Conformance and errors</h2>
 
       <p>
-        A processor SHOULD reject a YARRRML document that cannot give valid rules:
+        A processor SHOULD reject a YARRRML document that contains invalid YARRRML rules:
         a document that uses a source or a target that is not defined, a target without a valid type,
         a required key without a value (such as the <code>access</code> of a target),
         a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
@@ -6350,6 +6350,13 @@
         a document without <code>mappings</code>, a mapping without a source that uses references,
         a rule that uses a key together with its short key (the last one is used),
         or a feature that the generated rules cannot express.
+      </p>
+
+      <p class="note">
+        A YARRRML processor only checks for the errors and the mistakes listed above, which are in the YARRRML document itself.
+        Whether the generated RML rules are valid and can be executed is checked by the RML processor that executes them, not by the YARRRML processor.
+        For example, a join without a condition between mappings whose sources are not semantically equivalent (see <a href="#joins">Joins</a>) is valid YARRRML but invalid RML:
+        the YARRRML processor generates the RML rules, and the RML processor rejects them.
       </p>
     </section>
 
