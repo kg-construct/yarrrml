@@ -84,6 +84,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The RML of the examples names a source, view, or target that is defined under a key after its key (`<#person-source>`; issue 41), as "IRIs of the generated rules" says, also when a mapping refers to it: `example-views-fields`, `example-logical-views`, `example-ds3-yarrrml`, `example-ds4`, `example-ds5`, and `example-otc-yarrrrml` wrote it as a blank node, unlike `example-ds1` and `example-singletarget`.
 - A subject can be a blank node with `~blank`, as an object or a graph can, not only with `type: blank` (issue 38): the table of term types, the section Subjects, and the key `subjects` say so. The key `graphs` mentions `~blank` too.
 - The numbering of the triples maps for inverse predicates (`_inverse_0`, ...): one per object of a combination with inverse predicates (combinations without them are not counted), and `_0`, `_1`, ... when an object has several, one per source of the mapping, or, for an object that refers to another mapping, one per triples map of that mapping; as YARRRML-Parser does.
+- A YAML sequence of strings under `sources` of a mapping or `targets` of a term is a sequence of names when every string is the name of a source or target at the root; otherwise it is one source or target in the short form, and several in the short form are nested.
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26
