@@ -6534,6 +6534,7 @@
         a required key without a value (such as the <code>access</code> of a target),
         a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
         an unknown compression, a join condition other than <code>equal</code>, an inverse predicate with a literal object,
+        an inverse predicate in a mapping whose subjects are blank nodes without a value (such as a mapping without <code>subjects</code>),
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
         target fields that the target view does not have, or not as many as the fields of the annotation,

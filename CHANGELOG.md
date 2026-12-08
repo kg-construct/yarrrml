@@ -87,6 +87,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A YAML sequence of strings under `sources` of a mapping or `targets` of a term is a sequence of names when every string is the name of a source or target at the root; otherwise it is one source or target in the short form, and several in the short form are nested.
 - The local names of the sources of a source under a key whose `access` is a YAML sequence: the key, an underscore, and the number of the value (`person-source_0`, `person-source_1`).
 - The lexical form of an `xsd:double` from a YAML number is the number as ECMAScript prints it: `1e3` gives `"1000"`, `1.5e-7` gives `"1.5e-7"`.
+- An inverse predicate in a mapping whose subjects are blank nodes without a value is an error (Conformance and errors).
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26
