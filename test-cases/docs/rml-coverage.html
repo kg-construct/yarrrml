@@ -16231,16 +16231,15 @@ _:genidx1 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www
     sources:
       access: student.csv
       referenceFormulation: csv
-    subjects:
-      value: http://example.com/$(Name)
-      condition:
-        function: https://w3id.org/imec/idlab/function#equal
-        parameters:
-        - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
-          value: $(Class)
-        - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam2
-          value: A
-        return: https://w3id.org/imec/idlab/function#_boolOut
+    subjects: http://example.com/$(Name)
+    condition:
+      function: https://w3id.org/imec/idlab/function#equal
+      parameters:
+      - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam
+        value: $(Class)
+      - parameter: http://users.ugent.be/~bjdmeest/function/grel.ttl#valueParam2
+        value: A
+      return: https://w3id.org/imec/idlab/function#_boolOut
     predicateobjects:
     - predicates: http://xmlns.com/foaf/0.1/name
       objects: $(Name)
