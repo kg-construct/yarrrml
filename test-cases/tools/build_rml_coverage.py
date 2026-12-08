@@ -505,8 +505,14 @@ class Converter:
             classes = self.objs(sm, RML["class"])
             graphs = self.graphs(sm)
             subj = self.term(sm, "subject")
+            # YARRRML writes the condition of the subject map as the condition of the mapping (spec, "Conditions").
+            cond = subj.pop("condition", None) if isinstance(subj, dict) else None
+            if isinstance(subj, dict) and list(subj) == ["value"]:
+                subj = subj["value"]
             if subj != {"type": "blank"}:
                 m["subjects"] = subj
+            if cond is not None:
+                m["condition"] = cond
             if graphs:
                 m["graphs"] = graphs
             po += [{"predicates": "a", "objects": {"value": str(c), "type": "iri"} if not isinstance(c, URIRef)
