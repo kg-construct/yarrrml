@@ -88,6 +88,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The local names of the sources of a source under a key whose `access` is a YAML sequence: the key, an underscore, and the number of the value (`person-source_0`, `person-source_1`).
 - The lexical form of an `xsd:double` from a YAML number is the number as ECMAScript prints it: `1e3` gives `"1000"`, `1.5e-7` gives `"1.5e-7"`.
 - An inverse predicate in a mapping whose subjects are blank nodes without a value is an error (Conformance and errors).
+- The dataset of the authors describes the rules as a whole and does not list the triples maps.
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26
