@@ -3,7 +3,9 @@ rml-core,RMLTC0004b-JSON,"One column mapping, presence of rml:termType rml:Liter
 rml-core,RMLTC0007h-JSON,Assigning triples to a non-IRI named graph,yes,no,graph with term type http://w3id.org/rml/Literal
 rml-core,RMLTC0012c-JSON,TriplesMap without subjectMap,yes,no,triples map without subject map
 rml-core,RMLTC0012d-JSON,TriplesMap with two subjectMap,yes,no,2 values of rml:subjectMap
-rml-core,RMLTC0023c-JSON,Invalid IRI template 3,yes,no,mapping does not parse: at line 14 of <>:
+rml-core,RMLTC0023b-JSON,Invalid IRI template 2,yes,no,"mapping does not parse: not valid Turtle: \a is not a Turtle escape (in ""http://example.com/{N\ame}"")"
+rml-core,RMLTC0023c-JSON,Invalid IRI template 3,yes,no,"mapping does not parse: not valid Turtle: \} is not a Turtle escape (in ""http://example.com/{Name\}"")"
+rml-core,RMLTC0023e-JSON,Invalid IRI template 5,yes,no,"mapping does not parse: not valid Turtle: \a is not a Turtle escape (in ""http://example.com/{N\\\ame}"")"
 rml-core,RMLTC0024a-JSON,Usage of constant term maps in combination with explicitly defined term types,yes,no,subject with term type literal
 rml-io,RMLSTC0003,Source with query,no,yes,reference formulation http://www.w3.org/ns/formats/SPARQL_Results_CSV
 rml-io,RMLSTC0007d,Source with XPath reference formulation with namespaces,no,yes,reference formulation n796546583cb543808c9275ec13560dfeb3

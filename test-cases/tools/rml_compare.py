@@ -14,8 +14,28 @@ The rules are compared after `canonical()`:
     (such as one logical source for two triples maps) or repeating it gives the same rules.
 Relative IRIs (<#person>) are resolved against RULES_BASE on both sides.
 """
+import re
+from pathlib import Path
+
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, URIRef
 from rdflib.compare import isomorphic, to_isomorphic
+
+# A string of a Turtle document: long ones first, so that """ is not read as an empty string and a quote.
+TURTLE_STRING = re.compile(r'"""(?:[^"\\]|\\.|"(?!""))*"""|\'\'\'(?:[^\'\\]|\\.|\'(?!\'\'))*\'\'\''
+                           r'|"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'')
+TURTLE_ESCAPE = re.compile(r"\\(.)", re.S)
+
+
+def parse_turtle(g, path):
+    """Parse a Turtle file into g, strictly: rdflib accepts an escape that Turtle does not have (such as \\a, which it
+    reads as the control character BEL), so such an escape is an error here, as in a strict Turtle parser."""
+    text = Path(path).read_text(encoding="utf-8")
+    for s in TURTLE_STRING.findall(text):
+        for c in TURTLE_ESCAPE.findall(s):
+            if c not in "tbnrf\"'\\uU":
+                raise ValueError(f"not valid Turtle: \\{c} is not a Turtle escape (in {s})")
+    g.parse(path, format="turtle")
+
 
 RML = Namespace("http://w3id.org/rml/")
 RDF_TYPE = URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
