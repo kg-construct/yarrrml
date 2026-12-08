@@ -69,7 +69,7 @@ that fits where the scalar is in the document:
 | `expressionValue` | an expression | `foo-$(id)`, `ex:$(id)/test\:hello`, `$(simres:SimModelType)` |
 | `termValue` | an expression with a term-type or language suffix | `$(colleague)~iri`, `en~lang` |
 | `accessValue` | an access with a reference formulation or target type | `data/person.json~jsonpath` |
-| `functionValue` | the value of the key `function` | `rmlfn:toUpperCase`, `equal` |
+| `functionValue` | the value of the key `function` | `rml-fn:toUpperCase`, `equal` |
 | `authorValue` | an author in the short form, or a WebID | `John Doe <john@doe.com> (https://johndoe.com)` |
 
 This grammar covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
@@ -139,7 +139,7 @@ a suffix such as `~iri` is only a suffix at the very end of the text.
 printf '%s' 'ex:$(id)~iri' \
   | java -cp "$ANTLR:build" org.antlr.v4.gui.TestRig YarrrmlExpression termValue -tree
 
-printf '%s' 'rmlfn:toUpperCase' \
+printf '%s' 'rml-fn:toUpperCase' \
   | java -cp "$ANTLR:build" org.antlr.v4.gui.TestRig YarrrmlExpression functionValue -tree
 ```
 

@@ -87,7 +87,7 @@ public class RunTests {
             {"termValue", "$(colleague)~iri"}, {"termValue", "en~lang"}, {"termValue", "ex:$(id)~blank"},
             {"accessValue", "data/person.json~jsonpath"}, {"accessValue", "data/dump.ttl.gz"},
             {"accessValue", "jdbc:mysql://localhost/example"},
-            {"functionValue", "rmlfn:toUpperCase"}, {"functionValue", "equal"},
+            {"functionValue", "rml-fn:toUpperCase"}, {"functionValue", "equal"},
             {"authorValue", "John Doe <john@doe.com> (https://johndoe.com)"},
             {"authorValue", "Jane Doe (https://janedoe.com)"}, {"authorValue", "http://example.org/alice#me"},
             {"authorValue", "José O'Brien <jose@example.org>"},
