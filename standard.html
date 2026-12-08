@@ -5933,7 +5933,7 @@
 
       <p>
         A function can also generate the subject.
-        In the following example the subject is the IRI that the function <code>rml-fn:schema</code> returns for the <code>type</code> of each record.
+        In the following example the subject is the IRI that the function <code>rml-fn:toUpperCaseURL</code> returns for the <code>url</code> of each record.
       </p>
 
       <aside class="example" title="mapping with a function on the subject">
@@ -5945,22 +5945,22 @@
         <div id="tab101-1">
           <pre id="example-subject-fn" class="nohighlight" title="mapping with a function on the subject">
             mappings:
-              type:
+              person:
                 subjects:
-                  function: rml-fn:schema
+                  function: rml-fn:toUpperCaseURL
                   parameters:
-                    - [rml-fn:input, $(type)]
+                    - [rml-fn:input, $(url)]
           </pre>
         </div>
         <div id="tab101-2">
           <pre id="example-subject-fn-rml" title="mapping with a function on the subject (RML)">
-            &lt;#type&gt; a rml:TriplesMap ;
+            &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [
                 rml:functionExecution [
-                  rml:function rml-fn:schema ;
+                  rml:function rml-fn:toUpperCaseURL ;
                   rml:input [
                     rml:parameter rml-fn:input ;
-                    rml:inputValueMap [ rml:reference "type" ]
+                    rml:inputValueMap [ rml:reference "url" ]
                   ]
                 ]
               ] .
