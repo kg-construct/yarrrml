@@ -278,13 +278,13 @@ YARRRML-Parser (`f849818`) gives this error for `type: blank` without a value (`
 - [ ] Check that a mapping without `subjects`, or with `subjects: null`, and inverse predicates gives the same error.
 - [ ] Add a test: inverse predicates in a mapping without `subjects`.
 
-## 18. The dataset of the rules does not list the triples maps (todo row 41)
+## 18. The dataset of the rules links to every triples map (todo row 41)
 
-The dataset with the authors describes the rules as a whole: it does not list the triples maps.
-YARRRML-Parser (`f849818`) links the dataset to every triples map with `void:exampleResource` (`addMappingIRI`, `lib/abstract-generator.js:501`).
+When there are authors, the dataset of the rules links to every triples map with `void:exampleResource`.
+YARRRML-Parser (`f849818`) does so already (`addMappingIRI`, `lib/abstract-generator.js:501`).
 
-- [ ] Leave out `void:exampleResource` in `addMappingIRI`.
-- [ ] Update the tests with authors whose expected rules have `void:exampleResource`.
+- [ ] Check that the dataset links to every triples map, also to those of a mapping with several sources or subjects and to those for inverse predicates.
+- [ ] Add a test: authors with a mapping with two sources and inverse predicates.
 
 ## 19. A join condition that is not a pair is an error (todo row 69)
 
@@ -301,6 +301,6 @@ The proposals of todo rows 1 (the numbering of `_inverse_N`) and 25 (the lexical
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, set `PARSER_PENDING` to `false` in `tools/parser-pending.js`, which disables the scripts until then.
-- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-base-inverse` (todo row 1), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
+- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-base-inverse` (todo row 1), `example-author-yarrrml` (todo row 41), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
 - [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, the long form and `from` of a join condition, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.

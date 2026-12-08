@@ -34,7 +34,8 @@ Every edit of it follows the rules below.
    The rule keeps its number, so that the other rules keep theirs.
 3. **Purely a spec.**
    No mention of implementations (YARRRML-Parser, Yatter, Morph-KGC, the RMLMapper), and no features of a processor rather than of the language:
-   external references, several documents, naming the rules after `base` when `ruleBase` is missing, the link of the authors to the triples maps (`void:exampleResource`), and the deprecated target types `void` and `dcat`.
+   external references, several documents, naming the rules after `base` when `ruleBase` is missing, and the deprecated target types `void` and `dcat`.
+   The link of the dataset of the authors to the triples maps (`void:exampleResource`) is part of the language: without it, the authors are not linked to the rules in a knowledge graph (row 41 of `todo.csv` in yarrrml-test-cases).
    Respec has no links to versions of the spec at w3id.org/yarrrml/spec (`previousURI`, `canonicalURI`, "This Version", "Previous Version").
 4. **Sources and targets follow the [RML IO Registry](https://kg-construct.github.io/rml-io-registry/).**
    Everything that the registry does not mark "RML-IO-Registry Community" is in the main part: JSONPath, XPath, CSV, CSVW, SQL, logical views, D2RQ, and file paths.

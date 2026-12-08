@@ -6819,13 +6819,15 @@
           An author is a YAML mapping with the keys <code>name</code>, <code>email</code>, and <code>website</code>;
           a string <code>name &lt;email&gt; (website)</code>, the short form of that YAML mapping;
           or the WebID of the author.
-          In the following example, the three authors use these three forms.
+          In the following example, the three authors use these three forms,
+          and the dataset of the rules links to the triples map of the mapping <code>person</code>.
         </p>
 
         <p>
           The authors describe the rules as a whole: the RML rules are a <code>void:Dataset</code> with the authors as contributors.
           This dataset has the local name <code>rules</code> (see <a href="#base-iri-rules">IRIs of the generated rules</a>).
-          The dataset only describes the rules as a whole: it does not list the triples maps.
+          The dataset links to every triples map of the rules with <code>void:exampleResource</code>,
+          so that a knowledge graph with the rules links every triples map to its authors.
         </p>
 
         <aside class="example" title="authors">
@@ -6841,6 +6843,10 @@
                   email: john@doe.com
                 - Jane Doe (https://janedoe.com)
                 - http://example.org/alice#me
+              mappings:
+                person:
+                  sources: data/person.csv~csv
+                  subjects: http://example.org/person/$(id)
             </pre>
           </div>
           <div id="tab-author-2">
@@ -6854,7 +6860,19 @@
                   a foaf:Person ;
                   rdfs:label "Jane Doe" ;
                   foaf:homepage &lt;https://janedoe.com&gt;
-                ], &lt;http://example.org/alice#me&gt; .
+                ], &lt;http://example.org/alice#me&gt; ;
+                void:exampleResource &lt;#person&gt; .
+
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
             </pre>
           </div>
         </div>
