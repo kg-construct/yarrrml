@@ -9,7 +9,7 @@ Every edit of it follows the rules below.
    For an example, only its YARRRML matters: the script writes its RML tab.
    A new example is a `div.nanotabs` with a YARRRML tab inside an `aside class="example"` with the title of the example; its other tabs may be left as they are.
 2. Run `node tools/generate-examples.js [path to yarrrml-parser]` in the spec folder.
-   It writes the RML tab of every example with YARRRML-Parser (its RML Core output), and the examples as test cases of the parser.
+   It writes the RML tab of every example with YARRRML-Parser (its RML Core output); the examples are test cases in yarrrml-test-cases (`spec-examples`).
    Until YARRRML-Parser implements `PARSER-TODO.md`, the script refuses to run (see `tools/parser-pending.js`): write the RML tabs by hand instead, or run it with `--force` and check the examples whose rules were written by hand.
    The examples in `DECLARED_PREFIXES` (`tools/generate-examples.js`) are shown with their prefix declarations.
    The script writes the tabs of an example without its Input and Output tabs: run `node tools/generate-io.js` afterwards to add them again (see `examples/README.md`).
