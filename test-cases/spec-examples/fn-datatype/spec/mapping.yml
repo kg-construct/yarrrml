@@ -3,7 +3,7 @@ mappings:
     predicateobjects:
      - predicates: ex:firstNameLength
        objects:
-        - function: rmlfn:length
+        - function: rml-fn:length
           parameters:
-           - [rmlfn:input, $(firstname)]
+           - [rml-fn:input, $(firstname)]
           datatype: xsd:integer

@@ -13,9 +13,8 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:name ] ;
-    rml:objectMap [
-      rml:reference "name" ;
+    rml:predicateMap [
+      rml:constant foaf:name ;
       rml:condition [
         rml:functionExecution [
           rml:functionMap [ rml:constant grel:string_contains ] ;
@@ -28,5 +27,6 @@
           ]
         ]
       ]
-    ]
+    ] ;
+    rml:objectMap [ rml:reference "name" ]
   ] .

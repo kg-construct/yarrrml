@@ -1,6 +1,6 @@
 mappings:
   type:
     subjects:
-      function: rmlfn:schema
+      function: rml-fn:schema
       parameters:
-        - [rmlfn:input, $(type)]
+        - [rml-fn:input, $(type)]

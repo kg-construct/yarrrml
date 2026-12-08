@@ -31,8 +31,8 @@ The spec shows what an example is about, not always a complete document. [tools/
 completes each example with as little as possible, following the conventions with which the spec's own tools generate
 the RML (`tools/generate-examples.js`) and the output (`tools/generate-io.js`) of its examples:
 
-- **Prefixes `ex` and `rmlfn`**: the examples use them without declaring them; they are added as `http://example.org/`
-  and `https://w3id.org/rml/fnml/functions#` ("Prefixes of the examples").
+- **Prefixes `ex` and `rml-fn`**: the examples use them without declaring them; they are added as `http://example.org/`
+  and `http://w3id.org/rml/fn/` ("Prefixes of the examples").
 - **Implicit source**: a mapping without sources reads `data/person.csv`, so it gets `sources: data/person.csv~csv`
   and its triples map the logical source of that file. Only `mapping-without-source` keeps no source: it is its topic.
 - **Part of a document**: a document with only sources, targets or authors gets the mapping `person` that uses them,
@@ -60,7 +60,7 @@ The base IRI is `http://example.org/` (**Default Base IRI**), with which the spe
 | None: a database, a Web API, a CSVW table BURP cannot read, a function BURP does not implement (no Output tab) | 4 |
 
 BURP checks the output of 52 cases. It does not check 28 (listed in [tools/burp-limitations.csv](../tools/burp-limitations.csv)
-with the reason, starting with `spec example:`): logical targets, the functions of RML (prefix `rmlfn`, which BURP does not
+with the reason, starting with `spec example:`): logical targets, the functions of RML-FNML (prefix `rml-fn`, which BURP does not
 implement; the spec writes their output by hand), conditions, two graph maps on one subject map, a mapping without a source, the views of `logical-views`,
 a CSVW table, a database and a Web API.
 

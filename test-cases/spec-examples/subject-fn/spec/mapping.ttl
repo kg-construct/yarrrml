@@ -1,12 +1,12 @@
 @prefix rml: <http://w3id.org/rml/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#type> a rml:TriplesMap ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:function rmlfn:schema ;
+      rml:function rml-fn:schema ;
       rml:input [
-        rml:parameter rmlfn:input ;
+        rml:parameter rml-fn:input ;
         rml:inputValueMap [ rml:reference "type" ]
       ]
     ]
