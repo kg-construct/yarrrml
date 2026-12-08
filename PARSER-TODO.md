@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed thirteen things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed nineteen things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -209,7 +209,7 @@ rml:objectMap [
 - [ ] Read a condition that is a YAML sequence of two expressions, such as `[$(type), student]`, as `equal` with `str1` and `str2`, on a mapping, a predicate-object combination, and an object, also as an item of a YAML sequence of conditions: `combineConditions` (`lib/expander/functions.js:20`) now reads `[$(type), student]` as a sequence of two conditions. A YAML sequence of conditions has YAML mappings or pairs as items. On an object that refers to another mapping, the pair stays a join condition.
 - [ ] A join condition is only a `[child, parent]` pair (issue 1): the first value is on the data of this mapping (`rml:child`), the second on the data of the other mapping (`rml:parent`).
   The spec no longer has the long form (`function: equal` with `str1` and `str2`) nor `from` (the third value or the key `from`, with `s`, `subject`, `o`, or `object`).
-  For backwards compatibility, keep reading them, with a warning that they are deprecated, so that documents of 1.4.0 still work (`lib/expander/functions.js:44`, `:54`, and `:71`, `lib/expander/mappings.js:213`).
+  Reject them: they are errors (Conformance and errors), not deprecated forms (`lib/expander/functions.js:44`, `:54`, and `:71`, `lib/expander/mappings.js:213`).
 - [ ] Write `[child, parent]` pairs, without `s` and `o`, when converting RML to YARRRML (`lib/yarrrml-generator.js:132-135`).
 - [ ] Update the test inputs with `, s]` and `, o]` in join conditions.
 - [ ] Combine several conditions with `rmlfn:and`, whose inputs are all the parameter `rmlfn:booleans`, in `combineConditions` (`lib/expander/functions.js:20`), which now uses `grel:boolean_and` and `grel:param_rep_b`.
@@ -241,10 +241,68 @@ YARRRML-Parser (branch `fix/spec-alignment`, commit `f849818`) escapes `{` and `
 - [ ] Leave a constant (`rml:constant`) and a reference (`rml:reference`) unescaped: `$(a\\b)` gives the reference `a\b`.
 - [ ] Add tests: braces and backslashes in a constant string and in a reference of a template, and a reference with a backslash on its own.
 
+## 14. Database types and their JDBC drivers (todo row 18)
+
+Items 14 to 19 come from the rows of `todo.csv` in yarrrml-test-cases (spec branch `yarrrml-kgc-todo-proposals`).
+The table of values of `type` lists `mysql`, `postgresql`, `mssql`, `oracle`, and `db2`, with the JDBC driver that a processor writes as `d2rq:jdbcDriver`.
+Another value is a database type too: no `d2rq:jdbcDriver`, and a warning.
+YARRRML-Parser (`f849818`) has the same drivers in `jdbcDrivers` (`lib/formulations.json:68`), except for `db2`, and writes no driver for another type, without a warning (`lib/logical-sources-and-targets.js:436`).
+
+- [ ] Give `db2` the driver `com.ibm.db2.jcc.DB2Driver` instead of `com.ibm.as400.access.AS400JDBCDriver`, which is the driver for Db2 on IBM i only.
+- [ ] Warn about a database type that is not in `jdbcDrivers`.
+- [ ] Add tests: a source of each type, with its driver; another type, with the warning and no driver.
+
+## 15. A YAML sequence in `sources` or `targets` is a list of names or one short form (todo row 19)
+
+Under `sources` of a mapping or `targets` of a term, a YAML sequence of strings is a sequence of names when every string is the name of a source or target at the root; otherwise it is one source or target in the short form.
+Several sources or targets in the short form are nested: `sources: [[a.json~jsonpath, $], [b.json~jsonpath, $]]`.
+YARRRML-Parser (`f849818`) decides by `~` instead: a pair of strings is one source when only the first has `~` (`lib/expander/sources-and-targets.js:32`), and it reads `targets: [dump.ttl, turtle]` as two target names.
+
+- [ ] Read a YAML sequence of strings under `sources` of a mapping as names when every string is the name of a source at the root, and as one source in the short form otherwise.
+- [ ] Do the same for `targets` of a term (`expandTermTargets`, `lib/expander/sources-and-targets.js:413`), with the names of the targets at the root.
+- [ ] Add tests: a sequence of two source names; a flat target in the short form (`targets: [dump.ttl, turtle]`, no target named `dump.ttl`); several sources and targets in the short form, nested.
+
+## 16. The local names of a named source with several `access` values (todo row 20)
+
+A source under a key whose `access` is a YAML sequence gives one source per value: these have the key, an underscore, and the number of the value, counted from `0` (`person-source_0`, `person-source_1`).
+What YARRRML-Parser does here has not been checked yet.
+
+- [ ] Check the local names of the sources of a source under a key with several `access` values, and give them `_0`, `_1`, ...
+- [ ] Add a test: `sources: {people: {access: [a.csv, b.csv], referenceFormulation: csv}}` gives `<#people_0>` and `<#people_1>`.
+
+## 17. Inverse predicates with blank-node subjects without a value (todo row 26)
+
+An inverse predicate in a mapping whose subjects are blank nodes without a value, such as a mapping without `subjects`, is an error.
+YARRRML-Parser (`f849818`) gives this error for `type: blank` without a value (`subjectAsObject`, `lib/expander/inverse-predicates.js:128`).
+
+- [ ] Check that a mapping without `subjects`, or with `subjects: null`, and inverse predicates gives the same error.
+- [ ] Add a test: inverse predicates in a mapping without `subjects`.
+
+## 18. The dataset of the rules links to every triples map (todo row 41)
+
+When there are authors, the dataset of the rules links to every triples map with `void:exampleResource`.
+YARRRML-Parser (`f849818`) does so already (`addMappingIRI`, `lib/abstract-generator.js:501`).
+
+- [ ] Check that the dataset links to every triples map, also to those of a mapping with several sources or subjects and to those for inverse predicates.
+- [ ] Generate the dataset when the document has authors, and only then: the spec has no option for it. YARRRML-Parser now generates it, also without authors, only with the option `includeMetadata` (`lib/abstract-generator.js:133`).
+- [ ] Check that a string author that is an absolute IRI is read as a WebID, and any other string as the short form.
+- [ ] Add a test: authors with a mapping with two sources and inverse predicates.
+
+## 19. A join condition that is not a pair is an error (todo row 69)
+
+A join condition that is not a `[child expression, parent expression]` pair, such as a function or three expressions, is an error (Conformance and errors).
+This replaces "a join condition other than `equal`".
+The long form (`function: equal` with `str1` and `str2`) and `from` (a third value or the key `from`) of 1.4.0 are errors too: the spec does not mention them, and the parser does not read them (item 11).
+
+- [ ] Reject a join condition with a function (also `function: equal`), with `from`, or with more or fewer than two expressions.
+- [ ] Add tests: a join condition with `function: equal`, one with another function, one with three expressions, and one with the key `from`.
+
+The proposals of todo rows 1 (the numbering of `_inverse_N`) and 25 (the lexical form of an `xsd:double`) follow YARRRML-Parser and need nothing in the parser.
+
 ## After the changes
 
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, set `PARSER_PENDING` to `false` in `tools/parser-pending.js`, which disables the scripts until then.
-- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
-- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
+- [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-base-inverse` (todo row 1), `example-author-yarrrml` (todo row 41), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, the long form and `from` of a join condition, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.

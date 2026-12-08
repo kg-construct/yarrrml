@@ -34,7 +34,8 @@ Every edit of it follows the rules below.
    The rule keeps its number, so that the other rules keep theirs.
 3. **Purely a spec.**
    No mention of implementations (YARRRML-Parser, Yatter, Morph-KGC, the RMLMapper), and no features of a processor rather than of the language:
-   external references, several documents, naming the rules after `base` when `ruleBase` is missing, the link of the authors to the triples maps (`void:exampleResource`), and the deprecated target types `void` and `dcat`.
+   external references, several documents, naming the rules after `base` when `ruleBase` is missing, and the deprecated target types `void` and `dcat`.
+   The link of the dataset of the authors to the triples maps (`void:exampleResource`) is part of the language: without it, the authors are not linked to the rules in a knowledge graph (row 41 of `todo.csv` in yarrrml-test-cases).
    Respec has no links to versions of the spec at w3id.org/yarrrml/spec (`previousURI`, `canonicalURI`, "This Version", "Previous Version").
 4. **Sources and targets follow the [RML IO Registry](https://kg-construct.github.io/rml-io-registry/).**
    Everything that the registry does not mark "RML-IO-Registry Community" is in the main part: JSONPath, XPath, CSV, CSVW, SQL, logical views, D2RQ, and file paths.
@@ -43,7 +44,8 @@ Every edit of it follows the rules below.
 5. **No short key `s` for `sources`.**
    `s` is only the short key of `subjects`.
 6. **Left out because it does not help a standard** (decided by Ben):
-   the list of database systems (one row says that the type of a database is its system, such as `mysql`).
+   the list of database systems was left out (one row said that the type of a database is its system, such as `mysql`).
+   It is back as a table of the database types with the JDBC driver of each (`d2rq:jdbcDriver`), so that the RML of a type is defined (row 18 of `todo.csv` in yarrrml-test-cases); to be confirmed by Ben.
    The serialization formats are all kept (issue 17).
 7. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).
