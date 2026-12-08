@@ -41,3 +41,4 @@ VIEW-031,processor,the target fields are not fields of the target view
 VIEW-032,processor,the number of target fields differs from the number of fields
 VIEW-033,processor,the target fields have no unique or primaryKey annotation in the target view
 VIEW-034,schema,a view has at most one primaryKey annotation (maxContains)
+SC-027,schema,a key together with its short key: the document MUST NOT (the processor only warns)

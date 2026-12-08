@@ -203,7 +203,14 @@ The generated code goes to `build/`, which git ignores, as it does `*.jar`.
 | `expression` | the strings that the schema marks with a format parse with the expression grammar: `yarrrml-expression`, `yarrrml-term`, `yarrrml-access`, `yarrrml-function`, and `yarrrml-author`, for the start rules `expressionValue`, `termValue`, `accessValue`, `functionValue`, and `authorValue` |
 
 What these cannot check, such as a source or a target that is not defined, is left to the processor.
-The schema is a stub for now: it is written section by section (see `TODO.md`, "Grammar").
+
+The schema describes every key of the specification and its extensions (remote files, SPARQL endpoints, the Web of Things, and authors),
+by the position of a YAML mapping: a subject, a predicate, an object, a graph, a datatype or language, a source, a view, a field, a join, an annotation, a target, a function, a parameter, or a condition.
+Every YAML mapping is closed, except those whose keys are names (prefixes, sources, targets, mappings, and fields);
+a key and its short keys are one pattern property (`^(subjects|subject|s)$`), of which a YAML mapping has at most one.
+The keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML) are not in it yet.
+The validator reports the errors of the schema without the alternatives that do not apply,
+such as `must have one of the keys objects, object, o` or `uses more than one of the key subjects and its short keys`.
 
 It needs Node 20 or later, Java, and the ANTLR jar (to generate the JavaScript parser of the expression grammar):
 
@@ -216,7 +223,7 @@ node validate.mjs mapping.yml    # file:line:column: [layer] path message
 npm test
 ```
 
-`npm test` ([validator/test.mjs](validator/test.mjs)) runs the validator on five sets of cases:
+`npm test` ([validator/test.mjs](validator/test.mjs)) runs the validator on six sets of cases:
 
 | Set | Cases |
 | --- | --- |
@@ -225,12 +232,19 @@ npm test
 | `compliance` | the YARRRML compliance cases (atomic version) of the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases) |
 | `spec` | the spec examples of the YARRRML test cases |
 | `rml` | the RML coverage cases of the YARRRML test cases |
+| `closed` | every YAML mapping is closed: in every valid case of `compliance`, `spec`, and `rml`, each key that the specification defines is renamed in turn (`subjects` to `subjectsX`), and the schema must reject the document |
 
 A valid document must give no error.
-A case that expects an error ("Error expected? Yes" in its README) has a layer in [test/error-layers.csv](test/error-layers.csv):
+A case that expects an error ("Error expected? Yes" in its README) has a layer in [test/layers.csv](test/layers.csv):
 with `yaml`, `schema`, or `expression`, the validator must give an error of that layer;
 with `processor`, the validator must accept it, as the processor rejects it.
 A new case that expects an error and is not in the CSV fails until it gets a layer.
+A case that expects only a warning is in the CSV too when its document does not conform,
+such as a key together with its short key, which a document MUST NOT have and a processor only warns about.
+
+A case in [test/known-issues.csv](test/known-issues.csv) disagrees with the specification, so the case should change:
+it is reported (`KNOWN`) but does not fail the test,
+and when it gives the expected result, the test fails until the case is removed from the CSV.
 
 Options: `--set compliance,spec` runs some sets, `--filter '^DS-'` the cases whose id matches,
 `--spec file.html` the examples of another specification file, and `-v` prints all errors of a failing case.

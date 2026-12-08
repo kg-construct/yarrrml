@@ -1,0 +1,7 @@
+id,issue
+DS-020,"nullValues: NULL is the YAML null in YAML 1.2 (core schema), not the string NULL: quote it (""NULL"")"
+DS-021,"nullValues: ["""", NULL] has the YAML null in YAML 1.2 (core schema), not the string NULL: quote it (""NULL"")"
+DS-022,"nullValue: NULL is the YAML null in YAML 1.2 (core schema), not the string NULL: quote it (""NULL"")"
+RMLTC0027b-JSON,"type: null on a subject: the spec does not define it (the term types are iri, blank, and literal)"
+RMLTC-CC-0007-NES,"type: null on a member of a collection: the spec does not define it (the term types are iri, blank, and literal)"
+RMLFNMLTC0032-CSV,"a condition on a subject: the spec defines conditions on mappings, predicate-object combinations, and objects"

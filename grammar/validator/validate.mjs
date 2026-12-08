@@ -62,7 +62,7 @@ export function parseExpression(text, rule) {
 const formatMessages = new Map();
 
 export function loadSchema(file = SCHEMA_FILE) {
-  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const ajv = new Ajv2020({ allErrors: true, verbose: true, strict: true, strictTypes: false, strictTuples: false, strictRequired: false });
   addFormats(ajv, ['uri', 'uri-reference', 'email']);
   // ajv-formats has no IRI formats: an IRI reference has none of the characters that RFC 3987 excludes,
   // and an IRI (absolute) also starts with a scheme.
@@ -108,6 +108,79 @@ function position(lineCounter, node) {
 }
 
 /**
+ * The errors of ajv that say what is wrong, without the noise of the alternatives (anyOf) that the value does not match:
+ * - the summaries of anyOf, oneOf, if/then/else, and allOf are left out,
+ *   except a oneOf of required keys that more than one key matches (such as two annotation keys);
+ * - the required keys of one anyOf or oneOf (a key and its short keys, or the annotation keys) give one error;
+ * - an error that the value has another type (one alternative) is left out when another error is about the same value
+ *   or about a value in it (the alternative with the right type says what is wrong);
+ * - an error of a definition one-of-… (a key together with its short key) is said as such.
+ */
+const YAML_TERMS = { object: 'a YAML mapping', array: 'a YAML sequence' };
+
+function relevantErrors(errors) {
+  const requiredKeys = alternatives => (Array.isArray(alternatives) && alternatives.every(a => a?.required?.length === 1)
+    ? alternatives.map(a => a.required[0]) : null);
+  const out = [];
+  const groups = new Map(); // instance path and anyOf/oneOf of required keys → the error that stands for the group
+  // a oneOf of required keys that more than one key matches: its alternatives that fail say nothing more
+  const tooMany = new Set(errors.filter(e => e.keyword === 'oneOf' && e.params.passingSchemas && requiredKeys(e.schema))
+    .map(e => `${e.instancePath}\u0000${e.schemaPath}`));
+  for (const e of errors) {
+    if (e.keyword === 'oneOf' && e.params.passingSchemas && requiredKeys(e.schema)) {
+      out.push({ ...e, message: `must have exactly one of the keys ${requiredKeys(e.schema).join(', ')}` });
+      continue;
+    }
+    if (['anyOf', 'oneOf', 'if', 'allOf'].includes(e.keyword)) continue;
+    const alternative = e.keyword === 'required' && e.schemaPath.match(/^(.*\/(anyOf|oneOf))\/\d+\/required$/);
+    if (alternative) {
+      const key = `${e.instancePath}\u0000${alternative[1]}`;
+      if (tooMany.has(key)) continue;
+      if (groups.has(key)) {
+        groups.get(key).keys.push(e.params.missingProperty);
+      } else {
+        const grouped = { ...e, keys: [e.params.missingProperty], exactly: alternative[2] === 'oneOf' };
+        groups.set(key, grouped);
+        out.push(grouped);
+      }
+      continue;
+    }
+    const group = e.keyword === 'not' && e.schemaPath.match(/\/one-of-([A-Za-z]+)\/not$/);
+    out.push(group ? { ...e, message: `uses more than one of the key ${group[1]} and its short keys` } : e);
+  }
+  for (const e of groups.values()) {
+    e.message = e.keys.length > 1
+      ? `must have ${e.exactly ? 'exactly ' : ''}one of the keys ${e.keys.join(', ')}`
+      : `must have the key ${e.keys[0]}`;
+  }
+  // A type error is one alternative that the value does not match: it is left out when another error says more
+  // about the same value or a value in it, and the type errors of one value give one error.
+  const specific = out.filter(e => e.keyword !== 'type');
+  const types = new Map();
+  const seen = new Set();
+  return out
+    .filter(e => e.keyword !== 'type'
+      || !(specific.some(o => o.instancePath === e.instancePath)
+        || out.some(o => o.instancePath.startsWith(`${e.instancePath}/`))))
+    .filter(e => {
+      if (e.keyword !== 'type') return true;
+      if (types.has(e.instancePath)) {
+        const first = types.get(e.instancePath);
+        first.message = `${first.message} or ${String(e.params.type).replace(/,/g, ' or ')}`;
+        return false;
+      }
+      e.message = `must be ${String(e.params.type).replace(/,/g, ' or ')}`;
+      types.set(e.instancePath, e);
+      return true;
+    })
+    .map(e => (e.keyword === 'type' ? { ...e, message: e.message.replace(/\b(object|array)\b/g, t => YAML_TERMS[t]) } : e))
+    .filter(e => {
+      const key = `${e.instancePath}\u0000${e.message}\u0000${e.params?.additionalProperty ?? ''}`;
+      return seen.has(key) ? false : seen.add(key);
+    });
+}
+
+/**
  * Validates the text of a YARRRML document.
  * Returns the errors: { layer: 'yaml' | 'schema' | 'expression', message, path, line, col }.
  */
@@ -137,7 +210,7 @@ export function validate(text, validateSchema) {
     return [{ layer: 'yaml', message: e.message, path: '', line: 1, col: 1 }];
   }
   if (!validateSchema(data)) {
-    for (const e of validateSchema.errors) {
+    for (const e of relevantErrors(validateSchema.errors)) {
       const node = nodeAt(doc, e.instancePath);
       const { line, col } = position(lineCounter, node);
       if (e.keyword === 'format' && FORMATS[e.params.format]) {
