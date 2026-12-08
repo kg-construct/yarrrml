@@ -156,26 +156,29 @@
         The present document describes YARRRML through definitions, examples, its <a href="#grammar">grammar</a>, and the <a href="#algorithm">algorithm</a> to interpret YARRRML as RML.
       </p>
     </section>
-    <section id='sotd'>
-    </section>
 
     <section id="introduction" class="informative">
       <h2>Introduction</h2>
 
       <p>
-        YARRRML is a user-friendly way to write the rules that generate a knowledge graph in RDF [[RDF-CONCEPTS]]
-        from heterogeneous data, such as CSV, JSON, and XML files, databases, and Web APIs.
+        YARRRML is a text-based representation to declare Knowledge Graph generation rules
+        from heterogeneous data structures and serializations, such as CSV, JSON, and XML in files, databases, and Web APIs,
+        to the [[RDF-CONCEPTS]] data model.
       </p>
 
       <p>
         [[RML]] rules are RDF: a processor of RML reads them, and generates RDF triples and quads from the data that they describe.
         Writing those rules by hand requires knowing an RDF syntax such as Turtle,
         and even a simple rule consists of several nested resources.
-        YARRRML writes the same rules in [[YAML]], with shortcuts and defaults for what most rules have in common,
-        so that they are shorter and easier to read and write.
+        YARRRML declares the same rules in [[YAML]], with shortcuts and defaults for what most rules have in common,
+        to reduce the verbosity of RML.
         A YARRRML document is interpreted as RML rules (see <a href="#algorithm">Interpreting YARRRML as RML</a>),
         which any processor of RML can then execute.
       </p>
+
+      <!-- <p class="note">
+        As [[RML]] is a superset of the RDB to RDF Mapping Language [[R2RML]], a subset of YARRRML can also be interpreted as [[R2RML]].
+      </p> -->
 
       <p>
         At its root, a YARRRML document has keys such as <code>prefixes</code>, <code>sources</code>, <code>targets</code>, and <code>mappings</code>.
