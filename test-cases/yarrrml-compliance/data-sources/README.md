@@ -13,7 +13,7 @@ Spec: <https://w3id.org/yarrrml/spec#data-sources>
 - [x] `iterator`; not needed for `csv` (all CSV cases); SQL query vs table name — DS-008, DS-009
 - [x] `delimiter`: other delimiter -> CSVW table — DS-016; `,` explicit stays a file — DS-017
 - [x] `encoding`: `utf-16` — DS-018, `utf-8` — DS-019
-- [x] `nullValues`: single value — DS-020, sequence — DS-021; `nullValue` — DS-022
+- [x] `nullValues`: single value — DS-020, sequence — DS-021; `nullValue` — DS-022; a YAML null (`NULL` without quotes): no null value, with a warning — DS-039
 - [x] `root`: `mapping` — DS-023, `cwd` — DS-024; no root for a CSVW table — DS-025
 - [x] `compression`: `gzip` — DS-026, `zip` — DS-027, `targz` — DS-028, `tarxz` — DS-029 (one file, one triples map); unknown: error — DS-030
 - [x] `credentials`: `username`, `password` — DS-008
