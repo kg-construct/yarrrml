@@ -1164,10 +1164,14 @@
             Datatype: string or YAML sequence of strings.
             <p>
               The key <code>nullValues</code> (or <code>nullValue</code>) has as value a value, or a YAML sequence of values, that are treated as missing in the data,
-              such as <code>""</code> or <code>NULL</code>: no triples are generated with them.
+              such as <code>NULL</code> or <code>N/A</code>: no triples are generated with them.
               Without it, only the missing value of the data format itself is missing,
               such as <code>null</code> in JSON and <code>NULL</code> in a database;
               CSV has none, so an empty value in CSV is the empty string.
+            </p>
+            <p class="note">
+              YAML reads <code>null</code>, <code>Null</code>, <code>NULL</code>, and <code>~</code> without quotes as its null value, which is no string:
+              the string <code>NULL</code> must be written as <code>"NULL"</code>.
             </p>
           </dd>
 
@@ -6559,6 +6563,7 @@
         For everything else, a processor generates the rules, and SHOULD warn about input that is probably a mistake:
         a document without <code>mappings</code>, a mapping without a source that uses references,
         a rule that uses a key together with its short key (the last one is used),
+        a YAML null in <code>nullValues</code> (such as <code>NULL</code> without quotes),
         a database type that is not in the table of values of <code>type</code> (see <a href="#data-sources">Data sources</a>),
         or a feature that the generated rules cannot express.
       </p>
