@@ -3384,6 +3384,9 @@
           The objects must be IRIs or blank nodes, and a blank-node subject needs a <code>value</code>, so that the same blank node is generated for both triples.
           When the object refers to another mapping (see <a href="#joins">Joins between mappings</a>),
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
+          The conditions of the mapping, of the predicate-object combination, and of the object hold for <code>o ip s</code> as for <code>s p o</code>.
+          With an object that refers to another mapping, the triples <code>o ip s</code> come from the records of the other mapping,
+          so a condition of the mapping or of the predicate-object combination is an error there.
         </p>
 
         <aside class="example" title="mapping with one inverse predicate">
@@ -6544,6 +6547,7 @@
         a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
         an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair (such as a function, or three expressions), an inverse predicate with a literal object,
         an inverse predicate in a mapping whose subjects are blank nodes without a value (such as a mapping without <code>subjects</code>),
+        a condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping,
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
         target fields that the target view does not have, or not as many as the fields of the annotation,
