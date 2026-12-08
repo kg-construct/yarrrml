@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
 - Release instructions.
+- Expressions: when an expression is a template in RML (a reference combined with constant strings or with other references), the processor escapes every `{`, `}`, and `\` of its constant strings and references, after the escapes of YARRRML, with examples (issue 47).
 - Prefixed names: where they are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\`.
 - Term types: the default by position (objects are literals, the objects of `rdf:type` are IRIs, also for functions and graphs), blank nodes with `type: blank`, the suffixes `~blank` and `~literal`, and what a number or a boolean in YAML gives (the value that YAML reads, with `xsd:integer`, `xsd:double`, or `xsd:boolean`, in the short and the long form alike; a number with a fraction is an `xsd:double`, not an `xsd:decimal` as in Turtle).
 - Text for the sections Datatypes, Languages, and Graphs, with examples of datatypes and language tags from the data.
