@@ -8,7 +8,7 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 | --- | --- | --- | ---: |
 | [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 336 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 80 |
-| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 307 (of 333; 15 not expressible in YARRRML: expressivity needed; 11 invalid RML: expressivity not needed) |
+| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 305 (of 333; 15 not expressible in YARRRML: expressivity needed; 13 invalid RML: expressivity not needed) |
 
 rml-star is deprecated and not covered.
 
@@ -24,11 +24,11 @@ The test cases are based on:
 
 | RML module | Commit | Date |
 | --- | --- | --- |
-| rml-core | [`868f55a`](https://github.com/kg-construct/rml-core/tree/868f55a950209eebf8320ed08fba57a06a2116a6) | 2026-11-30 |
+| rml-core | [`304871a`](https://github.com/kg-construct/rml-core/tree/304871a73f1f578f9489b350d8ee8af50c39dcb2) | 2026-12-02 |
 | rml-io | [`dee0087`](https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439) | 2026-11-30 |
 | rml-io-registry | [`2a9bddf`](https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de) | 2026-10-20 |
 | rml-cc | [`3490d90`](https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc) | 2026-11-30 |
-| rml-fnml | [`78d3f9a`](https://github.com/kg-construct/rml-fnml/tree/78d3f9a751e90ee27e600d79df9d692cf1a7640b) | 2026-11-30 |
+| rml-fnml | [`40e8f84`](https://github.com/kg-construct/rml-fnml/tree/40e8f84a34a1bec72ea82aa6747d4b0837116ed6) | 2026-12-07 |
 | rml-lv | [`1c5ee80`](https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397) | 2026-11-30 |
 
 The cases were checked with:

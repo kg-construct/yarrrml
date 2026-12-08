@@ -11,12 +11,12 @@
                     d2rq:jdbcDriver "com.microsoft.sqlserver.jdbc.SQLServerDriver" ;
                     d2rq:password "YourSTRONG!Passw0rd;" ;
                     d2rq:username "sa" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "\"Name\"" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference "\"ID\"" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "\"ID\"" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference "\"Name\"" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{\"ID\"}/{\"Name\"}" ;

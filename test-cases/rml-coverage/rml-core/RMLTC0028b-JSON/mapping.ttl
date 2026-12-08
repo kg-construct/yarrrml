@@ -7,12 +7,12 @@
             rml:source [ a rml:FilePath ;
                     rml:path "data.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant s:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:graphMap [ rml:constant rml:defaultGraph ] ;
+    rml:predicateObjectMap [ rml:graphMap [ rml:constant rml:defaultGraph ] ;
             rml:objectMap [ rml:reference "$.name" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant s:givenName ] ] ;
+            rml:predicateMap [ rml:constant s:givenName ] ],
+        [ rml:objectMap [ rml:constant s:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant <graph:1> ] ;
             rml:template "https://example.org/instances/{$.id}" ;
             rml:termType rml:IRI ] .

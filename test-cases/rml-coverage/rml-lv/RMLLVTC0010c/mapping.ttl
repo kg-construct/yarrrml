@@ -43,13 +43,13 @@
 
 <#jsonView> a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName "jsonItem" ;
-            rml:reference "$.items[*]" ],
-        [ a rml:ExpressionField ;
             rml:fieldName "jsonLastName" ;
             rml:reference "$.lastName" ],
         [ a rml:ExpressionField ;
             rml:fieldName "jsonFirstName" ;
-            rml:reference "$.firstName" ] ;
+            rml:reference "$.firstName" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "jsonItem" ;
+            rml:reference "$.items[*]" ] ;
     rml:viewOn <#jsonSource> .
 

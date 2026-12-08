@@ -11,11 +11,11 @@
                     d2rq:jdbcDriver "com.microsoft.sqlserver.jdbc.SQLServerDriver" ;
                     d2rq:password "YourSTRONG!Passw0rd;" ;
                     d2rq:username "sa" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template "data:image/png;hex,{Photo}" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:template "data:image/png;hex,{Photo}" ;
                     rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:photo ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant ex:photo ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient{ID}" ;
             rml:termType rml:IRI ] .
 

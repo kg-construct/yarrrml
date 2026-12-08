@@ -7,11 +7,11 @@
                     rml:path "student.csv" ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:string_substring ] ;
-                                    rml:input [ rml:inputValueMap [ rml:reference "Type" ;
+                                    rml:input [ rml:inputValueMap [ rml:constant "0" ] ;
+                                            rml:parameterMap [ rml:constant grel:p_int_i_from ] ],
+                                        [ rml:inputValueMap [ rml:reference "Type" ;
                                                     rml:termType rml:Literal ] ;
-                                            rml:parameterMap [ rml:constant grel:valueParam ] ],
-                                        [ rml:inputValueMap [ rml:constant "0" ] ;
-                                            rml:parameterMap [ rml:constant grel:p_int_i_from ] ] ] ;
+                                            rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                             rml:returnMap [ rml:constant grel:stringOut ] ] ;
                     rml:reference "Name" ;
                     rml:termType rml:Literal ] ;

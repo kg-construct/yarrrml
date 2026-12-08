@@ -8,17 +8,17 @@
             rml:source [ a rml:FilePath ;
                     rml:path "student.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Sport" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:Sport ] ],
         [ rml:objectMap [ rml:reference "$.Name" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
-        [ rml:objectMap [ rml:reference "$.Sport" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:Sport ] ],
         [ rml:objectMap [ rml:reference "$.ID" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:template "http://example.com/graph/Student/{$.ID}/{$.Name}" ;
                     rml:termType rml:IRI ] ;
             rml:template "http://example.com/Student/{$.ID}/{$.Name}" ;

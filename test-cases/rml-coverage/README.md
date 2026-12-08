@@ -64,8 +64,10 @@ rml-coverage/<module>/<RML test case ID>/
 The converter reads every triple of the RML mapping: a mapping with a triple that it cannot convert is not expressible
 in YARRRML, and gets no case but a line in [not-expressible.csv](not-expressible.csv) with the reason.
 The expected RML is what YARRRML gives for that mapping: triples maps, logical sources, views and targets named after their
-key (`<#TriplesMap1>`), other named nodes as blank nodes, `rml:FilePath` with an explicit root, and a template with only a
-reference as `rml:reference`. BURP checks that the expected RML gives the output of the RML test case.
+key (`<#TriplesMap1>`), other named nodes as blank nodes, `rml:FilePath` with an explicit root, a template with only a
+reference as `rml:reference` with the term type of the template, a template without references as `rml:constant`,
+and a stated `rml:encoding` or `rml:strategy` kept, as the YARRRML states it too.
+BURP checks that the expected RML gives the output of the RML test case.
 
 ```sh
 python tools/build_rml_coverage.py <dir-with-module-clones>
@@ -73,22 +75,23 @@ python tools/build_rml_coverage.py <dir-with-module-clones>
 
 | Module | Representative RML test cases | Cases | Not expressible in YARRRML: expressivity needed | Invalid RML: expressivity not needed |
 | --- | ---: | ---: | ---: | ---: |
-| rml-core | 78 | 68 | 0 | 10 |
+| rml-core | 78 | 67 | 0 | 11 |
 | rml-io | 66 | 64 | 2 | 0 |
 | rml-io-registry | 99 | 86 | 13 | 0 |
 | rml-cc | 28 | 28 | 0 | 0 |
 | rml-fnml | 22 | 22 | 0 | 0 |
-| rml-lv | 40 | 39 | 0 | 1 |
-| **total** | 333 | 307 | 15 | 11 |
+| rml-lv | 40 | 38 | 0 | 2 |
+| **total** | 333 | 305 | 15 | 13 |
 
-[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (26), with the reason. Its column
+[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (28), with the reason. Its column
 `expressivity_needed` separates two kinds:
 
 - **Expressivity needed** (`yes`, 15): valid RML that YARRRML cannot express, so YARRRML lacks this expressivity
   (todo.csv #47): XPath namespaces, the reference formulation `SPARQL_Results_CSV`, CSVW options other than the delimiter,
   and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
-- **Expressivity not needed** (`no`, 11): RML test cases that expect an error for invalid RML (a literal subject or graph,
-  two or no subject maps, a mapping that is not valid Turtle, a template with an unescaped `{` in a reference, a cycle of nested fields). YARRRML need not be able to write
+- **Expressivity not needed** (`no`, 13): RML test cases that expect an error for invalid RML (a literal subject or graph,
+  two or no subject maps, a mapping that is not valid Turtle, a template with an unescaped `{` in a reference, a cycle of nested fields,
+  two fields with the same name, a template without references in a triples map without a logical source). YARRRML need not be able to write
   that RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.
 
 ## Default base IRI

@@ -5,12 +5,12 @@
             rml:source [ a rml:FilePath ;
                     rml:path "Friends-NULL.csv" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "age" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "name" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference "name" ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:reference "age" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template "http://example.org/{id}" ;
             rml:termType rml:IRI ] .
 

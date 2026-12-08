@@ -6,11 +6,11 @@
     "date": "2026-12-08"
   },
   "rml_test_cases": [
-    {"module": "rml-core", "repository": "https://github.com/kg-construct/rml-core", "commit": "868f55a950209eebf8320ed08fba57a06a2116a6", "date": "2026-11-30"},
+    {"module": "rml-core", "repository": "https://github.com/kg-construct/rml-core", "commit": "304871a73f1f578f9489b350d8ee8af50c39dcb2", "date": "2026-12-02"},
     {"module": "rml-io", "repository": "https://github.com/kg-construct/rml-io", "commit": "dee0087c4f80451a4b5c25296140753a7133a439", "date": "2026-11-30"},
     {"module": "rml-io-registry", "repository": "https://github.com/kg-construct/rml-io-registry", "commit": "2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de", "date": "2026-10-20"},
     {"module": "rml-cc", "repository": "https://github.com/kg-construct/rml-cc", "commit": "3490d9010c2e047951cc5e1ca305b895fe7ca5bc", "date": "2026-11-30"},
-    {"module": "rml-fnml", "repository": "https://github.com/kg-construct/rml-fnml", "commit": "78d3f9a751e90ee27e600d79df9d692cf1a7640b", "date": "2026-11-30"},
+    {"module": "rml-fnml", "repository": "https://github.com/kg-construct/rml-fnml", "commit": "40e8f84a34a1bec72ea82aa6747d4b0837116ed6", "date": "2026-12-07"},
     {"module": "rml-lv", "repository": "https://github.com/kg-construct/rml-lv", "commit": "1c5ee809f30e855af95e4fc3326c3aff271df397", "date": "2026-11-30"}
   ],
   "yarrrml_parser": {

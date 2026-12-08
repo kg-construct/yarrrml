@@ -11,12 +11,12 @@
                     d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
                     d2rq:password "" ;
                     d2rq:username "root" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Weight" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:weight ] ],
-        [ rml:objectMap [ rml:reference "Height" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Height" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:height ] ],
+        [ rml:objectMap [ rml:reference "Weight" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:weight ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient{ID}" ;

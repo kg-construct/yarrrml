@@ -18,18 +18,18 @@
                     d2rq:jdbcDriver "org.postgresql.Driver" ;
                     d2rq:password "" ;
                     d2rq:username "postgres" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "id" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:reference "lastname" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:lastName ] ],
+    rml:predicateObjectMap [ rml:objectMap [ rml:template "http://example.com/{sport_id}/{description}" ;
+                    rml:termType rml:IRI ] ;
+            rml:predicateMap [ rml:constant ex:plays ] ],
         [ rml:objectMap [ rml:reference "firstname" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:firstName ] ],
-        [ rml:objectMap [ rml:template "http://example.com/{sport_id}/{description}" ;
-                    rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:plays ] ] ;
+        [ rml:objectMap [ rml:reference "lastname" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:lastName ] ],
+        [ rml:objectMap [ rml:reference "id" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:id ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{id}/{firstname};{lastname}" ;
             rml:termType rml:IRI ] .
 

@@ -11,14 +11,14 @@
                     d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
                     d2rq:password "" ;
                     d2rq:username "root" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "BirthDate" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "EntranceDate" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:entrancedate ] ],
+        [ rml:objectMap [ rml:reference "BirthDate" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:birthdate ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "EntranceDate" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:entrancedate ] ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient{ID}" ;
             rml:termType rml:IRI ] .
 

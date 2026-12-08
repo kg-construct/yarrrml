@@ -8,17 +8,17 @@
             rml:source [ a rml:FilePath ;
                     rml:path "student.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:graphMap [ rml:constant <http://example.com/graph/practise> ] ;
-            rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference "$.Sport" ] ;
-                            rml:parentMap [ rml:reference "$.ID" ] ] ;
-                    rml:parentTriplesMap <#TriplesMap2> ] ;
-            rml:predicateMap [ rml:constant <http://example.com/ontology/practises> ] ],
-        [ rml:objectMap [ rml:constant <http://example.com/ontology/Student> ] ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant <http://example.com/ontology/Student> ] ;
             rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:graphMap [ rml:constant <http://example.com/graph/students> ] ;
             rml:objectMap [ rml:reference "$.Name" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:graphMap [ rml:constant <http://example.com/graph/practise> ] ;
+            rml:objectMap [ rml:joinCondition [ rml:childMap [ rml:reference "$.Sport" ] ;
+                            rml:parentMap [ rml:reference "$.ID" ] ] ;
+                    rml:parentTriplesMap <#TriplesMap2> ] ;
+            rml:predicateMap [ rml:constant <http://example.com/ontology/practises> ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant <http://example.com/graph/students> ] ;
             rml:template "http://example.com/resource/student_{$.ID}" ;
             rml:termType rml:IRI ] .
@@ -28,11 +28,11 @@
             rml:source [ a rml:FilePath ;
                     rml:path "sport.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Name" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant <http://example.com/ontology/Sport> ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:reference "$.Name" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant rdfs:label ] ],
-        [ rml:objectMap [ rml:constant <http://example.com/ontology/Sport> ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant rdfs:label ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant <http://example.com/graph/sports> ] ;
             rml:template "http://example.com/resource/sport_{$.ID}" ;
             rml:termType rml:IRI ] .

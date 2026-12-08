@@ -11,11 +11,11 @@
     rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.ID" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
         [ rml:objectMap [ rml:reference "$.FirstName" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:graphMap [ rml:constant ex:PersonGraph ] ;
             rml:template "http://example.com/Student/{$.ID}/{$.FirstName}" ;
             rml:termType rml:IRI ] .

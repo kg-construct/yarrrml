@@ -11,18 +11,18 @@
                     d2rq:jdbcDriver "com.microsoft.sqlserver.jdbc.SQLServerDriver" ;
                     d2rq:password "YourSTRONG!Passw0rd;" ;
                     d2rq:username "sa" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "FirstName" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Sex" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:firstName ] ],
+            rml:predicateMap [ rml:constant ex:gender ] ],
         [ rml:objectMap [ rml:reference "LastName" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:lastName ] ],
-        [ rml:objectMap [ rml:reference "Sex" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:gender ] ],
         [ rml:objectMap [ rml:reference "ID" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference "FirstName" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant ex:firstName ] ],
         [ rml:objectMap [ rml:constant foaf:Person ] ;
             rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient/{ID}" ;
