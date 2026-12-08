@@ -26,6 +26,9 @@ from pathlib import Path
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.compare import to_isomorphic
 
+sys.path.insert(0, str(Path(__file__).parent))
+from rml_compare import parse_turtle  # noqa: E402
+
 RML = Namespace("http://w3id.org/rml/")
 RDF_NS = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 RDF_TYPE = URIRef(RDF_NS + "type")
@@ -126,7 +129,7 @@ def collect(root: Path):
             g = Graph()
             try:
                 for m in maps:
-                    g.parse(m, format="turtle")
+                    parse_turtle(g, m)
             except Exception as e:  # noqa: BLE001 - report and continue
                 row["note"] = "mapping does not parse: " + str(e).splitlines()[0][:80]
                 rows.append(row)

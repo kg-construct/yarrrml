@@ -23,7 +23,7 @@ from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 
 sys.path.insert(0, str(Path(__file__).parent))
-from rml_compare import RULES_BASE, canonical  # noqa: E402
+from rml_compare import RULES_BASE, canonical, parse_turtle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RML = Namespace("http://w3id.org/rml/")
@@ -649,7 +649,7 @@ def main(src_root):
         g = Graph()
         try:
             for m in sorted(src.glob("mapping*.ttl")):
-                g.parse(m, format="turtle")
+                parse_turtle(g, m)
             conv = Converter(g)
             doc = conv.convert()
         except Unsupported as e:
