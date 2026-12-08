@@ -1,6 +1,6 @@
 prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  ex: http://example.org/
+  rmlfn: https://w3id.org/rml/fnml/functions#
 
 mappings:
   person:
@@ -9,7 +9,7 @@ mappings:
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: ex:toLowerCase
+        - function: rmlfn:toUpperCase
           parameters:
-           - parameter: ex:input
+           - parameter: rmlfn:input
              value: $(firstname)

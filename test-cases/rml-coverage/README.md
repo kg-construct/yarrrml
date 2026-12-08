@@ -73,22 +73,22 @@ python tools/build_rml_coverage.py <dir-with-module-clones>
 
 | Module | Representative RML test cases | Cases | Not expressible in YARRRML: expressivity needed | Invalid RML: expressivity not needed |
 | --- | ---: | ---: | ---: | ---: |
-| rml-core | 78 | 70 | 0 | 8 |
+| rml-core | 78 | 68 | 0 | 10 |
 | rml-io | 66 | 64 | 2 | 0 |
 | rml-io-registry | 99 | 86 | 13 | 0 |
 | rml-cc | 28 | 28 | 0 | 0 |
 | rml-fnml | 22 | 22 | 0 | 0 |
 | rml-lv | 40 | 39 | 0 | 1 |
-| **total** | 333 | 309 | 15 | 9 |
+| **total** | 333 | 307 | 15 | 11 |
 
-[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (24), with the reason. Its column
+[not-expressible.csv](not-expressible.csv) lists every RML test case without a YARRRML case (26), with the reason. Its column
 `expressivity_needed` separates two kinds:
 
 - **Expressivity needed** (`yes`, 15): valid RML that YARRRML cannot express, so YARRRML lacks this expressivity
   (todo.csv #47): XPath namespaces, the reference formulation `SPARQL_Results_CSV`, CSVW options other than the delimiter,
   and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
-- **Expressivity not needed** (`no`, 9): RML test cases that expect an error for invalid RML (a literal subject or graph,
-  two or no subject maps, a mapping that is not valid Turtle, a cycle of nested fields). YARRRML need not be able to write
+- **Expressivity not needed** (`no`, 11): RML test cases that expect an error for invalid RML (a literal subject or graph,
+  two or no subject maps, a mapping that is not valid Turtle, a template with an unescaped `{` in a reference, a cycle of nested fields). YARRRML need not be able to write
   that RML: the error cannot occur in YARRRML, so these cases need no YARRRML version.
 
 ## Default base IRI

@@ -1,0 +1,28 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$"
+  ] ;
+  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:domain ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rmlfn:parseURL ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:inputValueMap [ rml:reference "homepage" ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant rmlfn:domainOutput ]
+    ]
+  ] .

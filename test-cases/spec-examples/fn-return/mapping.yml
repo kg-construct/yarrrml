@@ -1,5 +1,7 @@
 prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
+  rmlfn: https://w3id.org/rml/fnml/functions#
+  # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
 mappings:
@@ -7,9 +9,9 @@ mappings:
     sources: [data/person.json~jsonpath, $]
     subjects: http://example.org/$(id)
     predicateobjects:
-      - predicates: ex:firstPart
+      - predicates: ex:domain
         objects:
-          function: ex:split
-          return: ex:firstOutput
+          function: rmlfn:parseURL
+          return: rmlfn:domainOutput
           parameters:
-            - [ex:input, $(name)]
+            - [rmlfn:input, $(homepage)]

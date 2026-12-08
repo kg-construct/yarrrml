@@ -1,6 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix schema: <http://schema.org/> .
-@prefix ex: <http://example.org/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -16,21 +16,21 @@
     rml:predicateMap [ rml:constant schema:name ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant ex:escape ] ;
+        rml:functionMap [ rml:constant rmlfn:escape ] ;
         rml:input [
-          rml:parameterMap [ rml:constant ex:modeParameter ] ;
-          rml:inputValueMap [ rml:constant "html" ]
-        ], [
-          rml:parameterMap [ rml:constant ex:valueParameter ] ;
+          rml:parameterMap [ rml:constant rmlfn:input ] ;
           rml:inputValueMap [
             rml:functionExecution [
-              rml:functionMap [ rml:constant ex:toUpperCase ] ;
+              rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
               rml:input [
-                rml:parameterMap [ rml:constant ex:valueParameter ] ;
+                rml:parameterMap [ rml:constant rmlfn:input ] ;
                 rml:inputValueMap [ rml:reference "name" ]
               ]
             ]
           ]
+        ], [
+          rml:parameterMap [ rml:constant rmlfn:mode ] ;
+          rml:inputValueMap [ rml:constant "html" ]
         ]
       ]
     ]

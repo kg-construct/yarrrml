@@ -140,21 +140,25 @@ mapping-without-source:
 
 # ---------------------------------------------------------------- outputs that BURP cannot give or check
 
-# The functions with the prefix ex are examples that no processor defines: the spec writes their output by hand.
-subject-fn:
-  burp: "the function ex:toIRI is an example: no processor defines it"
-fn: &ex-function
-  burp: "the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand"
-fn-sc: *ex-function
-fn-oneline: *ex-function
-fn-oneline-no-prefix: *ex-function
-fn-datatype: *ex-function
-fn-recursive: *ex-function
-fn-return: *ex-function
+# BURP implements the GREL functions, not the functions of RML (prefix rmlfn) that the examples use:
+# the spec writes the output of these examples by hand.
+subject-fn: &rmlfn-function
+  burp: "BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand"
+fn: *rmlfn-function
+fn-sc: *rmlfn-function
+fn-datatype: *rmlfn-function
+fn-recursive: *rmlfn-function
+fn-return: *rmlfn-function
+fn-return-sc: *rmlfn-function
 
 cond: &condition
-  burp: "BURP does not implement rml:condition (RML-FNML)"
+  burp: "BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)"
 cond2: *condition
+cond-several: *condition
+cond-object: *condition
+
+graphs-several:
+  burp: "RML Core shapes allow one graph map per subject map (see todo.csv)"
 
 logical-views:
   burp: "BURP fails on these views (NullPointerException); the output of the spec is written by hand"

@@ -94,6 +94,8 @@ def local_name(node):
 def escape_constant(text, at_start=True):
     if "$(" in text:
         raise Unsupported(f"constant {text!r} has '$(' (no YARRRML escape)")
+    if "\\:" in text:
+        raise Unsupported(f"constant {text!r} has '\\:', which YARRRML reads as an escape")
     m = re.match(r"([A-Za-z][\w.-]*):(?![ /])", text) if at_start else None
     if m and m.group(1) in PREDEFINED:
         text = text[:m.end() - 1] + "\\:" + text[m.end():]
@@ -105,28 +107,39 @@ def escape_reference(ref):
 
 
 def template_expr(template):
-    """RML template ({ref}, \\{ escapes) -> YARRRML expression ($(ref))."""
-    out, i, const = [], 0, ""
+    """RML template -> YARRRML expression. A YARRRML processor escapes every {, } and \\ of the constant strings and
+    references of a template (spec: Expressions), so the template is read as RML reads it (\\\\, \\{ and \\} are a
+    backslash and braces) and its text is written as YARRRML. An invalid template (another escape, a { in a
+    reference, braces that do not match) cannot come from YARRRML."""
+    def invalid(why):
+        return Unsupported(f"invalid RML template \"{template}\": {why}")
+    out, i, text, in_ref = [], 0, "", False
     while i < len(template):
         c = template[i]
-        if c == "\\" and i + 1 < len(template):
-            const += template[i + 1]
+        if c == "\\":
+            if i + 1 >= len(template) or template[i + 1] not in "\\{}":
+                raise invalid(f"{template[i:i + 2]} is not an escape of a template")
+            text += template[i + 1]
             i += 2
-        elif c == "{":
-            j, ref = i + 1, ""
-            while template[j] != "}":
-                if template[j] == "\\":
-                    j += 1
-                ref += template[j]
-                j += 1
-            out.append(escape_constant(const, at_start=not out))
-            const = ""
-            out.append(f"$({escape_reference(ref)})")
-            i = j + 1
+            continue
+        if c == "{":
+            if in_ref:
+                raise invalid("{ in a reference")
+            if text:
+                out.append(escape_constant(text, at_start=not out))
+            text, in_ref = "", True
+        elif c == "}":
+            if not in_ref:
+                raise invalid("} without {")
+            out.append(f"$({escape_reference(text)})")
+            text, in_ref = "", False
         else:
-            const += c
-            i += 1
-    out.append(escape_constant(const, at_start=not out) if const else "")
+            text += c
+        i += 1
+    if in_ref:
+        raise invalid("{ without }")
+    if text:
+        out.append(escape_constant(text, at_start=not out))
     return "".join(out)
 
 

@@ -1,8 +1,8 @@
 # JOIN-009
 
-**Title**: Join condition parameter with a third value
+**Title**: Join condition with three expressions
 
-**Description**: A parameter of a join condition has no third value: `[str1, $(projectID), s]` is an error.
+**Description**: A join condition is a pair: `[$(projectID), $(ID), $(org)]` is neither a pair nor a YAML sequence of conditions, so it is an error.
 
 **Spec**: <https://w3id.org/yarrrml/spec#joins>
 

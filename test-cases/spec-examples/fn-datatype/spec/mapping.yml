@@ -1,9 +1,9 @@
 mappings:
   person:
     predicateobjects:
-     - predicates: ex:age
+     - predicates: ex:firstNameLength
        objects:
-        - function: ex:double
+        - function: rmlfn:length
           parameters:
-           - [ex:input, $(age)]
+           - [rmlfn:input, $(firstname)]
           datatype: xsd:integer

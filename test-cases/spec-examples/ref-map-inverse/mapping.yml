@@ -11,11 +11,7 @@ mappings:
         inversepredicates: ex:hasMember
         objects:
           mapping: project
-          condition:
-            function: equal
-            parameters:
-              - [str1, $(projectID)]
-              - [str2, $(ID)]
+          condition: [$(projectID), $(ID)]
   project:
     sources: data/project.csv~csv
     subjects: http://example.org/project/$(ID)

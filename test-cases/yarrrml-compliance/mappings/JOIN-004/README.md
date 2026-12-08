@@ -2,7 +2,7 @@
 
 **Title**: Several join conditions in both forms
 
-**Description**: `conditions` with a YAML sequence of conditions, in both forms: all have to hold.
+**Description**: `conditions` with a YAML sequence of `[child expression, parent expression]` pairs: all have to hold.
 
 **Spec**: <https://w3id.org/yarrrml/spec#joins>
 

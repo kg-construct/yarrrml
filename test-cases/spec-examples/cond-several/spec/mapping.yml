@@ -1,0 +1,11 @@
+mappings:
+  person:
+    subjects: http://example.org/$(ID)
+    conditions:
+      - [$(type), student]
+      - function: notEqual
+        parameters:
+          - [str1, $(firstname)]
+          - [str2, unknown]
+    predicateobjects:
+      - [foaf:firstName, $(firstname)]

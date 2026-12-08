@@ -1,7 +1,7 @@
 @prefix rml: <http://w3id.org/rml/> .
-@prefix ex: <http://example.org/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
-<#person> a rml:TriplesMap ;
+<#type> a rml:TriplesMap ;
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;
@@ -12,10 +12,10 @@
   ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:functionMap [ rml:constant ex:toIRI ] ;
+      rml:functionMap [ rml:constant rmlfn:schema ] ;
       rml:input [
-        rml:parameterMap [ rml:constant ex:input ] ;
-        rml:inputValueMap [ rml:reference "id" ]
+        rml:parameterMap [ rml:constant rmlfn:input ] ;
+        rml:inputValueMap [ rml:reference "type" ]
       ]
     ]
   ] .

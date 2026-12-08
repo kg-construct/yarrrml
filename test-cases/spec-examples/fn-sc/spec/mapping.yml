@@ -3,6 +3,6 @@ mappings:
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: ex:toLowerCase
+        - function: toUpperCase
           parameters:
-           - [ex:input, $(firstname)]
+           - [input, $(firstname)]

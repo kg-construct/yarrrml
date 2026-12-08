@@ -31,7 +31,8 @@ The spec shows what an example is about, not always a complete document. [tools/
 completes each example with as little as possible, following the conventions with which the spec's own tools generate
 the RML (`tools/generate-examples.js`) and the output (`tools/generate-io.js`) of its examples:
 
-- **Prefix `ex`**: the examples use it without declaring it; it is added as `http://example.org/`.
+- **Prefixes `ex` and `rmlfn`**: the examples use them without declaring them; they are added as `http://example.org/`
+  and `https://w3id.org/rml/fnml/functions#` ("Prefixes of the examples").
 - **Implicit source**: a mapping without sources reads `data/person.csv`, so it gets `sources: data/person.csv~csv`
   and its triples map the logical source of that file. Only `mapping-without-source` keeps no source: it is its topic.
 - **Part of a document**: a document with only sources, targets or authors gets the mapping `person` that uses them,
@@ -53,14 +54,14 @@ The base IRI is `http://example.org/` (**Default Base IRI**), with which the spe
 
 | Output | Cases |
 | --- | ---: |
-| The Output tab of the spec, as N-Quads | 48 |
+| The Output tab of the spec, as N-Quads | 49 |
 | BURP's output of `mapping.ttl` (the spec has no Output tab) | 16 |
 | Empty: every triple goes to a target (the targets are not checked) | 11 |
-| None: a database, a Web API, a CSVW table BURP cannot read, a function no processor defines | 4 |
+| None: a database, a Web API, a CSVW table BURP cannot read, a function BURP does not implement (no Output tab) | 4 |
 
-BURP checks the output of 53 cases. It does not check 26 (listed in [tools/burp-limitations.csv](../tools/burp-limitations.csv)
-with the reason, starting with `spec example:`): logical targets, functions with the prefix `ex` (examples that no processor
-defines; the spec writes their output by hand), conditions, a mapping without a source, the views of `logical-views`,
+BURP checks the output of 52 cases. It does not check 28 (listed in [tools/burp-limitations.csv](../tools/burp-limitations.csv)
+with the reason, starting with `spec example:`): logical targets, the functions of RML (prefix `rmlfn`, which BURP does not
+implement; the spec writes their output by hand), conditions, two graph maps on one subject map, a mapping without a source, the views of `logical-views`,
 a CSVW table, a database and a Web API.
 
 Case names follow the spec's example ids without `example-`, as the parser's `test/spec-examples` does.

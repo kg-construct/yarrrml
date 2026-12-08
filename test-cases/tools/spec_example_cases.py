@@ -31,6 +31,8 @@ from rml_compare import RULES_BASE, expand_shortcuts
 
 RML = Namespace("http://w3id.org/rml/")
 RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#")
+# Prefixes of the examples that the spec uses without declaring them ("Prefixes of the examples").
+EXAMPLE_PREFIXES = {"ex": "http://example.org/", "rmlfn": "https://w3id.org/rml/fnml/functions#"}
 BASE_IRI = "http://example.org/"  # the base IRI with which the spec runs its examples (tools/generate-io.js)
 IMPLIED_SOURCE = "data/person.csv"
 ADDED = "# Not in the spec"
@@ -123,13 +125,14 @@ def complete_yarrrml(text, implied_source=True):
             notes.append(f"Added `sources: {IMPLIED_SOURCE}~csv` to the mapping"
                          f"{'s' if len(how['implied']) > 1 else ''} {', '.join(f'`{n}`' for n in how['implied'])}: "
                          "the example leaves out its source, which the spec reads from that file.")
-    if re.search(r"(^|[\s\[,{(])ex:", text) and not ((doc.get("prefixes") or {}).get("ex")):
-        block = f"  {ADDED}: the prefix that the examples use without declaring it.\n  ex: http://example.org/\n"
-        if re.search(r"^prefixes:\s*$", text, re.M):
-            text = re.sub(r"^prefixes:\s*\n", lambda m: m.group(0) + block, text, count=1, flags=re.M)
-        else:
-            text = "prefixes:\n" + block + "\n" + text
-        notes.append("Added the prefix `ex` (`http://example.org/`), which the examples use without declaring it.")
+    for prefix, ns in EXAMPLE_PREFIXES.items():
+        if re.search(r"(^|[\s\[,{(])" + prefix + ":", text) and not ((doc.get("prefixes") or {}).get(prefix)):
+            block = f"  {ADDED}: the prefix that the examples use without declaring it.\n  {prefix}: {ns}\n"
+            if re.search(r"^prefixes:\s*$", text, re.M):
+                text = re.sub(r"^prefixes:\s*\n", lambda m: m.group(0) + block, text, count=1, flags=re.M)
+            else:
+                text = "prefixes:\n" + block + "\n" + text
+            notes.append(f"Added the prefix `{prefix}` (`{ns}`), which the examples use without declaring it.")
     return text, notes, how
 
 

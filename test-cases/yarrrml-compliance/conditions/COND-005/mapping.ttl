@@ -1,6 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -14,18 +14,17 @@
   rml:subjectMap [
     rml:template "http://example.org/{id}" ;
     rml:condition [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant idlab-fn:equal ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant idlab-fn:str ] ;
-          rml:inputValueMap [ rml:reference "name" ]
-        ], [
-          rml:parameterMap [ rml:constant idlab-fn:otherStr ] ;
-          rml:inputValueMap [ rml:constant "alice" ]
+        rml:functionExecution [
+          rml:functionMap [ rml:constant rmlfn:equal ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+            rml:inputValueMap [ rml:reference "name" ]
+          ], [
+            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:inputValueMap [ rml:constant "alice" ]
+          ]
         ]
-      ] ;
-      rml:returnMap [ rml:constant idlab-fn:_boolOut ]
-    ]
+      ]
   ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant foaf:name ] ;

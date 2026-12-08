@@ -1,11 +1,11 @@
 # JOIN-001
 
-**Title**: Join with the function equal
+**Title**: Join condition in the long form
 
-**Description**: An object with `mapping` and a `condition` with the function `equal`: `str1` on the data of the child mapping, `str2` on the data of the parent mapping.
+**Description**: A join condition is a `[child expression, parent expression]` pair; the long form with `function: equal` and the parameters `str1` and `str2` is left out of the spec, so it is a value that the spec does not allow: an error.
 
 **Spec**: <https://w3id.org/yarrrml/spec#joins>
 
-**Error expected?** No
+**Error expected?** Yes
 
 **Warning expected?** No

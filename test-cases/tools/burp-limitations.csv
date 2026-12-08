@@ -4,9 +4,15 @@ COND-002,BURP does not implement rml:condition (RML-FNML)
 COND-003,BURP does not implement rml:condition (RML-FNML)
 COND-004,BURP does not implement rml:condition (RML-FNML)
 COND-005,BURP does not implement rml:condition (RML-FNML)
+COND-006,BURP does not implement rml:condition (RML-FNML)
+COND-007,BURP does not implement rml:condition (RML-FNML)
+COND-008,BURP does not implement rml:condition (RML-FNML)
+COND-009,BURP does not implement rml:condition (RML-FNML)
 SC-022,BURP does not implement rml:condition (RML-FNML)
 SC-023,BURP does not implement rml:condition (RML-FNML)
 EXPR-010,BURP's CSV reader drops the backslash of the column a\b
+EXPR-015,BURP does not unescape \\ in a template: it writes two backslashes for one
+EXPR-016,BURP's CSV reader drops the backslash of the column a\b
 DS-016,BURP downloads the relative csvw:url of a CSVW table
 DS-025,BURP downloads the relative csvw:url of a CSVW table
 VIEW-013,BURP fails on a left join with a record without match
@@ -204,6 +210,7 @@ singletarget,spec example: BURP does not write logical targets (RML-IO)
 st-shortcut,spec example: BURP does not write logical targets (RML-IO)
 target-encoding-mode,spec example: BURP does not write logical targets (RML-IO)
 mapping-without-source,spec example: BURP needs a logical source in every triples map (RML Core does not)
+graphs-several,spec example: RML Core shapes allow one graph map per subject map (see todo.csv)
 t,spec example: BURP does not write logical targets (RML-IO)
 ts,spec example: BURP does not write logical targets (RML-IO)
 tt,spec example: BURP does not write logical targets (RML-IO)
@@ -211,15 +218,18 @@ tts,spec example: BURP does not write logical targets (RML-IO)
 oto,spec example: BURP does not write logical targets (RML-IO)
 otts,spec example: BURP does not write logical targets (RML-IO)
 otc,spec example: BURP does not write logical targets (RML-IO)
-fn,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-fn-sc,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-fn-datatype,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-subject-fn,spec example: the function ex:toIRI is an example: no processor defines it
-fn-recursive,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-fn-oneline,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-fn-oneline-no-prefix,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-fn-return,spec example: the function is an example (prefix ex): no processor defines it; the output of the spec is written by hand
-cond,spec example: BURP does not implement rml:condition (RML-FNML)
-cond2,spec example: BURP does not implement rml:condition (RML-FNML)
+fn,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+fn-sc,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+fn-datatype,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+subject-fn,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+fn-recursive,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+fn-return,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+fn-return-sc,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+cond,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
+cond2,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
+cond-several,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
+cond-object,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
 sparql-target,spec example: BURP does not write logical targets (RML-IO)
 wot,spec example: Web API (Web of Things): BURP does not read it
+FN-010,BURP does not implement the functions of RML (prefix rmlfn)
+FN-017,BURP does not implement the functions of RML (prefix rmlfn)

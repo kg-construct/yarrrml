@@ -38,9 +38,9 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Test cases for every key, short key and syntax form of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/3a34c8b208d26da24f1ee926f57fa871ddf324f8"><code>3a34c8b</code></a> (2026-12-07), one section per section of the spec, each case testing one feature with one value.</p></section>
+<section id="abstract"><p>Test cases for every key, short key and syntax form of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/903de99ec7b05148e800ff740366314904228579"><code>903de99</code></a> (2026-12-08), one section per section of the spec, each case testing one feature with one value.</p></section>
 <section id="sotd"></section>
-<section id="expressions"><h2>Expressions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#expressions">Expressions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/expressions/README.md">expressions/README.md</a>. 13 cases.</p><section class="case" id="YARRRMLTC-EXPR-001"><h3>YARRRMLTC-EXPR-001</h3><dl class="case-meta"><dt>Title</dt><dd>Constant expression</dd><dt>Description</dt><dd>An expression with only a constant string gives a constant term: here the subject IRI.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-001-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-001-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-001-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-001-yarrrml"><pre>mappings:
+<section id="expressions"><h2>Expressions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#expressions">Expressions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/expressions/README.md">expressions/README.md</a>. 17 cases.</p><section class="case" id="YARRRMLTC-EXPR-001"><h3>YARRRMLTC-EXPR-001</h3><dl class="case-meta"><dt>Title</dt><dd>Constant expression</dd><dt>Description</dt><dd>An expression with only a constant string gives a constant term: here the subject IRI.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-001-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-001-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-001-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-001-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
     subjects: http://example.org/alice
@@ -384,6 +384,126 @@ x,y
 </pre></div><div id="YARRRMLTC-EXPR-013-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXPR-013-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;see foaf:name&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-EXPR-014"><h3>YARRRMLTC-EXPR-014</h3><dl class="case-meta"><dt>Title</dt><dd>Braces in a constant string of a template</dd><dt>Description</dt><dd>When an expression is a template in RML, the processor escapes every <code>{</code> and <code>}</code> of its constant strings: <code>x-{$(name)}</code> gives the template <code>x-\{<!---->{name}\}</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-014-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-014-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-014-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-014-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-014-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: x-{$(name)}
+</pre></div><div id="YARRRMLTC-EXPR-014-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:template &quot;x-\\{{name}\\}&quot; ;
+      rml:termType rml:Literal
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-EXPR-014-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,Alice
+</pre></div><div id="YARRRMLTC-EXPR-014-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;x-{Alice}&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-EXPR-015"><h3>YARRRMLTC-EXPR-015</h3><p><span class="badge unchecked" title="BURP does not unescape \\ in a template: it writes two backslashes for one">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Backslashes in a constant string of a template</dd><dt>Description</dt><dd>When an expression is a template in RML, the processor escapes every <code>\</code> of its constant strings: <code>x-\o/ $(name) \o/</code> gives the template <code>x-\\o/ {name} \\o/</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-015-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-015-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-015-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-015-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-015-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: x-\o/ $(name) \o/
+</pre></div><div id="YARRRMLTC-EXPR-015-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:template &quot;x-\\\\o/ {name} \\\\o/&quot; ;
+      rml:termType rml:Literal
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-EXPR-015-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,Alice
+</pre></div><div id="YARRRMLTC-EXPR-015-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;x-\\o/ Alice \\o/&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-EXPR-016"><h3>YARRRMLTC-EXPR-016</h3><p><span class="badge unchecked" title="BURP&#x27;s CSV reader drops the backslash of the column a\b">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Backslash in a reference of a template</dd><dt>Description</dt><dd>When an expression is a template in RML, the processor escapes every <code>\</code> of its references, after the escapes of YARRRML: <code>x-$(a\\b)</code> refers to <code>a\b</code> and gives the template <code>x-{a\\b}</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-016-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-016-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-016-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-016-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-016-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: x-$(a\\b)
+</pre></div><div id="YARRRMLTC-EXPR-016-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:template &quot;x-{a\\\\b}&quot; ;
+      rml:termType rml:Literal
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-EXPR-016-input"><p class="input-file"><code>data.csv</code></p><pre>id,a\b
+1,Alice
+</pre></div><div id="YARRRMLTC-EXPR-016-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;x-Alice&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-EXPR-017"><h3>YARRRMLTC-EXPR-017</h3><dl class="case-meta"><dt>Title</dt><dd>Braces in a reference of a template</dd><dt>Description</dt><dd>When an expression is a template in RML, the processor escapes every <code>{</code> and <code>}</code> of its references: <code>x-$({n})</code> refers to <code>{n}</code> and gives the template <code>x-{\{n\}}</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-017-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-017-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-017-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-017-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-017-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: x-$({n})
+</pre></div><div id="YARRRMLTC-EXPR-017-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:template &quot;x-{\\{n\\}}&quot; ;
+      rml:termType rml:Literal
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-EXPR-017-input"><p class="input-file"><code>data.csv</code></p><pre>id,{n}
+1,Alice
+</pre></div><div id="YARRRMLTC-EXPR-017-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;x-Alice&quot; .
 </pre></div></div></section></section><section id="base-iri"><h2>Base IRI</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#base-iri">Base IRI</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/base-iri/README.md">base-iri/README.md</a>. 19 cases.</p><section class="case" id="YARRRMLTC-BASE-001"><h3>YARRRMLTC-BASE-001</h3><dl class="case-meta"><dt>Title</dt><dd>Base IRI at the root of the document</dd><dt>Description</dt><dd><code>base</code> at the root is the base IRI of every mapping; a relative IRI that a mapping generates is resolved against it.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#base-iri-mappings">base-iri-mappings</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-BASE-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-BASE-001-rml">RML</a></li><li><a href="#YARRRMLTC-BASE-001-input">Input</a></li><li><a href="#YARRRMLTC-BASE-001-output">Output</a></li></ul><div id="YARRRMLTC-BASE-001-yarrrml"><pre>base: http://example.org/
 mappings:
   person:
@@ -6204,7 +6324,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-TGT-047-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-TGT-047-output"><p class="input-file"><code>default output</code></p><p class="file-note">(empty)</p><p class="input-file"><code>dump.nq</code></p><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
-</pre></div></div></section></section><section id="mappings"><h2>Mappings</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#mappings">Mappings</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/mappings/README.md">mappings/README.md</a>. 101 cases.</p><section id="mappings-coll"><h3>Collections and containers</h3><section class="case" id="YARRRMLTC-COLL-001"><h4>YARRRMLTC-COLL-001</h4><dl class="case-meta"><dt>Title</dt><dd>gatherAs: list</dd><dt>Description</dt><dd><code>gather</code> with <code>gatherAs: list</code> gives an RDF list of the values of the members.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#collections-and-containers">collections-and-containers</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COLL-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COLL-001-rml">RML</a></li><li><a href="#YARRRMLTC-COLL-001-input">Input</a></li><li><a href="#YARRRMLTC-COLL-001-output">Output</a></li></ul><div id="YARRRMLTC-COLL-001-yarrrml"><pre>prefixes:
+</pre></div></div></section></section><section id="mappings"><h2>Mappings</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#mappings">Mappings</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/mappings/README.md">mappings/README.md</a>. 100 cases.</p><section id="mappings-coll"><h3>Collections and containers</h3><section class="case" id="YARRRMLTC-COLL-001"><h4>YARRRMLTC-COLL-001</h4><dl class="case-meta"><dt>Title</dt><dd>gatherAs: list</dd><dt>Description</dt><dd><code>gather</code> with <code>gatherAs: list</code> gives an RDF list of the values of the members.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#collections-and-containers">collections-and-containers</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COLL-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COLL-001-rml">RML</a></li><li><a href="#YARRRMLTC-COLL-001-input">Input</a></li><li><a href="#YARRRMLTC-COLL-001-output">Output</a></li></ul><div id="YARRRMLTC-COLL-001-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
   person:
@@ -7572,7 +7692,7 @@ _:l0 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#_2&gt; &quot;Smith&quot; .
         objects: $(name)
 </pre></div><div id="YARRRMLTC-GRAPH-015-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,Alice
-</pre></div></div></section></section><section id="mappings-join"><h3>Joins</h3><section class="case" id="YARRRMLTC-JOIN-001"><h4>YARRRMLTC-JOIN-001</h4><dl class="case-meta"><dt>Title</dt><dd>Join with the function equal</dd><dt>Description</dt><dd>An object with <code>mapping</code> and a <code>condition</code> with the function <code>equal</code>: <code>str1</code> on the data of the child mapping, <code>str2</code> on the data of the parent mapping.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-001-rml">RML</a></li><li><a href="#YARRRMLTC-JOIN-001-input">Input</a></li><li><a href="#YARRRMLTC-JOIN-001-output">Output</a></li></ul><div id="YARRRMLTC-JOIN-001-yarrrml"><pre>prefixes:
+</pre></div></div></section></section><section id="mappings-join"><h3>Joins</h3><section class="case" id="YARRRMLTC-JOIN-001"><h4>YARRRMLTC-JOIN-001</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition in the long form</dd><dt>Description</dt><dd>A join condition is a <code>[child expression, parent expression]</code> pair; the long form with <code>function: equal</code> and the parameters <code>str1</code> and <code>str2</code> is left out of the spec, so it is a value that the spec does not allow: an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-001-input">Input</a></li></ul><div id="YARRRMLTC-JOIN-001-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
   person:
@@ -7590,104 +7710,11 @@ mappings:
   project:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)
-</pre></div><div id="YARRRMLTC-JOIN-001-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;person.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant &lt;http://example.org/worksFor&gt; ] ;
-    rml:objectMap [
-    rml:parentTriplesMap &lt;#project&gt; ;
-    rml:joinCondition [
-      rml:childMap [ rml:reference &quot;projectID&quot; ] ;
-      rml:parentMap [ rml:reference &quot;ID&quot; ]
-    ]
-  ]
-  ] .
-
-&lt;#project&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;project.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/project/{ID}&quot; ] .
 </pre></div><div id="YARRRMLTC-JOIN-001-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
 1,p1
 2,p2
 </pre><p class="input-file"><code>project.csv</code></p><pre>ID
 p1
-</pre></div><div id="YARRRMLTC-JOIN-001-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-002"><h4>YARRRMLTC-JOIN-002</h4><dl class="case-meta"><dt>Title</dt><dd>Parameters of a join condition as YAML mappings</dd><dt>Description</dt><dd>A parameter of <code>equal</code> as a YAML mapping with <code>parameter</code> and <code>value</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-002-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-002-rml">RML</a></li><li><a href="#YARRRMLTC-JOIN-002-input">Input</a></li><li><a href="#YARRRMLTC-JOIN-002-output">Output</a></li></ul><div id="YARRRMLTC-JOIN-002-yarrrml"><pre>prefixes:
-  ex: http://example.org/
-mappings:
-  person:
-    sources: person.csv~csv
-    subjects: http://example.org/person/$(id)
-    po:
-      - predicates: ex:worksFor
-        objects:
-          mapping: project
-          condition:
-            function: equal
-            parameters:
-              - parameter: str1
-                value: $(projectID)
-              - parameter: str2
-                value: $(ID)
-  project:
-    sources: project.csv~csv
-    subjects: http://example.org/project/$(ID)
-</pre></div><div id="YARRRMLTC-JOIN-002-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;person.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant &lt;http://example.org/worksFor&gt; ] ;
-    rml:objectMap [
-    rml:parentTriplesMap &lt;#project&gt; ;
-    rml:joinCondition [
-      rml:childMap [ rml:reference &quot;projectID&quot; ] ;
-      rml:parentMap [ rml:reference &quot;ID&quot; ]
-    ]
-  ]
-  ] .
-
-&lt;#project&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;project.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/project/{ID}&quot; ] .
-</pre></div><div id="YARRRMLTC-JOIN-002-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
-1,p1
-2,p2
-</pre><p class="input-file"><code>project.csv</code></p><pre>ID
-p1
-</pre></div><div id="YARRRMLTC-JOIN-002-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; .
 </pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-003"><h4>YARRRMLTC-JOIN-003</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition shortcut</dd><dt>Description</dt><dd><code>[child expression, parent expression]</code> is the shortcut of an <code>equal</code> condition.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-003-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-003-rml">RML</a></li><li><a href="#YARRRMLTC-JOIN-003-input">Input</a></li><li><a href="#YARRRMLTC-JOIN-003-output">Output</a></li></ul><div id="YARRRMLTC-JOIN-003-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
@@ -7741,7 +7768,7 @@ mappings:
 </pre><p class="input-file"><code>project.csv</code></p><pre>ID
 p1
 </pre></div><div id="YARRRMLTC-JOIN-003-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-004"><h4>YARRRMLTC-JOIN-004</h4><dl class="case-meta"><dt>Title</dt><dd>Several join conditions in both forms</dd><dt>Description</dt><dd><code>conditions</code> with a YAML sequence of conditions, in both forms: all have to hold.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-004-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-004-rml">RML</a></li><li><a href="#YARRRMLTC-JOIN-004-input">Input</a></li><li><a href="#YARRRMLTC-JOIN-004-output">Output</a></li></ul><div id="YARRRMLTC-JOIN-004-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-004"><h4>YARRRMLTC-JOIN-004</h4><dl class="case-meta"><dt>Title</dt><dd>Several join conditions in both forms</dd><dt>Description</dt><dd><code>conditions</code> with a YAML sequence of <code>[child expression, parent expression]</code> pairs: all have to hold.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-004-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-004-rml">RML</a></li><li><a href="#YARRRMLTC-JOIN-004-input">Input</a></li><li><a href="#YARRRMLTC-JOIN-004-output">Output</a></li></ul><div id="YARRRMLTC-JOIN-004-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
   person:
@@ -7753,10 +7780,7 @@ mappings:
           mapping: project
           conditions:
             - [$(projectID), $(ID)]
-            - function: equal
-              parameters:
-                - [str1, $(org)]
-                - [str2, $(org)]
+            - [$(org), $(org)]
   project:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)
@@ -8100,7 +8124,7 @@ p2
 p1
 </pre></div><div id="YARRRMLTC-JOIN-008-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; .
 &lt;http://example.org/person/2&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p2&gt; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-009"><h4>YARRRMLTC-JOIN-009</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition parameter with a third value</dd><dt>Description</dt><dd>A parameter of a join condition has no third value: <code>[str1, $(projectID), s]</code> is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-009-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-009-input">Input</a></li></ul><div id="YARRRMLTC-JOIN-009-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-009"><h4>YARRRMLTC-JOIN-009</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition with three expressions</dd><dt>Description</dt><dd>A join condition is a pair: <code>[$(projectID), $(ID), $(org)]</code> is neither a pair nor a YAML sequence of conditions, so it is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-009-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-009-input">Input</a></li></ul><div id="YARRRMLTC-JOIN-009-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
   person:
@@ -8110,11 +8134,7 @@ mappings:
       - predicates: ex:worksFor
         objects:
           mapping: project
-          condition:
-            function: equal
-            parameters:
-              - [str1, $(projectID), s]
-              - [str2, $(ID)]
+          condition: [$(projectID), $(ID), $(org)]
   project:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)
@@ -8142,25 +8162,6 @@ mappings:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)
 </pre></div><div id="YARRRMLTC-JOIN-010-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
-1,p1
-2,p2
-</pre><p class="input-file"><code>project.csv</code></p><pre>ID
-p1
-</pre></div></div></section><section class="case" id="YARRRMLTC-JOIN-011"><h4>YARRRMLTC-JOIN-011</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition shortcut on an object without mapping</dd><dt>Description</dt><dd>A <code>[child expression, parent expression]</code> condition on an object that does not refer to another mapping is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-011-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-011-input">Input</a></li></ul><div id="YARRRMLTC-JOIN-011-yarrrml"><pre>prefixes:
-  ex: http://example.org/
-mappings:
-  person:
-    sources: person.csv~csv
-    subjects: http://example.org/person/$(id)
-    po:
-      - predicates: ex:worksFor
-        objects:
-          value: $(projectID)
-          condition: [$(projectID), $(ID)]
-  project:
-    sources: project.csv~csv
-    subjects: http://example.org/project/$(ID)
-</pre></div><div id="YARRRMLTC-JOIN-011-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
 1,p1
 2,p2
 </pre><p class="input-file"><code>project.csv</code></p><pre>ID
@@ -9383,6 +9384,39 @@ _:b2 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.co
         objects: $(name)
 </pre></div><div id="YARRRMLTC-SUBJ-007-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,Alice
+</pre></div></div></section><section class="case" id="YARRRMLTC-SUBJ-008"><h4>YARRRMLTC-SUBJ-008</h4><dl class="case-meta"><dt>Title</dt><dd>Blank-node subject with <code>~blank</code></dd><dt>Description</dt><dd><code>$(id)~blank</code>: the subject is a blank node generated from the value, the same as <code>value: $(id)</code> with <code>type: blank</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#subjects">subjects</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-SUBJ-008-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-SUBJ-008-rml">RML</a></li><li><a href="#YARRRMLTC-SUBJ-008-input">Input</a></li><li><a href="#YARRRMLTC-SUBJ-008-output">Output</a></li></ul><div id="YARRRMLTC-SUBJ-008-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: $(id)~blank
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-SUBJ-008-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:reference &quot;id&quot; ;
+    rml:termType rml:BlankNode
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant rdf:type ] ;
+    rml:objectMap [ rml:constant foaf:Person ]
+  ] .
+</pre></div><div id="YARRRMLTC-SUBJ-008-input"><p class="input-file"><code>data.csv</code></p><pre>id
+1
+2
+1
+</pre></div><div id="YARRRMLTC-SUBJ-008-output"><pre>_:b0 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
+_:b1 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
 </pre></div></div></section></section><section id="mappings-termt"><h3>Targets of terms</h3><section class="case" id="YARRRMLTC-TERMT-001"><h4>YARRRMLTC-TERMT-001</h4><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Target of predicates</dd><dt>Description</dt><dd><code>targets</code> on predicates: the triples that the term generates are exported to the target.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets-0">targets-0</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TERMT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TERMT-001-rml">RML</a></li><li><a href="#YARRRMLTC-TERMT-001-input">Input</a></li><li><a href="#YARRRMLTC-TERMT-001-output">Output</a></li></ul><div id="YARRRMLTC-TERMT-001-yarrrml"><pre>targets:
   t: dump.nq
 mappings:
@@ -9801,7 +9835,7 @@ mappings:
       - [foaf:name, $(name)]
 </pre></div><div id="YARRRMLTC-TERMT-010-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,Alice
-</pre></div></div></section></section></section><section id="functions"><h2>Functions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#functions">Functions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/functions/README.md">functions/README.md</a>. 16 cases.</p><section class="case" id="YARRRMLTC-FN-001"><h3>YARRRMLTC-FN-001</h3><dl class="case-meta"><dt>Title</dt><dd>Function on an object</dd><dt>Description</dt><dd><code>function</code> and <code>parameters</code> (<code>parameter</code>, <code>value</code>) take the place of <code>value</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-001-rml">RML</a></li><li><a href="#YARRRMLTC-FN-001-input">Input</a></li><li><a href="#YARRRMLTC-FN-001-output">Output</a></li></ul><div id="YARRRMLTC-FN-001-yarrrml"><pre>prefixes:
+</pre></div></div></section></section></section><section id="functions"><h2>Functions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#functions">Functions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/functions/README.md">functions/README.md</a>. 13 cases.</p><section class="case" id="YARRRMLTC-FN-001"><h3>YARRRMLTC-FN-001</h3><dl class="case-meta"><dt>Title</dt><dd>Function on an object</dd><dt>Description</dt><dd><code>function</code> and <code>parameters</code> (<code>parameter</code>, <code>value</code>) take the place of <code>value</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-001-rml">RML</a></li><li><a href="#YARRRMLTC-FN-001-input">Input</a></li><li><a href="#YARRRMLTC-FN-001-output">Output</a></li></ul><div id="YARRRMLTC-FN-001-yarrrml"><pre>prefixes:
   grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
 mappings:
   person:
@@ -10153,58 +10187,19 @@ mappings:
 </pre></div><div id="YARRRMLTC-FN-008-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1, alice 
 </pre></div><div id="YARRRMLTC-FN-008-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-FN-009"><h3>YARRRMLTC-FN-009</h3><dl class="case-meta"><dt>Title</dt><dd>One-line syntax</dd><dt>Description</dt><dd>The function and its parameters in one line: <code>fn(parameter = value)</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-009-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-009-rml">RML</a></li><li><a href="#YARRRMLTC-FN-009-input">Input</a></li><li><a href="#YARRRMLTC-FN-009-output">Output</a></li></ul><div id="YARRRMLTC-FN-009-yarrrml"><pre>prefixes:
-  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
-mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-FN-010"><h3>YARRRMLTC-FN-010</h3><p><span class="badge unchecked" title="BURP does not implement the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Function and parameter names without a prefix</dd><dt>Description</dt><dd>A function or parameter name without a prefix is a name of the functions of RML (prefix <code>rmlfn</code>): <code>toUpperCase</code> is <code>rmlfn:toUpperCase</code>, <code>input</code> is <code>rmlfn:input</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-010-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-010-rml">RML</a></li><li><a href="#YARRRMLTC-FN-010-input">Input</a></li><li><a href="#YARRRMLTC-FN-010-output">Output</a></li></ul><div id="YARRRMLTC-FN-010-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
     subjects: http://example.org/$(id)
     po:
       - predicates: foaf:name
-        objects:
-          - function: grel:toUpperCase(grel:valueParam = $(name))
-</pre></div><div id="YARRRMLTC-FN-009-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:name ] ;
-    rml:objectMap [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant grel:toUpperCase ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant grel:valueParam ] ;
-          rml:inputValueMap [ rml:reference &quot;name&quot; ]
-        ]
-      ]
-    ]
-  ] .
-</pre></div><div id="YARRRMLTC-FN-009-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
-1,alice
-</pre></div><div id="YARRRMLTC-FN-009-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-FN-010"><h3>YARRRMLTC-FN-010</h3><dl class="case-meta"><dt>Title</dt><dd>One-line syntax without the prefix of the parameter</dd><dt>Description</dt><dd>The prefix of a parameter can be left out: it is the prefix of the function.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-010-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-010-rml">RML</a></li><li><a href="#YARRRMLTC-FN-010-input">Input</a></li><li><a href="#YARRRMLTC-FN-010-output">Output</a></li></ul><div id="YARRRMLTC-FN-010-yarrrml"><pre>prefixes:
-  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
-mappings:
-  person:
-    sources: data.csv~csv
-    subjects: http://example.org/$(id)
-    po:
-      - predicates: foaf:name
-        objects:
-          - function: grel:toUpperCase(valueParam = $(name))
+        objects: 
+          - function: toUpperCase
+            parameters:
+              - [input, $(name)]
 </pre></div><div id="YARRRMLTC-FN-010-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -10220,9 +10215,9 @@ mappings:
     rml:predicateMap [ rml:constant foaf:name ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant grel:toUpperCase ] ;
+        rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
         rml:input [
-          rml:parameterMap [ rml:constant grel:valueParam ] ;
+          rml:parameterMap [ rml:constant rmlfn:input ] ;
           rml:inputValueMap [ rml:reference &quot;name&quot; ]
         ]
       ]
@@ -10231,137 +10226,6 @@ mappings:
 </pre></div><div id="YARRRMLTC-FN-010-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,alice
 </pre></div><div id="YARRRMLTC-FN-010-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-FN-011"><h3>YARRRMLTC-FN-011</h3><dl class="case-meta"><dt>Title</dt><dd>One-line syntax with a quoted value</dd><dt>Description</dt><dd>A value between double quotes may contain commas and equal signs; the quotes are removed.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-011-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-011-rml">RML</a></li><li><a href="#YARRRMLTC-FN-011-input">Input</a></li><li><a href="#YARRRMLTC-FN-011-output">Output</a></li></ul><div id="YARRRMLTC-FN-011-yarrrml"><pre>prefixes:
-  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
-mappings:
-  person:
-    sources: data.csv~csv
-    subjects: http://example.org/$(id)
-    po:
-      - predicates: foaf:name
-        objects:
-          - function: &#x27;grel:string_replace(valueParam = $(name), param_find = &quot;,&quot;, param_replace = &quot;=&quot;)&#x27;
-</pre></div><div id="YARRRMLTC-FN-011-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:name ] ;
-    rml:objectMap [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant grel:string_replace ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant grel:valueParam ] ;
-          rml:inputValueMap [ rml:reference &quot;name&quot; ]
-        ], [
-          rml:parameterMap [ rml:constant grel:param_find ] ;
-          rml:inputValueMap [ rml:constant &quot;,&quot; ]
-        ], [
-          rml:parameterMap [ rml:constant grel:param_replace ] ;
-          rml:inputValueMap [ rml:constant &quot;=&quot; ]
-        ]
-      ]
-    ]
-  ] .
-</pre></div><div id="YARRRMLTC-FN-011-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
-1,&quot;a,b&quot;
-</pre></div><div id="YARRRMLTC-FN-011-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;a=b&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-FN-012"><h3>YARRRMLTC-FN-012</h3><dl class="case-meta"><dt>Title</dt><dd>One-line syntax with a nested function</dd><dt>Description</dt><dd>A value that is a call of a function is a nested function.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-012-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-012-rml">RML</a></li><li><a href="#YARRRMLTC-FN-012-input">Input</a></li><li><a href="#YARRRMLTC-FN-012-output">Output</a></li></ul><div id="YARRRMLTC-FN-012-yarrrml"><pre>prefixes:
-  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
-mappings:
-  person:
-    sources: data.csv~csv
-    subjects: http://example.org/$(id)
-    po:
-      - predicates: foaf:name
-        objects:
-          - function: grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))
-</pre></div><div id="YARRRMLTC-FN-012-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:name ] ;
-    rml:objectMap [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant grel:toUpperCase ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant grel:valueParam ] ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:functionMap [ rml:constant grel:string_trim ] ;
-              rml:input [
-                rml:parameterMap [ rml:constant grel:valueParam ] ;
-                rml:inputValueMap [ rml:reference &quot;name&quot; ]
-              ]
-            ]
-          ]
-        ]
-      ]
-    ]
-  ] .
-</pre></div><div id="YARRRMLTC-FN-012-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
-1, alice 
-</pre></div><div id="YARRRMLTC-FN-012-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-FN-013"><h3>YARRRMLTC-FN-013</h3><dl class="case-meta"><dt>Title</dt><dd>One-line syntax with a quoted call</dd><dt>Description</dt><dd>A call of a function between double quotes is kept as text.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-013-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-013-rml">RML</a></li><li><a href="#YARRRMLTC-FN-013-input">Input</a></li><li><a href="#YARRRMLTC-FN-013-output">Output</a></li></ul><div id="YARRRMLTC-FN-013-yarrrml"><pre>prefixes:
-  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
-mappings:
-  person:
-    sources: data.csv~csv
-    subjects: http://example.org/$(id)
-    po:
-      - predicates: foaf:name
-        objects:
-          - function: &#x27;grel:toUpperCase(valueParam = &quot;grel:string_trim(x)&quot;)&#x27;
-</pre></div><div id="YARRRMLTC-FN-013-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
-  rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:name ] ;
-    rml:objectMap [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant grel:toUpperCase ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant grel:valueParam ] ;
-          rml:inputValueMap [ rml:constant &quot;grel:string_trim(x)&quot; ]
-        ]
-      ]
-    ]
-  ] .
-</pre></div><div id="YARRRMLTC-FN-013-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
-1,alice
-</pre></div><div id="YARRRMLTC-FN-013-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;GREL:STRING_TRIM(X)&quot; .
 </pre></div></div></section><section class="case" id="YARRRMLTC-FN-014"><h3>YARRRMLTC-FN-014</h3><dl class="case-meta"><dt>Title</dt><dd>return</dd><dt>Description</dt><dd><code>return</code> selects the output of the function.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-014-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-014-rml">RML</a></li><li><a href="#YARRRMLTC-FN-014-input">Input</a></li><li><a href="#YARRRMLTC-FN-014-output">Output</a></li></ul><div id="YARRRMLTC-FN-014-yarrrml"><pre>prefixes:
   grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
 mappings:
@@ -10490,7 +10354,47 @@ mappings:
 </pre></div><div id="YARRRMLTC-FN-016-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,alice
 </pre></div><div id="YARRRMLTC-FN-016-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; &lt;http://example.org/g&gt; .
-</pre></div></div></section></section><section id="conditions"><h2>Conditions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#conditions">Conditions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/conditions/README.md">conditions/README.md</a>. 5 cases.</p><section class="case" id="YARRRMLTC-COND-001"><h3>YARRRMLTC-COND-001</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Condition on a predicate-object combination</dd><dt>Description</dt><dd>A condition on a combination applies to all its objects: the triple is only generated for the records for which it is true.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-001-rml">RML</a></li><li><a href="#YARRRMLTC-COND-001-input">Input</a></li><li><a href="#YARRRMLTC-COND-001-output">Output</a></li></ul><div id="YARRRMLTC-COND-001-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-FN-017"><h3>YARRRMLTC-FN-017</h3><p><span class="badge unchecked" title="BURP does not implement the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Output name without a prefix</dd><dt>Description</dt><dd>An output name without a prefix is a name of the functions of RML: <code>[parseURL, domainOutput]</code> is <code>rmlfn:parseURL</code> with the output <code>rmlfn:domainOutput</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">functions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-FN-017-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-FN-017-rml">RML</a></li><li><a href="#YARRRMLTC-FN-017-input">Input</a></li><li><a href="#YARRRMLTC-FN-017-output">Output</a></li></ul><div id="YARRRMLTC-FN-017-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:homepage
+        objects:
+          - function: [parseURL, domainOutput]
+            parameters:
+              - [input, $(homepage)]
+</pre></div><div id="YARRRMLTC-FN-017-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:homepage ] ;
+    rml:objectMap [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rmlfn:parseURL ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
+        ]
+      ] ;
+      rml:returnMap [ rml:constant rmlfn:domainOutput ]
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-FN-017-input"><p class="input-file"><code>data.csv</code></p><pre>id,homepage
+1,https://alice.example.org/about
+</pre></div><div id="YARRRMLTC-FN-017-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/homepage&gt; &quot;alice.example.org&quot; .
+</pre></div></div></section></section><section id="conditions"><h2>Conditions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#conditions">Conditions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/conditions/README.md">conditions/README.md</a>. 9 cases.</p><section class="case" id="YARRRMLTC-COND-001"><h3>YARRRMLTC-COND-001</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Condition on a predicate-object combination</dd><dt>Description</dt><dd>A condition on a combination applies to all its objects: the triple is only generated for the records for which it is true.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-001-rml">RML</a></li><li><a href="#YARRRMLTC-COND-001-input">Input</a></li><li><a href="#YARRRMLTC-COND-001-output">Output</a></li></ul><div id="YARRRMLTC-COND-001-yarrrml"><pre>prefixes:
   grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
 mappings:
   person:
@@ -10663,6 +10567,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-COND-004-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -10677,9 +10582,9 @@ mappings:
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:condition [
       rml:functionExecution [
-        rml:functionMap [ rml:constant grel:boolean_and ] ;
+        rml:functionMap [ rml:constant rmlfn:and ] ;
         rml:input [
-          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
           rml:inputValueMap [
             rml:functionExecution [
               rml:functionMap [ rml:constant grel:string_contains ] ;
@@ -10693,7 +10598,7 @@ mappings:
             ]
           ]
         ], [
-          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
           rml:inputValueMap [
             rml:functionExecution [
               rml:functionMap [ rml:constant grel:string_contains ] ;
@@ -10718,7 +10623,7 @@ mappings:
 1,alice
 2,bob
 </pre></div><div id="YARRRMLTC-COND-004-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-COND-005"><h3>YARRRMLTC-COND-005</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Condition with only parameters</dd><dt>Description</dt><dd>A condition on a mapping with only parameters uses the function <code>equal</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-005-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-005-rml">RML</a></li><li><a href="#YARRRMLTC-COND-005-input">Input</a></li><li><a href="#YARRRMLTC-COND-005-output">Output</a></li></ul><div id="YARRRMLTC-COND-005-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-COND-005"><h3>YARRRMLTC-COND-005</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Condition with only parameters</dd><dt>Description</dt><dd>A condition with only parameters uses the function <code>equal</code> (<code>rmlfn:equal</code>), with the parameters <code>str1</code> and <code>str2</code> (<code>rmlfn:str1</code>, <code>rmlfn:str2</code>).</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-005-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-005-rml">RML</a></li><li><a href="#YARRRMLTC-COND-005-input">Input</a></li><li><a href="#YARRRMLTC-COND-005-output">Output</a></li></ul><div id="YARRRMLTC-COND-005-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
     subjects: http://example.org/$(id)
@@ -10730,7 +10635,7 @@ mappings:
       - [foaf:name, $(name)]
 </pre></div><div id="YARRRMLTC-COND-005-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix idlab-fn: &lt;https://w3id.org/imec/idlab/function#&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -10744,18 +10649,17 @@ mappings:
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:condition [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant idlab-fn:equal ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant idlab-fn:str ] ;
-          rml:inputValueMap [ rml:reference &quot;name&quot; ]
-        ], [
-          rml:parameterMap [ rml:constant idlab-fn:otherStr ] ;
-          rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+        rml:functionExecution [
+          rml:functionMap [ rml:constant rmlfn:equal ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+            rml:inputValueMap [ rml:reference &quot;name&quot; ]
+          ], [
+            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+          ]
         ]
-      ] ;
-      rml:returnMap [ rml:constant idlab-fn:_boolOut ]
-    ]
+      ]
   ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant foaf:name ] ;
@@ -10765,6 +10669,211 @@ mappings:
 1,alice
 2,bob
 </pre></div><div id="YARRRMLTC-COND-005-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-COND-006"><h3>YARRRMLTC-COND-006</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Shortcut of an <code>equal</code> condition on a mapping</dd><dt>Description</dt><dd>A YAML sequence of two expressions is the shortcut of a condition with only parameters: <code>[$(name), alice]</code> is <code>equal</code> with <code>str1</code> and <code>str2</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-006-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-006-rml">RML</a></li><li><a href="#YARRRMLTC-COND-006-input">Input</a></li><li><a href="#YARRRMLTC-COND-006-output">Output</a></li></ul><div id="YARRRMLTC-COND-006-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    condition: [$(name), alice]
+    po:
+      - [foaf:name, $(name)]
+</pre></div><div id="YARRRMLTC-COND-006-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant rmlfn:equal ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+            rml:inputValueMap [ rml:reference &quot;name&quot; ]
+          ], [
+            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+          ]
+        ]
+      ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ] .
+</pre></div><div id="YARRRMLTC-COND-006-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,alice
+2,bob
+</pre></div><div id="YARRRMLTC-COND-006-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-COND-007"><h3>YARRRMLTC-COND-007</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Shortcut of an <code>equal</code> condition on a predicate-object combination</dd><dt>Description</dt><dd><code>condition: [$(name), alice]</code> on a predicate-object combination: the shortcut of <code>equal</code>, on all its objects.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-007-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-007-rml">RML</a></li><li><a href="#YARRRMLTC-COND-007-input">Input</a></li><li><a href="#YARRRMLTC-COND-007-output">Output</a></li></ul><div id="YARRRMLTC-COND-007-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+        condition: [$(name), alice]
+</pre></div><div id="YARRRMLTC-COND-007-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference &quot;name&quot; ;
+      rml:condition [
+          rml:functionExecution [
+            rml:functionMap [ rml:constant rmlfn:equal ] ;
+            rml:input [
+              rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+              rml:inputValueMap [ rml:reference &quot;name&quot; ]
+            ], [
+              rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+              rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+            ]
+          ]
+        ]
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-COND-007-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,alice
+2,bob
+</pre></div><div id="YARRRMLTC-COND-007-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-COND-008"><h3>YARRRMLTC-COND-008</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Shortcut of an <code>equal</code> condition on an object</dd><dt>Description</dt><dd><code>condition: [$(name), alice]</code> on an object that does not refer to another mapping: the shortcut of <code>equal</code>, not a join condition.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-008-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-008-rml">RML</a></li><li><a href="#YARRRMLTC-COND-008-input">Input</a></li><li><a href="#YARRRMLTC-COND-008-output">Output</a></li></ul><div id="YARRRMLTC-COND-008-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects:
+          value: $(name)
+          condition: [$(name), alice]
+</pre></div><div id="YARRRMLTC-COND-008-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference &quot;name&quot; ;
+      rml:condition [
+          rml:functionExecution [
+            rml:functionMap [ rml:constant rmlfn:equal ] ;
+            rml:input [
+              rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+              rml:inputValueMap [ rml:reference &quot;name&quot; ]
+            ], [
+              rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+              rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+            ]
+          ]
+        ]
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-COND-008-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,alice
+2,bob
+</pre></div><div id="YARRRMLTC-COND-008-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-COND-009"><h3>YARRRMLTC-COND-009</h3><p><span class="badge unchecked" title="BURP does not implement rml:condition (RML-FNML)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Shortcut and function in a YAML sequence of conditions</dd><dt>Description</dt><dd>A YAML sequence of conditions with a <code>[$(name), alice]</code> pair and a function: both have to hold (<code>rmlfn:and</code>).</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">conditions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COND-009-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COND-009-rml">RML</a></li><li><a href="#YARRRMLTC-COND-009-input">Input</a></li><li><a href="#YARRRMLTC-COND-009-output">Output</a></li></ul><div id="YARRRMLTC-COND-009-yarrrml"><pre>prefixes:
+  grel: http://users.ugent.be/~bjdmeest/function/grel.ttl#
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    conditions:
+      - [$(name), alice]
+      - function: grel:string_contains
+        parameters:
+          - [grel:valueParam, $(name)]
+          - [grel:string_sub, a]
+    po:
+      - [foaf:name, $(name)]
+</pre></div><div id="YARRRMLTC-COND-009-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix grel: &lt;http://users.ugent.be/~bjdmeest/function/grel.ttl#&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:condition [
+    rml:functionExecution [
+      rml:functionMap [ rml:constant rmlfn:and ] ;
+      rml:input [
+        rml:parameterMap [ rml:constant rmlfn:booleans ] ;
+        rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant rmlfn:equal ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+                rml:inputValueMap [ rml:reference &quot;name&quot; ]
+              ], [
+                rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+                rml:inputValueMap [ rml:constant &quot;alice&quot; ]
+              ]
+            ]
+          ]
+      ], [
+        rml:parameterMap [ rml:constant rmlfn:booleans ] ;
+        rml:inputValueMap [
+          rml:functionExecution [
+            rml:functionMap [ rml:constant grel:string_contains ] ;
+            rml:input [
+              rml:parameterMap [ rml:constant grel:valueParam ] ;
+              rml:inputValueMap [ rml:reference &quot;name&quot; ]
+            ], [
+              rml:parameterMap [ rml:constant grel:string_sub ] ;
+              rml:inputValueMap [ rml:constant &quot;a&quot; ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ] .
+</pre></div><div id="YARRRMLTC-COND-009-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,alice
+2,bob
+</pre></div><div id="YARRRMLTC-COND-009-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
 </pre></div></div></section></section><section id="shortcuts"><h2>Shortcuts</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#shortcuts">Shortcuts</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/shortcuts/README.md">shortcuts/README.md</a>. 27 cases.</p><section class="case" id="YARRRMLTC-SC-001"><h3>YARRRMLTC-SC-001</h3><dl class="case-meta"><dt>Title</dt><dd>Short key mapping</dd><dt>Description</dt><dd><code>mapping</code> is the same key as <code>mappings</code>: the same rules as the full key.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#keys-1">keys-1</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-SC-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-SC-001-rml">RML</a></li><li><a href="#YARRRMLTC-SC-001-input">Input</a></li><li><a href="#YARRRMLTC-SC-001-output">Output</a></li></ul><div id="YARRRMLTC-SC-001-yarrrml"><pre>mapping:
   person:
     sources: data.csv~csv
