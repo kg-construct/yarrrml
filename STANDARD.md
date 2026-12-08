@@ -16,7 +16,7 @@ Every edit of it follows the rules below.
    It fails when an example cannot be expressed in RML.
 3. Run `node tools/check-standard.js`.
    It leaves out the references that are no longer cited,
-   and writes nothing when `standard.html` mentions what rules 2 and 3 leave out, or when its elements are not balanced: fix `standard.html` and run it again.
+   and writes nothing when `standard.html` mentions what rule 3 leaves out, or when its elements are not balanced: fix `standard.html` and run it again.
 
 ## Rules
 
@@ -27,10 +27,11 @@ Every edit of it follows the rules below.
    It leaves out what the generator does not produce: XQuery, and the query formulations (SQL versions), which RML does not use.
    A key that RML ignores is also left out of the examples (such as `queryFormulation`); the reference formulation of a database (`sql2008query` or `sql2008table`) is kept.
    The query of a database is its `iterator`, so the key `query` (an alternative for it) and the section "Query formulation vs reference formulation" are left out.
-2. **No profiles or modules.**
-   No mention of profiles (R2RML, RML.io, RMLT, D2RQ as a profile, ...), modules (RML-IO, RML-FNML, RML-CC, RML-LV), or the vocabularies of other versions of RML.
-   The spec does not say what a feature needs ("it needs RML-IO", "Required profiles"),
-   and where it compares RML versions, it compares with RML only.
+2. **No profiles or modules (deprecated).**
+   This rule kept the profiles (R2RML, RML.io, RMLT, D2RQ as a profile, ...) and modules (RML-IO, RML-FNML, RML-CC, RML-LV) of `dev.html` out of `standard.html`, when `standard.html` was derived from `dev.html`.
+   `dev.html` has been removed and `standard.html` is the only source of the spec, so this rule no longer applies, and `tools/check-standard.js` no longer checks it.
+   The spec still generates RML only (rule 1), and has no profiles; it can mention R2RML, for instance as the language that RML extends.
+   The rule keeps its number, so that the other rules keep theirs.
 3. **Purely a spec.**
    No mention of implementations (YARRRML-Parser, Yatter, Morph-KGC, the RMLMapper), and no features of a processor rather than of the language:
    external references, several documents, naming the rules after `base` when `ruleBase` is missing, the link of the authors to the triples maps (`void:exampleResource`), and the deprecated target types `void` and `dcat`.
