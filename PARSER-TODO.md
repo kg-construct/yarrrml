@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed twelve things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed thirteen things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -225,6 +225,21 @@ What YARRRML-Parser does with `~blank` on a subject has not been checked yet.
 
 - [ ] Check that a subject with `~blank` (also in a YAML sequence of subjects, and on the subject of a function) gives a subject map with `rml:termType rml:BlankNode`, and that a constant with `~blank` gives an error.
 - [ ] Add tests: a subject with `~blank` with a reference and with a template; the error for a constant value.
+
+## 13. Escape `{`, `}`, and `\` in templates (issue 47)
+
+When an expression is a template in RML (`rml:template`), that is, when it combines a reference with constant strings or with other references, every `{`, `}`, and `\` of a constant string or a reference is preceded by `\`, after the escapes of YARRRML (such as `\\` and `\(` in a reference, and `\:`), as RML Core requires.
+A single constant string, a single reference, or a function is not a template, so it is not escaped.
+YARRRML-Parser (branch `fix/spec-alignment`, commit `f849818`) escapes `{` and `}`, but not `\`.
+
+| YARRRML | Template now | Template in the spec |
+| --- | --- | --- |
+| `x-\o/ $(Title) \o/` | `x-\o/ {Title} \o/` | `x-\\o/ {Title} \\o/` |
+| `x-$(a\\b)` | `x-{a\b}` | `x-{a\\b}` |
+
+- [ ] Escape `\` as `\\` in the constant strings and references of a template, after the escapes of YARRRML, and before `{` and `}` are escaped.
+- [ ] Leave a constant (`rml:constant`) and a reference (`rml:reference`) unescaped: `$(a\\b)` gives the reference `a\b`.
+- [ ] Add tests: braces and backslashes in a constant string and in a reference of a template, and a reference with a backslash on its own.
 
 ## After the changes
 

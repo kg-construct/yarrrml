@@ -352,10 +352,19 @@
         a reference is never expanded, so <code>$(dc:title)</code> refers to <code>dc:title</code> in the data.
       </p>
 
+      <p id="template-escapes">
+        An expression that combines a reference with constant strings or with other references, such as <code>foo-$(id)</code> or <code>$(first)$(last)</code>, is a template in RML (<code>rml:template</code>).
+        When generating the RML rules, a YARRRML processor MUST escape the characters in a template, as [[RML]] requires:
+        every <code>{</code>, <code>}</code>, and <code>\</code> in a constant string or in a reference is preceded by a backslash.
+        A single constant string, a single reference, or a function is not a template, so it is not escaped.
+      </p>
+
       <aside class="example" title="expressions">
         <p>
           An expression with only a constant string is a constant in RML, one with only a reference is a reference,
-          and any other expression is a template.
+          and one that combines a reference with constant strings or with other references is a template.
+          The RML values are written in Turtle, where a backslash in a string is doubled once more:
+          the template <code>x-\\o/ {Title} \\o/</code> is written <code>"x-\\\\o/ {Title} \\\\o/"</code>.
         </p>
 
         <table>
@@ -364,6 +373,10 @@
           <tr><td><code>$(id)</code></td><td>one reference to <code>id</code></td><td><code>rml:reference "id"</code></td></tr>
           <tr><td><code>foo-$(id)</code></td><td>one constant string <code>foo-</code> and one reference to <code>id</code></td><td><code>rml:template "foo-{id}"</code></td></tr>
           <tr><td><code>$(\(test\))</code></td><td>one reference to <code>(test)</code></td><td><code>rml:reference "(test)"</code></td></tr>
+          <tr><td><code>x-{$(code)}</code></td><td>constant strings <code>x-{</code> and <code>}</code>, and one reference to <code>code</code></td><td><code>rml:template "x-\\{{code}\\}"</code></td></tr>
+          <tr><td><code>x-\o/ $(Title) \o/</code></td><td>constant strings <code>x-\o/&nbsp;</code> and <code>&nbsp;\o/</code>, and one reference to <code>Title</code></td><td><code>rml:template "x-\\\\o/ {Title} \\\\o/"</code></td></tr>
+          <tr><td><code>x-$(a\\b)</code></td><td>one constant string <code>x-</code> and one reference to <code>a\b</code></td><td><code>rml:template "x-{a\\\\b}"</code></td></tr>
+          <tr><td><code>$(a\\b)</code></td><td>one reference to <code>a\b</code></td><td><code>rml:reference "a\\b"</code></td></tr>
         </table>
       </aside>
     </section>
