@@ -9,12 +9,10 @@ mappings:
     - predicates: http://example.com/ns#with
       objects:
         gather:
-        - type: null
-          gather:
+        - gather:
           - $($.v1.*)
           gatherAs: bag
-        - type: null
-          gather:
+        - gather:
           - $($.v2.*)
           gatherAs: bag
         gatherAs: list

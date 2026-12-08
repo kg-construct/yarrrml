@@ -2287,7 +2287,7 @@ _:Blank2 &lt;http://example.org/lastName&gt; &quot;Jones&quot; .</pre></div></di
       iterator: $.students[*]
     subjects:
       value: http://example.com/Person/$($.Name)
-      type: null
+      type: unsafeiri
     predicateobjects:
     - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
       objects: http://xmlns.com/foaf/0.1/Person
@@ -15576,12 +15576,10 @@ _:c &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#_2&gt; &quot;6&quot; .</pre><
     - predicates: http://example.com/ns#with
       objects:
         gather:
-        - type: null
-          gather:
+        - gather:
           - $($.v1.*)
           gatherAs: bag
-        - type: null
-          gather:
+        - gather:
           - $($.v2.*)
           gatherAs: bag
         gatherAs: list
