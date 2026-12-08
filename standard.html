@@ -2238,7 +2238,7 @@
             Short keys: <code>subject</code>, <code>s</code>. <br />
             Datatype: string, YAML mapping, or YAML sequence.
             <p>
-              This key's value is an expression, a YAML mapping with a <code>value</code> (or a function) and a <code>type</code>,
+              This key's value is an expression, optionally with <code>~blank</code>, a YAML mapping with a <code>value</code> (or a function) and a <code>type</code>,
               or a YAML sequence of these.
               Without it, every record gets a new blank node as subject.
               See <a href="#subjects">Subjects</a>.
@@ -2261,7 +2261,7 @@
             Short keys: <code>graph</code>, <code>g</code>. <br />
             Datatype: string, YAML mapping, or YAML sequence.
             <p>
-              This key's value is an expression, a YAML mapping with a <code>value</code> (or a function), <code>type: blank</code>, or both,
+              This key's value is an expression, optionally with <code>~blank</code>, a YAML mapping with a <code>value</code> (or a function), <code>type: blank</code>, or both,
               the keyword <code>defaultGraph</code>, <code>null</code>, or a YAML sequence of these.
               Without this key, the triples are in the default graph,
               except those of predicate-object combinations with their own <code>graphs</code>.
@@ -2682,12 +2682,14 @@
 
         <p>
           A subject is an IRI by default.
-          A subject with <code>type: blank</code> is a blank node.
+          A subject with <code>~blank</code> or <code>type: blank</code> is a blank node.
           With a <code>value</code>, the blank node is generated from that value, so the same value gives the same blank node;
-          without a value, every record gets a new blank node.
+          the value cannot be a constant (see the <a href="#term-types">term types</a>).
+          Without a value, every record gets a new blank node.
           A mapping without <code>subjects</code>, or with <code>subjects: null</code>, has blank-node subjects without a value:
           every record gets a new blank node, not one blank node for all records.
           In the following example, every person is a blank node generated from its <code>id</code>.
+          Instead of a YAML mapping with <code>value: $(id)</code> and <code>type: blank</code>, the subject can be <code>$(id)~blank</code>.
         </p>
 
         <aside class="example" title="mapping with blank-node subjects generated from a value">
@@ -3034,11 +3036,11 @@
 
         <table id="term-types">
           <tr><th>Position</th><th>Default term type</th><th>Other term types</th></tr>
-          <tr><td>Subject</td><td>IRI; a blank node when <code>subjects</code> is <code>null</code> or left out</td><td>blank node: <code>type: blank</code></td></tr>
+          <tr><td>Subject</td><td>IRI; a blank node when <code>subjects</code> is <code>null</code> or left out</td><td>blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code></td></tr>
           <tr><td>Predicate</td><td>IRI</td><td>&ndash;</td></tr>
-          <tr><td>Object</td><td>literal</td><td>IRI: <code>~iri</code> or <code>type: iri</code>; blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code>, as for subjects</td></tr>
+          <tr><td>Object</td><td>literal</td><td>IRI: <code>~iri</code> or <code>type: iri</code>; blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code></td></tr>
           <tr><td>Object of <code>rdf:type</code>, written as <code>a</code>, as <code>rdf:type</code>, with another prefix for the RDF namespace, or as the full IRI</td><td>IRI</td><td>literal: <code>~literal</code> or <code>type: literal</code>; blank node as for other objects</td></tr>
-          <tr><td>Graph</td><td>IRI; a blank node when the graph is <code>null</code></td><td>blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code>, as for subjects</td></tr>
+          <tr><td>Graph</td><td>IRI; a blank node when the graph is <code>null</code></td><td>blank node: <code>~blank</code> or <code>type: blank</code>, with or without a <code>value</code></td></tr>
           <tr><td>Member of an RDF collection or container (see <a href="#collections-and-containers">Collections and containers</a>)</td><td>literal</td><td>as for objects</td></tr>
           <tr><td>Parameter value of a function</td><td>literal</td><td>as for objects</td></tr>
         </table>

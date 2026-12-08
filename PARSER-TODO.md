@@ -1,6 +1,6 @@
 # TODO for YARRRML-Parser
 
-The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed eleven things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
+The review of the YARRRML spec ([RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec/issues)) changed twelve things that [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) does differently.
 Each item below gives the spec change, where the parser does it now, and what to change.
 The code references are to YARRRML-Parser at commit `0efae17`.
 Issue 7 (terminology) only changed the text of the spec and needs nothing in the parser.
@@ -217,6 +217,14 @@ rml:objectMap [
   The expander now wraps the object in `idlab-fn:trueCondition` (`wrapConditionAsFunction`, `lib/expander/functions.js:203`, called at lines 187 and 232) for every generator: keep the combined condition on the object in the expander, and let each generator write it (the generator of RML of rml.io can keep `idlab-fn:trueCondition`).
 - [ ] Add `rmlfn` to the prefixes of the generated rules (`lib/namespaces.js`).
 - [ ] Update the tests whose expected RML Core has `idlab-fn:equal`, `grel:boolean_and`, or `idlab-fn:trueCondition` (27 files under `test` mention one of them, for all generators).
+
+## 12. Subjects can be blank nodes with `~blank` (issue 38)
+
+A subject can be a blank node with `~blank`, as an object or a graph can, and not only with `type: blank`: `subjects: $(id)~blank` is the same as `subjects: {value: $(id), type: blank}`.
+What YARRRML-Parser does with `~blank` on a subject has not been checked yet.
+
+- [ ] Check that a subject with `~blank` (also in a YAML sequence of subjects, and on the subject of a function) gives a subject map with `rml:termType rml:BlankNode`, and that a constant with `~blank` gives an error.
+- [ ] Add tests: a subject with `~blank` with a reference and with a template; the error for a constant value.
 
 ## After the changes
 
