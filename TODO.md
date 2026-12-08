@@ -19,7 +19,7 @@ The validator runs in Node with the packages `yaml` (YAML 1.2) and `ajv`, and ne
    Six test cases disagree with the spec (`grammar/test/known-issues.csv`), to report to the test cases: `NULL` unquoted is the YAML null in YAML 1.2 (DS-020, DS-021, DS-022), `type: null` (RMLTC0027b-JSON, RMLTC-CC-0007-NES), and a condition on a subject (RMLFNMLTC0032-CSV).
    The test cases have no case for a key that the spec does not define (a warning since the decision on YAML mappings); to suggest to the test cases.
    Still to add: the keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML).
-4. When the schema accepts every valid case and spec example, and rejects the cases of layer `schema`: remove the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`).
+4. Done: the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`) and its Java test (`run.sh`, `RunTests.java`, `extract-examples.py`) are removed; `npm test` in `grammar/validator` tests the schema and the expression grammar.
 5. The Grammar section of the spec: the schema, the EBNF of expressions, and the list of checks left to the processor; publish the schema at a w3id URL and register it at schemastore.org (`*.yarrrml.yml`).
 
 ## Release 1.5.0
