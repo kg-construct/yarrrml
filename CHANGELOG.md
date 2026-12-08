@@ -86,6 +86,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The numbering of the triples maps for inverse predicates (`_inverse_0`, ...): one per object of a combination with inverse predicates (combinations without them are not counted), and `_0`, `_1`, ... when an object has several, one per source of the mapping, or, for an object that refers to another mapping, one per triples map of that mapping; as YARRRML-Parser does.
 - A YAML sequence of strings under `sources` of a mapping or `targets` of a term is a sequence of names when every string is the name of a source or target at the root; otherwise it is one source or target in the short form, and several in the short form are nested.
 - The local names of the sources of a source under a key whose `access` is a YAML sequence: the key, an underscore, and the number of the value (`person-source_0`, `person-source_1`).
+- The lexical form of an `xsd:double` from a YAML number is the number as ECMAScript prints it: `1e3` gives `"1000"`, `1.5e-7` gives `"1.5e-7"`.
 - ReSpec fixes and typos.
 
 ## [1.4.0] - 2025-02-26

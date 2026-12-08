@@ -3266,6 +3266,10 @@
           In the short form and in the long form (<code>value</code>) alike,
           an integer gets the datatype <code>xsd:integer</code>, a number with a fraction or an exponent the datatype <code>xsd:double</code>,
           and a boolean the datatype <code>xsd:boolean</code>.
+          The lexical form of an <code>xsd:double</code> is the number as ECMAScript prints it (<code>Number.prototype.toString</code> [[ECMASCRIPT]]),
+          the shortest form that gives the same value:
+          <code>1.50</code> gives <code>"1.5"</code>, <code>1e3</code> and <code>1000.0</code> give <code>"1000"</code>,
+          <code>1.5e-7</code> gives <code>"1.5e-7"</code>, and <code>1e21</code> gives <code>"1e+21"</code>.
           To keep the text of a number, quote it (<code>"1.50"</code>).
         </p>
 
