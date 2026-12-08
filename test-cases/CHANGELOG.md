@@ -35,6 +35,9 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 - RML coverage: 305 cases, 15 RML test cases not expressible in YARRRML, 13 with invalid RML.
 - `tools/check_cases.py` resolves `--parser`, and reads the warnings of the parser on stderr.
 - `tools/check_cases.py` compares the explicit output of YARRRML-Parser (`-x`): every term map and class written, without shortcuts or nesting.
+- `tools/check_cases.py` compares a node that the parser names itself as a blank node, and keeps the names of the authors in the comparison.
+- `tools/rml_compare.py` gives a function, parameter, or return map the term type of a predicate map: none for a constant, `rml:IRI` otherwise.
+- `todo.csv`: row 36 is done: the explicit output of YARRRML-Parser gives the parameter value `rml:Literal` (FN-003, FN-005, FN-006).
 - `tools/rml_compare.py` reads a mapping with CRLF line ends with the literals that it has with LF line ends.
 - BURP does not check RMLTC0027b-JSON: its output has an IRI with a space, which is not valid N-Quads.
 - `todo.csv`: the parser rows that YARRRML-Parser handles are done or closed, with the step of its plan; the decisions of rows 1, 2, 20, 26, 34, 35, and 58.

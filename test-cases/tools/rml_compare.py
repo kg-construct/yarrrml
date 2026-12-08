@@ -115,7 +115,9 @@ def canonical(g: Graph, keep_stated_defaults: bool = False) -> Graph:
         g.remove((tm, RML.termType, RML.IRI))
     for tm in set(g.objects(None, RML.languageMap)):
         g.remove((tm, RML.termType, RML.Literal))
-    for p in (RML.subjectMap, RML.predicateMap, RML.objectMap, RML.graphMap, RML.inputValueMap):
+    # A function, parameter or return map (RML-FNML) gives IRIs, as a predicate map does.
+    for p in (RML.subjectMap, RML.predicateMap, RML.objectMap, RML.graphMap, RML.inputValueMap,
+              RML.functionMap, RML.parameterMap, RML.returnMap):
         for tm in set(g.objects(None, p)):
             if has(tm, RML.constant):
                 g.remove((tm, RML.termType, None))
