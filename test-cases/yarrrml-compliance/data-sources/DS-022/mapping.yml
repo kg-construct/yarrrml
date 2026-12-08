@@ -3,7 +3,7 @@ mappings:
     sources:
       access: data.csv
       referenceFormulation: csv
-      nullValue: NULL
+      nullValue: "NULL"
     subjects: http://example.org/$(id)
     po:
       - [foaf:name, $(name)]

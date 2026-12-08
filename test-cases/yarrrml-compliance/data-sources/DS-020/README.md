@@ -2,7 +2,7 @@
 
 **Title**: nullValues with one value
 
-**Description**: `nullValues: NULL`: the value `NULL` is missing, so no triple is generated with it.
+**Description**: `nullValues: "NULL"`: the value `NULL` is missing, so no triple is generated with it.
 
 **Spec**: <https://w3id.org/yarrrml/spec#data-sources>
 

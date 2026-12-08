@@ -1719,7 +1719,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-PFX-014-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-PFX-014-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;:name&quot; .
-</pre></div></div></section></section><section id="data-sources"><h2>Data sources</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#data-sources">Data sources</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/data-sources/README.md">data-sources/README.md</a>. 73 cases.</p><section id="data-sources-ds"><h3>Keys and short forms</h3><section class="case" id="YARRRMLTC-DS-001"><h4>YARRRMLTC-DS-001</h4><dl class="case-meta"><dt>Title</dt><dd>Source with access and referenceFormulation</dd><dt>Description</dt><dd>A source under <code>sources</code> with <code>access</code> and <code>referenceFormulation</code>; without <code>type</code>, a path is a local file.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-001-rml">RML</a></li><li><a href="#YARRRMLTC-DS-001-input">Input</a></li><li><a href="#YARRRMLTC-DS-001-output">Output</a></li></ul><div id="YARRRMLTC-DS-001-yarrrml"><pre>sources:
+</pre></div></div></section></section><section id="data-sources"><h2>Data sources</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#data-sources">Data sources</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/data-sources/README.md">data-sources/README.md</a>. 74 cases.</p><section id="data-sources-ds"><h3>Keys and short forms</h3><section class="case" id="YARRRMLTC-DS-001"><h4>YARRRMLTC-DS-001</h4><dl class="case-meta"><dt>Title</dt><dd>Source with access and referenceFormulation</dd><dt>Description</dt><dd>A source under <code>sources</code> with <code>access</code> and <code>referenceFormulation</code>; without <code>type</code>, a path is a local file.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-001-rml">RML</a></li><li><a href="#YARRRMLTC-DS-001-input">Input</a></li><li><a href="#YARRRMLTC-DS-001-output">Output</a></li></ul><div id="YARRRMLTC-DS-001-yarrrml"><pre>sources:
   s:
     access: data.csv
     referenceFormulation: csv
@@ -2254,12 +2254,12 @@ mappings:
 </pre></div><div id="YARRRMLTC-DS-019-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-DS-019-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-DS-020"><h4>YARRRMLTC-DS-020</h4><dl class="case-meta"><dt>Title</dt><dd>nullValues with one value</dd><dt>Description</dt><dd><code>nullValues: NULL</code>: the value <code>NULL</code> is missing, so no triple is generated with it.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-020-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-020-rml">RML</a></li><li><a href="#YARRRMLTC-DS-020-input">Input</a></li><li><a href="#YARRRMLTC-DS-020-output">Output</a></li></ul><div id="YARRRMLTC-DS-020-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-DS-020"><h4>YARRRMLTC-DS-020</h4><dl class="case-meta"><dt>Title</dt><dd>nullValues with one value</dd><dt>Description</dt><dd><code>nullValues: &quot;NULL&quot;</code>: the value <code>NULL</code> is missing, so no triple is generated with it.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-020-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-020-rml">RML</a></li><li><a href="#YARRRMLTC-DS-020-input">Input</a></li><li><a href="#YARRRMLTC-DS-020-output">Output</a></li></ul><div id="YARRRMLTC-DS-020-yarrrml"><pre>mappings:
   person:
     sources:
       access: data.csv
       referenceFormulation: csv
-      nullValues: NULL
+      nullValues: &quot;NULL&quot;
     subjects: http://example.org/$(id)
     po:
       - [foaf:name, $(name)]
@@ -2285,12 +2285,12 @@ mappings:
 1,Alice
 2,NULL
 </pre></div><div id="YARRRMLTC-DS-020-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Alice&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-DS-021"><h4>YARRRMLTC-DS-021</h4><dl class="case-meta"><dt>Title</dt><dd>nullValues with a YAML sequence</dd><dt>Description</dt><dd><code>nullValues: [&quot;&quot;, NULL]</code>: the empty string and <code>NULL</code> are missing.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-021-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-021-rml">RML</a></li><li><a href="#YARRRMLTC-DS-021-input">Input</a></li><li><a href="#YARRRMLTC-DS-021-output">Output</a></li></ul><div id="YARRRMLTC-DS-021-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-DS-021"><h4>YARRRMLTC-DS-021</h4><dl class="case-meta"><dt>Title</dt><dd>nullValues with a YAML sequence</dd><dt>Description</dt><dd><code>nullValues: [&quot;&quot;, &quot;NULL&quot;]</code>: the empty string and <code>NULL</code> are missing.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-021-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-021-rml">RML</a></li><li><a href="#YARRRMLTC-DS-021-input">Input</a></li><li><a href="#YARRRMLTC-DS-021-output">Output</a></li></ul><div id="YARRRMLTC-DS-021-yarrrml"><pre>mappings:
   person:
     sources:
       access: data.csv
       referenceFormulation: csv
-      nullValues: [&quot;&quot;, NULL]
+      nullValues: [&quot;&quot;, &quot;NULL&quot;]
     subjects: http://example.org/$(id)
     po:
       - [foaf:name, $(name)]
@@ -2322,7 +2322,7 @@ mappings:
     sources:
       access: data.csv
       referenceFormulation: csv
-      nullValue: NULL
+      nullValue: &quot;NULL&quot;
     subjects: http://example.org/$(id)
     po:
       - [foaf:name, $(name)]
@@ -2753,6 +2753,39 @@ mappings:
       - [a, foaf:Person]
 </pre></div><div id="YARRRMLTC-DS-038-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
+</pre></div></div></section><section class="case" id="YARRRMLTC-DS-039"><h4>YARRRMLTC-DS-039</h4><dl class="case-meta"><dt>Title</dt><dd>nullValues with a YAML null</dd><dt>Description</dt><dd><code>nullValues: [NULL, &quot;N/A&quot;]</code>: <code>NULL</code> without quotes is the YAML null, which adds no null value, as a missing value is always a null value; so <code>N/A</code> is missing, while the string <code>NULL</code> gives a triple. A processor warns that the string <code>&quot;NULL&quot;</code> needs quotes.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd><dt>Warning expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-039-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-039-rml">RML</a></li><li><a href="#YARRRMLTC-DS-039-input">Input</a></li><li><a href="#YARRRMLTC-DS-039-output">Output</a></li></ul><div id="YARRRMLTC-DS-039-yarrrml"><pre>mappings:
+  person:
+    sources:
+      access: data.csv
+      referenceFormulation: csv
+      nullValues: [NULL, &quot;N/A&quot;]
+    subjects: http://example.org/$(id)
+    po:
+      - [foaf:name, $(name)]
+</pre></div><div id="YARRRMLTC-DS-039-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data.csv&quot; ;
+      rml:root rml:MappingDirectory ;
+      rml:null &quot;N/A&quot;
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ] .
+</pre></div><div id="YARRRMLTC-DS-039-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
+1,Alice
+2,N/A
+3,NULL
+</pre></div><div id="YARRRMLTC-DS-039-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Alice&quot; .
+&lt;http://example.org/3&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;NULL&quot; .
 </pre></div></div></section></section><section id="data-sources-view"><h3>Views</h3><section class="case" id="YARRRMLTC-VIEW-001"><h4>YARRRMLTC-VIEW-001</h4><dl class="case-meta"><dt>Title</dt><dd>View on a source under a key</dd><dt>Description</dt><dd><code>viewOn</code> with the name of a source under <code>sources</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#views">views</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-VIEW-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-VIEW-001-rml">RML</a></li><li><a href="#YARRRMLTC-VIEW-001-input">Input</a></li><li><a href="#YARRRMLTC-VIEW-001-output">Output</a></li></ul><div id="YARRRMLTC-VIEW-001-yarrrml"><pre>sources:
   s: data.csv~csv
   v:
