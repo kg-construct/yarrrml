@@ -13,6 +13,7 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 rml-star is deprecated and not covered.
 
 [test-cases.csv](test-cases.csv) lists all cases in one table (id, section, title, spec, what is expected, whether BURP checks the output).
+[CHANGELOG.md](CHANGELOG.md) lists the changes per version (a dated snapshot of the web pages).
 
 ## Versions
 

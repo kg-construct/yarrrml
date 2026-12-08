@@ -1,0 +1,43 @@
+# Changelog
+
+The changes of the YARRRML test cases.
+A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased` holds what changed since the last one.
+
+## Unreleased
+
+### Added
+
+- `nullValues` with a YAML null (`NULL` without quotes) adds no null value and gives a warning (DS-039).
+- A warning for an encoding that the serialization format of a target does not allow (TGT-048).
+- A warning for `mode: append` with JSON-LD (TGT-049).
+- A condition on a predicate-object combination with an object that refers to another mapping (COND-010).
+- A condition on a predicate-object combination with inverse predicates and an object that refers to another mapping is an error (COND-011).
+- `todo.csv`: rows 70–75.
+- `CHANGELOG.md`.
+
+### Changed
+
+- `nullValues: "NULL"` and `nullValue: "NULL"` are quoted, as YAML reads `NULL` without quotes as its null value (DS-020, DS-021, DS-022).
+- A function, parameter, or output name without a prefix is a name of the functions of RML-FNML, `rml-fn` (`http://w3id.org/rml/fn/`) (FN-010, FN-017).
+- A condition with only parameters, and the shortcut `[a, b]`, is `rml-fn:equals` with `rml-fn:param` and `rml-fn:compared`, without an explicit return (COND-005…COND-009).
+- Several conditions are several `rml:condition` of the term map, which all have to hold (COND-004, COND-009).
+- A condition on a predicate-object combination is an `rml:condition` of every predicate map (COND-001, COND-007).
+- The spec examples `cond`, `cond2`, `cond-several`, `cond-object`, `fn`, `fn-sc`, `fn-datatype`, `fn-recursive`, `fn-return`, `fn-return-sc`, and `subject-fn` follow the spec branch `yarrrml-kgc-rml-fn` (`e16273a`): `rml-fn`, and `notEquals` with `param` and `compared`.
+- The source of TGT-042 has the default root, the folder of the YARRRML document.
+- RML coverage writes `rml:UnsafeIRI` as `type: unsafeiri` (RMLTC0027b-JSON).
+- RML coverage writes no `type` for a gather map without a term type (RMLTC-CC-0007-NES).
+- RML coverage writes the condition of a subject map as the condition of the mapping (RMLFNMLTC0032-CSV).
+- The expected RML of RML coverage has a template without references as `rml:constant`.
+- The expected RML of RML coverage has a template with only a reference as `rml:reference` with the term type of the template (RMLFNMLTC0201).
+- The expected RML of RML coverage keeps a stated `rml:encoding` or `rml:strategy`, as the YARRRML states it too.
+- RML coverage is built from rml-core `304871a` and rml-fnml `40e8f84` (`rml-coverage/sources.txt`).
+- A build of RML coverage gives the same files every time: triples in canonical order, `_:b` for a blank node in `not-expressible.csv`, and `tools/burp-limitations.csv` sorted by reason and case.
+- RML coverage: 305 cases, 15 RML test cases not expressible in YARRRML, 13 with invalid RML.
+- `tools/check_cases.py` resolves `--parser`, and reads the warnings of the parser on stderr.
+- `tools/rml_compare.py` reads a mapping with CRLF line ends with the literals that it has with LF line ends.
+- BURP does not check RMLTC0027b-JSON: its output has an IRI with a space, which is not valid N-Quads.
+- `todo.csv`: the parser rows that YARRRML-Parser handles are done or closed, with the step of its plan; the decisions of rows 1, 2, 20, 26, 34, 35, and 58.
+
+### Removed
+
+- The RML coverage cases RMLTC0032b and RMLLVTC0009a: the error that they expect cannot occur in YARRRML (`rml-coverage/not-expressible.csv`).
