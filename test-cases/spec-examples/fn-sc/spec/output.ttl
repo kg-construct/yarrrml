@@ -1,7 +1,5 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix ex: <http://example.org/> .
 
-# ex:toLowerCase is illustrative: this output assumes that it returns its input in lower case.
-[] foaf:firstName "alice" .
+[] foaf:firstName "ALICE" .
 
-[] foaf:firstName "bob" .
+[] foaf:firstName "BOB" .

@@ -1,5 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix ex: <http://example.org/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -13,15 +14,15 @@
   ] ;
   rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
-    rml:predicate ex:firstPart ;
+    rml:predicate ex:domain ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function ex:split ;
+        rml:function rmlfn:parseURL ;
         rml:input [
-          rml:parameter ex:input ;
-          rml:inputValueMap [ rml:reference "name" ]
+          rml:parameter rmlfn:input ;
+          rml:inputValueMap [ rml:reference "homepage" ]
         ]
       ] ;
-      rml:return ex:firstOutput
+      rml:return rmlfn:domainOutput
     ]
   ] .

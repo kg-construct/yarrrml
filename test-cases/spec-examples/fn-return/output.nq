@@ -1,1 +1,1 @@
-<http://example.org/alice> <http://example.org/firstPart> "Alice" .
+<http://example.org/alice> <http://example.org/domain> "alice.example.org" .

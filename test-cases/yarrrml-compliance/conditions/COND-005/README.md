@@ -2,7 +2,7 @@
 
 **Title**: Condition with only parameters
 
-**Description**: A condition on a mapping with only parameters uses the function `equal`.
+**Description**: A condition with only parameters uses the function `equal` (`rmlfn:equal`), with the parameters `str1` and `str2` (`rmlfn:str1`, `rmlfn:str2`).
 
 **Spec**: <https://w3id.org/yarrrml/spec#conditions>
 

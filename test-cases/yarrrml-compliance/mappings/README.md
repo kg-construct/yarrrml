@@ -17,7 +17,7 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 ### Subjects (`#subjects`)
 - [x] expression — every case; YAML mapping with `value` — SUBJ-001; `type: iri` — SUBJ-002
 - [x] several subjects: one triples map per subject — BASE-008
-- [x] `type: blank` with `value` — SUBJ-003, without — SUBJ-004; constant value: error — SUBJ-007
+- [x] `type: blank` with `value` — SUBJ-003, without — SUBJ-004; `~blank` — SUBJ-008; constant value: error — SUBJ-007
 - [x] no `subjects` — SUBJ-005; `subjects: null` — SUBJ-006
 - [x] function on a subject — FN-005
 
@@ -40,14 +40,15 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 ### Languages (`#languages`)
 - [x] `language` — LANG-001; `~lang` — LANG-002; from an expression — LANG-003; `rdf:langString` + language — LANG-004
 
-### Joins (`#joins`)
-- [x] `function: equal` with `str1`/`str2` — JOIN-001; parameters as YAML mappings — JOIN-002
-- [x] shortcut `[child, parent]` — JOIN-003; several conditions in both forms — JOIN-004
+### Joins between mappings (`#joins`)
+- [x] join condition `[child, parent]` — JOIN-003; several join conditions — JOIN-004
 - [x] `mapping` with a sequence of names — JOIN-005
 - [x] no condition: natural join — JOIN-006
 - [x] with `inversepredicates` (join swapped) — JOIN-007
 - [x] several sources on both sides: Cartesian product — JOIN-008
-- [x] errors: third value — JOIN-009; other function than `equal` — JOIN-010; `[child, parent]` without `mapping` — JOIN-011
+- [x] errors: the long form `function: equal` with `str1`/`str2` (left out of the spec) — JOIN-001; three expressions — JOIN-009;
+  other function than `equal` — JOIN-010
+- [x] `[a, b]` on an object without `mapping` is an `equal` condition, not a join condition — see COND-008
 
 ### Graphs (`#graphs`)
 - [x] on a mapping — GRAPH-001; on a predicate-object — GRAPH-002; both — GRAPH-003

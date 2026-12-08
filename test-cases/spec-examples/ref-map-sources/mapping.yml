@@ -8,8 +8,7 @@ mappings:
       - predicates: foaf:worksFor
         objects:
           mapping: project
-          conditions:
-            - [$(projectID), $(ID)]
+          condition: [$(projectID), $(ID)]
   project:
     sources:
       - data/project.csv~csv

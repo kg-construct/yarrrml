@@ -1,6 +1,6 @@
 mappings:
-  person:
+  type:
     subjects:
-      function: ex:toIRI
+      function: rmlfn:schema
       parameters:
-        - [ex:input, $(id)]
+        - [rmlfn:input, $(type)]

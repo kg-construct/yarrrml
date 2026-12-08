@@ -1,9 +1,10 @@
 mappings:
   person:
     predicateobjects:
-     - predicates: foaf:firstName
-       objects: $(firstname)
-       condition:
-        function: ex:isValid
-        parameters:
-         - [ex:input, $(firstname)]
+      - predicates: foaf:firstName
+        objects: $(firstname)
+        condition:
+          function: notEqual
+          parameters:
+            - [str1, $(firstname)]
+            - [str2, unknown]

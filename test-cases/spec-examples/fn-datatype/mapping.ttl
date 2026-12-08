@@ -1,6 +1,7 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex: <http://example.org/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -13,13 +14,13 @@
   ] ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant ex:age ] ;
+    rml:predicateMap [ rml:constant ex:firstNameLength ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant ex:double ] ;
+        rml:functionMap [ rml:constant rmlfn:length ] ;
         rml:input [
-          rml:parameterMap [ rml:constant ex:input ] ;
-          rml:inputValueMap [ rml:reference "age" ]
+          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:inputValueMap [ rml:reference "firstname" ]
         ]
       ] ;
       rml:datatypeMap [ rml:constant xsd:integer ]

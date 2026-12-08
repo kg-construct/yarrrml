@@ -1,0 +1,32 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:termType rml:BlankNode ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [
+      rml:reference "nickname" ;
+      rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+            rml:inputValueMap [ rml:reference "nickname" ]
+          ], [
+            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:inputValueMap [ rml:constant "none" ]
+          ]
+        ]
+      ]
+    ], [ rml:reference "firstname" ]
+  ] .

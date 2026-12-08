@@ -8,11 +8,7 @@ mappings:
       - predicates: ex:worksFor
         objects:
           mapping: project
-          condition:
-            function: equal
-            parameters:
-              - [str1, $(projectID), s]
-              - [str2, $(ID)]
+          condition: [$(projectID), $(ID), $(org)]
   project:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)

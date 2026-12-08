@@ -1,6 +1,7 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix grel: <http://users.ugent.be/~bjdmeest/function/grel.ttl#> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -15,9 +16,9 @@
     rml:template "http://example.org/{id}" ;
     rml:condition [
       rml:functionExecution [
-        rml:functionMap [ rml:constant grel:boolean_and ] ;
+        rml:functionMap [ rml:constant rmlfn:and ] ;
         rml:input [
-          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
           rml:inputValueMap [
             rml:functionExecution [
               rml:functionMap [ rml:constant grel:string_contains ] ;
@@ -31,7 +32,7 @@
             ]
           ]
         ], [
-          rml:parameterMap [ rml:constant grel:param_rep_b ] ;
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
           rml:inputValueMap [
             rml:functionExecution [
               rml:functionMap [ rml:constant grel:string_contains ] ;

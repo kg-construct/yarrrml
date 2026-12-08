@@ -10,10 +10,7 @@ mappings:
           mapping: project
           conditions:
             - [$(projectID), $(ID)]
-            - function: equal
-              parameters:
-                - [str1, $(org)]
-                - [str2, $(org)]
+            - [$(org), $(org)]
   project:
     sources: project.csv~csv
     subjects: http://example.org/project/$(ID)

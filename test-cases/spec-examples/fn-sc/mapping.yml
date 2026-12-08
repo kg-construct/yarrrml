@@ -1,7 +1,3 @@
-prefixes:
-  # Not in the spec: the prefix that the examples use without declaring it.
-  ex: http://example.org/
-
 mappings:
   person:
     # Not in the spec: the source that the example leaves out.
@@ -9,6 +5,6 @@ mappings:
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: ex:toLowerCase
+        - function: toUpperCase
           parameters:
-           - [ex:input, $(firstname)]
+           - [input, $(firstname)]

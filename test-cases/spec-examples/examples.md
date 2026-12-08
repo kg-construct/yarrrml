@@ -1,6 +1,6 @@
 # Spec examples
 
-Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `3a34c8b208d26da24f1ee926f57fa871ddf324f8`.
+Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `903de99ec7b05148e800ff740366314904228579`.
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |
@@ -49,11 +49,11 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `3a34c8b208d26da24f1ee
 | Mappings > Languages | [lang2](lang2/) | mapping with two languages | ✓ | ✓ | ✓ |
 | Mappings > Languages | [lang2-sc](lang2-sc/) | mapping with two languages using shortcuts | ✓ | ✓ | ✓ |
 | Mappings > Languages | [lang-map](lang-map/) | mapping with the language tag from the data | ✓ | ✓ | ✓ |
-| Mappings > Joins | [ref-map](ref-map/) | interlinking two mappings | ✓ | ✓ | ✓ |
-| Mappings > Joins | [ref-map-list](ref-map-list/) | interlinking with a list of mappings and short conditions | ✓ | ✓ | ✓ |
-| Mappings > Joins | [ref-map-natural](ref-map-natural/) | interlinking two mappings with the same sources | ✓ | ✓ | ✓ |
-| Mappings > Joins | [ref-map-inverse](ref-map-inverse/) | interlinking two mappings in both directions | ✓ | ✓ | ✓ |
-| Mappings > Joins | [ref-map-sources](ref-map-sources/) | interlinking two mappings with several sources | ✓ | ✓ | ✓ |
+| Mappings > Joins between mappings | [ref-map](ref-map/) | interlinking two mappings | ✓ | ✓ | ✓ |
+| Mappings > Joins between mappings | [ref-map-list](ref-map-list/) | interlinking with a list of mappings and several conditions | ✓ | ✓ | ✓ |
+| Mappings > Joins between mappings | [ref-map-natural](ref-map-natural/) | interlinking two mappings with the same sources | ✓ | ✓ | ✓ |
+| Mappings > Joins between mappings | [ref-map-inverse](ref-map-inverse/) | interlinking two mappings in both directions | ✓ | ✓ | ✓ |
+| Mappings > Joins between mappings | [ref-map-sources](ref-map-sources/) | interlinking two mappings with several sources | ✓ | ✓ | ✓ |
 | Mappings > Graphs > All triples | [graphs-s](graphs-s/) | mapping with graph for all triples | ✓ | ✓ | ✓ |
 | Mappings > Graphs > All triples with a specific predicate and object | [graphs-po](graphs-po/) | mapping with graph for all triples with a specific predicate and object | ✓ | ✓ | ✓ |
 | Mappings > Graphs > Graph names from the data | [graphs-data](graphs-data/) | mapping with graph names from the data | ✓ | ✓ | ✓ |
@@ -72,14 +72,15 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `3a34c8b208d26da24f1ee
 | Mappings > Targets | [otc](otc/) | mapping with two targets for subject | ✓ |  |  |
 | Functions | [fn](fn/) | mapping with function on firstname | ✓ | ✓ | ✓ |
 | Functions | [fn-sc](fn-sc/) | mapping with function on firstname using shortcuts | ✓ | ✓ | ✓ |
-| Functions | [fn-datatype](fn-datatype/) | mapping with function on age and setting datatype to integer | ✓ | ✓ | ✓ |
+| Functions | [fn-datatype](fn-datatype/) | mapping with function on firstname and setting datatype to integer | ✓ | ✓ | ✓ |
 | Functions | [subject-fn](subject-fn/) | mapping with a function on the subject | ✓ |  |  |
 | Functions | [fn-recursive](fn-recursive/) | mapping with multiple functions | ✓ | ✓ | ✓ |
-| Functions | [fn-oneline](fn-oneline/) | mapping with function on firstname using one line | ✓ | ✓ | ✓ |
-| Functions | [fn-oneline-no-prefix](fn-oneline-no-prefix/) | mapping with function on firstname using one line without prefix | ✓ | ✓ | ✓ |
 | Functions | [fn-return](fn-return/) | mapping with a function that has several outputs | ✓ | ✓ | ✓ |
+| Functions | [fn-return-sc](fn-return-sc/) | mapping with a function that has several outputs using shortcuts | ✓ | ✓ | ✓ |
 | Conditions | [cond](cond/) | mapping with condition on predicate object | ✓ | ✓ | ✓ |
 | Conditions | [cond2](cond2/) | mapping with condition | ✓ | ✓ | ✓ |
+| Conditions | [cond-several](cond-several/) | mapping with several conditions | ✓ | ✓ | ✓ |
+| Conditions | [cond-object](cond-object/) | mapping with condition on an object | ✓ | ✓ | ✓ |
 | Extensions > SPARQL endpoints | [sparql-target](sparql-target/) | mapping with SPARQL endpoint as target | ✓ |  |  |
 | Extensions > Web of Things > Example | [wot](wot/) | mapping with a Web API as source (WoT) | ✓ |  |  |
 | Extensions > Authors | [author](author/) | authors |  |  |  |

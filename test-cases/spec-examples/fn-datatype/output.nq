@@ -1,1 +1,1 @@
-_:b0 <http://example.org/age> "42"^^<http://www.w3.org/2001/XMLSchema#integer> .
+_:b0 <http://example.org/firstNameLength> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .

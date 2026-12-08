@@ -3,7 +3,7 @@ mappings:
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: ex:toLowerCase
+        - function: rmlfn:toUpperCase
           parameters:
-           - parameter: ex:input
+           - parameter: rmlfn:input
              value: $(firstname)

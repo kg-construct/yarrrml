@@ -1,10 +1,10 @@
 # ref-map-list
 
-**Title**: interlinking with a list of mappings and short conditions
+**Title**: interlinking with a list of mappings and several conditions
 
 **Description**: The example `example-ref-map-list` of the spec as a test case.
 
-**Spec**: Mappings > Joins (<https://w3id.org/yarrrml/spec#joins>), example `example-ref-map-list`
+**Spec**: Mappings > Joins between mappings (<https://w3id.org/yarrrml/spec#joins>), example `example-ref-map-list`
 
 **Error expected?** No
 

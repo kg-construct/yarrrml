@@ -1,5 +1,7 @@
 prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
+  rmlfn: https://w3id.org/rml/fnml/functions#
+  # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
 mappings:
@@ -7,9 +9,9 @@ mappings:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
     predicateobjects:
-     - predicates: ex:age
+     - predicates: ex:firstNameLength
        objects:
-        - function: ex:double
+        - function: rmlfn:length
           parameters:
-           - [ex:input, $(age)]
+           - [rmlfn:input, $(firstname)]
           datatype: xsd:integer

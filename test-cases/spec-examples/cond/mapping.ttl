@@ -1,7 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix ex: <http://example.org/> .
-@prefix idlab-fn: <https://w3id.org/imec/idlab/function#> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -16,21 +15,16 @@
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant foaf:firstName ] ;
     rml:objectMap [
-      rml:functionExecution [
-        rml:functionMap [ rml:constant idlab-fn:trueCondition ] ;
-        rml:input [
-          rml:parameterMap [ rml:constant idlab-fn:str ] ;
-          rml:inputValueMap [ rml:reference "firstname" ]
-        ], [
-          rml:parameterMap [ rml:constant idlab-fn:strBoolean ] ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:functionMap [ rml:constant ex:isValid ] ;
-              rml:input [
-                rml:parameterMap [ rml:constant ex:input ] ;
-                rml:inputValueMap [ rml:reference "firstname" ]
-              ]
-            ]
+      rml:reference "firstname" ;
+      rml:condition [
+        rml:functionExecution [
+          rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+          rml:input [
+            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+            rml:inputValueMap [ rml:reference "firstname" ]
+          ], [
+            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:inputValueMap [ rml:constant "unknown" ]
           ]
         ]
       ]

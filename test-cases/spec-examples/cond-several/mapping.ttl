@@ -1,0 +1,54 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+
+<#person> a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "data/person.csv" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template "http://example.org/{ID}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rmlfn:and ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant rmlfn:equal ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+                rml:inputValueMap [ rml:reference "type" ]
+              ], [
+                rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+                rml:inputValueMap [ rml:constant "student" ]
+              ]
+            ]
+          ]
+        ], [
+          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
+          rml:inputValueMap [
+            rml:functionExecution [
+              rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+              rml:input [
+                rml:parameterMap [ rml:constant rmlfn:str1 ] ;
+                rml:inputValueMap [ rml:reference "firstname" ]
+              ], [
+                rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+                rml:inputValueMap [ rml:constant "unknown" ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant foaf:firstName ] ;
+    rml:objectMap [ rml:reference "firstname" ]
+  ] .

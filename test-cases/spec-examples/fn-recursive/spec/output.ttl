@@ -1,6 +1,3 @@
 @prefix schema: <http://schema.org/> .
-@prefix ex: <http://example.org/> .
 
-# ex:toUpperCase and ex:escape are illustrative: this output assumes that they return their input in upper case,
-# and escaped for the mode html.
 [] schema:name "TOM &amp; JERRY" .
