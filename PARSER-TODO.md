@@ -209,7 +209,7 @@ rml:objectMap [
 - [ ] Read a condition that is a YAML sequence of two expressions, such as `[$(type), student]`, as `equal` with `str1` and `str2`, on a mapping, a predicate-object combination, and an object, also as an item of a YAML sequence of conditions: `combineConditions` (`lib/expander/functions.js:20`) now reads `[$(type), student]` as a sequence of two conditions. A YAML sequence of conditions has YAML mappings or pairs as items. On an object that refers to another mapping, the pair stays a join condition.
 - [ ] A join condition is only a `[child, parent]` pair (issue 1): the first value is on the data of this mapping (`rml:child`), the second on the data of the other mapping (`rml:parent`).
   The spec no longer has the long form (`function: equal` with `str1` and `str2`) nor `from` (the third value or the key `from`, with `s`, `subject`, `o`, or `object`).
-  For backwards compatibility, keep reading them, with a warning that they are deprecated, so that documents of 1.4.0 still work (`lib/expander/functions.js:44`, `:54`, and `:71`, `lib/expander/mappings.js:213`).
+  Reject them: they are errors (Conformance and errors), not deprecated forms (`lib/expander/functions.js:44`, `:54`, and `:71`, `lib/expander/mappings.js:213`).
 - [ ] Write `[child, parent]` pairs, without `s` and `o`, when converting RML to YARRRML (`lib/yarrrml-generator.js:132-135`).
 - [ ] Update the test inputs with `, s]` and `, o]` in join conditions.
 - [ ] Combine several conditions with `rmlfn:and`, whose inputs are all the parameter `rmlfn:booleans`, in `combineConditions` (`lib/expander/functions.js:20`), which now uses `grel:boolean_and` and `grel:param_rep_b`.
@@ -290,10 +290,10 @@ YARRRML-Parser (`f849818`) links the dataset to every triples map with `void:exa
 
 A join condition that is not a `[child expression, parent expression]` pair, such as a function or three expressions, is an error (Conformance and errors).
 This replaces "a join condition other than `equal`".
-Item 11 proposes to keep reading the long form (`function: equal`) and `from` with a deprecation warning, for documents of 1.4.0: the spec now makes them an error, so decide between the two.
+The long form (`function: equal` with `str1` and `str2`) and `from` (a third value or the key `from`) of 1.4.0 are errors too: the spec does not mention them, and the parser does not read them (item 11).
 
-- [ ] Reject a join condition with a function, or with more or fewer than two expressions, or warn that it is deprecated (see item 11).
-- [ ] Add tests: a join condition with `function: equal`, and one with three expressions.
+- [ ] Reject a join condition with a function (also `function: equal`), with `from`, or with more or fewer than two expressions.
+- [ ] Add tests: a join condition with `function: equal`, one with another function, one with three expressions, and one with the key `from`.
 
 The proposals of todo rows 1 (the numbering of `_inverse_N`) and 25 (the lexical form of an `xsd:double`) follow YARRRML-Parser and need nothing in the parser.
 
@@ -302,5 +302,5 @@ The proposals of todo rows 1 (the numbering of `_inverse_N`) and 25 (the lexical
 - [ ] Run `npm install` in YARRRML-Parser: its dependencies are missing on this machine.
 - [ ] In the spec folder, set `PARSER_PENDING` to `false` in `tools/parser-pending.js`, which disables the scripts until then.
 - [ ] Run `node tools/generate-examples.js ../../yarrrml-parser` to regenerate the RML of the examples, then `node tools/generate-io.js` to restore their Input and Output tabs, and check them; the RML of `example-ref-map-sources` and `example-graphs-default` (issue 18), `example-base-inverse` (todo row 1), `example-custom-prefixes` (issue 22), `example-overview` (issues 20 and 21), and `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`, `example-fn-sc`, and `example-fn-return-sc` (issue 19) was written by hand.
-- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
+- [ ] Note the breaking changes (`fields`, `nullValues`, references, numbers, predefined prefixes, rule IRIs without `ruleBase`, the long form and `from` of a join condition, and `table` if it is dropped) in the CHANGELOG of YARRRML-Parser.
   Release 1.5.0 of the spec was planned without breaking changes, so these may belong to a later version.
