@@ -1,7 +1,7 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex: <http://example.org/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#person> a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -9,9 +9,9 @@
     rml:predicate ex:firstNameLength ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:length ;
+        rml:function rml-fn:length ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference "firstname" ]
         ]
       ] ;

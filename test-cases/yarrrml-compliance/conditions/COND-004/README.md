@@ -2,7 +2,7 @@
 
 **Title**: Several conditions
 
-**Description**: Several conditions all have to hold: they are combined with `grel:boolean_and`, whose inputs are all the parameter `grel:param_rep_b`.
+**Description**: Several conditions all have to hold: in RML, they are several `rml:condition` of the term map.
 
 **Spec**: <https://w3id.org/yarrrml/spec#conditions>
 

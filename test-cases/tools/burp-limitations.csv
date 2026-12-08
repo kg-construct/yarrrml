@@ -8,10 +8,11 @@ COND-006,BURP does not implement rml:condition (RML-FNML)
 COND-007,BURP does not implement rml:condition (RML-FNML)
 COND-008,BURP does not implement rml:condition (RML-FNML)
 COND-009,BURP does not implement rml:condition (RML-FNML)
+COND-010,BURP does not implement rml:condition (RML-FNML)
 SC-022,BURP does not implement rml:condition (RML-FNML)
 SC-023,BURP does not implement rml:condition (RML-FNML)
-FN-010,BURP does not implement the functions of RML (prefix rmlfn)
-FN-017,BURP does not implement the functions of RML (prefix rmlfn)
+FN-010,BURP does not implement the functions of RML-FNML (prefix rml-fn)
+FN-017,BURP does not implement the functions of RML-FNML (prefix rml-fn)
 EXPR-015,BURP does not unescape \\ in a template: it writes two backslashes for one
 BASE-012,BURP does not write logical targets (RML-IO)
 SC-024,BURP does not write logical targets (RML-IO)
@@ -207,17 +208,17 @@ RMLTTC0006b,logical target: BURP does not write logical targets
 RMLTTC0006c,logical target: BURP does not write logical targets
 RMLTTC0006d,logical target: BURP does not write logical targets
 RMLTTC0006e,logical target: BURP does not write logical targets
-cond,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
-cond-object,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
-cond-several,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
-cond2,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)
-fn,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-fn-datatype,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-fn-recursive,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-fn-return,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-fn-return-sc,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-fn-sc,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
-subject-fn,spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand
+cond,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)
+cond-object,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)
+cond-several,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)
+cond2,spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)
+fn,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+fn-datatype,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+fn-recursive,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+fn-return,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+fn-return-sc,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+fn-sc,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
+subject-fn,spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand
 otc,spec example: BURP does not write logical targets (RML-IO)
 oto,spec example: BURP does not write logical targets (RML-IO)
 otts,spec example: BURP does not write logical targets (RML-IO)

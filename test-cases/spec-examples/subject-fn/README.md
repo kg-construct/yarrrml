@@ -15,8 +15,8 @@
 **Notes**:
 
 - Added `sources: data/person.csv~csv` to the mapping `type`: the example leaves out its source, which the spec reads from that file.
-- Added the prefix `rmlfn` (`https://w3id.org/rml/fnml/functions#`), which the examples use without declaring it.
+- Added the prefix `rml-fn` (`http://w3id.org/rml/fn/`), which the examples use without declaring it.
 - Added the input `data/person.csv`: the spec gives no input for this example.
-- No output: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand.
+- No output: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand.
 - The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.
 - The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.

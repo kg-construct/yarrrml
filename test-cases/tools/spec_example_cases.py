@@ -32,7 +32,7 @@ from rml_compare import RULES_BASE, expand_shortcuts
 RML = Namespace("http://w3id.org/rml/")
 RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#")
 # Prefixes of the examples that the spec uses without declaring them ("Prefixes of the examples").
-EXAMPLE_PREFIXES = {"ex": "http://example.org/", "rmlfn": "https://w3id.org/rml/fnml/functions#"}
+EXAMPLE_PREFIXES = {"ex": "http://example.org/", "rml-fn": "http://w3id.org/rml/fn/"}
 BASE_IRI = "http://example.org/"  # the base IRI with which the spec runs its examples (tools/generate-io.js)
 IMPLIED_SOURCE = "data/person.csv"
 ADDED = "# Not in the spec"

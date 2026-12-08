@@ -3,11 +3,11 @@ mappings:
     predicateobjects:
      - predicates: schema:name
        objects:
-        - function: rmlfn:escape
+        - function: rml-fn:escape
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value:
-               function: rmlfn:toUpperCase
+               function: rml-fn:toUpperCase
                parameters:
-                 - [rmlfn:input, $(name)]
-           - [rmlfn:mode, html]
+                 - [rml-fn:input, $(name)]
+           - [rml-fn:mode, html]

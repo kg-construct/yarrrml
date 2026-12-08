@@ -1,6 +1,6 @@
 prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
 
 mappings:
   person:
@@ -9,11 +9,11 @@ mappings:
     predicateobjects:
      - predicates: schema:name
        objects:
-        - function: rmlfn:escape
+        - function: rml-fn:escape
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value:
-               function: rmlfn:toUpperCase
+               function: rml-fn:toUpperCase
                parameters:
-                 - [rmlfn:input, $(name)]
-           - [rmlfn:mode, html]
+                 - [rml-fn:input, $(name)]
+           - [rml-fn:mode, html]

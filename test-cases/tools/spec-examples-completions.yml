@@ -140,19 +140,19 @@ mapping-without-source:
 
 # ---------------------------------------------------------------- outputs that BURP cannot give or check
 
-# BURP implements the GREL functions, not the functions of RML (prefix rmlfn) that the examples use:
+# BURP implements the GREL functions, not the functions of RML-FNML (prefix rml-fn) that the examples use:
 # the spec writes the output of these examples by hand.
-subject-fn: &rmlfn-function
-  burp: "BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand"
-fn: *rmlfn-function
-fn-sc: *rmlfn-function
-fn-datatype: *rmlfn-function
-fn-recursive: *rmlfn-function
-fn-return: *rmlfn-function
-fn-return-sc: *rmlfn-function
+subject-fn: &rml-fn-function
+  burp: "BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand"
+fn: *rml-fn-function
+fn-sc: *rml-fn-function
+fn-datatype: *rml-fn-function
+fn-recursive: *rml-fn-function
+fn-return: *rml-fn-function
+fn-return-sc: *rml-fn-function
 
 cond: &condition
-  burp: "BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)"
+  burp: "BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)"
 cond2: *condition
 cond-several: *condition
 cond-object: *condition

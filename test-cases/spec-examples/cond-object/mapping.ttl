@@ -1,6 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -18,13 +18,13 @@
       rml:reference "nickname" ;
       rml:condition [
         rml:functionExecution [
-          rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+          rml:functionMap [ rml:constant rml-fn:notEquals ] ;
           rml:input [
-            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-            rml:inputValueMap [ rml:reference "nickname" ]
-          ], [
-            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:parameterMap [ rml:constant rml-fn:compared ] ;
             rml:inputValueMap [ rml:constant "none" ]
+          ], [
+            rml:parameterMap [ rml:constant rml-fn:param ] ;
+            rml:inputValueMap [ rml:reference "nickname" ]
           ]
         ]
       ]

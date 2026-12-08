@@ -5331,9 +5331,9 @@ mappings:
     rml:path &quot;data/dump1.nq&quot; ;
     rml:root rml:MappingDirectory
   ] .
-</pre></div></div></section></section><section id="ex-functions"><h2>Functions</h2><section class="case" id="YARRRMLTC-EX-fn"><h3>YARRRMLTC-EX-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname</dd><dt>Description</dt><dd>The example <code>example-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rmlfn</code> (<code>https://w3id.org/rml/fnml/functions#</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-yarrrml"><pre>prefixes:
+</pre></div></div></section></section><section id="ex-functions"><h2>Functions</h2><section class="case" id="YARRRMLTC-EX-fn"><h3>YARRRMLTC-EX-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname</dd><dt>Description</dt><dd>The example <code>example-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
 
 mappings:
   person:
@@ -5342,13 +5342,13 @@ mappings:
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: rmlfn:toUpperCase
+        - function: rml-fn:toUpperCase
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value: $(firstname)
 </pre></div><div id="YARRRMLTC-EX-fn-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5364,9 +5364,9 @@ mappings:
     rml:predicateMap [ rml:constant foaf:firstName ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
+        rml:functionMap [ rml:constant rml-fn:toUpperCase ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ]
@@ -5382,13 +5382,13 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
     predicateobjects:
      - predicates: foaf:firstName
        objects:
-        - function: rmlfn:toUpperCase
+        - function: rml-fn:toUpperCase
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value: $(firstname)
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -5396,9 +5396,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
     rml:predicate foaf:firstName ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:toUpperCase ;
+        rml:function rml-fn:toUpperCase ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ]
@@ -5409,7 +5409,7 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
 [] foaf:firstName &quot;ALICE&quot; .
 
 [] foaf:firstName &quot;BOB&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-sc"><h3>YARRRMLTC-EX-fn-sc</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname using shortcuts</dd><dt>Description</dt><dd>The example <code>example-fn-sc</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-sc`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-sc-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-sc-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-sc-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-sc-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-sc-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-sc-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-sc"><h3>YARRRMLTC-EX-fn-sc</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname using shortcuts</dd><dt>Description</dt><dd>The example <code>example-fn-sc</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-sc`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-sc-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-sc-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-sc-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-sc-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-sc-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-sc-yarrrml"><pre>mappings:
   person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
@@ -5421,7 +5421,7 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
            - [input, $(firstname)]
 </pre></div><div id="YARRRMLTC-EX-fn-sc-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5437,9 +5437,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
     rml:predicateMap [ rml:constant foaf:firstName ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
+        rml:functionMap [ rml:constant rml-fn:toUpperCase ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ]
@@ -5460,7 +5460,7 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
            - [input, $(firstname)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -5468,9 +5468,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
     rml:predicate foaf:firstName ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:toUpperCase ;
+        rml:function rml-fn:toUpperCase ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ]
@@ -5481,9 +5481,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/firstName&gt; &quot;BOB&quot; .
 [] foaf:firstName &quot;ALICE&quot; .
 
 [] foaf:firstName &quot;BOB&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-datatype"><h3>YARRRMLTC-EX-fn-datatype</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname and setting datatype to integer</dd><dt>Description</dt><dd>The example <code>example-fn-datatype</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-datatype`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the prefix <code>rmlfn</code> (<code>https://w3id.org/rml/fnml/functions#</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-datatype-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-datatype-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-datatype"><h3>YARRRMLTC-EX-fn-datatype</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with function on firstname and setting datatype to integer</dd><dt>Description</dt><dd>The example <code>example-fn-datatype</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-datatype`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-datatype-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-datatype-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-datatype-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
   # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
@@ -5494,14 +5494,14 @@ mappings:
     predicateobjects:
      - predicates: ex:firstNameLength
        objects:
-        - function: rmlfn:length
+        - function: rml-fn:length
           parameters:
-           - [rmlfn:input, $(firstname)]
+           - [rml-fn:input, $(firstname)]
           datatype: xsd:integer
 </pre></div><div id="YARRRMLTC-EX-fn-datatype-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5517,9 +5517,9 @@ mappings:
     rml:predicateMap [ rml:constant ex:firstNameLength ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:length ] ;
+        rml:functionMap [ rml:constant rml-fn:length ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ] ;
@@ -5534,14 +5534,14 @@ Alice
     predicateobjects:
      - predicates: ex:firstNameLength
        objects:
-        - function: rmlfn:length
+        - function: rml-fn:length
           parameters:
-           - [rmlfn:input, $(firstname)]
+           - [rml-fn:input, $(firstname)]
           datatype: xsd:integer
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -5549,9 +5549,9 @@ Alice
     rml:predicate ex:firstNameLength ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:length ;
+        rml:function rml-fn:length ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ] ;
@@ -5562,20 +5562,20 @@ Alice
 @prefix ex: &lt;http://example.org/&gt; .
 
 [] ex:firstNameLength &quot;5&quot;^^xsd:integer .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-subject-fn"><h3>YARRRMLTC-EX-subject-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function on the subject</dd><dt>Description</dt><dd>The example <code>example-subject-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-subject-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>type</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rmlfn</code> (<code>https://w3id.org/rml/fnml/functions#</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>No output: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-subject-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-subject-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-subject-fn-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-subject-fn"><h3>YARRRMLTC-EX-subject-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function on the subject</dd><dt>Description</dt><dd>The example <code>example-subject-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-subject-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>type</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>No output: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-subject-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-subject-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-subject-fn-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
 
 mappings:
   type:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
     subjects:
-      function: rmlfn:schema
+      function: rml-fn:schema
       parameters:
-        - [rmlfn:input, $(type)]
+        - [rml-fn:input, $(type)]
 </pre></div><div id="YARRRMLTC-EX-subject-fn-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#type&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5588,9 +5588,9 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:functionMap [ rml:constant rmlfn:schema ] ;
+      rml:functionMap [ rml:constant rml-fn:schema ] ;
       rml:input [
-        rml:parameterMap [ rml:constant rmlfn:input ] ;
+        rml:parameterMap [ rml:constant rml-fn:input ] ;
         rml:inputValueMap [ rml:reference &quot;type&quot; ]
       ]
     ]
@@ -5601,25 +5601,25 @@ type2
 </pre></div><div id="YARRRMLTC-EX-subject-fn-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   type:
     subjects:
-      function: rmlfn:schema
+      function: rml-fn:schema
       parameters:
-        - [rmlfn:input, $(type)]
+        - [rml-fn:input, $(type)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#type&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:function rmlfn:schema ;
+      rml:function rml-fn:schema ;
       rml:input [
-        rml:parameter rmlfn:input ;
+        rml:parameter rml-fn:input ;
         rml:inputValueMap [ rml:reference &quot;type&quot; ]
       ]
     ]
   ] .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-recursive"><h3>YARRRMLTC-EX-fn-recursive</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with multiple functions</dd><dt>Description</dt><dd>The example <code>example-fn-recursive</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-recursive`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rmlfn</code> (<code>https://w3id.org/rml/fnml/functions#</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-recursive-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-recursive-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-recursive"><h3>YARRRMLTC-EX-fn-recursive</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with multiple functions</dd><dt>Description</dt><dd>The example <code>example-fn-recursive</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-recursive`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-recursive-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-recursive-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-recursive-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
 
 mappings:
   person:
@@ -5628,17 +5628,17 @@ mappings:
     predicateobjects:
      - predicates: schema:name
        objects:
-        - function: rmlfn:escape
+        - function: rml-fn:escape
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value:
-               function: rmlfn:toUpperCase
+               function: rml-fn:toUpperCase
                parameters:
-                 - [rmlfn:input, $(name)]
-           - [rmlfn:mode, html]
+                 - [rml-fn:input, $(name)]
+           - [rml-fn:mode, html]
 </pre></div><div id="YARRRMLTC-EX-fn-recursive-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix schema: &lt;http://schema.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5654,20 +5654,20 @@ mappings:
     rml:predicateMap [ rml:constant schema:name ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:escape ] ;
+        rml:functionMap [ rml:constant rml-fn:escape ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [
             rml:functionExecution [
-              rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
+              rml:functionMap [ rml:constant rml-fn:toUpperCase ] ;
               rml:input [
-                rml:parameterMap [ rml:constant rmlfn:input ] ;
+                rml:parameterMap [ rml:constant rml-fn:input ] ;
                 rml:inputValueMap [ rml:reference &quot;name&quot; ]
               ]
             ]
           ]
         ], [
-          rml:parameterMap [ rml:constant rmlfn:mode ] ;
+          rml:parameterMap [ rml:constant rml-fn:mode ] ;
           rml:inputValueMap [ rml:constant &quot;html&quot; ]
         ]
       ]
@@ -5681,17 +5681,17 @@ Tom &amp; Jerry
     predicateobjects:
      - predicates: schema:name
        objects:
-        - function: rmlfn:escape
+        - function: rml-fn:escape
           parameters:
-           - parameter: rmlfn:input
+           - parameter: rml-fn:input
              value:
-               function: rmlfn:toUpperCase
+               function: rml-fn:toUpperCase
                parameters:
-                 - [rmlfn:input, $(name)]
-           - [rmlfn:mode, html]
+                 - [rml-fn:input, $(name)]
+           - [rml-fn:mode, html]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix schema: &lt;http://schema.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -5699,20 +5699,20 @@ Tom &amp; Jerry
     rml:predicate schema:name ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:escape ;
+        rml:function rml-fn:escape ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [
             rml:functionExecution [
-              rml:function rmlfn:toUpperCase ;
+              rml:function rml-fn:toUpperCase ;
               rml:input [
-                rml:parameter rmlfn:input ;
+                rml:parameter rml-fn:input ;
                 rml:inputValueMap [ rml:reference &quot;name&quot; ]
               ]
             ]
           ]
         ], [
-          rml:parameter rmlfn:mode ;
+          rml:parameter rml-fn:mode ;
           rml:inputValue &quot;html&quot;
         ]
       ]
@@ -5721,9 +5721,9 @@ Tom &amp; Jerry
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix schema: &lt;http://schema.org/&gt; .
 
 [] schema:name &quot;TOM &amp;amp; JERRY&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-return"><h3>YARRRMLTC-EX-fn-return</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function that has several outputs</dd><dt>Description</dt><dd>The example <code>example-fn-return</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-return`</a></dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the prefix <code>rmlfn</code> (<code>https://w3id.org/rml/fnml/functions#</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-return-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-return-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-return-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-return-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-return-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-return-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-return"><h3>YARRRMLTC-EX-fn-return</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function that has several outputs</dd><dt>Description</dt><dd>The example <code>example-fn-return</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-return`</a></dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-return-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-return-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-return-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-return-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-return-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-return-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
   # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
@@ -5734,13 +5734,13 @@ mappings:
     predicateobjects:
       - predicates: ex:domain
         objects:
-          function: rmlfn:parseURL
-          return: rmlfn:domainOutput
+          function: rml-fn:parseURL
+          return: rml-fn:domainOutput
           parameters:
-            - [rmlfn:input, $(homepage)]
+            - [rml-fn:input, $(homepage)]
 </pre></div><div id="YARRRMLTC-EX-fn-return-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5757,13 +5757,13 @@ mappings:
     rml:predicateMap [ rml:constant ex:domain ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:parseURL ] ;
+        rml:functionMap [ rml:constant rml-fn:parseURL ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
         ]
       ] ;
-      rml:returnMap [ rml:constant rmlfn:domainOutput ]
+      rml:returnMap [ rml:constant rml-fn:domainOutput ]
     ]
   ] .
 </pre></div><div id="YARRRMLTC-EX-fn-return-input"><p class="input-file"><code>data/person.json</code></p><pre>{
@@ -5778,13 +5778,13 @@ mappings:
     predicateobjects:
       - predicates: ex:domain
         objects:
-          function: rmlfn:parseURL
-          return: rmlfn:domainOutput
+          function: rml-fn:parseURL
+          return: rml-fn:domainOutput
           parameters:
-            - [rmlfn:input, $(homepage)]
+            - [rml-fn:input, $(homepage)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5801,19 +5801,19 @@ mappings:
     rml:predicate ex:domain ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:parseURL ;
+        rml:function rml-fn:parseURL ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
         ]
       ] ;
-      rml:return rmlfn:domainOutput
+      rml:return rml-fn:domainOutput
     ]
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix ex: &lt;http://example.org/&gt; .
 
 ex:alice ex:domain &quot;alice.example.org&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-return-sc"><h3>YARRRMLTC-EX-fn-return-sc</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML (prefix rmlfn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function that has several outputs using shortcuts</dd><dt>Description</dt><dd>The example <code>example-fn-return-sc</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-return-sc`</a></dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-return-sc-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-return-sc-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-fn-return-sc"><h3>YARRRMLTC-EX-fn-return-sc</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function that has several outputs using shortcuts</dd><dt>Description</dt><dd>The example <code>example-fn-return-sc</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-fn-return-sc`</a></dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-fn-return-sc-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-rml">RML</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-input">Input</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-output">Output</a></li><li><a href="#YARRRMLTC-EX-fn-return-sc-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-fn-return-sc-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
@@ -5829,7 +5829,7 @@ mappings:
             - [input, $(homepage)]
 </pre></div><div id="YARRRMLTC-EX-fn-return-sc-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5846,13 +5846,13 @@ mappings:
     rml:predicateMap [ rml:constant ex:domain ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:parseURL ] ;
+        rml:functionMap [ rml:constant rml-fn:parseURL ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
         ]
       ] ;
-      rml:returnMap [ rml:constant rmlfn:domainOutput ]
+      rml:returnMap [ rml:constant rml-fn:domainOutput ]
     ]
   ] .
 </pre></div><div id="YARRRMLTC-EX-fn-return-sc-input"><p class="input-file"><code>data/person.json</code></p><pre>{
@@ -5872,7 +5872,7 @@ mappings:
             - [input, $(homepage)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5889,19 +5889,19 @@ mappings:
     rml:predicate ex:domain ;
     rml:objectMap [
       rml:functionExecution [
-        rml:function rmlfn:parseURL ;
+        rml:function rml-fn:parseURL ;
         rml:input [
-          rml:parameter rmlfn:input ;
+          rml:parameter rml-fn:input ;
           rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
         ]
       ] ;
-      rml:return rmlfn:domainOutput
+      rml:return rml-fn:domainOutput
     ]
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix ex: &lt;http://example.org/&gt; .
 
 ex:alice ex:domain &quot;alice.example.org&quot; .
-</pre></div></div></section></section><section id="ex-conditions"><h2>Conditions</h2><section class="case" id="YARRRMLTC-EX-cond"><h3>YARRRMLTC-EX-cond</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition on predicate object</dd><dt>Description</dt><dd>The example <code>example-cond</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-yarrrml"><pre>mappings:
+</pre></div></div></section></section><section id="ex-conditions"><h2>Conditions</h2><section class="case" id="YARRRMLTC-EX-cond"><h3>YARRRMLTC-EX-cond</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition on predicate object</dd><dt>Description</dt><dd>The example <code>example-cond</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-yarrrml"><pre>mappings:
   person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
@@ -5909,13 +5909,13 @@ ex:alice ex:domain &quot;alice.example.org&quot; .
       - predicates: foaf:firstName
         objects: $(firstname)
         condition:
-          function: notEqual
+          function: notEquals
           parameters:
-            - [str1, $(firstname)]
-            - [str2, unknown]
+            - [param, $(firstname)]
+            - [compared, unknown]
 </pre></div><div id="YARRRMLTC-EX-cond-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -5928,22 +5928,22 @@ ex:alice ex:domain &quot;alice.example.org&quot; .
   ] ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
   rml:predicateObjectMap [
-    rml:predicateMap [ rml:constant foaf:firstName ] ;
-    rml:objectMap [
-      rml:reference &quot;firstname&quot; ;
+    rml:predicateMap [
+      rml:constant foaf:firstName ;
       rml:condition [
         rml:functionExecution [
-          rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+          rml:functionMap [ rml:constant rml-fn:notEquals ] ;
           rml:input [
-            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-            rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
-          ], [
-            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:parameterMap [ rml:constant rml-fn:compared ] ;
             rml:inputValueMap [ rml:constant &quot;unknown&quot; ]
+          ], [
+            rml:parameterMap [ rml:constant rml-fn:param ] ;
+            rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
           ]
         ]
       ]
-    ]
+    ] ;
+    rml:objectMap [ rml:reference &quot;firstname&quot; ]
   ] .
 </pre></div><div id="YARRRMLTC-EX-cond-input"><p class="input-file"><code>data/person.csv</code></p><pre>firstname
 Alice
@@ -5955,38 +5955,38 @@ unknown
       - predicates: foaf:firstName
         objects: $(firstname)
         condition:
-          function: notEqual
+          function: notEquals
           parameters:
-            - [str1, $(firstname)]
-            - [str2, unknown]
+            - [param, $(firstname)]
+            - [compared, unknown]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
   rml:predicateObjectMap [
-    rml:predicate foaf:firstName ;
-    rml:objectMap [
-      rml:reference &quot;firstname&quot; ;
+    rml:predicateMap [
+      rml:constant foaf:firstName ;
       rml:condition [
         rml:functionExecution [
-          rml:function rmlfn:notEqual ;
+          rml:function rml-fn:notEquals ;
           rml:input [
-            rml:parameter rmlfn:str1 ;
+            rml:parameter rml-fn:param ;
             rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
           ], [
-            rml:parameter rmlfn:str2 ;
+            rml:parameter rml-fn:compared ;
             rml:inputValue &quot;unknown&quot;
           ]
         ]
       ]
-    ]
+    ] ;
+    rml:objectMap [ rml:reference &quot;firstname&quot; ]
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 
 [] foaf:firstName &quot;Alice&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond2"><h3>YARRRMLTC-EX-cond2</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition</dd><dt>Description</dt><dd>The example <code>example-cond2</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond2`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond2-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond2-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond2-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond2-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond2-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond2-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond2"><h3>YARRRMLTC-EX-cond2</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition</dd><dt>Description</dt><dd>The example <code>example-cond2</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond2`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond2-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond2-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond2-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond2-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond2-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond2-yarrrml"><pre>mappings:
   person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
@@ -5996,7 +5996,7 @@ unknown
       - [foaf:firstName, $(firstname)]
 </pre></div><div id="YARRRMLTC-EX-cond2-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -6011,13 +6011,13 @@ unknown
     rml:template &quot;http://example.org/{ID}&quot; ;
     rml:condition [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:equal ] ;
+        rml:functionMap [ rml:constant rml-fn:equals ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-          rml:inputValueMap [ rml:reference &quot;type&quot; ]
-        ], [
-          rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+          rml:parameterMap [ rml:constant rml-fn:compared ] ;
           rml:inputValueMap [ rml:constant &quot;student&quot; ]
+        ], [
+          rml:parameterMap [ rml:constant rml-fn:param ] ;
+          rml:inputValueMap [ rml:reference &quot;type&quot; ]
         ]
       ]
     ]
@@ -6038,19 +6038,19 @@ unknown
       - [foaf:firstName, $(firstname)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
     rml:condition [
       rml:functionExecution [
-        rml:function rmlfn:equal ;
+        rml:function rml-fn:equals ;
         rml:input [
-          rml:parameter rmlfn:str1 ;
+          rml:parameter rml-fn:param ;
           rml:inputValueMap [ rml:reference &quot;type&quot; ]
         ], [
-          rml:parameter rmlfn:str2 ;
+          rml:parameter rml-fn:compared ;
           rml:inputValue &quot;student&quot;
         ]
       ]
@@ -6063,22 +6063,22 @@ unknown
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 
 &lt;http://example.org/1&gt; foaf:firstName &quot;Alice&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond-several"><h3>YARRRMLTC-EX-cond-several</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with several conditions</dd><dt>Description</dt><dd>The example <code>example-cond-several</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond-several`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-several-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-several-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-several-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-several-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-several-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-several-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond-several"><h3>YARRRMLTC-EX-cond-several</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with several conditions</dd><dt>Description</dt><dd>The example <code>example-cond-several</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond-several`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-several-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-several-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-several-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-several-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-several-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-several-yarrrml"><pre>mappings:
   person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
     subjects: http://example.org/$(ID)
     conditions:
       - [$(type), student]
-      - function: notEqual
+      - function: notEquals
         parameters:
-          - [str1, $(firstname)]
-          - [str2, unknown]
+          - [param, $(firstname)]
+          - [compared, unknown]
     predicateobjects:
       - [foaf:firstName, $(firstname)]
 </pre></div><div id="YARRRMLTC-EX-cond-several-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -6093,35 +6093,24 @@ unknown
     rml:template &quot;http://example.org/{ID}&quot; ;
     rml:condition [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:and ] ;
+        rml:functionMap [ rml:constant rml-fn:equals ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:functionMap [ rml:constant rmlfn:equal ] ;
-              rml:input [
-                rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-                rml:inputValueMap [ rml:reference &quot;type&quot; ]
-              ], [
-                rml:parameterMap [ rml:constant rmlfn:str2 ] ;
-                rml:inputValueMap [ rml:constant &quot;student&quot; ]
-              ]
-            ]
-          ]
+          rml:parameterMap [ rml:constant rml-fn:compared ] ;
+          rml:inputValueMap [ rml:constant &quot;student&quot; ]
         ], [
-          rml:parameterMap [ rml:constant rmlfn:booleans ] ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:functionMap [ rml:constant rmlfn:notEqual ] ;
-              rml:input [
-                rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-                rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
-              ], [
-                rml:parameterMap [ rml:constant rmlfn:str2 ] ;
-                rml:inputValueMap [ rml:constant &quot;unknown&quot; ]
-              ]
-            ]
-          ]
+          rml:parameterMap [ rml:constant rml-fn:param ] ;
+          rml:inputValueMap [ rml:reference &quot;type&quot; ]
+        ]
+      ]
+    ], [
+      rml:functionExecution [
+        rml:functionMap [ rml:constant rml-fn:notEquals ] ;
+        rml:input [
+          rml:parameterMap [ rml:constant rml-fn:compared ] ;
+          rml:inputValueMap [ rml:constant &quot;unknown&quot; ]
+        ], [
+          rml:parameterMap [ rml:constant rml-fn:param ] ;
+          rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
         ]
       ]
     ]
@@ -6140,50 +6129,39 @@ unknown
     subjects: http://example.org/$(ID)
     conditions:
       - [$(type), student]
-      - function: notEqual
+      - function: notEquals
         parameters:
-          - [str1, $(firstname)]
-          - [str2, unknown]
+          - [param, $(firstname)]
+          - [compared, unknown]
     predicateobjects:
       - [foaf:firstName, $(firstname)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
     rml:condition [
       rml:functionExecution [
-        rml:function rmlfn:and ;
+        rml:function rml-fn:equals ;
         rml:input [
-          rml:parameter rmlfn:booleans ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:function rmlfn:equal ;
-              rml:input [
-                rml:parameter rmlfn:str1 ;
-                rml:inputValueMap [ rml:reference &quot;type&quot; ]
-              ], [
-                rml:parameter rmlfn:str2 ;
-                rml:inputValue &quot;student&quot;
-              ]
-            ]
-          ]
+          rml:parameter rml-fn:param ;
+          rml:inputValueMap [ rml:reference &quot;type&quot; ]
         ], [
-          rml:parameter rmlfn:booleans ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:function rmlfn:notEqual ;
-              rml:input [
-                rml:parameter rmlfn:str1 ;
-                rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
-              ], [
-                rml:parameter rmlfn:str2 ;
-                rml:inputValue &quot;unknown&quot;
-              ]
-            ]
-          ]
+          rml:parameter rml-fn:compared ;
+          rml:inputValue &quot;student&quot;
+        ]
+      ]
+    ], [
+      rml:functionExecution [
+        rml:function rml-fn:notEquals ;
+        rml:input [
+          rml:parameter rml-fn:param ;
+          rml:inputValueMap [ rml:reference &quot;firstname&quot; ]
+        ], [
+          rml:parameter rml-fn:compared ;
+          rml:inputValue &quot;unknown&quot;
         ]
       ]
     ]
@@ -6195,7 +6173,7 @@ unknown
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 
 &lt;http://example.org/1&gt; foaf:firstName &quot;Alice&quot; .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond-object"><h3>YARRRMLTC-EX-cond-object</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML (prefix rmlfn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition on an object</dd><dt>Description</dt><dd>The example <code>example-cond-object</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond-object`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-object-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-object-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-object-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-object-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-object-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-object-yarrrml"><pre>mappings:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-cond-object"><h3>YARRRMLTC-EX-cond-object</h3><p><span class="badge unchecked" title="spec example: BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with condition on an object</dd><dt>Description</dt><dd>The example <code>example-cond-object</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conditions">Conditions , example `example-cond-object`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-cond-object-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-cond-object-rml">RML</a></li><li><a href="#YARRRMLTC-EX-cond-object-input">Input</a></li><li><a href="#YARRRMLTC-EX-cond-object-output">Output</a></li><li><a href="#YARRRMLTC-EX-cond-object-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-cond-object-yarrrml"><pre>mappings:
   person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
@@ -6205,13 +6183,13 @@ unknown
           - $(firstname)
           - value: $(nickname)
             condition:
-              function: notEqual
+              function: notEquals
               parameters:
-                - [str1, $(nickname)]
-                - [str2, none]
+                - [param, $(nickname)]
+                - [compared, none]
 </pre></div><div id="YARRRMLTC-EX-cond-object-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -6229,13 +6207,13 @@ unknown
       rml:reference &quot;nickname&quot; ;
       rml:condition [
         rml:functionExecution [
-          rml:functionMap [ rml:constant rmlfn:notEqual ] ;
+          rml:functionMap [ rml:constant rml-fn:notEquals ] ;
           rml:input [
-            rml:parameterMap [ rml:constant rmlfn:str1 ] ;
-            rml:inputValueMap [ rml:reference &quot;nickname&quot; ]
-          ], [
-            rml:parameterMap [ rml:constant rmlfn:str2 ] ;
+            rml:parameterMap [ rml:constant rml-fn:compared ] ;
             rml:inputValueMap [ rml:constant &quot;none&quot; ]
+          ], [
+            rml:parameterMap [ rml:constant rml-fn:param ] ;
+            rml:inputValueMap [ rml:reference &quot;nickname&quot; ]
           ]
         ]
       ]
@@ -6255,13 +6233,13 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
           - $(firstname)
           - value: $(nickname)
             condition:
-              function: notEqual
+              function: notEquals
               parameters:
-                - [str1, $(nickname)]
-                - [str2, none]
+                - [param, $(nickname)]
+                - [compared, none]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
-@prefix rmlfn: &lt;https://w3id.org/rml/fnml/functions#&gt; .
+@prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [ rml:termType rml:BlankNode ] ;
@@ -6271,12 +6249,12 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
       rml:reference &quot;nickname&quot; ;
       rml:condition [
         rml:functionExecution [
-          rml:function rmlfn:notEqual ;
+          rml:function rml-fn:notEquals ;
           rml:input [
-            rml:parameter rmlfn:str1 ;
+            rml:parameter rml-fn:param ;
             rml:inputValueMap [ rml:reference &quot;nickname&quot; ]
           ], [
-            rml:parameter rmlfn:str2 ;
+            rml:parameter rml-fn:compared ;
             rml:inputValue &quot;none&quot;
           ]
         ]

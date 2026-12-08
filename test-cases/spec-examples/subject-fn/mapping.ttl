@@ -1,5 +1,5 @@
 @prefix rml: <http://w3id.org/rml/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#type> a rml:TriplesMap ;
   rml:logicalSource [
@@ -12,9 +12,9 @@
   ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:functionMap [ rml:constant rmlfn:schema ] ;
+      rml:functionMap [ rml:constant rml-fn:schema ] ;
       rml:input [
-        rml:parameterMap [ rml:constant rmlfn:input ] ;
+        rml:parameterMap [ rml:constant rml-fn:input ] ;
         rml:inputValueMap [ rml:reference "type" ]
       ]
     ]

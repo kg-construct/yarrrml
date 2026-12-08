@@ -5,9 +5,9 @@ mappings:
     subjects: http://example.org/$(ID)
     conditions:
       - [$(type), student]
-      - function: notEqual
+      - function: notEquals
         parameters:
-          - [str1, $(firstname)]
-          - [str2, unknown]
+          - [param, $(firstname)]
+          - [compared, unknown]
     predicateobjects:
       - [foaf:firstName, $(firstname)]

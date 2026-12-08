@@ -1,6 +1,6 @@
 prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
-  rmlfn: https://w3id.org/rml/fnml/functions#
+  rml-fn: http://w3id.org/rml/fn/
   # Not in the spec: the prefix that the examples use without declaring it.
   ex: http://example.org/
 
@@ -11,7 +11,7 @@ mappings:
     predicateobjects:
       - predicates: ex:domain
         objects:
-          function: rmlfn:parseURL
-          return: rmlfn:domainOutput
+          function: rml-fn:parseURL
+          return: rml-fn:domainOutput
           parameters:
-            - [rmlfn:input, $(homepage)]
+            - [rml-fn:input, $(homepage)]
