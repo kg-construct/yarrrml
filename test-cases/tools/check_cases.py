@@ -120,15 +120,14 @@ def inlined(g):
 def run_parser(parser_dir, case: Path):
     # -m skips the metadata of the rules, except when the case is about the authors (which are metadata).
     has_authors = re.search(r"^(authors|author|a):", (case / "mapping.yml").read_text(encoding="utf-8"), re.M)
-    cmd = ["node", str(Path(parser_dir) / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC"]
+    # Resolved here, because the parser runs in the folder of the case.
+    cmd = ["node", str(Path(parser_dir).resolve() / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC"]
     r = subprocess.run(cmd if has_authors else cmd + ["-m"], cwd=case, capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not r.stdout.strip():
         return None, (r.stderr.strip().splitlines() or ["no output"])[-1]
-    # The parser writes its warnings to stdout, before the Turtle.
-    lines = r.stdout.splitlines()
-    start = next((i for i, l in enumerate(lines) if l.startswith("@prefix") or l.startswith("@base")), 0)
-    warnings = sorted(set(l for l in lines[:start] if l.strip()))
-    return "\n".join(lines[start:]), warnings
+    # The parser writes the rules to stdout, and its warnings and other messages to stderr.
+    warnings = sorted(set(l for l in r.stderr.splitlines() if l.strip()))
+    return r.stdout, warnings
 
 
 def check(case: Path, burp, parser):
