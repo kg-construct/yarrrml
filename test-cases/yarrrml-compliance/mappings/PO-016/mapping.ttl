@@ -14,5 +14,5 @@
   rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant schema:age ] ;
-    rml:objectMap [ rml:constant "1.5"^^xsd:double ]
+    rml:objectMap [ rml:constant "1.50"^^xsd:double ]
   ] .

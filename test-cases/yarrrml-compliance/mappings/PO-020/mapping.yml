@@ -5,5 +5,5 @@ mappings:
     po:
       - predicates: schema:age
         objects:
-          value: "1.5"
+          value: 1.50
           datatype: xsd:decimal
