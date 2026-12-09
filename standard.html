@@ -275,7 +275,11 @@
     <section>
       <h2>Terminology</h2>
 
-      <p>A YARRRML document is written in YAML [[YAML]]. The spec uses the following terms of YAML.</p>
+      <p>
+        A YARRRML document is written in YAML 1.2 [[YAML]], and a scalar without quotes is read with the core schema of YAML 1.2:
+        it is the null value, a boolean, a number, or else a string.
+        The spec uses the following terms of YAML.
+      </p>
 
       <dl>
         <dt><dfn>YAML mapping</dfn></dt>
@@ -3271,21 +3275,23 @@
           so for those cases, the RML rules have the term type Literal explicitly.
         </p>
         <p>
-          A number or a boolean in YAML is a literal with the value that YAML reads, so <code>1.50</code> is 1.5.
-          In the short form and in the long form (<code>value</code>) alike,
-          an integer gets the datatype <code>xsd:integer</code>, a number with a fraction or an exponent the datatype <code>xsd:double</code>,
-          and a boolean the datatype <code>xsd:boolean</code>.
-          The lexical form of an <code>xsd:double</code> is the number as ECMAScript prints it (<code>Number.prototype.toString</code> [[ECMASCRIPT]]),
-          the shortest form that gives the same value:
-          <code>1.50</code> gives <code>"1.5"</code>, <code>1e3</code> and <code>1000.0</code> give <code>"1000"</code>,
-          <code>1.5e-7</code> gives <code>"1.5e-7"</code>, and <code>1e21</code> gives <code>"1e+21"</code>.
-          To keep the text of a number, quote it (<code>"1.50"</code>).
+          A number or a boolean in YAML is a literal.
+          A boolean gets the datatype <code>xsd:boolean</code>, with the lexical form <code>"true"</code> or <code>"false"</code>.
+          A number gets its datatype from how it is written in the core schema of YAML 1.2, not from its value:
+          an integer, such as <code>42</code> or <code>-2</code>, gets the datatype <code>xsd:integer</code>,
+          and every other number, with a fraction, an exponent, or as <code>.inf</code> or <code>.nan</code>, the datatype <code>xsd:double</code>,
+          so <code>1.</code>, <code>1e3</code>, and <code>1000.0</code> are <code>xsd:double</code>.
+          The lexical form of a number is its text: <code>1.50</code> gives <code>"1.50"^^xsd:double</code>, and <code>1e3</code> gives <code>"1e3"^^xsd:double</code>.
+          Only the infinities and not-a-number, in every spelling of YAML (such as <code>.Inf</code> or <code>.NAN</code>), are written as in XSD:
+          <code>.inf</code> and <code>+.inf</code> give <code>"INF"</code>, <code>-.inf</code> gives <code>"-INF"</code>, and <code>.nan</code> gives <code>"NaN"</code>.
+          This holds wherever a number is used: in the short form and in the long form (<code>value</code>) alike,
+          with another datatype, as an IRI, as a parameter value of a function, and as a member of a collection or container.
         </p>
 
         <p class="note">
           A number with a fraction, such as <code>1.5</code>, is a floating-point number in YAML, as in JSON,
           so it gets the datatype <code>xsd:double</code>, and not <code>xsd:decimal</code> as the same number would in Turtle.
-          For an <code>xsd:decimal</code>, quote the number and give the datatype: <code>value: "1.5"</code> with <code>datatype: xsd:decimal</code>.
+          For an <code>xsd:decimal</code>, give the datatype: <code>value: 1.50</code> with <code>datatype: xsd:decimal</code> gives <code>"1.50"^^xsd:decimal</code>.
         </p>
 
         <p>
