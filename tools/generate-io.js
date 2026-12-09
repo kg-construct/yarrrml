@@ -106,7 +106,8 @@ function runBURP(rules, folder, files) {
 const TERM = /<([^>]*)>|_:(\S+)|"((?:[^"\\]|\\.)*)"(?:@([\w-]+)|\^\^<([^>]*)>)?/g;
 
 function parseNQuads(nquads) {
-  return nquads.split('\n').filter(line => line.trim() && !line.startsWith('#')).map(line => {
+  // An RDF dataset is a set: a quad that BURP writes twice is one quad.
+  return [...new Set(nquads.split('\n'))].filter(line => line.trim() && !line.startsWith('#')).map(line => {
     const terms = [...line.matchAll(TERM)].map(m => {
       if (m[1] !== undefined) return { type: 'iri', value: m[1] };
       if (m[2] !== undefined) return { type: 'blank', value: m[2] };
@@ -256,7 +257,9 @@ function withIOTabs(html, file, manifest, cache, report) {
         try {
           cache.set(cacheKey, toTurtle(runBURP(rules, folder, files)));
         } catch (error) {
-          report.push(`${file} ${exampleID}: BURP failed: ${String(error.stderr || error.message).split('\n').filter(Boolean).slice(-2).join(' ')}`);
+          // BURP writes its errors to stdout; stderr has only logger warnings (SLF4J).
+          const lines = `${error.stdout || ''}\n${error.stderr || error.message}`.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('SLF4J'));
+          report.push(`${file} ${exampleID}: BURP failed: ${lines.slice(0, 3).join(' ')}`);
           return block;
         }
       }
