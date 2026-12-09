@@ -2440,7 +2440,8 @@
             <p>
               This key's value is the name of a source under the key <code>sources</code> at the root of the document,
               a source itself (as a YAML mapping or in the short form), or a YAML sequence of these.
-              A YAML sequence of strings is a YAML sequence of source names when every string is the name of a source under <code>sources</code> at the root of the document;
+              A YAML sequence of strings is a YAML sequence of sources when every string is the name of a source under <code>sources</code> at the root of the document or has a <code>~</code>:
+              each string is that source, or a source in the short form (such as <code>[a.csv~csv, b.csv~csv]</code>);
               otherwise it is one source in the short form.
               To give several sources in the short form, nest them: <code>sources: [[a.json~jsonpath, $], [b.json~jsonpath, $]]</code>.
               Without it, the mapping has no source (see above).
@@ -5412,7 +5413,8 @@
         It can be added to subjects, predicates, objects, graphs, datatypes, and languages.
         Its value is the name of a target under the key <code>targets</code> at the root of the document,
         a target itself (as a YAML mapping or in the short form), or a YAML sequence of these.
-        A YAML sequence of strings is a YAML sequence of target names when every string is the name of a target under <code>targets</code> at the root of the document;
+        A YAML sequence of strings is a YAML sequence of targets when every string is the name of a target under <code>targets</code> at the root of the document or has a <code>~</code>:
+        each string is that target, or a target in the short form (such as <code>[a.nq~localfile, b.nq~localfile]</code>);
         otherwise it is one target in the short form.
         To give several targets in the short form, nest them: <code>targets: [[a.ttl, turtle], [b.ttl, turtle]]</code>.
         A target that is written in a mapping has no unique key, so it cannot be referred to from other mappings.
