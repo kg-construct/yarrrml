@@ -25,4 +25,5 @@
     a foaf:Person ;
     rdfs:label "Jane Doe" ;
     foaf:homepage <https://janedoe.com>
-  ] .
+  ] ;
+  void:exampleResource <#person> .

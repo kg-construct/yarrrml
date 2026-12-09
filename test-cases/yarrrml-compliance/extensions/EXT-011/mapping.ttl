@@ -20,4 +20,5 @@
   ] .
 
 <#rules> a void:Dataset ;
-  dcterms:contributor <http://example.org/alice#me> .
+  dcterms:contributor <http://example.org/alice#me> ;
+  void:exampleResource <#person> .

@@ -25,4 +25,5 @@
     a foaf:Person ;
     rdfs:label "John Doe" ;
     foaf:mbox <mailto:john@doe.com>
-  ] .
+  ] ;
+  void:exampleResource <#person> .

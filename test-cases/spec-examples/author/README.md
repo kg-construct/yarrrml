@@ -18,4 +18,5 @@
 - Added the input `data.csv`: the spec gives no input for this example.
 - `output.nq` is BURP's output of `mapping.ttl`: the spec has no Output tab for this example.
 - The YARRRML of the spec on its own gives a warning: a document without mappings.
+- `mapping.ttl` links the dataset of the rules to the added mapping (`void:exampleResource <#person>`), as the text of the spec says.
 - The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.
