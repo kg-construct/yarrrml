@@ -1,6 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
@@ -16,9 +16,9 @@
     rml:predicateMap [ rml:constant foaf:firstName ] ;
     rml:objectMap [
       rml:functionExecution [
-        rml:functionMap [ rml:constant rmlfn:toUpperCase ] ;
+        rml:functionMap [ rml:constant rml-fn:toUpperCase ] ;
         rml:input [
-          rml:parameterMap [ rml:constant rmlfn:input ] ;
+          rml:parameterMap [ rml:constant rml-fn:input ] ;
           rml:inputValueMap [ rml:reference "firstname" ]
         ]
       ]

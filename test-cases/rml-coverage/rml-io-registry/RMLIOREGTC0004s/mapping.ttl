@@ -38,12 +38,12 @@
                     d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
                     d2rq:password "" ;
                     d2rq:username "root" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Description" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "ID" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:description ] ],
-        [ rml:objectMap [ rml:reference "ID" ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:reference "Description" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:description ] ] ;
     rml:subjectMap [ rml:template "http://example.com/sport/{ID}" ;
             rml:termType rml:IRI ] .
 

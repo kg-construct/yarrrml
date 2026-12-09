@@ -11,14 +11,14 @@
                     d2rq:jdbcDriver "com.microsoft.sqlserver.jdbc.SQLServerDriver" ;
                     d2rq:password "YourSTRONG!Passw0rd;" ;
                     d2rq:username "sa" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "Height" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Height" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant ex:height ] ],
         [ rml:objectMap [ rml:reference "Weight" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:weight ] ] ;
+            rml:predicateMap [ rml:constant ex:weight ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient{ID}" ;
             rml:termType rml:IRI ] .
 

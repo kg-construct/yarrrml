@@ -8,7 +8,10 @@
             rml:source [ a rml:FilePath ;
                     rml:path "Friends.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.name" ;
+                    rml:termType rml:Literal ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:datatypeMap [ rml:constant xsd:integer ;
                             rml:logicalTarget <#TargetDump1> ] ;
                     rml:reference "$.age" ;
                     rml:termType rml:Literal ] ;
@@ -17,10 +20,7 @@
                             rml:logicalTarget <#TargetDump2> ] ;
                     rml:reference "$.age" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:age ] ],
-        [ rml:objectMap [ rml:reference "$.name" ;
-                    rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:age ] ] ;
     rml:subjectMap [ rml:template "http://example.org/{$.id}" ;
             rml:termType rml:IRI ] .
 

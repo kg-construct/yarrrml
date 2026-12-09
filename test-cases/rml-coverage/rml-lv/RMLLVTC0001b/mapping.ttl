@@ -17,10 +17,10 @@
 
 <#jsonView> a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName "name" ;
-            rml:reference "$.name" ],
-        [ a rml:ExpressionField ;
             rml:constant "human" ;
-            rml:fieldName "race" ] ;
+            rml:fieldName "race" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ] ;
     rml:viewOn <#jsonSource> .
 

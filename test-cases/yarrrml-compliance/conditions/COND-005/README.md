@@ -2,7 +2,7 @@
 
 **Title**: Condition with only parameters
 
-**Description**: A condition with only parameters uses the function `equal` (`rmlfn:equal`), with the parameters `str1` and `str2` (`rmlfn:str1`, `rmlfn:str2`).
+**Description**: A condition with only parameters uses the function `equal`: `rml-fn:equals` of RML-FNML, with `str1` as `rml-fn:param` and `str2` as `rml-fn:compared`, and no explicit return.
 
 **Spec**: <https://w3id.org/yarrrml/spec#conditions>
 

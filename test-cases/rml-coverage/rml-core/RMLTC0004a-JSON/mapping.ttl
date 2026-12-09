@@ -8,11 +8,11 @@
             rml:source [ a rml:FilePath ;
                     rml:path "student_sport.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant ex:Student ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "$.Student" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Student" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Student ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{$.Student}" ;
             rml:termType rml:IRI ] .
 
@@ -21,11 +21,11 @@
             rml:source [ a rml:FilePath ;
                     rml:path "student_sport.json" ;
                     rml:root rml:MappingDirectory ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant ex:Sport ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "$.Sport" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "$.Sport" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant foaf:name ] ] ;
+            rml:predicateMap [ rml:constant foaf:name ] ],
+        [ rml:objectMap [ rml:constant ex:Sport ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{$.Sport}" ;
             rml:termType rml:IRI ] .
 

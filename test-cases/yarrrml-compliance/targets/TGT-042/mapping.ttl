@@ -8,7 +8,7 @@
     rml:source [
       a rml:FilePath ;
       rml:path "data.csv" ;
-      rml:root rml:CurrentWorkingDirectory
+      rml:root rml:MappingDirectory
     ] ;
     rml:referenceFormulation rml:CSV
   ] ;

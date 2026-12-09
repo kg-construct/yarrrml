@@ -11,11 +11,11 @@
                                                     rml:functionMap [ rml:constant grel:string_replace ] ;
                                                     rml:input [ rml:inputValueMap [ rml:constant "-" ] ;
                                                             rml:parameterMap [ rml:constant grel:param_replace ] ],
-                                                        [ rml:inputValueMap [ rml:constant " " ] ;
-                                                            rml:parameterMap [ rml:constant grel:param_find ] ],
                                                         [ rml:inputValueMap [ rml:reference "Name" ;
                                                                     rml:termType rml:Literal ] ;
-                                                            rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
+                                                            rml:parameterMap [ rml:constant grel:valueParam ] ],
+                                                        [ rml:inputValueMap [ rml:constant " " ] ;
+                                                            rml:parameterMap [ rml:constant grel:param_find ] ] ] ;
                                             rml:returnMap [ rml:constant grel:stringOut ] ] ;
                                     rml:parameterMap [ rml:constant grel:valueParam ] ] ] ;
                     rml:returnMap [ rml:constant grel:stringOut ] ] ;

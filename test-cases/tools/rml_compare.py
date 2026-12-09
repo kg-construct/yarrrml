@@ -34,7 +34,9 @@ def parse_turtle(g, path):
         for c in TURTLE_ESCAPE.findall(s):
             if c not in "tbnrf\"'\\uU":
                 raise ValueError(f"not valid Turtle: \\{c} is not a Turtle escape (in {s})")
-    g.parse(path, format="turtle")
+    # The text is read with universal newlines: a clone on Windows can have CRLF line ends, which are not part of the
+    # literals of the mapping.
+    g.parse(data=text, format="turtle", publicID=Path(path).resolve().as_uri())
 
 
 RML = Namespace("http://w3id.org/rml/")
@@ -95,13 +97,16 @@ def expand_shortcuts(g: Graph) -> Graph:
     return g
 
 
-def canonical(g: Graph) -> Graph:
+def canonical(g: Graph, keep_stated_defaults: bool = False) -> Graph:
+    """The rules in canonical form; with keep_stated_defaults, the stated rml:encoding and rml:strategy stay,
+    as YARRRML states them too (encoding: utf-8, strategy: append)."""
     g = expand_shortcuts(g)
     for s, o in list(g.subject_objects(RDF_TYPE)):
         if o in INFERABLE_TYPES:
             g.remove((s, RDF_TYPE, o))
-    g.remove((None, RML.encoding, RML["UTF-8"]))  # the default encoding of RML-IO
-    g.remove((None, RML.strategy, RML.append))  # the default strategy of RML-CC
+    if not keep_stated_defaults:
+        g.remove((None, RML.encoding, RML["UTF-8"]))  # the default encoding of RML-IO
+        g.remove((None, RML.strategy, RML.append))  # the default strategy of RML-CC
     g.remove((None, RML.allowEmptyListAndContainer, Literal(False)))  # the default of RML-CC
 
     def has(n, p):
@@ -110,7 +115,9 @@ def canonical(g: Graph) -> Graph:
         g.remove((tm, RML.termType, RML.IRI))
     for tm in set(g.objects(None, RML.languageMap)):
         g.remove((tm, RML.termType, RML.Literal))
-    for p in (RML.subjectMap, RML.predicateMap, RML.objectMap, RML.graphMap, RML.inputValueMap):
+    # A function, parameter or return map (RML-FNML) gives IRIs, as a predicate map does.
+    for p in (RML.subjectMap, RML.predicateMap, RML.objectMap, RML.graphMap, RML.inputValueMap,
+              RML.functionMap, RML.parameterMap, RML.returnMap):
         for tm in set(g.objects(None, p)):
             if has(tm, RML.constant):
                 g.remove((tm, RML.termType, None))

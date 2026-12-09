@@ -11,11 +11,11 @@
                     d2rq:jdbcDriver "com.mysql.cj.jdbc.Driver" ;
                     d2rq:password "" ;
                     d2rq:username "root" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:template "data:image/png;hex,{Photo}" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ],
+        [ rml:objectMap [ rml:template "data:image/png;hex,{Photo}" ;
                     rml:termType rml:IRI ] ;
-            rml:predicateMap [ rml:constant ex:photo ] ],
-        [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ] ;
+            rml:predicateMap [ rml:constant ex:photo ] ] ;
     rml:subjectMap [ rml:template "http://example.com/Patient{ID}" ;
             rml:termType rml:IRI ] .
 

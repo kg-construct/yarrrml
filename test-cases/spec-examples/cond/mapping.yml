@@ -6,7 +6,7 @@ mappings:
       - predicates: foaf:firstName
         objects: $(firstname)
         condition:
-          function: notEqual
+          function: notEquals
           parameters:
-            - [str1, $(firstname)]
-            - [str2, unknown]
+            - [param, $(firstname)]
+            - [compared, unknown]

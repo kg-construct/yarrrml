@@ -1,41 +1,30 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix rmlfn: <https://w3id.org/rml/fnml/functions#> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
 
 <#person> a rml:TriplesMap ;
   rml:subjectMap [
     rml:template "http://example.org/{ID}" ;
     rml:condition [
       rml:functionExecution [
-        rml:function rmlfn:and ;
+        rml:function rml-fn:equals ;
         rml:input [
-          rml:parameter rmlfn:booleans ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:function rmlfn:equal ;
-              rml:input [
-                rml:parameter rmlfn:str1 ;
-                rml:inputValueMap [ rml:reference "type" ]
-              ], [
-                rml:parameter rmlfn:str2 ;
-                rml:inputValue "student"
-              ]
-            ]
-          ]
+          rml:parameter rml-fn:param ;
+          rml:inputValueMap [ rml:reference "type" ]
         ], [
-          rml:parameter rmlfn:booleans ;
-          rml:inputValueMap [
-            rml:functionExecution [
-              rml:function rmlfn:notEqual ;
-              rml:input [
-                rml:parameter rmlfn:str1 ;
-                rml:inputValueMap [ rml:reference "firstname" ]
-              ], [
-                rml:parameter rmlfn:str2 ;
-                rml:inputValue "unknown"
-              ]
-            ]
-          ]
+          rml:parameter rml-fn:compared ;
+          rml:inputValue "student"
+        ]
+      ]
+    ], [
+      rml:functionExecution [
+        rml:function rml-fn:notEquals ;
+        rml:input [
+          rml:parameter rml-fn:param ;
+          rml:inputValueMap [ rml:reference "firstname" ]
+        ], [
+          rml:parameter rml-fn:compared ;
+          rml:inputValue "unknown"
         ]
       ]
     ]

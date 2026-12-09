@@ -6,7 +6,7 @@ For every case folder (a folder with mapping.yml):
      an error case has neither;
   3. BURP runs mapping.ttl on the input data of the case; its output must equal output.nq
      (this checks that the expected RML and the expected output agree);
-  4. optionally (--parser), YARRRML-Parser translates mapping.yml; a difference with mapping.ttl
+  4. optionally (--parser), YARRRML-Parser translates mapping.yml into explicit RML (-x); a difference with mapping.ttl
      is reported as information only, since the parser may lag behind the spec.
 
 Usage:
@@ -30,6 +30,7 @@ DEFAULT_BASE = "http://example.com/"   # base IRI of the processor when the rule
 BURP_LIMITS = {r["case"]: r["reason"] for r in
                __import__("csv").DictReader(open(Path(__file__).with_name("burp-limitations.csv"), encoding="utf-8"))}
 RDFS_LABEL = URIRef("http://www.w3.org/2000/01/rdf-schema#label")
+DC_CONTRIBUTOR = URIRef("http://purl.org/dc/terms/contributor")
 
 
 def expectation(readme: Path):
@@ -82,18 +83,20 @@ def run_burp(burp, case: Path, targets=()):
 def rule_iris_as_spec(actual, expected):
     """YARRRML-Parser (before the spec's IRIs of the generated rules) names a rule <base + local name>.
     Rename such IRIs to the IRI with the same local name in the expected rules, so that the comparison
-    shows the other differences. Only IRIs that are subjects of rules and whose local name matches are renamed."""
-    from rdflib import Graph
+    shows the other differences. Only IRIs that are subjects of rules and whose local name matches are renamed.
+    Any other subject IRI that the expected rules do not have is a node the parser named itself (its explicit
+    output names every term map, source and target), so it becomes a blank node, as in the expected rules."""
+    from rdflib import BNode, Graph
     wanted = {}
     for s in set(expected.subjects()):
         if isinstance(s, URIRef):
             wanted.setdefault(re.split(r"[#/]", str(s))[-1], s)
+    known = set(expected.subjects()) | set(expected.objects())
     rename = {}
     for s in set(actual.subjects()):
-        if isinstance(s, URIRef) and s not in wanted.values():
+        if isinstance(s, URIRef) and s not in known:
             local = re.split(r"[#/]", str(s))[-1]
-            if local in wanted:
-                rename[s] = wanted[local]
+            rename[s] = wanted.get(local, BNode())
     out = Graph()
     for s, p, o in actual:
         out.add((rename.get(s, s), p, rename.get(o, o)))
@@ -120,15 +123,15 @@ def inlined(g):
 def run_parser(parser_dir, case: Path):
     # -m skips the metadata of the rules, except when the case is about the authors (which are metadata).
     has_authors = re.search(r"^(authors|author|a):", (case / "mapping.yml").read_text(encoding="utf-8"), re.M)
-    cmd = ["node", str(Path(parser_dir) / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC"]
+    # Resolved here, because the parser runs in the folder of the case.
+    # -x writes every term map and class explicitly, without shortcuts or nesting, as the expected RML does.
+    cmd = ["node", str(Path(parser_dir).resolve() / "bin" / "parser.js"), "-i", "mapping.yml", "-f", "RMLKGC", "-x"]
     r = subprocess.run(cmd if has_authors else cmd + ["-m"], cwd=case, capture_output=True, text=True, timeout=120)
     if r.returncode != 0 or not r.stdout.strip():
         return None, (r.stderr.strip().splitlines() or ["no output"])[-1]
-    # The parser writes its warnings to stdout, before the Turtle.
-    lines = r.stdout.splitlines()
-    start = next((i for i, l in enumerate(lines) if l.startswith("@prefix") or l.startswith("@base")), 0)
-    warnings = sorted(set(l for l in lines[:start] if l.strip()))
-    return "\n".join(lines[start:]), warnings
+    # The parser writes the rules to stdout, and its warnings and other messages to stderr.
+    warnings = sorted(set(l for l in r.stderr.splitlines() if l.strip()))
+    return r.stdout, warnings
 
 
 def check(case: Path, burp, parser):
@@ -189,7 +192,11 @@ def check(case: Path, burp, parser):
                     info.append("parser gave no warning for a warning case")
                 try:
                     actual = rule_iris_as_spec(parse_rules(text, data=True), expected)
-                    actual.remove((None, RDFS_LABEL, None))
+                    # The parser labels every rule with its key; the name of an author is a label too, and stays.
+                    authors = set(actual.objects(None, DC_CONTRIBUTOR))
+                    for s, o in list(actual.subject_objects(RDFS_LABEL)):
+                        if s not in authors:
+                            actual.remove((s, RDFS_LABEL, o))
                     if not same_rules(expected, actual) and same_rules(inlined(expected), inlined(actual)):
                         info.append("parser differs only in naming the sources, targets or views under a key")
                     elif not same_rules(expected, actual):

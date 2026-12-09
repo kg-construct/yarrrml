@@ -16,11 +16,11 @@
 
 <#csvView> a rml:LogicalView ;
     rml:field [ a rml:ExpressionField ;
-            rml:fieldName "csvBirthyear" ;
-            rml:reference "birthyear" ],
-        [ a rml:ExpressionField ;
             rml:fieldName "csvName" ;
-            rml:reference "name" ] ;
+            rml:reference "name" ],
+        [ a rml:ExpressionField ;
+            rml:fieldName "csvBirthyear" ;
+            rml:reference "birthyear" ] ;
     rml:innerJoin [ rml:field [ a rml:ExpressionField ;
                     rml:constant "student" ;
                     rml:fieldName "status" ] ;

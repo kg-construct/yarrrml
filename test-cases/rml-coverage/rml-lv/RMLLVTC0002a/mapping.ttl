@@ -16,14 +16,14 @@
             rml:root rml:MappingDirectory ] .
 
 <#jsonView> a rml:LogicalView ;
-    rml:field [ a rml:IterableField ;
+    rml:field [ a rml:ExpressionField ;
+            rml:fieldName "name" ;
+            rml:reference "$.name" ],
+        [ a rml:IterableField ;
             rml:field [ a rml:ExpressionField ;
                     rml:fieldName "type" ;
                     rml:reference "$.type" ] ;
             rml:fieldName "item" ;
-            rml:iterator "$.items[*]" ],
-        [ a rml:ExpressionField ;
-            rml:fieldName "name" ;
-            rml:reference "$.name" ] ;
+            rml:iterator "$.items[*]" ] ;
     rml:viewOn <#jsonSource> .
 

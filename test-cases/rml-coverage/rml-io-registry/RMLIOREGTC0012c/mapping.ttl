@@ -9,14 +9,14 @@
                     csvw:dialect [ a csvw:Dialect ;
                             csvw:delimiter ";" ] ;
                     csvw:url "student.csv" ] ] ;
-    rml:predicateObjectMap [ rml:objectMap [ rml:constant foaf:Person ] ;
-            rml:predicateMap [ rml:constant rdf:type ] ],
-        [ rml:objectMap [ rml:reference "Name" ;
+    rml:predicateObjectMap [ rml:objectMap [ rml:reference "Name" ;
                     rml:termType rml:Literal ] ;
             rml:predicateMap [ rml:constant foaf:name ] ],
         [ rml:objectMap [ rml:reference "ID" ;
                     rml:termType rml:Literal ] ;
-            rml:predicateMap [ rml:constant ex:id ] ] ;
+            rml:predicateMap [ rml:constant ex:id ] ],
+        [ rml:objectMap [ rml:constant foaf:Person ] ;
+            rml:predicateMap [ rml:constant rdf:type ] ] ;
     rml:subjectMap [ rml:template "http://example.com/{ID}/{Name}" ;
             rml:termType rml:IRI ] .
 

@@ -5,7 +5,7 @@ mappings:
     predicateobjects:
       - predicates: ex:domain
         objects:
-          function: rmlfn:parseURL
-          return: rmlfn:domainOutput
+          function: rml-fn:parseURL
+          return: rml-fn:domainOutput
           parameters:
-            - [rmlfn:input, $(homepage)]
+            - [rml-fn:input, $(homepage)]

@@ -15,6 +15,6 @@
 **Notes**:
 
 - Added the prefix `ex` (`http://example.org/`), which the examples use without declaring it.
-- Added the prefix `rmlfn` (`https://w3id.org/rml/fnml/functions#`), which the examples use without declaring it.
+- Added the prefix `rml-fn` (`http://w3id.org/rml/fn/`), which the examples use without declaring it.
 - `output.nq` is the Output tab of the spec as N-Quads.
 - The spec's own tabs are in `spec/`; `mapping.ttl` holds the spec's RML with the shortcuts expanded.

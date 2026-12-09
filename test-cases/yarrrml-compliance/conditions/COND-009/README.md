@@ -2,7 +2,7 @@
 
 **Title**: Shortcut and function in a YAML sequence of conditions
 
-**Description**: A YAML sequence of conditions with a `[$(name), alice]` pair and a function: both have to hold (`rmlfn:and`).
+**Description**: A YAML sequence of conditions with a `[$(name), alice]` pair and a function: both have to hold, as two `rml:condition` of the subject map.
 
 **Spec**: <https://w3id.org/yarrrml/spec#conditions>
 

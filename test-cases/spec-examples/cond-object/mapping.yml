@@ -8,7 +8,7 @@ mappings:
           - $(firstname)
           - value: $(nickname)
             condition:
-              function: notEqual
+              function: notEquals
               parameters:
-                - [str1, $(nickname)]
-                - [str2, none]
+                - [param, $(nickname)]
+                - [compared, none]

@@ -19,15 +19,15 @@
 
 <#jsonView> a rml:LogicalView ;
     rml:field [ a rml:IterableField ;
-            rml:field [ a rml:ExpressionField ;
-                    rml:fieldName "type" ;
-                    rml:reference "$.type" ],
-                [ a rml:IterableField ;
+            rml:field [ a rml:IterableField ;
                     rml:field [ a rml:ExpressionField ;
                             rml:fieldName "weight" ;
                             rml:reference "$.weight" ] ;
                     rml:fieldName "measures" ;
-                    rml:iterator "$.measures" ] ;
+                    rml:iterator "$.measures" ],
+                [ a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type" ] ;
             rml:fieldName "item" ;
             rml:iterator "$.items[*]" ],
         [ a rml:ExpressionField ;
