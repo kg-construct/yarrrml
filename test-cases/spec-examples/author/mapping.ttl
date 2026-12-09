@@ -13,7 +13,8 @@
     a foaf:Person ;
     rdfs:label "John Doe" ;
     foaf:mbox <mailto:john@doe.com>
-  ], <http://example.org/alice#me> .
+  ], <http://example.org/alice#me> ;
+  void:exampleResource <#person> .
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource [
