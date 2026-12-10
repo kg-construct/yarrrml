@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-09",
+  "publishDate": "2026-12-10",
   "latestVersion": null
 };</script>
 <style>
@@ -12386,7 +12386,7 @@ mappings:
     hctl:forContentType &quot;application/json&quot; ;
     hctl:hasOperationType td:readproperty
   ] .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EXT-007"><h3>YARRRMLTC-EXT-007</h3><dl class="case-meta"><dt>Title</dt><dd>Author with name, email and website</dd><dt>Description</dt><dd>An author as a YAML mapping with <code>name</code>, <code>email</code> and <code>website</code>: the rules are a <code>void:Dataset</code> (<code>&lt;#rules&gt;</code>) with the author as contributor.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">authors</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXT-007-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXT-007-rml">RML</a></li><li><a href="#YARRRMLTC-EXT-007-input">Input</a></li><li><a href="#YARRRMLTC-EXT-007-output">Output</a></li></ul><div id="YARRRMLTC-EXT-007-yarrrml"><pre>authors:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EXT-007"><h3>YARRRMLTC-EXT-007</h3><dl class="case-meta"><dt>Title</dt><dd>Author with name, email and website</dd><dt>Description</dt><dd>An author as a YAML mapping with <code>name</code>, <code>email</code> and <code>website</code>: the rules are a <code>void:Dataset</code> (<code>&lt;#rules&gt;</code>) with the author as contributor, which links to every triples map (<code>void:exampleResource</code>).</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">authors</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXT-007-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXT-007-rml">RML</a></li><li><a href="#YARRRMLTC-EXT-007-input">Input</a></li><li><a href="#YARRRMLTC-EXT-007-output">Output</a></li></ul><div id="YARRRMLTC-EXT-007-yarrrml"><pre>authors:
   - name: John Doe
     email: john@doe.com
     website: https://johndoe.com
@@ -12424,7 +12424,8 @@ mappings:
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt; ;
     foaf:homepage &lt;https://johndoe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-007-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-007-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12464,7 +12465,8 @@ mappings:
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt; ;
     foaf:homepage &lt;https://johndoe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-008-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-008-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12503,7 +12505,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;Jane Doe&quot; ;
     foaf:homepage &lt;https://janedoe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-009-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-009-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12542,7 +12545,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-010-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-010-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12576,7 +12580,8 @@ mappings:
   ] .
 
 &lt;#rules&gt; a void:Dataset ;
-  dcterms:contributor &lt;http://example.org/alice#me&gt; .
+  dcterms:contributor &lt;http://example.org/alice#me&gt; ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-011-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-011-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12614,7 +12619,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-012-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-012-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12653,7 +12659,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-013-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-013-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
@@ -12692,7 +12699,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt;
-  ] .
+  ] ;
+  void:exampleResource &lt;#person&gt; .
 </pre></div><div id="YARRRMLTC-EXT-014-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-EXT-014-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .

@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-08",
+  "publishDate": "2026-12-10",
   "latestVersion": null
 };</script>
 <style>
@@ -6411,7 +6411,7 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
     hctl:forContentType &quot;application/json&quot; ;
     hctl:hasOperationType td:readproperty
   ] .
-</pre></div></div></section></section><section id="ex-extensions-authors"><h2>Extensions &gt; Authors</h2><section class="case" id="YARRRMLTC-EX-author"><h3>YARRRMLTC-EX-author</h3><dl class="case-meta"><dt>Title</dt><dd>authors</dd><dt>Description</dt><dd>The example <code>example-author-yarrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">Extensions &gt; Authors , example `example-author-yarrrml`</a></dd><dt>Note</dt><dd>Added a mapping <code>person</code> that uses the authors of the example, as the spec does to generate its RML (<code>tools/generate-examples.js</code>): the YARRRML of the spec has no mappings.</dd><dt>Note</dt><dd>Added the input <code>data.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a document without mappings.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-author-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-author-rml">RML</a></li><li><a href="#YARRRMLTC-EX-author-input">Input</a></li><li><a href="#YARRRMLTC-EX-author-output">Output</a></li><li><a href="#YARRRMLTC-EX-author-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-author-yarrrml"><pre>authors:
+</pre></div></div></section></section><section id="ex-extensions-authors"><h2>Extensions &gt; Authors</h2><section class="case" id="YARRRMLTC-EX-author"><h3>YARRRMLTC-EX-author</h3><dl class="case-meta"><dt>Title</dt><dd>authors</dd><dt>Description</dt><dd>The example <code>example-author-yarrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">Extensions &gt; Authors , example `example-author-yarrrml`</a></dd><dt>Note</dt><dd>Added a mapping <code>person</code> that uses the authors of the example, as the spec does to generate its RML (<code>tools/generate-examples.js</code>): the YARRRML of the spec has no mappings.</dd><dt>Note</dt><dd>Added the input <code>data.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a document without mappings.</dd><dt>Note</dt><dd><code>mapping.ttl</code> links the dataset of the rules to the added mapping (<code>void:exampleResource &lt;#person&gt;</code>), as the text of the spec says.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-author-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-author-rml">RML</a></li><li><a href="#YARRRMLTC-EX-author-input">Input</a></li><li><a href="#YARRRMLTC-EX-author-output">Output</a></li><li><a href="#YARRRMLTC-EX-author-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-author-yarrrml"><pre>authors:
   - name: John Doe
     email: john@doe.com
   - Jane Doe (https://janedoe.com)
@@ -6437,7 +6437,8 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;John Doe&quot; ;
     foaf:mbox &lt;mailto:john@doe.com&gt;
-  ], &lt;http://example.org/alice#me&gt; .
+  ], &lt;http://example.org/alice#me&gt; ;
+  void:exampleResource &lt;#person&gt; .
 
 &lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [

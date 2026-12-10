@@ -1,8 +1,0 @@
-mappings:
-  TriplesMap1:
-    subjects: http://example.com/$(name)
-    predicateobjects:
-    - predicates: http://www.w3.org/2000/01/rdf-schema#label
-      objects:
-        value: $(name)
-        language: fr-BE
