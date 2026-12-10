@@ -3272,6 +3272,14 @@
         </table>
 
         <p>
+          Wherever a term can be an IRI, it can also have one of the other IRI term types of [[RML]], with <code>type</code>, or with the corresponding suffix:
+          an unsafe IRI (<code>type: unsafeiri</code> or <code>~unsafeiri</code>, <code>rml:UnsafeIRI</code> in RML), an IRI in which the values of the references of a template are not percent-encoded;
+          a URI (<code>type: uri</code> or <code>~uri</code>, <code>rml:URI</code> in RML), in which the values of the references of a template are made URI-safe, so that also every character outside ASCII is percent-encoded;
+          and an unsafe URI (<code>type: unsafeuri</code> or <code>~unsafeuri</code>, <code>rml:UnsafeURI</code> in RML), a URI in which they are not percent-encoded.
+          For example, <code>http://example.com/$(path)~unsafeiri</code> keeps the slashes in the value of <code>path</code>, and <code>http://example.com/$(name)~uri</code> gives <code>http://example.com/Zo%C3%AB</code> for the value <code>Zoë</code>.
+        </p>
+
+        <p>
           When a blank node has a value, that value has at least one reference or is a function.
           A blank node with a constant value, such as <code>value: abc</code> with <code>type: blank</code>, or <code>abc~blank</code>, is an error:
           in RML, <code>rml:termType</code> has no effect on a constant.
