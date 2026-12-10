@@ -355,8 +355,8 @@ def rml_coverage_page(limits):
     rows = list(csv.DictReader(open(base / "manifest.csv", encoding="utf-8")))
     modules = list(dict.fromkeys(r["module"] for r in rows))
     body, n_cases = [], 0
-    ne_path = base / "not-expressible.csv"
-    not_expressible = list(csv.DictReader(open(ne_path, encoding="utf-8"))) if ne_path.exists() else []
+    ne_path = base / "without-case.csv"
+    without_case = list(csv.DictReader(open(ne_path, encoding="utf-8"))) if ne_path.exists() else []
     for mod in modules:
         mrows = [r for r in rows if r["module"] == mod]
         reps = [r for r in mrows if r["representative"] == "yes"]
@@ -365,13 +365,13 @@ def rml_coverage_page(limits):
             if r["representative"] != "yes":
                 covered.setdefault(r["representative"], []).append(r["rml_test_case"])
         n_mod = sum((base / mod / r["rml_test_case"] / "mapping.yml").exists() for r in reps)
-        missing = [x for x in not_expressible if x["module"] == mod]
+        missing = [x for x in without_case if x["module"] == mod]
         needed = [x for x in missing if x["expressivity_needed"] == "yes"]
         unneeded = [x for x in missing if x["expressivity_needed"] != "yes"]
         parts = [f'<section id="{mod}"><h2>{mod}</h2><p>{len(mrows)} <a href="https://github.com/kg-construct/{mod}/tree/main/test-cases">'
                  f'RML test cases</a>, {len(reps)} after removing duplicates: {n_mod} in YARRRML'
                  + (f', {len(needed)} not expressible (expressivity that YARRRML lacks)' if needed else "")
-                 + (f', {len(unneeded)} for invalid RML (expressivity that YARRRML does not need)' if unneeded else "")
+                 + (f', {len(unneeded)} that expect an error (no YARRRML version needed)' if unneeded else "")
                  + '.</p>']
         done = 0
         for r in reps:
@@ -389,9 +389,9 @@ def rml_coverage_page(limits):
                          f'<p>Valid RML that YARRRML cannot express: YARRRML lacks this expressivity (todo.csv #47).</p>'
                          f'<ul>{items(needed)}</ul></section>')
         if unneeded:
-            parts.append(f'<section id="{mod}-not-needed"><h3>Invalid RML: expressivity not needed</h3>'
-                         f'<p>RML test cases that expect an error for invalid RML. YARRRML need not be able to write this RML: '
-                         f'the error cannot occur in YARRRML, so these cases need no YARRRML version.</p>'
+            parts.append(f'<section id="{mod}-not-needed"><h3>Error expected: no YARRRML version needed</h3>'
+                         f'<p>RML test cases that expect an error. Either the error cannot occur in YARRRML, or it comes only when '
+                         f'the rules run, which translating YARRRML to RML does not test: these cases need no YARRRML version.</p>'
                          f'<ul>{items(unneeded)}</ul></section>')
         parts.append("</section>")
         n_cases += done
@@ -403,7 +403,7 @@ def rml_coverage_page(limits):
 
 
 def index_page(counts, n_examples, n_rml, n_rml_total):
-    ne_path = ROOT / "rml-coverage" / "not-expressible.csv"
+    ne_path = ROOT / "rml-coverage" / "without-case.csv"
     ne = list(csv.DictReader(open(ne_path, encoding="utf-8"))) if ne_path.exists() else []
     n_needed = sum(x["expressivity_needed"] == "yes" for x in ne)
     rows = (f'<tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, '
@@ -411,7 +411,7 @@ def index_page(counts, n_examples, n_rml, n_rml_total):
             f'<tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>{n_examples}</td></tr>'
             f'<tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td>'
             f'<td>{n_rml} (of {n_rml_total} RML test cases; {n_needed} not expressible in YARRRML, '
-            f'{len(ne) - n_needed} for invalid RML, which YARRRML need not express)</td></tr>')
+            f'{len(ne) - n_needed} that expect an error, which need no YARRRML version)</td></tr>')
     body = f"""
 <section id="sections"><h2>Sections</h2>
 <table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody>{rows}</tbody></table></section>

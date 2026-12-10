@@ -11,7 +11,8 @@ For every representative RML test case, rml-coverage/<module>/<RML test case>/ g
   README.md     title and description of the RML test case, link to it, error expected?
 
 The converter reads every triple of the RML mapping; a triple that it does not convert makes the case
-"not expressible in YARRRML", with the reason in rml-coverage/not-expressible.csv (no case folder).
+"not expressible in YARRRML". A case that expects an error needs no YARRRML version. Both get no case folder but a line
+with the reason in rml-coverage/without-case.csv.
 """
 import csv
 import re
@@ -74,7 +75,7 @@ BURP_KNOWN = {
 }
 
 
-# RML test cases that need no YARRRML version (listed in not-expressible.csv with the reason, no case folder).
+# RML test cases that need no YARRRML version (listed in without-case.csv with the reason, no case folder).
 NO_YARRRML_NEEDED = {
     "RMLLVTC0008d": "The RML test case expects an error: the fields of the view form a cycle (a field contains a field that "
                     "contains the first one). YARRRML writes the nested fields of a view as a YAML tree, which cannot form a "
@@ -86,6 +87,14 @@ NO_YARRRML_NEEDED = {
                   "references, which RML Core does not count as constant-valued. YARRRML writes a template without "
                   "references as a constant, so this error cannot occur in YARRRML: the case needs no YARRRML version.",
 }
+
+
+# An RML test case that expects an error, with a mapping that YARRRML can write, gets no case either: the cases test the
+# translation of YARRRML to RML, which these do not test beyond the other cases (the constructs of their YARRRML and RML
+# are all in other cases, checked 2026-12-10, todo.csv #76).
+ERROR_WHEN_RUNNING = ("no YARRRML version needed: the RML test case expects an error when running the rules. YARRRML "
+                      "can write its mapping, but the error comes from running the rules, not from translating YARRRML "
+                      "to RML, so the case would test no more than the other cases.")
 
 
 class Unsupported(Exception):
@@ -677,7 +686,12 @@ def main(src_root):
     for r in rows:
         if r["representative"] != "yes":
             covered.setdefault(r["representative"], []).append(r["rml_test_case"])
-    not_expressible, limits, n = [], [], 0
+    # Cases without an expected error, per mapping shape (L2 group): they cover the translation of an error case.
+    same_shape = {}
+    for r in rows:
+        if r["representative"] == "yes" and r["error_expected"] == "no" and r["rml_test_case"] not in NO_YARRRML_NEEDED:
+            same_shape.setdefault(r["l2_group"], []).append(r["rml_test_case"])
+    without_case, limits, n = [], [], 0
     for r in rows:
         if r["representative"] != "yes":
             continue
@@ -687,7 +701,7 @@ def main(src_root):
         if dst.exists():
             shutil.rmtree(dst)
         if case in NO_YARRRML_NEEDED:
-            not_expressible.append((mod, case, r["title"], "no YARRRML version needed: " + NO_YARRRML_NEEDED[case]))
+            without_case.append((mod, case, r["title"], "no YARRRML version needed: " + NO_YARRRML_NEEDED[case]))
             continue
         g = Graph()
         try:
@@ -697,10 +711,17 @@ def main(src_root):
             doc = conv.convert()
         except Unsupported as e:
             # The labels of blank nodes differ in every build, so the reason names a blank node as _:b.
-            not_expressible.append((mod, case, r["title"], re.sub(r"(_:)?n[0-9a-f]{32}b\d+", "_:b", str(e))))
+            without_case.append((mod, case, r["title"], re.sub(r"(_:)?n[0-9a-f]{32}b\d+", "_:b", str(e))))
             continue
         except Exception as e:  # noqa: BLE001
-            not_expressible.append((mod, case, r["title"], f"mapping does not parse: {str(e).splitlines()[0][:100]}"))
+            without_case.append((mod, case, r["title"], f"mapping does not parse: {str(e).splitlines()[0][:100]}"))
+            continue
+        if r["error_expected"] == "yes":
+            # The YARRRML translates to this RML like any other: the error comes when the rules run (on the data, the
+            # source or the functions), and translating YARRRML to RML does not run them.
+            same = same_shape.get(r["l2_group"], [])
+            without_case.append((mod, case, r["title"], ERROR_WHEN_RUNNING + (
+                f" Cases with the same mapping shape: {', '.join(same)}." if same else "")))
             continue
         dst.mkdir(parents=True)
         (dst / "mapping.yml").write_text(yaml.dump(doc, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=1000),
@@ -731,19 +752,19 @@ def main(src_root):
         elif "logicalTarget" in rules:
             limits.append((case, "logical target: BURP does not write logical targets"))
         n += 1
-    with open(ROOT / "rml-coverage" / "not-expressible.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(ROOT / "rml-coverage" / "without-case.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["module", "rml_test_case", "title", "error_expected", "expressivity_needed", "reason"])
         errors = {r["rml_test_case"]: r["error_expected"] for r in rows}
         w.writerows([(mod, case, title, errors[case], expressivity_needed(errors[case]), reason)
-                     for mod, case, title, reason in not_expressible])
+                     for mod, case, title, reason in without_case])
     lim_path = ROOT / "tools" / "burp-limitations.csv"
     old = [l for l in csv.DictReader(open(lim_path, encoding="utf-8")) if not l["reason"].startswith(("database:", "logical target:", "known:"))]
     with open(lim_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["case", "reason"])
         w.writerows(sorted([(l["case"], l["reason"]) for l in old] + limits, key=lambda r: (r[1], r[0])))  # stable order, whichever writer runs last
-    print(f"{n} cases written, {len(not_expressible)} not expressible (rml-coverage/not-expressible.csv)")
+    print(f"{n} cases written, {len(without_case)} without a case (rml-coverage/without-case.csv)")
 
 
 if __name__ == "__main__":

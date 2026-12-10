@@ -5,6 +5,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+## 20261210
+
+Snapshot: [docs/20261210/](docs/20261210/).
+
 ### Added
 
 - `nullValues` with a YAML null (`NULL` without quotes) adds no null value and gives a warning (DS-039).
@@ -12,7 +16,7 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 - A warning for `mode: append` with JSON-LD (TGT-049).
 - A condition on a predicate-object combination with an object that refers to another mapping (COND-010).
 - A condition on a predicate-object combination with inverse predicates and an object that refers to another mapping is an error (COND-011).
-- `todo.csv`: rows 70–75.
+- `todo.csv`: rows 70–76.
 - `CHANGELOG.md`.
 
 ### Changed
@@ -31,8 +35,9 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 - The expected RML of RML coverage has a template with only a reference as `rml:reference` with the term type of the template (RMLFNMLTC0201).
 - The expected RML of RML coverage keeps a stated `rml:encoding` or `rml:strategy`, as the YARRRML states it too.
 - RML coverage is built from rml-core `304871a` and rml-fnml `40e8f84` (`rml-coverage/sources.txt`).
-- A build of RML coverage gives the same files every time: triples in canonical order, `_:b` for a blank node in `not-expressible.csv`, and `tools/burp-limitations.csv` sorted by reason and case.
-- RML coverage: 305 cases, 15 RML test cases not expressible in YARRRML, 13 with invalid RML.
+- A build of RML coverage gives the same files every time: triples in canonical order, `_:b` for a blank node in `without-case.csv`, and `tools/burp-limitations.csv` sorted by reason and case.
+- RML coverage: 257 cases, 15 RML test cases not expressible in YARRRML, 61 that expect an error.
+- `rml-coverage/not-expressible.csv` is `rml-coverage/without-case.csv`: it lists every RML test case without a YARRRML case, also the ones that need none.
 - `tools/check_cases.py` resolves `--parser`, and reads the warnings of the parser on stderr.
 - `tools/check_cases.py` compares the explicit output of YARRRML-Parser (`-x`): every term map and class written, without shortcuts or nesting.
 - `tools/check_cases.py` compares a node that the parser names itself as a blank node, and keeps the names of the authors in the comparison.
@@ -44,4 +49,5 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ### Removed
 
-- The RML coverage cases RMLTC0032b and RMLLVTC0009a: the error that they expect cannot occur in YARRRML (`rml-coverage/not-expressible.csv`).
+- The 48 RML coverage cases that expected an error when running the rules: their translation tests no more than the other cases. They are in `rml-coverage/without-case.csv` (no YARRRML version needed); RML coverage has 257 cases (todo.csv #76).
+- The RML coverage cases RMLTC0032b and RMLLVTC0009a: the error that they expect cannot occur in YARRRML (`rml-coverage/without-case.csv`).
