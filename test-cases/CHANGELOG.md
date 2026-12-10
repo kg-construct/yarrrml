@@ -5,6 +5,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+## 20261210
+
+Snapshot: [docs/20261210/](docs/20261210/).
+
 The test cases follow the spec at `yarrrml-kgc` `d076db5`.
 
 ### Added
@@ -18,7 +22,14 @@ The test cases follow the spec at `yarrrml-kgc` `d076db5`.
 - A YAML sequence of strings in `targets` of a term: one target in the short form, or several targets when the strings have a `~` (TERMT-011, TERMT-012).
 - The spec example `base-inverse`, with input.
 - `tools/spec-examples-completions.yml`: `fix`, to correct a mistake in an example of the spec for its test case.
-- `todo.csv`: rows 77–82.
+- A YAML number with an exponent, a trailing dot, or `.inf` (PO-025, PO-026, PO-027).
+- `nullValues` with a YAML null (`NULL` without quotes) adds no null value and gives a warning (DS-039).
+- A warning for an encoding that the serialization format of a target does not allow (TGT-048).
+- A warning for `mode: append` with JSON-LD (TGT-049).
+- A condition on a predicate-object combination with an object that refers to another mapping (COND-010).
+- A condition on a predicate-object combination with inverse predicates and an object that refers to another mapping is an error (COND-011).
+- `todo.csv`: rows 70–82.
+- `CHANGELOG.md`.
 
 ### Changed
 
@@ -26,24 +37,6 @@ The test cases follow the spec at `yarrrml-kgc` `d076db5`.
 - `fn-return` and `fn-return-sc` use `rml-fn:input` (spec pull request 65).
 - COLL-011 and EXT-003…EXT-006 use JSONPath references, as the spec examples with a JSON source.
 - `todo.csv`: rows 1, 18, 19, 20, 26, 69, and 77 are done, row 76 is closed.
-
-## 20261210
-
-Snapshot: [docs/20261210/](docs/20261210/).
-
-### Added
-
-- A YAML number with an exponent, a trailing dot, or `.inf` (PO-025, PO-026, PO-027).
-- `nullValues` with a YAML null (`NULL` without quotes) adds no null value and gives a warning (DS-039).
-- A warning for an encoding that the serialization format of a target does not allow (TGT-048).
-- A warning for `mode: append` with JSON-LD (TGT-049).
-- A condition on a predicate-object combination with an object that refers to another mapping (COND-010).
-- A condition on a predicate-object combination with inverse predicates and an object that refers to another mapping is an error (COND-011).
-- `todo.csv`: rows 70–76.
-- `CHANGELOG.md`.
-
-### Changed
-
 - The lexical form of a YAML number is its text (spec PR #62): `1.50` gives `"1.50"^^xsd:double` (PO-016), and with `datatype: xsd:decimal` `"1.50"^^xsd:decimal` (PO-020).
 - The `void:Dataset` of the rules links to every triples map with `void:exampleResource` (EXT-007…EXT-014, spec example `author`; todo.csv row 41).
 - `tools/build_site.py` writes the web pages with LF line ends, also on Windows.
