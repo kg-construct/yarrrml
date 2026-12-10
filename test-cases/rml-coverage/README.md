@@ -26,13 +26,15 @@ For YARRRML -> RML translation these are one test.
 
 | Module | RML test cases | L1 (distinct mappings) | L2 (distinct shapes) |
 | --- | ---: | ---: | ---: |
-| rml-core | 82 | 78 | 69 |
+| rml-core | 82 | 76 | 67 |
 | rml-io | 73 | 66 | 56 |
 | rml-io-registry | 102 | 100 | 36 |
 | rml-cc | 35 | 28 | 23 |
 | rml-fnml | 22 | 22 | 20 |
 | rml-lv | 41 | 40 | 33 |
-| **total** | 355 | 330 | 233 |
+| **total** | 355 | 331 | 234 |
+
+A group can hold RML test cases of several modules: the total counts it once.
 
 Three cases (`RMLTC0023b-JSON`, `RMLTC0023c-JSON`, `RMLTC0023e-JSON`) have a mapping that is not valid Turtle: a string
 with an escape that Turtle does not have (`\a`, `\}`). rdflib accepts `\a` (as the control character BEL), so the tools
@@ -74,20 +76,22 @@ BURP checks that the expected RML gives the output of the RML test case.
 python tools/build_rml_coverage.py <dir-with-module-clones>
 ```
 
-| Module | Representative RML test cases | Cases | Not expressible in YARRRML: expressivity needed | Error expected: no YARRRML version needed |
-| --- | ---: | ---: | ---: | ---: |
-| rml-core | 78 | 62 | 0 | 16 |
-| rml-io | 66 | 63 | 2 | 1 |
-| rml-io-registry | 99 | 57 | 13 | 29 |
-| rml-cc | 28 | 28 | 0 | 0 |
-| rml-fnml | 22 | 17 | 0 | 5 |
-| rml-lv | 40 | 30 | 0 | 10 |
-| **total** | 333 | 257 | 15 | 61 |
+Counted in RML test cases (a case also covers the RML test cases of its L1 group):
 
-Counted in RML test cases instead: of the 293 RML test cases that expect no error, 278 have a case (95%);
-the other 15 are not expressible in YARRRML.
+| Module | RML test cases | Cases | Covered by a case | Not expressible: expressivity needed | Error expected, cannot occur in YARRRML | Error expected when running the rules | Coverage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| rml-core | 82 | 62 | 66 | 0 | 11 | 5 | 100% |
+| rml-io | 73 | 63 | 70 | 2 | 0 | 1 | 97% |
+| rml-io-registry | 102 | 57 | 59 | 13 | 0 | 30 | 82% |
+| rml-cc | 35 | 28 | 35 | 0 | 0 | 0 | 100% |
+| rml-fnml | 22 | 17 | 17 | 0 | 0 | 5 | 100% |
+| rml-lv | 41 | 30 | 31 | 0 | 2 | 8 | 100% |
+| **total** | 355 | 257 | 278 | 15 | 13 | 49 | 95% |
 
-[without-case.csv](without-case.csv) lists every representative RML test case without a YARRRML case (76), with the reason.
+Coverage: the RML test cases covered by a case, of those that expect no error (covered + not expressible).
+The RML test cases that expect an error need no YARRRML version (see below).
+
+[without-case.csv](without-case.csv) lists every representative RML test case without a YARRRML case (76: 15 + 13 + 48), with the reason.
 Its column `expressivity_needed` separates two kinds:
 
 - **Expressivity needed** (`yes`, 15): valid RML that YARRRML cannot express, so YARRRML lacks this expressivity
@@ -97,7 +101,7 @@ Its column `expressivity_needed` separates two kinds:
   - 13 expect an error for RML that YARRRML cannot write (a literal subject or graph, two or no subject maps, a mapping
     that is not valid Turtle, a template with an unescaped `{` in a reference, a cycle of nested fields, two fields with
     the same name, a template without references in a triples map without a logical source): the error cannot occur in YARRRML.
-  - 48 expect an error when running the rules (a missing column or value, an invalid path, query or table, an unknown
+  - 48 expect an error when running the rules (49 RML test cases) (a missing column or value, an invalid path, query or table, an unknown
     function, a cycle of views, fields with the same name after a join). YARRRML can write their mapping, but the error
     comes from running the rules, not from translating YARRRML to RML. Every construct of their YARRRML and RML is in
     other cases (todo.csv #76), so they would test nothing more.
