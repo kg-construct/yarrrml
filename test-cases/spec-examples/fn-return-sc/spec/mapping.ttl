@@ -12,7 +12,7 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$"
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
   rml:predicateObjectMap [
     rml:predicate ex:domain ;
     rml:objectMap [
@@ -20,7 +20,7 @@
         rml:function rml-fn:parseURL ;
         rml:input [
           rml:parameter rml-fn:input ;
-          rml:inputValueMap [ rml:reference "homepage" ]
+          rml:inputValueMap [ rml:reference "$.homepage" ]
         ]
       ] ;
       rml:return rml-fn:domainOutput

@@ -13,6 +13,8 @@ SC-022,BURP does not implement rml:condition (RML-FNML)
 SC-023,BURP does not implement rml:condition (RML-FNML)
 FN-010,BURP does not implement the functions of RML-FNML (prefix rml-fn)
 FN-017,BURP does not implement the functions of RML-FNML (prefix rml-fn)
+PO-031,BURP does not percent-encode the characters outside ASCII for rml:URI
+PO-032,BURP does not percent-encode the characters outside ASCII for rml:URI
 EXPR-015,BURP does not unescape \\ in a template: it writes two backslashes for one
 BASE-012,BURP does not write logical targets (RML-IO)
 SC-024,BURP does not write logical targets (RML-IO)
@@ -26,6 +28,8 @@ TERMT-006,BURP does not write logical targets (RML-IO)
 TERMT-007,BURP does not write logical targets (RML-IO)
 TERMT-008,BURP does not write logical targets (RML-IO)
 TERMT-009,BURP does not write logical targets (RML-IO)
+TERMT-011,BURP does not write logical targets (RML-IO)
+TERMT-012,BURP does not write logical targets (RML-IO)
 TGT-001,BURP does not write logical targets (RML-IO)
 TGT-002,BURP does not write logical targets (RML-IO)
 TGT-005,BURP does not write logical targets (RML-IO)
@@ -72,12 +76,21 @@ TGT-046,BURP does not write logical targets (RML-IO)
 TGT-047,BURP does not write logical targets (RML-IO)
 TGT-048,BURP does not write logical targets (RML-IO)
 TGT-049,BURP does not write logical targets (RML-IO)
+TGT-050,BURP does not write logical targets (RML-IO)
+TGT-051,BURP does not write logical targets (RML-IO)
+TGT-052,BURP does not write logical targets (RML-IO)
+TGT-053,BURP does not write logical targets (RML-IO)
+TGT-054,BURP does not write logical targets (RML-IO)
 DS-016,BURP downloads the relative csvw:url of a CSVW table
 DS-025,BURP downloads the relative csvw:url of a CSVW table
 VIEW-013,BURP fails on a left join with a record without match
 VIEW-015,BURP fails on a left join with a record without match
 VIEW-016,BURP fails on two joins with the same parent view
 MAP-002,BURP needs a logical source in every triples map (RML Core does not)
+PO-029,BURP rejects rml:UnsafeIRI and rml:UnsafeURI as term type of an object map
+PO-030,BURP rejects rml:UnsafeIRI and rml:UnsafeURI as term type of an object map
+PO-033,BURP rejects rml:UnsafeIRI and rml:UnsafeURI as term type of an object map
+PO-034,BURP rejects rml:UnsafeIRI and rml:UnsafeURI as term type of an object map
 EXPR-010,BURP's CSV reader drops the backslash of the column a\b
 EXPR-016,BURP's CSV reader drops the backslash of the column a\b
 GRAPH-004,RML Core shapes allow one graph map per subject map (see todo.csv)

@@ -20,9 +20,9 @@
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;
-      rml:path "data.csv" ;
+      rml:path "data/person.csv" ;
       rml:root rml:MappingDirectory
     ] ;
     rml:referenceFormulation rml:CSV
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/{id}" ] .
+  rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .

@@ -9,6 +9,7 @@
 #   implied_source: false for an example about a mapping without a source (it gets no data/person.csv)
 #   burp:    why BURP cannot give or check the output (without an Output tab in the spec, the example has no output.nq)
 #   notes:   notes for the README: what was added and why
+#   fix:     [old, new, why] replacements of a mistake in the spec's YARRRML and RML, for the test case only (spec/ keeps the spec's tabs)
 
 # ---------------------------------------------------------------- documents that the spec shows in part
 
@@ -168,3 +169,19 @@ db:
 
 wot:
   burp: "Web API (Web of Things): BURP does not read it"
+
+# ---------------------------------------------------------------- examples without input
+
+author:
+  data:
+    data/person.csv: "id\n1\n2\n"
+  notes:
+    - "Added the input `data/person.csv`: the spec gives no input for this example."
+
+base-inverse:
+  data:
+    data/person.csv: "id,name,friend,colleague,projectID\n1,Alice,http://example.org/person/2,http://example.org/person/3,p1\n2,Bob,http://example.org/person/1,http://example.org/person/3,p2\n"
+    data/project.csv: "id\np1\n"
+    data/old-project.csv: "id\np2\n"
+  notes:
+    - "Added the inputs `data/person.csv`, `data/project.csv` and `data/old-project.csv`: the spec gives no input for this example."

@@ -11,8 +11,10 @@ Errors (processor SHOULD reject):
 - [x] target without a valid type — TGT-003
 - [x] required key without a value (target `access`) — CONF-001; missing `access` — DS-003, TGT-004
 - [x] unknown compression — DS-030, TGT-032
-- [x] join condition other than `equal` — JOIN-010
+- [x] join condition that is not a `[child, parent]` pair — JOIN-010, JOIN-001 (long form), JOIN-009 (three expressions)
 - [x] inverse predicate with a literal object — PO-022
+- [x] inverse predicate in a mapping whose subjects are blank nodes without a value — PO-028
+- [x] condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping — COND-011
 - [x] annotation errors — VIEW-026…VIEW-034
 - [x] view without fields — VIEW-004; join without fields — VIEW-017; field with neither value nor nested fields — VIEW-012; join field without value — VIEW-019 or with nested fields — VIEW-018
 - [x] reference formulation neither given nor derivable — DS-014, DS-015; `access` values with different reference formulations — DS-005
@@ -25,4 +27,6 @@ Warnings (rules still generated):
 - [x] document without `mappings` — CONF-003
 - [x] mapping without a source that uses references — MAP-003
 - [x] key together with its short key (last one used) — SC-027
+- [x] YAML null in `nullValues` — DS-039
+- [x] database type not in the table of `type` — DS-043
 - [ ] feature the generated rules cannot express — no example in the spec of such a feature

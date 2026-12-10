@@ -5,6 +5,28 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+The test cases follow the spec at `yarrrml-kgc` `d076db5`.
+
+### Added
+
+- Triples maps of inverse predicates numbered per object, with one per source and subject (BASE-020…BASE-026).
+- A source under a key with several `access` values: `<#person-source_0>`, `<#person-source_1>` (BASE-027).
+- The database types `mssql`, `oracle`, and `db2` with their JDBC driver, and a type that is not in the table: no `d2rq:jdbcDriver`, a warning (DS-040…DS-043).
+- An inverse predicate in a mapping without subjects is an error (PO-028).
+- The term types `unsafeiri`, `uri`, and `unsafeuri`, with `type` and as suffix (PO-029…PO-034).
+- The serialization format of a target from the extension of its path (TGT-050…TGT-054).
+- A YAML sequence of strings in `targets` of a term: one target in the short form, or several targets when the strings have a `~` (TERMT-011, TERMT-012).
+- The spec example `base-inverse`, with input.
+- `tools/spec-examples-completions.yml`: `fix`, to correct a mistake in an example of the spec for its test case.
+- `todo.csv`: rows 77–82.
+
+### Changed
+
+- The spec examples with a JSON source use JSONPath references (spec pull request 63); `subject-fn` uses `rml-fn:toUpperCaseURL`; `author` has the mapping of the spec, with input.
+- `fn-return` and `fn-return-sc` use `rml-fn:input` (spec pull request 65).
+- COLL-011 and EXT-003…EXT-006 use JSONPath references, as the spec examples with a JSON source.
+- `todo.csv`: rows 1, 18, 19, 20, 26, 69, and 77 are done, row 76 is closed.
+
 ## 20261210
 
 Snapshot: [docs/20261210/](docs/20261210/).

@@ -10,10 +10,10 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$.station[*]"
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/station/{id}" ] ;
+  rml:subjectMap [ rml:template "http://example.org/station/{$.id}" ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant schema:name ] ;
-    rml:objectMap [ rml:reference "name" ]
+    rml:objectMap [ rml:reference "$.name" ]
   ] .
 
 <#wot_0> a td:Thing ;
@@ -34,10 +34,10 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$.station[*]"
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/station/{id}" ] ;
+  rml:subjectMap [ rml:template "http://example.org/station/{$.id}" ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant schema:name ] ;
-    rml:objectMap [ rml:reference "name" ]
+    rml:objectMap [ rml:reference "$.name" ]
   ] .
 
 <#wot_1> a td:Thing ;

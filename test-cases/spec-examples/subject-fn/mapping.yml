@@ -3,10 +3,10 @@ prefixes:
   rml-fn: http://w3id.org/rml/fn/
 
 mappings:
-  type:
+  person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
     subjects:
-      function: rml-fn:schema
+      function: rml-fn:toUpperCaseURL
       parameters:
-        - [rml-fn:input, $(type)]
+        - [rml-fn:input, $(url)]

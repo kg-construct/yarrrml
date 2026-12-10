@@ -1,10 +1,10 @@
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:domain
         objects:
           function: [parseURL, domainOutput]
           parameters:
-            - [input, $(homepage)]
+            - [input, $($.homepage)]

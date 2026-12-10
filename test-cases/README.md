@@ -6,8 +6,8 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 341 |
-| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 80 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 370 |
+| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 81 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 257 (of 333; 15 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
 
 rml-star is deprecated and not covered.
@@ -20,7 +20,7 @@ rml-star is deprecated and not covered.
 The test cases are based on:
 
 - the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
-  commit [`903de99`](https://github.com/RMLio/yarrrml-spec/tree/903de99ec7b05148e800ff740366314904228579) (2026-12-08);
+  commit [`d076db5`](https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440) (2026-12-10);
 - the test cases of the RML modules:
 
 | RML module | Commit | Date |

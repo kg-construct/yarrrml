@@ -12,12 +12,12 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$.people[*]"
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:knows ] ;
     rml:objectMap [
       rml:gather ( [
-        rml:reference "friends[*]" ;
+        rml:reference "$.friends[*]" ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
@@ -25,7 +25,7 @@
   ], [
     rml:predicateMap [ rml:constant ex:names ] ;
     rml:objectMap [
-      rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+      rml:gather ( [ rml:reference "$.firstname" ] [ rml:reference "$.lastname" ] ) ;
       rml:gatherAs rdf:List
     ]
   ] .

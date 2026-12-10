@@ -3,3 +3,7 @@ authors:
     email: john@doe.com
   - Jane Doe (https://janedoe.com)
   - http://example.org/alice#me
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)

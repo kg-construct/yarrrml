@@ -1,0 +1,3 @@
+id,name,friend,colleague,projectID
+1,Alice,http://example.org/person/2,http://example.org/person/3,p1
+2,Bob,http://example.org/person/1,http://example.org/person/3,p2
