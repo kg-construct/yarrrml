@@ -32,6 +32,7 @@
   "example-logical-views": "example-logical-views",
   "example-logical-views-index": "example-logical-views-index",
   "example-mapping-without-source": "example-mapping-without-source",
+  "example-override-prefix": "example-custom-prefixes",
   "example-overview": "example-overview",
   "example-po": "example-po",
   "example-po-inverse": "example-po-inverse",

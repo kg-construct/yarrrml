@@ -9,7 +9,7 @@ Every edit of it follows the rules below.
    For an example, only its YARRRML matters: the script writes its RML tab.
    A new example is a `div.nanotabs` with a YARRRML tab inside an `aside class="example"` with the title of the example; its other tabs may be left as they are.
 2. Run `node tools/generate-examples.js [path to yarrrml-parser]` in the spec folder.
-   It writes the RML tab of every example with YARRRML-Parser (its RML Core output), and the examples as test cases of the parser.
+   It writes the RML tab of every example with YARRRML-Parser (its RML Core output); the examples are test cases in yarrrml-test-cases (`spec-examples`).
    Until YARRRML-Parser implements `PARSER-TODO.md`, the script refuses to run (see `tools/parser-pending.js`): write the RML tabs by hand instead, or run it with `--force` and check the examples whose rules were written by hand.
    The examples in `DECLARED_PREFIXES` (`tools/generate-examples.js`) are shown with their prefix declarations.
    The script writes the tabs of an example without its Input and Output tabs: run `node tools/generate-io.js` afterwards to add them again (see `examples/README.md`).
@@ -51,9 +51,9 @@ Every edit of it follows the rules below.
    no other function, and no functions on its values; any other join condition is an error (Conformance).
    A join condition is only a `[subject expression, object expression]` pair: there is no long form (`function: equal` with parameters) and no `from` (`s`, `o`) (issue 19).
 8. **Only the functions of RML** (decided by Ben, issue 19):
-   every function is one of `https://w3id.org/rml/fnml/functions#` (prefix `rmlfn`), proposed in `../_analysis/rml-fnml-functions.ttl` of the YARRRML workspace;
-   a function, parameter, or output name without a prefix is a name of `rmlfn` (such as `equal`, with `str1` and `str2`);
-   also the functions that YARRRML adds (`rmlfn:equal`, `rmlfn:and`), and a condition on an object is an `rml:condition` on the object map.
+   every function is one of the functions of RML-FNML, `http://w3id.org/rml/fn/` (prefix `rml-fn`): those of its [built-in set of functions](https://w3id.org/rml/fnml/spec#builtin-functions): the functions for conditions (such as `rml-fn:equals` and `rml-fn:notEquals`) and the other functions (such as `rml-fn:toUpperCase`), whose FnO descriptions are in `functions/rml-fn.ttl` of rml-fnml, at their namespace;
+   a function, parameter, or output name without a prefix is a name of `rml-fn`;
+   a condition with only `parameters` (`equal`, with `str1` and `str2`) is `rml-fn:equals` with `rml-fn:param` and `rml-fn:compared`, several conditions are several `rml:condition`, a condition on an object is an `rml:condition` on the object map, and a condition on a predicate-object combination is an `rml:condition` on every predicate map.
    There is no one-line syntax of functions (`ex:fn(p = v)`).
 
 When a description seems irrelevant for a standardization effort, but no rule covers it, ask Ben before leaving it out, and add the decision to the rules.

@@ -953,7 +953,7 @@
           in Turtle, or TriG when there are named graphs, with the prefixes below.
           A mapping that leaves out its sources reads the file <code>data/person.csv</code> of its Input tab,
           as if it had <code>sources: data/person.csv~csv</code>.
-          The functions of the examples are described with [[FnO]] in <a href="https://w3id.org/rml/fnml/functions">the functions of RML</a>, with the prefix <code>rmlfn</code>.
+          The functions of the examples are those of RML-FNML, with the prefix <code>rml-fn</code>: its <a href="https://w3id.org/rml/fnml/spec#builtin-functions">built-in set of functions</a> describes them, and their namespace <a href="http://w3id.org/rml/fn/">http://w3id.org/rml/fn/</a> gives their [[FnO]] descriptions.
         </p>
         <table class="values">
           <caption>Prefixes of the examples</caption>
@@ -962,7 +962,7 @@
           <tr><td><code>rml</code></td><td><code>http://w3id.org/rml/</code></td></tr>
           <tr><td><code>d2rq</code></td><td><code>http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#</code></td></tr>
           <tr><td><code>formats</code></td><td><code>http://www.w3.org/ns/formats/</code></td></tr>
-          <tr><td><code>rmlfn</code></td><td><code>https://w3id.org/rml/fnml/functions#</code></td></tr>
+          <tr><td><code>rml-fn</code></td><td><code>http://w3id.org/rml/fn/</code></td></tr>
           <tr><td><code>hctl</code></td><td><code>https://www.w3.org/2019/wot/hypermedia#</code></td></tr>
           <tr><td><code>td</code></td><td><code>https://www.w3.org/2019/wot/td#</code></td></tr>
           <tr><td><code>wotsec</code></td><td><code>https://www.w3.org/2019/wot/security#</code></td></tr>
@@ -3270,6 +3270,14 @@
           <tr><td>Member of an RDF collection or container (see <a href="#collections-and-containers">Collections and containers</a>)</td><td>literal</td><td>as for objects</td></tr>
           <tr><td>Parameter value of a function</td><td>literal</td><td>as for objects</td></tr>
         </table>
+
+        <p>
+          Wherever a term can be an IRI, it can also have one of the other IRI term types of [[RML]], with <code>type</code>, or with the corresponding suffix:
+          an unsafe IRI (<code>type: unsafeiri</code> or <code>~unsafeiri</code>, <code>rml:UnsafeIRI</code> in RML), an IRI in which the values of the references of a template are not percent-encoded;
+          a URI (<code>type: uri</code> or <code>~uri</code>, <code>rml:URI</code> in RML), in which the values of the references of a template are made URI-safe, so that also every character outside ASCII is percent-encoded;
+          and an unsafe URI (<code>type: unsafeuri</code> or <code>~unsafeuri</code>, <code>rml:UnsafeURI</code> in RML), a URI in which they are not percent-encoded.
+          For example, <code>http://example.com/$(path)~unsafeiri</code> keeps the slashes in the value of <code>path</code>, and <code>http://example.com/$(name)~uri</code> gives <code>http://example.com/Zo%C3%AB</code> for the value <code>Zoë</code>.
+        </p>
 
         <p>
           When a blank node has a value, that value has at least one reference or is a function.
@@ -5761,8 +5769,8 @@
       <p>
         A function is an expression (see <a href="#expressions">Expressions</a>): a YAML mapping with <code>function</code> and <code>parameters</code>.
         Its parameter values are expressions too.
-        A function, parameter, or output name without a prefix is a name of <a href="https://w3id.org/rml/fnml/functions">the functions of RML</a> (prefix <code>rmlfn</code>):
-        <code>toUpperCase</code> is <code>rmlfn:toUpperCase</code>, and <code>input</code> is <code>rmlfn:input</code>.
+        A function, parameter, or output name without a prefix is a name of the <a href="https://w3id.org/rml/fnml/spec#builtin-functions">built-in set of functions</a> of RML-FNML (prefix <code>rml-fn</code>):
+        <code>toUpperCase</code> is <code>rml-fn:toUpperCase</code>, and <code>input</code> is <code>rml-fn:input</code>.
         When a parameter value gives several values for a record, the function is executed once for each value:
         on a JSON array <code>friends</code>, <code>$($.friends[*])</code> gives every element of the array, so the function is executed once per friend,
         while <code>$($.friends)</code> gives one value, the whole array, so the function is executed once with that array.
@@ -5791,9 +5799,9 @@
                 predicateobjects:
                  - predicates: foaf:firstName
                    objects:
-                    - function: rmlfn:toUpperCase
+                    - function: rml-fn:toUpperCase
                       parameters:
-                       - parameter: rmlfn:input
+                       - parameter: rml-fn:input
                          value: $(firstname)
           </pre>
         </div>
@@ -5805,9 +5813,9 @@
                 rml:predicate foaf:firstName ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:toUpperCase ;
+                    rml:function rml-fn:toUpperCase ;
                     rml:input [
-                      rml:parameter rmlfn:input ;
+                      rml:parameter rml-fn:input ;
                       rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ]
@@ -5863,9 +5871,9 @@
                 rml:predicate foaf:firstName ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:toUpperCase ;
+                    rml:function rml-fn:toUpperCase ;
                     rml:input [
-                      rml:parameter rmlfn:input ;
+                      rml:parameter rml-fn:input ;
                       rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ]
@@ -5908,9 +5916,9 @@
                 predicateobjects:
                  - predicates: ex:firstNameLength
                    objects:
-                    - function: rmlfn:length
+                    - function: rml-fn:length
                       parameters:
-                       - [rmlfn:input, $(firstname)]
+                       - [rml-fn:input, $(firstname)]
                       datatype: xsd:integer
           </pre>
         </div>
@@ -5922,9 +5930,9 @@
                 rml:predicate ex:firstNameLength ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:length ;
+                    rml:function rml-fn:length ;
                     rml:input [
-                      rml:parameter rmlfn:input ;
+                      rml:parameter rml-fn:input ;
                       rml:inputValueMap [ rml:reference "firstname" ]
                     ]
                   ] ;
@@ -5950,7 +5958,7 @@
 
       <p>
         A function can also generate the subject.
-        In the following example the subject is the IRI that the function <code>rmlfn:schema</code> returns for the <code>type</code> of each record.
+        In the following example the subject is the IRI that the function <code>rml-fn:toUpperCaseURL</code> returns for the <code>url</code> of each record.
       </p>
 
       <aside class="example" title="mapping with a function on the subject">
@@ -5962,22 +5970,22 @@
         <div id="tab101-1">
           <pre id="example-subject-fn" class="nohighlight" title="mapping with a function on the subject">
             mappings:
-              type:
+              person:
                 subjects:
-                  function: rmlfn:schema
+                  function: rml-fn:toUpperCaseURL
                   parameters:
-                    - [rmlfn:input, $(type)]
+                    - [rml-fn:input, $(url)]
           </pre>
         </div>
         <div id="tab101-2">
           <pre id="example-subject-fn-rml" title="mapping with a function on the subject (RML)">
-            &lt;#type&gt; a rml:TriplesMap ;
+            &lt;#person&gt; a rml:TriplesMap ;
               rml:subjectMap [
                 rml:functionExecution [
-                  rml:function rmlfn:schema ;
+                  rml:function rml-fn:toUpperCaseURL ;
                   rml:input [
-                    rml:parameter rmlfn:input ;
-                    rml:inputValueMap [ rml:reference "type" ]
+                    rml:parameter rml-fn:input ;
+                    rml:inputValueMap [ rml:reference "url" ]
                   ]
                 ]
               ] .
@@ -6003,14 +6011,14 @@
                 predicateobjects:
                  - predicates: schema:name
                    objects:
-                    - function: rmlfn:escape
+                    - function: rml-fn:escape
                       parameters:
-                       - parameter: rmlfn:input
+                       - parameter: rml-fn:input
                          value:
-                           function: rmlfn:toUpperCase
+                           function: rml-fn:toUpperCase
                            parameters:
-                             - [rmlfn:input, $(name)]
-                       - [rmlfn:mode, html]
+                             - [rml-fn:input, $(name)]
+                       - [rml-fn:mode, html]
           </pre>
         </div>
         <div id="tab31-2">
@@ -6021,20 +6029,20 @@
                 rml:predicate schema:name ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:escape ;
+                    rml:function rml-fn:escape ;
                     rml:input [
-                      rml:parameter rmlfn:input ;
+                      rml:parameter rml-fn:input ;
                       rml:inputValueMap [
                         rml:functionExecution [
-                          rml:function rmlfn:toUpperCase ;
+                          rml:function rml-fn:toUpperCase ;
                           rml:input [
-                            rml:parameter rmlfn:input ;
+                            rml:parameter rml-fn:input ;
                             rml:inputValueMap [ rml:reference "name" ]
                           ]
                         ]
                       ]
                     ], [
-                      rml:parameter rmlfn:mode ;
+                      rml:parameter rml-fn:mode ;
                       rml:inputValue "html"
                     ]
                   ]
@@ -6062,7 +6070,7 @@
         or by writing the function as <code>[functionIRI, returnIRI]</code>.
         Without <code>return</code>, the first output of the function is used:
         the first element of the list of outputs of its description in [[FnO]].
-        In the following example, the object is the output <code>rmlfn:domainOutput</code> of <code>rmlfn:parseURL</code>.
+        In the following example, the object is the output <code>rml-fn:domainOutput</code> of <code>rml-fn:parseURL</code>.
       </p>
 
       <aside class="example" title="mapping with a function that has several outputs">
@@ -6082,8 +6090,8 @@
                 predicateobjects:
                   - predicates: ex:domain
                     objects:
-                      function: rmlfn:parseURL
-                      return: rmlfn:domainOutput
+                      function: rml-fn:parseURL
+                      return: rml-fn:domainOutput
                       parameters:
                         - [rmlfn:input, $($.homepage)]
           </pre>
@@ -6105,13 +6113,13 @@
                 rml:predicate ex:domain ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:parseURL ;
+                    rml:function rml-fn:parseURL ;
                     rml:input [
                       rml:parameter rmlfn:input ;
                       rml:inputValueMap [ rml:reference "$.homepage" ]
                     ]
                   ] ;
-                  rml:return rmlfn:domainOutput
+                  rml:return rml-fn:domainOutput
                 ]
               ] .
           </pre>
@@ -6174,13 +6182,13 @@
                 rml:predicate ex:domain ;
                 rml:objectMap [
                   rml:functionExecution [
-                    rml:function rmlfn:parseURL ;
+                    rml:function rml-fn:parseURL ;
                     rml:input [
                       rml:parameter rmlfn:input ;
                       rml:inputValueMap [ rml:reference "$.homepage" ]
                     ]
                   ] ;
-                  rml:return rmlfn:domainOutput
+                  rml:return rml-fn:domainOutput
                 ]
               ] .
           </pre>
@@ -6210,16 +6218,17 @@
         A condition is a function that returns a boolean, written with the key <code>condition</code> (or <code>conditions</code>, <code>c</code>).
         Its function MUST return a boolean: the condition holds when the function returns true, and does not hold when it returns false.
         On a mapping, it applies to the subjects: no triples are generated for a record for which the condition is false.
-        Several conditions all have to hold: a YAML sequence of conditions is combined with the function <code>rmlfn:and</code>, whose inputs are all the parameter <code>rmlfn:booleans</code>.
-        A condition with only <code>parameters</code> uses the function <code>equal</code> (<code>rmlfn:equal</code>),
-        with the parameters <code>str1</code> and <code>str2</code>:
-        it returns true when both values are the same string, compared character by character, whatever their term type or datatype,
-        and false otherwise, also when a value is missing.
+        Several conditions all have to hold: a YAML sequence of conditions gives several conditions of the term map in RML.
+        A condition with only <code>parameters</code> uses the function <code>equal</code>, with the parameters <code>str1</code> and <code>str2</code>:
+        <code>rml-fn:equals</code> in RML, with <code>str1</code> as <code>rml-fn:param</code> and <code>str2</code> as <code>rml-fn:compared</code>,
+        which compares the two values as RML-FNML defines; the condition does not hold when a value is missing.
         A YAML sequence of two expressions is the shortcut of such a condition:
         <code>[$(type), student]</code> is the same as <code>parameters</code> with <code>[str1, $(type)]</code> and <code>[str2, student]</code>.
         It is not a YAML sequence of conditions, whose items are YAML mappings or such pairs.
-        On a predicate-object combination, a condition applies to all its objects, and on an object, to that object only;
-        several conditions are combined in the same way there.
+        On a predicate-object combination, a condition states whether the combination gives triples, for all its objects,
+        also an object that refers to another mapping: in RML, it is a condition of every predicate map.
+        On an object, a condition applies to that object only.
+        Several conditions are combined in the same way there.
         On an object that refers to another mapping (<code>mapping</code>), a condition states whether the link to a subject of that mapping is generated:
         it is a join condition, a <code>[child expression, parent expression]</code> pair (see <a href="#joins">Joins between mappings</a>).
         In the same way, the <code>condition</code> of a join of a view (<code>leftJoin</code> or <code>innerJoin</code>) is a join condition,
@@ -6246,10 +6255,10 @@
                     - predicates: foaf:firstName
                       objects: $(firstname)
                       condition:
-                        function: notEqual
+                        function: notEquals
                         parameters:
-                          - [str1, $(firstname)]
-                          - [str2, unknown]
+                          - [param, $(firstname)]
+                          - [compared, unknown]
             </pre>
           </div>
           <div id="tab103-2">
@@ -6257,22 +6266,22 @@
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] ;
                 rml:predicateObjectMap [
-                  rml:predicate foaf:firstName ;
-                  rml:objectMap [
-                    rml:reference "firstname" ;
+                  rml:predicateMap [
+                    rml:constant foaf:firstName ;
                     rml:condition [
                       rml:functionExecution [
-                        rml:function rmlfn:notEqual ;
+                        rml:function rml-fn:notEquals ;
                         rml:input [
-                          rml:parameter rmlfn:str1 ;
+                          rml:parameter rml-fn:param ;
                           rml:inputValueMap [ rml:reference "firstname" ]
                         ], [
-                          rml:parameter rmlfn:str2 ;
+                          rml:parameter rml-fn:compared ;
                           rml:inputValue "unknown"
                         ]
                       ]
                     ]
-                  ]
+                  ] ;
+                  rml:objectMap [ rml:reference "firstname" ]
                 ] .
             </pre>
           </div>
@@ -6319,12 +6328,12 @@
                   rml:template "http://example.org/{ID}" ;
                   rml:condition [
                     rml:functionExecution [
-                      rml:function rmlfn:equal ;
+                      rml:function rml-fn:equals ;
                       rml:input [
-                        rml:parameter rmlfn:str1 ;
+                        rml:parameter rml-fn:param ;
                         rml:inputValueMap [ rml:reference "type" ]
                       ], [
-                        rml:parameter rmlfn:str2 ;
+                        rml:parameter rml-fn:compared ;
                         rml:inputValue "student"
                       ]
                     ]
@@ -6369,10 +6378,10 @@
                   subjects: http://example.org/$(ID)
                   conditions:
                     - [$(type), student]
-                    - function: notEqual
+                    - function: notEquals
                       parameters:
-                        - [str1, $(firstname)]
-                        - [str2, unknown]
+                        - [param, $(firstname)]
+                        - [compared, unknown]
                   predicateobjects:
                     - [foaf:firstName, $(firstname)]
             </pre>
@@ -6384,35 +6393,24 @@
                   rml:template "http://example.org/{ID}" ;
                   rml:condition [
                     rml:functionExecution [
-                      rml:function rmlfn:and ;
+                      rml:function rml-fn:equals ;
                       rml:input [
-                        rml:parameter rmlfn:booleans ;
-                        rml:inputValueMap [
-                          rml:functionExecution [
-                            rml:function rmlfn:equal ;
-                            rml:input [
-                              rml:parameter rmlfn:str1 ;
-                              rml:inputValueMap [ rml:reference "type" ]
-                            ], [
-                              rml:parameter rmlfn:str2 ;
-                              rml:inputValue "student"
-                            ]
-                          ]
-                        ]
+                        rml:parameter rml-fn:param ;
+                        rml:inputValueMap [ rml:reference "type" ]
                       ], [
-                        rml:parameter rmlfn:booleans ;
-                        rml:inputValueMap [
-                          rml:functionExecution [
-                            rml:function rmlfn:notEqual ;
-                            rml:input [
-                              rml:parameter rmlfn:str1 ;
-                              rml:inputValueMap [ rml:reference "firstname" ]
-                            ], [
-                              rml:parameter rmlfn:str2 ;
-                              rml:inputValue "unknown"
-                            ]
-                          ]
-                        ]
+                        rml:parameter rml-fn:compared ;
+                        rml:inputValue "student"
+                      ]
+                    ]
+                  ], [
+                    rml:functionExecution [
+                      rml:function rml-fn:notEquals ;
+                      rml:input [
+                        rml:parameter rml-fn:param ;
+                        rml:inputValueMap [ rml:reference "firstname" ]
+                      ], [
+                        rml:parameter rml-fn:compared ;
+                        rml:inputValue "unknown"
                       ]
                     ]
                   ]
@@ -6460,10 +6458,10 @@
                         - $(firstname)
                         - value: $(nickname)
                           condition:
-                            function: notEqual
+                            function: notEquals
                             parameters:
-                              - [str1, $(nickname)]
-                              - [str2, none]
+                              - [param, $(nickname)]
+                              - [compared, none]
             </pre>
           </div>
           <div id="tab119-2">
@@ -6476,12 +6474,12 @@
                     rml:reference "nickname" ;
                     rml:condition [
                       rml:functionExecution [
-                        rml:function rmlfn:notEqual ;
+                        rml:function rml-fn:notEquals ;
                         rml:input [
-                          rml:parameter rmlfn:str1 ;
+                          rml:parameter rml-fn:param ;
                           rml:inputValueMap [ rml:reference "nickname" ]
                         ], [
-                          rml:parameter rmlfn:str2 ;
+                          rml:parameter rml-fn:compared ;
                           rml:inputValue "none"
                         ]
                       ]

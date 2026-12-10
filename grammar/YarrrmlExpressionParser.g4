@@ -6,7 +6,7 @@
  *   expressionValue   an expression                     foo-$(id), ex:$(id)/test\:hello, $(simres:SimModelType)
  *   termValue         an expression with a suffix       $(colleague)~iri, en~lang, ex:$(id)~blank
  *   accessValue       an access with a suffix           data/person.json~jsonpath, data/dump.nq~sparql
- *   functionValue     the value of the key function     rmlfn:toUpperCase, equal
+ *   functionValue     the value of the key function     rml-fn:toUpperCase, equal
  *   authorValue       an author in the short form       John Doe <john@doe.com> (https://johndoe.com), a WebID
  *
  * Whether a candidate prefix (rule `prefix`) is a prefixed name depends on the declared
@@ -96,7 +96,7 @@ constant
 
 iri
     : PNAME_NS NAME?      // prefixed name
-    | NAME                // a name of rmlfn without its prefix, such as equal
+    | NAME                // a name of rml-fn without its prefix, such as equal
     | absoluteIri
     ;
 

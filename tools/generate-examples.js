@@ -4,8 +4,8 @@
  * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
  * RML, the RML Core output of the parser (its RMLKGC generator), without the link of the authors to the triples maps.
  * The tabs of an example are written without its Input and Output tabs: run tools/generate-io.js afterwards.
- * Every example also becomes a test case of the parser, in <parser>/test/spec-examples/<example id>, so that a change
- * of the parser that changes an example fails its tests; the test case also holds the RML of rml.io (the RML output).
+ * The test cases of the examples are in yarrrml-test-cases (spec-examples, written by its tools/spec_examples.py),
+ * which YARRRML-Parser runs as tests.
  * An example that cannot be expressed in RML keeps its tabs, and the script fails.
  *
  * Usage: node tools/generate-examples.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
@@ -29,21 +29,17 @@ if (require.main === module) {
 const ARGS = process.argv.slice(2).filter(arg => arg !== '--force');
 const SPEC = path.resolve(__dirname, '..', 'standard.html');
 const PARSER = path.resolve(ARGS[0] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
-const FIXTURES = path.join(PARSER, 'test', 'spec-examples');
 
-const RMLGenerator = require(path.join(PARSER, 'lib', 'rml-generator.js'));
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
 const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();
 const Logger = require(path.join(PARSER, 'lib', 'logger.js'));
 const { prettyTurtle } = require(path.join(PARSER, 'lib', 'pretty-turtle.js'));
-const N3 = require(path.join(PARSER, 'node_modules', 'n3'));
 const YAML = require(path.join(PARSER, 'node_modules', 'yaml'));
 
 // The prefixes that the examples use without declaring them (see "Graphs", and "Prefixes of the examples").
-const EXAMPLE_PREFIXES = { ex: 'http://example.org/', rmlfn: 'https://w3id.org/rml/fnml/functions#' };
+const EXAMPLE_PREFIXES = { ex: 'http://example.org/', 'rml-fn': 'http://w3id.org/rml/fn/' };
 
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
-const RDFS_LABEL = 'http://www.w3.org/2000/01/rdf-schema#label';
 
 // The prefixes of the shown rules.
 const RMLCORE_PREFIXES = {
@@ -56,7 +52,7 @@ const RMLCORE_PREFIXES = {
 
 // The examples whose rules are shown with their prefix declarations, because the prefixes are their topic
 // ("Prefixes and namespaces"); the rules of the other examples are shown without them.
-const DECLARED_PREFIXES = new Set(['example-custom-prefixes']);
+const DECLARED_PREFIXES = new Set(['example-custom-prefixes', 'example-override-prefix']);
 
 // The declarations of the prefixes that the rules use, in the order of their first use (strings and IRIs left out).
 function withDeclarations(turtle, prefixes) {
@@ -142,57 +138,33 @@ function completeDocument(yarrrml) {
 const termKey = t => `${t.termType}:${t.value}`;
 
 // The quads of the nodes of one type (such as LogicalSource), and of everything they refer to.
-// void:exampleResource is kept, but the triples maps it refers to are not followed.
 function focusOn(quads, type) {
-  const followed = quads.filter(q => !q.predicate.value.endsWith('exampleResource'));
-  const keep = new Set(followed.filter(q => q.predicate.value === RDF + 'type' && q.object.value.endsWith(type)).map(q => termKey(q.subject)));
+  const keep = new Set(quads.filter(q => q.predicate.value === RDF + 'type' && q.object.value.endsWith(type)).map(q => termKey(q.subject)));
   let size = -1;
   while (keep.size !== size) {
     size = keep.size;
-    followed.filter(q => keep.has(termKey(q.subject)) && q.object.termType !== 'Literal').forEach(q => keep.add(termKey(q.object)));
+    quads.filter(q => keep.has(termKey(q.subject)) && q.object.termType !== 'Literal').forEach(q => keep.add(termKey(q.object)));
   }
   return quads.filter(q => keep.has(termKey(q.subject)));
 }
 
 /**
- * The quads as the spec shows them: the readable form that the parser writes (compact), without the labels of the rules,
- * which only repeat their names, and with the names of the rules relative to the spec.
+ * The quads as the spec shows them: the readable form that the parser writes (compact),
+ * in which the rules without ruleBase have relative IRIs (<#person>).
  */
-function forSpec({ generator, quads, baseIRI }, focus) {
-  const { namedNode, quad } = N3.DataFactory;
-  const named = new Set(quads.filter(q => q.predicate.value === RDF + 'type' && /(TriplesMap|LogicalSource|LogicalTarget)$/.test(q.object.value))
-    .map(q => termKey(q.subject)));
-  // The labels of the rules only repeat their names, which the spec shows as <#name>.
-  quads = quads.filter(q => !(q.predicate.value === RDFS_LABEL && named.has(termKey(q.subject))));
+function forSpec({ generator, quads }, focus) {
   // The part of the rules to show is selected on the explicit rules, whose classes compact leaves out.
-  if (focus) {
-    quads = focusOn(quads, focus);
-  }
-  quads = generator.compact(quads);
-
-  // The generators name the rules; the spec shows those names relative to the spec (<#person>),
-  // unless the example names them itself (ruleBase).
-  if (namesItsRules({ generator, baseIRI })) {
-    return quads;
-  }
-  const rename = t => (t.termType === 'NamedNode' && t.value.startsWith(baseIRI) ?
-    namedNode(`${SPEC_BASE}#${t.value.slice(baseIRI.length)}`) : t);
-  return quads.map(q => quad(rename(q.subject), q.predicate, rename(q.object), q.graph));
+  return generator.compact(focus ? focusOn(quads, focus) : quads);
 }
-
-// The rules of the spec are relative to the spec (<#person>).
-const SPEC_BASE = 'http://example.com/spec';
-const namesItsRules = ({ generator, baseIRI }) => baseIRI !== generator.constructor.defaultBaseIRI;
 
 function specTurtle(result, { focus, prefixes, declare = false }) {
   // Triples maps first, then the rest, in the order of the parser.
   const quads = forSpec(result, focus);
   const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
   const ordered = [...quads.filter(isTriplesMapQuad), ...quads.filter(q => !isTriplesMapQuad(q))];
-  const generated = namesItsRules(result) ? result.baseIRI : `${SPEC_BASE}#`;
-  // The views that an example with only views shows are each written on their own, as triples maps are.
-  const keep = focus === 'LogicalView' ? /(TriplesMap|LogicalView)$/ : undefined;
-  const turtle = prettyTurtle(ordered, { prefixes, base: SPEC_BASE, generated, keep, declarations: false }).trim();
+  // The rules with a name in the document keep their IRI; the others that are referred to once are nested.
+  const { generator } = result;
+  const turtle = prettyTurtle(ordered, { prefixes, generated: generator.ruleIRIPrefix, named: generator.namedRuleIRIs(), declarations: false }).trim();
   return declare ? withDeclarations(turtle, prefixes) : turtle;
 }
 
@@ -204,11 +176,8 @@ function convert(Generator, yarrrml, includeMetadata) {
   const warnings = Logger.getAll().filter(l => l.level === 'WARN').map(l => l.message);
   // The parser warns, with the name of the format, about what the format does not define: such an example has no tab for it.
   const unsupported = warnings.filter(w => w.startsWith(`${Generator.formatName}:`));
-  return { generator, quads, baseIRI: generator.getBaseIRI(), warnings, unsupported };
+  return { generator, quads, warnings, unsupported };
 }
-
-// The test case files are written as the parser writes its output.
-const fixtureTurtle = ({ generator, quads }) => generator.toTurtle(quads);
 
 // A tab holds one or more pre elements (the Input tab has one per input file, each with its path).
 const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
@@ -250,11 +219,6 @@ function renderTabs({ tabsID, base, indent }, tabs) {
   ].join('\n');
 }
 
-// The RML rules of an example, without the link of the authors to the triples maps (a choice of YARRRML-Parser).
-function rulesOf(result) {
-  return { ...result, quads: result.quads.filter(q => !q.predicate.value.endsWith('exampleResource')) };
-}
-
 async function main() {
   let html = fs.readFileSync(SPEC, 'utf8');
   const report = { generated: [], kept: [], failed: [] };
@@ -272,10 +236,8 @@ async function main() {
     const { document, focus } = completed;
     const includeMetadata = focus === 'Dataset';
     let core;
-    let rmlio;
     try {
       core = convert(RMLKGCGenerator, document, includeMetadata);
-      rmlio = convert(RMLGenerator, document, includeMetadata);
     } catch (error) {
       report.failed.push(`${exampleID}: ${error.message}`);
       continue;
@@ -285,25 +247,11 @@ async function main() {
       continue;
     }
     const declare = DECLARED_PREFIXES.has(exampleID);
-    const rml = specTurtle(rulesOf(core), { focus, prefixes: RMLCORE_PREFIXES, declare });
+    const rml = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES, declare });
     if (!rml) {
       report.failed.push(`${exampleID}: the generated rules to show are empty`);
       continue;
     }
-
-    // The test case of the parser.
-    const fixture = path.join(FIXTURES, exampleID.replace(/^example-/, '').replace(/-y+a?r+m+l(?=-|$)/, ''));
-    fs.mkdirSync(fixture, { recursive: true });
-    fs.writeFileSync(path.join(fixture, 'mapping.yarrrml.yml'), document);
-    // A format that cannot express the example has no tab, and so no expected rules.
-    for (const [file, result] of [['mapping.ttl', core], ['mapping.rml.ttl', rmlio]]) {
-      if (result.unsupported.length) {
-        fs.rmSync(path.join(fixture, file), { force: true });
-      } else {
-        fs.writeFileSync(path.join(fixture, file), await fixtureTurtle(result));
-      }
-    }
-    fs.writeFileSync(path.join(fixture, 'options.json'), JSON.stringify({ includeMetadata, comparison: 'strict' }) + '\n');
 
     const tabs = [
       { label: 'YARRRML', id: exampleID, cls: 'nohighlight', title, body: yarrrml },
