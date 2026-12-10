@@ -656,11 +656,11 @@
             mappings:
               person:
                 sources: [data/person.json~jsonpath, $]
-                subjects: $(id)
+                subjects: $($.id)
               project:
                 base: http://example.org/projects/
                 sources: [data/project.json~jsonpath, $]
-                subjects: $(id)
+                subjects: $($.id)
           </pre>
         </div>
         <div id="tab116-2">
@@ -676,7 +676,7 @@
                 rml:iterator "$"
               ] ;
               rml:baseIRI &lt;http://example.org/people/&gt; ;
-              rml:subjectMap [ rml:reference "id" ] .
+              rml:subjectMap [ rml:reference "$.id" ] .
 
             &lt;http://example.org/rules/#project&gt; a rml:TriplesMap ;
               rml:logicalSource [
@@ -689,7 +689,7 @@
                 rml:iterator "$"
               ] ;
               rml:baseIRI &lt;http://example.org/projects/&gt; ;
-              rml:subjectMap [ rml:reference "id" ] .
+              rml:subjectMap [ rml:reference "$.id" ] .
           </pre>
         </div>
       </div>
@@ -2915,7 +2915,7 @@
           A mapping without <code>subjects</code>, or with <code>subjects: null</code>, has blank-node subjects without a value:
           every record gets a new blank node, not one blank node for all records.
           In the following example, every person is a blank node generated from its <code>id</code>.
-          Instead of a YAML mapping with <code>value: $(id)</code> and <code>type: blank</code>, the subject can be <code>$(id)~blank</code>.
+          Instead of a YAML mapping with <code>value: $($.id)</code> and <code>type: blank</code>, the subject can be <code>$($.id)~blank</code>.
         </p>
 
         <aside class="example" title="mapping with blank-node subjects generated from a value">
@@ -2930,7 +2930,7 @@
                 person:
                   sources: [data/person.json~jsonpath, $]
                   subjects:
-                    value: $(id)
+                    value: $($.id)
                     type: blank
             </pre>
           </div>
@@ -2947,7 +2947,7 @@
                   rml:iterator "$"
                 ] ;
                 rml:subjectMap [
-                  rml:reference "id" ;
+                  rml:reference "$.id" ;
                   rml:termType rml:BlankNode
                 ] .
             </pre>
@@ -3328,15 +3328,15 @@
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
-                  subjects: http://example.org/$(id)
+                  subjects: http://example.org/$($.id)
                   predicateobjects:
                     - [a, foaf:Person]
-                    - [ex:page, ex:$(id)]
-                    - [foaf:homepage, ex:$(id)~iri]
+                    - [ex:page, ex:$($.id)]
+                    - [foaf:homepage, ex:$($.id)~iri]
                     - [ex:active, true]
                     - predicates: ex:address
                       objects:
-                        value: $(address_id)
+                        value: $($.address_id)
                         type: blank
             </pre>
           </div>
@@ -3353,25 +3353,25 @@
                   rml:iterator "$"
                 ] ;
                 rml:subjectMap [
-                  rml:template "http://example.org/{id}" ;
+                  rml:template "http://example.org/{$.id}" ;
                   rml:class foaf:Person
                 ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:page ;
                   rml:objectMap [
-                    rml:template "http://example.org/{id}" ;
+                    rml:template "http://example.org/{$.id}" ;
                     rml:termType rml:Literal
                   ]
                 ], [
                   rml:predicate foaf:homepage ;
-                  rml:objectMap [ rml:template "http://example.org/{id}" ]
+                  rml:objectMap [ rml:template "http://example.org/{$.id}" ]
                 ], [
                   rml:predicate ex:active ;
                   rml:object "true"^^xsd:boolean
                 ], [
                   rml:predicate ex:address ;
                   rml:objectMap [
-                    rml:reference "address_id" ;
+                    rml:reference "$.address_id" ;
                     rml:termType rml:BlankNode
                   ]
                 ] .
@@ -3992,12 +3992,12 @@
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, $]
-                  subjects: http://example.org/$(id)
+                  subjects: http://example.org/$($.id)
                   predicateobjects:
                     - predicates: foaf:name
                       objects:
-                        value: $(name)
-                        language: $(lang)
+                        value: $($.name)
+                        language: $($.lang)
             </pre>
           </div>
           <div id="tab113-2">
@@ -4012,12 +4012,12 @@
                   rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$"
                 ] ;
-                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate foaf:name ;
                   rml:objectMap [
-                    rml:reference "name" ;
-                    rml:languageMap [ rml:reference "lang" ]
+                    rml:reference "$.name" ;
+                    rml:languageMap [ rml:reference "$.lang" ]
                   ]
                 ] .
             </pre>
@@ -5247,15 +5247,15 @@
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, "$.people[*]"]
-                  subjects: http://example.org/$(id)
+                  subjects: http://example.org/$($.id)
                   predicateobjects:
                     - predicates: ex:names
                       objects:
-                        gather: [$(firstname), $(lastname)]
+                        gather: [$($.firstname), $($.lastname)]
                         gatherAs: list
                     - predicates: ex:knows
                       objects:
-                        gather: $(friends[*])~iri
+                        gather: $($.friends[*])~iri
                         gatherAs: bag
             </pre>
           </div>
@@ -5271,18 +5271,18 @@
                   rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.people[*]"
                 ] ;
-                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:names ;
                   rml:objectMap [
-                    rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+                    rml:gather ( [ rml:reference "$.firstname" ] [ rml:reference "$.lastname" ] ) ;
                     rml:gatherAs rdf:List
                   ]
                 ], [
                   rml:predicate ex:knows ;
                   rml:objectMap [
                     rml:gather ( [
-                      rml:reference "friends[*]" ;
+                      rml:reference "$.friends[*]" ;
                       rml:termType rml:IRI
                     ] ) ;
                     rml:gatherAs rdf:Bag
@@ -5348,14 +5348,14 @@
               mappings:
                 person:
                   sources: [data/person.json~jsonpath, "$.people[*]"]
-                  subjects: http://example.org/$(id)
+                  subjects: http://example.org/$($.id)
                   predicateobjects:
                     - predicates: ex:names
                       objects:
-                        list: [$(firstname), $(lastname)]
+                        list: [$($.firstname), $($.lastname)]
                     - predicates: ex:knows
                       objects:
-                        bag: $(friends[*])~iri
+                        bag: $($.friends[*])~iri
             </pre>
           </div>
           <div id="tab114-2">
@@ -5370,18 +5370,18 @@
                   rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.people[*]"
                 ] ;
-                rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:names ;
                   rml:objectMap [
-                    rml:gather ( [ rml:reference "firstname" ] [ rml:reference "lastname" ] ) ;
+                    rml:gather ( [ rml:reference "$.firstname" ] [ rml:reference "$.lastname" ] ) ;
                     rml:gatherAs rdf:List
                   ]
                 ], [
                   rml:predicate ex:knows ;
                   rml:objectMap [
                     rml:gather ( [
-                      rml:reference "friends[*]" ;
+                      rml:reference "$.friends[*]" ;
                       rml:termType rml:IRI
                     ] ) ;
                     rml:gatherAs rdf:Bag
@@ -5772,8 +5772,8 @@
         A function, parameter, or output name without a prefix is a name of the <a href="https://w3id.org/rml/fnml/spec#builtin-functions">built-in set of functions</a> of RML-FNML (prefix <code>rml-fn</code>):
         <code>toUpperCase</code> is <code>rml-fn:toUpperCase</code>, and <code>input</code> is <code>rml-fn:input</code>.
         When a parameter value gives several values for a record, the function is executed once for each value:
-        on a JSON array <code>friends</code>, <code>$(friends[*])</code> gives every element of the array, so the function is executed once per friend,
-        while <code>$(friends)</code> gives one value, the whole array, so the function is executed once with that array.
+        on a JSON array <code>friends</code>, <code>$($.friends[*])</code> gives every element of the array, so the function is executed once per friend,
+        while <code>$($.friends)</code> gives one value, the whole array, so the function is executed once with that array.
         In a YAML mapping with the key <code>value</code>, such as a subject or an object, the keys <code>function</code> and <code>parameters</code> can take the place of <code>value</code>.
         In the following example, the first name is written in upper case.
       </p>
@@ -5781,7 +5781,7 @@
       <p class="note">
         A processor passes the values of the parameters to the function as they are.
         It is up to the author of the mappings to use a function whose parameters fit these values:
-        for example, a function that expects a single string for <code>$(friends[*])</code>, and a function that expects a list for <code>$(friends)</code>.
+        for example, a function that expects a single string for <code>$($.friends[*])</code>, and a function that expects a list for <code>$($.friends)</code>.
       </p>
 
       <aside class="example" title="mapping with function on firstname">
@@ -6086,14 +6086,14 @@
             mappings:
               person:
                 sources: [data/person.json~jsonpath, $]
-                subjects: http://example.org/$(id)
+                subjects: http://example.org/$($.id)
                 predicateobjects:
                   - predicates: ex:domain
                     objects:
                       function: rml-fn:parseURL
                       return: rml-fn:domainOutput
                       parameters:
-                        - [rml-fn:input, $(homepage)]
+                        - [rmlfn:input, $($.homepage)]
           </pre>
         </div>
         <div id="tab112-2">
@@ -6108,15 +6108,15 @@
                 rml:referenceFormulation rml:JSONPath ;
                 rml:iterator "$"
               ] ;
-              rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+              rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
               rml:predicateObjectMap [
                 rml:predicate ex:domain ;
                 rml:objectMap [
                   rml:functionExecution [
                     rml:function rml-fn:parseURL ;
                     rml:input [
-                      rml:parameter rml-fn:input ;
-                      rml:inputValueMap [ rml:reference "homepage" ]
+                      rml:parameter rmlfn:input ;
+                      rml:inputValueMap [ rml:reference "$.homepage" ]
                     ]
                   ] ;
                   rml:return rml-fn:domainOutput
@@ -6156,13 +6156,13 @@
             mappings:
               person:
                 sources: [data/person.json~jsonpath, $]
-                subjects: http://example.org/$(id)
+                subjects: http://example.org/$($.id)
                 predicateobjects:
                   - predicates: ex:domain
                     objects:
                       function: [parseURL, domainOutput]
                       parameters:
-                        - [input, $(homepage)]
+                        - [input, $($.homepage)]
           </pre>
         </div>
         <div id="tab117-2">
@@ -6177,15 +6177,15 @@
                 rml:referenceFormulation rml:JSONPath ;
                 rml:iterator "$"
               ] ;
-              rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+              rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
               rml:predicateObjectMap [
                 rml:predicate ex:domain ;
                 rml:objectMap [
                   rml:functionExecution [
                     rml:function rml-fn:parseURL ;
                     rml:input [
-                      rml:parameter rml-fn:input ;
-                      rml:inputValueMap [ rml:reference "homepage" ]
+                      rml:parameter rmlfn:input ;
+                      rml:inputValueMap [ rml:reference "$.homepage" ]
                     ]
                   ] ;
                   rml:return rml-fn:domainOutput
@@ -6790,9 +6790,9 @@
                     security: none
                     referenceFormulation: jsonpath
                     iterator: $.station[*]
-                  subjects: http://example.org/station/$(id)
+                  subjects: http://example.org/station/$($.id)
                   predicateobjects:
-                    - [schema:name, $(name)]
+                    - [schema:name, $($.name)]
             </pre>
           </div>
           <div id="tab3w-2">
@@ -6803,10 +6803,10 @@
                   rml:referenceFormulation rml:JSONPath ;
                   rml:iterator "$.station[*]"
                 ] ;
-                rml:subjectMap [ rml:template "http://example.org/station/{id}" ] ;
+                rml:subjectMap [ rml:template "http://example.org/station/{$.id}" ] ;
                 rml:predicateObjectMap [
                   rml:predicate schema:name ;
-                  rml:objectMap [ rml:reference "name" ]
+                  rml:objectMap [ rml:reference "$.name" ]
                 ] .
 
               &lt;#wot_0&gt; a td:Thing ;
