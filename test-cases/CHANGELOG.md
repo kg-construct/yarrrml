@@ -11,6 +11,7 @@ Snapshot: [docs/20261210/](docs/20261210/).
 
 ### Added
 
+- A YAML number with an exponent, a trailing dot, or `.inf` (PO-025, PO-026, PO-027).
 - `nullValues` with a YAML null (`NULL` without quotes) adds no null value and gives a warning (DS-039).
 - A warning for an encoding that the serialization format of a target does not allow (TGT-048).
 - A warning for `mode: append` with JSON-LD (TGT-049).
@@ -21,6 +22,9 @@ Snapshot: [docs/20261210/](docs/20261210/).
 
 ### Changed
 
+- The lexical form of a YAML number is its text (spec PR #62): `1.50` gives `"1.50"^^xsd:double` (PO-016), and with `datatype: xsd:decimal` `"1.50"^^xsd:decimal` (PO-020).
+- The `void:Dataset` of the rules links to every triples map with `void:exampleResource` (EXT-007…EXT-014, spec example `author`; todo.csv row 41).
+- `tools/build_site.py` writes the web pages with LF line ends, also on Windows.
 - `nullValues: "NULL"` and `nullValue: "NULL"` are quoted, as YAML reads `NULL` without quotes as its null value (DS-020, DS-021, DS-022).
 - A function, parameter, or output name without a prefix is a name of the functions of RML-FNML, `rml-fn` (`http://w3id.org/rml/fn/`) (FN-010, FN-017).
 - A condition with only parameters, and the shortcut `[a, b]`, is `rml-fn:equals` with `rml-fn:param` and `rml-fn:compared`, without an explicit return (COND-005…COND-009).

@@ -447,7 +447,8 @@ def main():
     for name, text in (("yarrrml-compliance.html", compliance),
                        ("spec-examples.html", examples), ("rml-coverage.html", rml),
                        ("index.html", index_page(counts, n_examples, n_rml, n_rml_total))):
-        (out / name).write_text(text, encoding="utf-8")
+        # LF only: on Windows, write_text would add a CR before every LF, also after the CR of a case file in a CRLF checkout
+        (out / name).write_text(text, encoding="utf-8", newline="\n")
         print(f"{out / name}: {len(text) // 1024} KiB")
 
 
