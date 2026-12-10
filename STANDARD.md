@@ -51,7 +51,7 @@ Every edit of it follows the rules below.
    no other function, and no functions on its values; any other join condition is an error (Conformance).
    A join condition is only a `[subject expression, object expression]` pair: there is no long form (`function: equal` with parameters) and no `from` (`s`, `o`) (issue 19).
 8. **Only the functions of RML** (decided by Ben, issue 19):
-   every function is one of the functions of RML-FNML, `http://w3id.org/rml/fn/` (prefix `rml-fn`): its built-in functions (such as `rml-fn:equals` and `rml-fn:notEquals`) and the other functions proposed for it in `functions/rml-fn.ttl` of [kg-construct/rml-fnml#93](https://github.com/kg-construct/rml-fnml/pull/93);
+   every function is one of the functions of RML-FNML, `http://w3id.org/rml/fn/` (prefix `rml-fn`): those of its [built-in set of functions](https://w3id.org/rml/fnml/spec#builtin-functions): the functions for conditions (such as `rml-fn:equals` and `rml-fn:notEquals`) and the other functions (such as `rml-fn:toUpperCase`), whose FnO descriptions are in `functions/rml-fn.ttl` of rml-fnml, at their namespace;
    a function, parameter, or output name without a prefix is a name of `rml-fn`;
    a condition with only `parameters` (`equal`, with `str1` and `str2`) is `rml-fn:equals` with `rml-fn:param` and `rml-fn:compared`, several conditions are several `rml:condition`, a condition on an object is an `rml:condition` on the object map, and a condition on a predicate-object combination is an `rml:condition` on every predicate map.
    There is no one-line syntax of functions (`ex:fn(p = v)`).

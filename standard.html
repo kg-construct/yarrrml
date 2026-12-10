@@ -949,7 +949,7 @@
           in Turtle, or TriG when there are named graphs, with the prefixes below.
           A mapping that leaves out its sources reads the file <code>data/person.csv</code> of its Input tab,
           as if it had <code>sources: data/person.csv~csv</code>.
-          The functions of the examples are described with [[FnO]] in <a href="https://w3id.org/rml/fnml/spec">the functions of RML-FNML</a>, with the prefix <code>rml-fn</code>.
+          The functions of the examples are those of RML-FNML, with the prefix <code>rml-fn</code>: its <a href="https://w3id.org/rml/fnml/spec#builtin-functions">built-in set of functions</a> describes them, and their namespace <a href="http://w3id.org/rml/fn/">http://w3id.org/rml/fn/</a> gives their [[FnO]] descriptions.
         </p>
         <table class="values">
           <caption>Prefixes of the examples</caption>
@@ -5744,7 +5744,7 @@
       <p>
         A function is an expression (see <a href="#expressions">Expressions</a>): a YAML mapping with <code>function</code> and <code>parameters</code>.
         Its parameter values are expressions too.
-        A function, parameter, or output name without a prefix is a name of <a href="https://w3id.org/rml/fnml/spec">the functions of RML-FNML</a> (prefix <code>rml-fn</code>):
+        A function, parameter, or output name without a prefix is a name of the <a href="https://w3id.org/rml/fnml/spec#builtin-functions">built-in set of functions</a> of RML-FNML (prefix <code>rml-fn</code>):
         <code>toUpperCase</code> is <code>rml-fn:toUpperCase</code>, and <code>input</code> is <code>rml-fn:input</code>.
         When a parameter value gives several values for a record, the function is executed once for each value:
         on a JSON array <code>friends</code>, <code>$(friends[*])</code> gives every element of the array, so the function is executed once per friend,
