@@ -3,10 +3,10 @@ prefixes:
 mappings:
   person:
     sources: [data.json~jsonpath, "$[*]"]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     po:
       - predicates: ex:names
         objects:
-          gather: [$(first)]
+          gather: [$($.first)]
           gatherAs: list
           empty: true

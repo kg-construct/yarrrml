@@ -4,7 +4,7 @@ Spec: <https://w3id.org/yarrrml/spec#data-sources>
 
 ### Keys
 - [x] `access`, `referenceFormulation` — DS-001; missing `access`: error — DS-003
-- [x] `type`: `localfile` — DS-002; database systems `mysql` — DS-008, `postgresql` — DS-031
+- [x] `type`: `localfile` — DS-002; database types with their JDBC driver: `mysql` — DS-008, `postgresql` — DS-031, `mssql` — DS-040, `oracle` — DS-041, `db2` — DS-042; a type not in the table: no `d2rq:jdbcDriver`, a warning — DS-043
 - [x] `access` as YAML sequence: one triples map per value — DS-004
 - [x] `access` values with different reference formulations: error — DS-005
 - [x] `referenceFormulation`: `csv` — DS-001, `jsonpath` — DS-006, `xpath` — DS-007, `sql2008query` — DS-008, `sql2008table` — DS-009

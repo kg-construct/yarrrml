@@ -214,9 +214,19 @@ def main():
             except Exception as e:  # noqa: BLE001
                 problems.append(f"{case}: output does not parse: {str(e).splitlines()[0][:100]}")
 
+        conf = completions.get(case) or {}
+        # A mistake in the spec's example, corrected for the test case only: spec/ keeps the spec's own tabs.
+        fixed = []
+        for old, new, why in conf.get("fix", []):
+            if old not in yarrrml + rml:
+                problems.append(f"{case}: fix `{old}` not found: fixed in the spec?")
+                continue
+            yarrrml, rml = yarrrml.replace(old, new), rml.replace(old, new)
+            fixed.append(f"Corrected `{old}` to `{new}` in the example of the spec: {why}.")
         complete = is_complete_yarrrml(yarrrml)
         try:
-            notes, limit = write_case(d, case, yarrrml, rml, output, prefixes, completions.get(case) or {}, a.burp, problems)
+            notes, limit = write_case(d, case, yarrrml, rml, output, prefixes, conf, a.burp, problems)
+            notes = fixed + notes
         except ValueError as e:
             problems.append(f"{case}: {e}")
             notes, limit = [], None

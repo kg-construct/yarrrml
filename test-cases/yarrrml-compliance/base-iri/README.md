@@ -14,8 +14,9 @@ Spec: <https://w3id.org/yarrrml/spec#base-iri>
 - [x] several subjects: `person_0`, `person_1` — BASE-008
 - [x] sources × subjects numbered sources first, then subjects per source — BASE-009
 - [x] inverse predicates: `person_inverse_0` — BASE-010
-- [ ] inverse predicates on several predicate-object combinations: numbering is ambiguous in the spec (do combinations without inverse predicates count?)
-- [x] source under a key: `<#person-source>` — BASE-011
+- [x] inverse predicates numbered per object: a combination without inverse predicates is skipped — BASE-020; two objects — BASE-021; two combinations — BASE-022
+- [x] inverse predicates, one triples map per source and subject: join with a mapping with two sources — BASE-023, with two subjects — BASE-025; mapping with two sources — BASE-024; join from a mapping with two sources to one triples map (no second number) — BASE-026
+- [x] source under a key: `<#person-source>` — BASE-011; with several `access` values: `<#person-source_0>`, `<#person-source_1>` — BASE-027
 - [x] target under a key: `<#person-target>` — BASE-012
 - [x] view under a key: `<#person-view>` — BASE-013
 - [x] characters outside `iunreserved` percent-encoded as UTF-8 — BASE-014

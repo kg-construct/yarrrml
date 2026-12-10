@@ -25,13 +25,14 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 - [x] long form `predicates`/`objects` — PO-001; several predicates and objects — PO-002; several combinations — PO-003
 - [x] object literal by default, explicit `rml:Literal` for a template — PO-004
 - [x] `~iri` — PO-005, `type: iri` — PO-006, `~blank` — PO-007, `type: blank` without value — PO-008; `~blank` with a constant value: error — PO-024
+- [x] other IRI term types: `type: unsafeiri` — PO-029, `~unsafeiri` — PO-030, `type: uri` — PO-031, `~uri` — PO-032, `type: unsafeuri` — PO-033, `~unsafeuri` — PO-034
 - [x] object of `rdf:type` is an IRI: `a` — PO-009, `rdf:type` — PO-010, other prefix — PO-011, full IRI — PO-012
 - [x] `~literal` — PO-013, `type: literal` — PO-014 on the object of `rdf:type`
 - [x] YAML numbers and booleans: integer — PO-015, fraction — PO-016, boolean — PO-017, quoted — PO-018, long form — PO-019
 - [ ] exponent (`1e3`): lexical form not defined (todo.csv)
 - [x] `"1.5"` with `xsd:decimal` — PO-020
 - [x] `inversepredicates` — PO-021 (and BASE-010); literal object: error — PO-022; blank-node subject with value — PO-023
-- [ ] blank-node subject without value with an inverse predicate: error or not? (todo.csv)
+- [x] inverse predicate in a mapping whose subjects are blank nodes without a value (no subjects): error — PO-028
 
 ### Datatypes (`#datatypes`)
 - [x] `datatype` — DT-001; `[p, o, datatype]` — DT-002; object `[o, datatype]` — DT-003
@@ -73,6 +74,7 @@ Spec: <https://w3id.org/yarrrml/spec#mappings>
 ### Targets (`#targets-0`)
 - [x] on subjects — BASE-012; predicates — TERMT-001; objects — TERMT-002; graphs — TERMT-003; datatypes — TERMT-004; languages — TERMT-005
 - [x] inline long form — TERMT-006; inline short form — TERMT-007; several — TERMT-008; name and inline — TERMT-009
+- [x] YAML sequence of strings without `~` that are no names: one target in the short form — TERMT-011; with `~`: several targets — TERMT-012
 - [x] undefined target: error — TERMT-010
 
 ### Not checked by BURP

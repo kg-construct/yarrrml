@@ -3,8 +3,8 @@ ruleBase: http://example.org/rules/
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)
   project:
     base: http://example.org/projects/
     sources: [data/project.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)

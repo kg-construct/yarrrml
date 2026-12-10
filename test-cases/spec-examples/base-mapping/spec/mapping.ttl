@@ -11,7 +11,7 @@
     rml:iterator "$"
   ] ;
   rml:baseIRI <http://example.org/people/> ;
-  rml:subjectMap [ rml:reference "id" ] .
+  rml:subjectMap [ rml:reference "$.id" ] .
 
 <http://example.org/rules/#project> a rml:TriplesMap ;
   rml:logicalSource [
@@ -24,4 +24,4 @@
     rml:iterator "$"
   ] ;
   rml:baseIRI <http://example.org/projects/> ;
-  rml:subjectMap [ rml:reference "id" ] .
+  rml:subjectMap [ rml:reference "$.id" ] .

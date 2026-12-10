@@ -1,7 +1,7 @@
 @prefix rml: <http://w3id.org/rml/> .
 @prefix rml-fn: <http://w3id.org/rml/fn/> .
 
-<#type> a rml:TriplesMap ;
+<#person> a rml:TriplesMap ;
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;
@@ -12,10 +12,10 @@
   ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:functionMap [ rml:constant rml-fn:schema ] ;
+      rml:functionMap [ rml:constant rml-fn:toUpperCaseURL ] ;
       rml:input [
         rml:parameterMap [ rml:constant rml-fn:input ] ;
-        rml:inputValueMap [ rml:reference "type" ]
+        rml:inputValueMap [ rml:reference "url" ]
       ]
     ]
   ] .

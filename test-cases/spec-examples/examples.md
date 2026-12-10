@@ -1,10 +1,11 @@
 # Spec examples
 
-Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `903de99ec7b05148e800ff740366314904228579`.
+Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `d076db57e8a79cbda35c12965333ff9390fc5440`.
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |
 | Introduction | [overview](overview/) | a mapping and its rules | ✓ | ✓ | ✓ |
+| Base IRI > IRIs of the generated rules | [base-inverse](base-inverse/) | names of the triples maps for inverse predicates | ✓ |  |  |
 | Base IRI | [base-mapping](base-mapping/) | base IRIs | ✓ |  |  |
 | Prefixes and namespaces | [custom-prefixes](custom-prefixes/) | custom prefixes | ✓ | ✓ | ✓ |
 | Prefixes and namespaces | [override-prefix](override-prefix/) | overriding a predefined prefix | ✓ | ✓ | ✓ |
@@ -83,4 +84,4 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `903de99ec7b05148e800f
 | Conditions | [cond-object](cond-object/) | mapping with condition on an object | ✓ | ✓ | ✓ |
 | Extensions > SPARQL endpoints | [sparql-target](sparql-target/) | mapping with SPARQL endpoint as target | ✓ |  |  |
 | Extensions > Web of Things > Example | [wot](wot/) | mapping with a Web API as source (WoT) | ✓ |  |  |
-| Extensions > Authors | [author](author/) | authors |  |  |  |
+| Extensions > Authors | [author](author/) | authors | ✓ |  |  |

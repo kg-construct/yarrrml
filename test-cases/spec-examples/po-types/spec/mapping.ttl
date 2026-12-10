@@ -14,25 +14,25 @@
     rml:iterator "$"
   ] ;
   rml:subjectMap [
-    rml:template "http://example.org/{id}" ;
+    rml:template "http://example.org/{$.id}" ;
     rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:predicate ex:page ;
     rml:objectMap [
-      rml:template "http://example.org/{id}" ;
+      rml:template "http://example.org/{$.id}" ;
       rml:termType rml:Literal
     ]
   ], [
     rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:template "http://example.org/{id}" ]
+    rml:objectMap [ rml:template "http://example.org/{$.id}" ]
   ], [
     rml:predicate ex:active ;
     rml:object "true"^^xsd:boolean
   ], [
     rml:predicate ex:address ;
     rml:objectMap [
-      rml:reference "address_id" ;
+      rml:reference "$.address_id" ;
       rml:termType rml:BlankNode
     ]
   ] .

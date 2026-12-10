@@ -11,6 +11,6 @@
     rml:iterator "$"
   ] ;
   rml:subjectMap [
-    rml:reference "id" ;
+    rml:reference "$.id" ;
     rml:termType rml:BlankNode
   ] .

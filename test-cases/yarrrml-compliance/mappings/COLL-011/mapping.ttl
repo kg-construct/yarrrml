@@ -11,11 +11,11 @@
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator "$[*]"
   ] ;
-  rml:subjectMap [ rml:template "http://example.org/{id}" ] ;
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant <http://example.org/names> ] ;
     rml:objectMap [
-      rml:gather ( [ rml:reference "first" ] ) ;
+      rml:gather ( [ rml:reference "$.first" ] ) ;
       rml:gatherAs rdf:List ;
       rml:allowEmptyListAndContainer true
     ]

@@ -9,6 +9,6 @@ mappings:
         - type: none
       referenceFormulation: jsonpath
       iterator: $.station[*]
-    subjects: http://example.org/station/$(id)
+    subjects: http://example.org/station/$($.id)
     po:
-      - [schema:name, $(name)]
+      - [schema:name, $($.name)]

@@ -38,7 +38,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/903de99ec7b05148e800ff740366314904228579"><code>903de99</code></a> (2026-12-08) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
+<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440"><code>d076db5</code></a> (2026-12-10) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
 <section id="sotd"></section>
 <section id="ex-introduction"><h2>Introduction</h2><section class="case" id="YARRRMLTC-EX-overview"><h3>YARRRMLTC-EX-overview</h3><dl class="case-meta"><dt>Title</dt><dd>a mapping and its rules</dd><dt>Description</dt><dd>The example <code>example-overview</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#introduction">Introduction , example `example-overview`</a></dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-overview-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-overview-rml">RML</a></li><li><a href="#YARRRMLTC-EX-overview-input">Input</a></li><li><a href="#YARRRMLTC-EX-overview-output">Output</a></li><li><a href="#YARRRMLTC-EX-overview-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-overview-yarrrml"><pre>mappings:
   person:
@@ -109,16 +109,359 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 
 &lt;http://example.org/person/2&gt; a foaf:Person ;
   foaf:name &quot;Bob&quot; .
+</pre></div></div></section></section><section id="ex-base-iri-iris-of-the-generated-rules"><h2>Base IRI &gt; IRIs of the generated rules</h2><section class="case" id="YARRRMLTC-EX-base-inverse"><h3>YARRRMLTC-EX-base-inverse</h3><dl class="case-meta"><dt>Title</dt><dd>names of the triples maps for inverse predicates</dd><dt>Description</dt><dd>The example <code>example-base-inverse</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#base-iri-rules">Base IRI &gt; IRIs of the generated rules , example `example-base-inverse`</a></dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the inputs <code>data/person.csv</code>, <code>data/project.csv</code> and <code>data/old-project.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-base-inverse-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-base-inverse-rml">RML</a></li><li><a href="#YARRRMLTC-EX-base-inverse-input">Input</a></li><li><a href="#YARRRMLTC-EX-base-inverse-output">Output</a></li><li><a href="#YARRRMLTC-EX-base-inverse-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-base-inverse-yarrrml"><pre>prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+    predicateobjects:
+      - [foaf:name, $(name)]
+      - predicates: foaf:knows
+        inversepredicates: ex:knownBy
+        objects: [$(friend)~iri, $(colleague)~iri]
+      - predicates: ex:worksOn
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(id)]
+  project:
+    sources:
+      - data/project.csv~csv
+      - data/old-project.csv~csv
+    subjects: http://example.org/project/$(id)
+</pre></div><div id="YARRRMLTC-EX-base-inverse-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix ex: &lt;http://example.org/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:worksOn ] ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#project_0&gt; ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference &quot;projectID&quot; ] ;
+        rml:parentMap [ rml:reference &quot;id&quot; ]
+      ]
+    ], [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#project_1&gt; ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference &quot;projectID&quot; ] ;
+        rml:parentMap [ rml:reference &quot;id&quot; ]
+      ]
+    ]
+  ], [
+    rml:predicateMap [ rml:constant foaf:knows ] ;
+    rml:objectMap [
+      rml:reference &quot;colleague&quot; ;
+      rml:termType rml:IRI
+    ], [
+      rml:reference &quot;friend&quot; ;
+      rml:termType rml:IRI
+    ]
+  ], [
+    rml:predicateMap [ rml:constant foaf:name ] ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ] .
+
+&lt;#project_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] .
+
+&lt;#project_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/old-project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] .
+
+&lt;#person_inverse_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:reference &quot;friend&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:knownBy ] ;
+    rml:objectMap [ rml:template &quot;http://example.org/person/{id}&quot; ]
+  ] .
+
+&lt;#person_inverse_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:reference &quot;colleague&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:knownBy ] ;
+    rml:objectMap [ rml:template &quot;http://example.org/person/{id}&quot; ]
+  ] .
+
+&lt;#person_inverse_2_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:hasMember ] ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#person&gt; ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference &quot;id&quot; ] ;
+        rml:parentMap [ rml:reference &quot;projectID&quot; ]
+      ]
+    ]
+  ] .
+
+&lt;#person_inverse_2_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/old-project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant ex:hasMember ] ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#person&gt; ;
+      rml:joinCondition [
+        rml:childMap [ rml:reference &quot;id&quot; ] ;
+        rml:parentMap [ rml:reference &quot;projectID&quot; ]
+      ]
+    ]
+  ] .
+</pre></div><div id="YARRRMLTC-EX-base-inverse-input"><p class="input-file"><code>data/old-project.csv</code></p><pre>id
+p2
+</pre><p class="input-file"><code>data/person.csv</code></p><pre>id,name,friend,colleague,projectID
+1,Alice,http://example.org/person/2,http://example.org/person/3,p1
+2,Bob,http://example.org/person/1,http://example.org/person/3,p2
+</pre><p class="input-file"><code>data/project.csv</code></p><pre>id
+p1
+</pre></div><div id="YARRRMLTC-EX-base-inverse-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/person/2&gt; .
+&lt;http://example.org/person/1&gt; &lt;http://example.org/worksOn&gt; &lt;http://example.org/project/p1&gt; .
+&lt;http://example.org/person/1&gt; &lt;http://xmlns.com/foaf/0.1/knows&gt; &lt;http://example.org/person/2&gt; .
+&lt;http://example.org/person/1&gt; &lt;http://xmlns.com/foaf/0.1/knows&gt; &lt;http://example.org/person/3&gt; .
+&lt;http://example.org/person/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Alice&quot; .
+&lt;http://example.org/person/2&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/person/1&gt; .
+&lt;http://example.org/person/2&gt; &lt;http://example.org/worksOn&gt; &lt;http://example.org/project/p2&gt; .
+&lt;http://example.org/person/2&gt; &lt;http://xmlns.com/foaf/0.1/knows&gt; &lt;http://example.org/person/1&gt; .
+&lt;http://example.org/person/2&gt; &lt;http://xmlns.com/foaf/0.1/knows&gt; &lt;http://example.org/person/3&gt; .
+&lt;http://example.org/person/2&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
+&lt;http://example.org/person/3&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/person/1&gt; .
+&lt;http://example.org/person/3&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/person/2&gt; .
+&lt;http://example.org/project/p1&gt; &lt;http://example.org/hasMember&gt; &lt;http://example.org/person/1&gt; .
+&lt;http://example.org/project/p2&gt; &lt;http://example.org/hasMember&gt; &lt;http://example.org/person/2&gt; .
+</pre></div><div id="YARRRMLTC-EX-base-inverse-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+    predicateobjects:
+      - [foaf:name, $(name)]
+      - predicates: foaf:knows
+        inversepredicates: ex:knownBy
+        objects: [$(friend)~iri, $(colleague)~iri]
+      - predicates: ex:worksOn
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(id)]
+  project:
+    sources:
+      - data/project.csv~csv
+      - data/old-project.csv~csv
+    subjects: http://example.org/project/$(id)
+</pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
+@prefix ex: &lt;http://example.org/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicate foaf:name ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ], [
+    rml:predicate foaf:knows ;
+    rml:objectMap [
+      rml:reference &quot;friend&quot; ;
+      rml:termType rml:IRI
+    ], [
+      rml:reference &quot;colleague&quot; ;
+      rml:termType rml:IRI
+    ]
+  ], [
+    rml:predicate ex:worksOn ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#project_0&gt; ;
+      rml:joinCondition [
+        rml:child &quot;projectID&quot; ;
+        rml:parent &quot;id&quot;
+      ]
+    ], [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#project_1&gt; ;
+      rml:joinCondition [
+        rml:child &quot;projectID&quot; ;
+        rml:parent &quot;id&quot;
+      ]
+    ]
+  ] .
+
+&lt;#project_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] .
+
+&lt;#project_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/old-project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] .
+
+&lt;#person_inverse_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:reference &quot;friend&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:knownBy ;
+    rml:objectMap [ rml:template &quot;http://example.org/person/{id}&quot; ]
+  ] .
+
+&lt;#person_inverse_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:reference &quot;colleague&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:knownBy ;
+    rml:objectMap [ rml:template &quot;http://example.org/person/{id}&quot; ]
+  ] .
+
+&lt;#person_inverse_2_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:hasMember ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#person&gt; ;
+      rml:joinCondition [
+        rml:parent &quot;projectID&quot; ;
+        rml:child &quot;id&quot;
+      ]
+    ]
+  ] .
+
+&lt;#person_inverse_2_1&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/old-project.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/project/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:hasMember ;
+    rml:objectMap [
+      a rml:RefObjectMap ;
+      rml:parentTriplesMap &lt;#person&gt; ;
+      rml:joinCondition [
+        rml:parent &quot;projectID&quot; ;
+        rml:child &quot;id&quot;
+      ]
+    ]
+  ] .
 </pre></div></div></section></section><section id="ex-base-iri"><h2>Base IRI</h2><section class="case" id="YARRRMLTC-EX-base-mapping"><h3>YARRRMLTC-EX-base-mapping</h3><dl class="case-meta"><dt>Title</dt><dd>base IRIs</dd><dt>Description</dt><dd>The example <code>example-base-mapping</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#base-iri">Base IRI , example `example-base-mapping`</a></dd><dt>Note</dt><dd>Added the inputs <code>data/person.json</code> and <code>data/project.json</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-base-mapping-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-base-mapping-rml">RML</a></li><li><a href="#YARRRMLTC-EX-base-mapping-input">Input</a></li><li><a href="#YARRRMLTC-EX-base-mapping-output">Output</a></li><li><a href="#YARRRMLTC-EX-base-mapping-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-base-mapping-yarrrml"><pre>base: http://example.org/people/
 ruleBase: http://example.org/rules/
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)
   project:
     base: http://example.org/projects/
     sources: [data/project.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)
 </pre></div><div id="YARRRMLTC-EX-base-mapping-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
 &lt;http://example.org/rules/#person&gt; a rml:TriplesMap ;
@@ -132,7 +475,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:baseIRI &lt;http://example.org/people/&gt; ;
-  rml:subjectMap [ rml:reference &quot;id&quot; ] .
+  rml:subjectMap [ rml:reference &quot;$.id&quot; ] .
 
 &lt;http://example.org/rules/#project&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -145,7 +488,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:baseIRI &lt;http://example.org/projects/&gt; ;
-  rml:subjectMap [ rml:reference &quot;id&quot; ] .
+  rml:subjectMap [ rml:reference &quot;$.id&quot; ] .
 </pre></div><div id="YARRRMLTC-EX-base-mapping-input"><p class="input-file"><code>data/person.json</code></p><pre>{&quot;id&quot;: &quot;alice&quot;}
 </pre><p class="input-file"><code>data/project.json</code></p><pre>{&quot;id&quot;: &quot;p1&quot;}
 </pre></div><div id="YARRRMLTC-EX-base-mapping-output"><p class="file-note">(empty)</p></div><div id="YARRRMLTC-EX-base-mapping-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>base: http://example.org/people/
@@ -153,11 +496,11 @@ ruleBase: http://example.org/rules/
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)
   project:
     base: http://example.org/projects/
     sources: [data/project.json~jsonpath, $]
-    subjects: $(id)
+    subjects: $($.id)
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
 &lt;http://example.org/rules/#person&gt; a rml:TriplesMap ;
@@ -171,7 +514,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:baseIRI &lt;http://example.org/people/&gt; ;
-  rml:subjectMap [ rml:reference &quot;id&quot; ] .
+  rml:subjectMap [ rml:reference &quot;$.id&quot; ] .
 
 &lt;http://example.org/rules/#project&gt; a rml:TriplesMap ;
   rml:logicalSource [
@@ -184,7 +527,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:baseIRI &lt;http://example.org/projects/&gt; ;
-  rml:subjectMap [ rml:reference &quot;id&quot; ] .
+  rml:subjectMap [ rml:reference &quot;$.id&quot; ] .
 </pre></div></div></section></section><section id="ex-prefixes-and-namespaces"><h2>Prefixes and namespaces</h2><section class="case" id="YARRRMLTC-EX-custom-prefixes"><h3>YARRRMLTC-EX-custom-prefixes</h3><dl class="case-meta"><dt>Title</dt><dd>custom prefixes</dd><dt>Description</dt><dd>The example <code>example-custom-prefixes</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#prefixes-and-namespaces">Prefixes and namespaces , example `example-custom-prefixes`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-custom-prefixes-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-custom-prefixes-rml">RML</a></li><li><a href="#YARRRMLTC-EX-custom-prefixes-input">Input</a></li><li><a href="#YARRRMLTC-EX-custom-prefixes-output">Output</a></li><li><a href="#YARRRMLTC-EX-custom-prefixes-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-custom-prefixes-yarrrml"><pre>prefixes:
   ex: http://example.org/
   test: http://www.test.com/
@@ -1972,7 +2315,7 @@ mappings:
   person:
     sources: [data/person.json~jsonpath, $]
     subjects:
-      value: $(id)
+      value: $($.id)
       type: blank
 </pre></div><div id="YARRRMLTC-EX-subject-blank-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
@@ -1987,7 +2330,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:subjectMap [
-    rml:reference &quot;id&quot; ;
+    rml:reference &quot;$.id&quot; ;
     rml:termType rml:BlankNode
   ] .
 </pre></div><div id="YARRRMLTC-EX-subject-blank-input"><p class="input-file"><code>data/person.json</code></p><pre>{&quot;id&quot;: &quot;1&quot;, &quot;name&quot;: &quot;Alice&quot;}
@@ -1995,7 +2338,7 @@ mappings:
   person:
     sources: [data/person.json~jsonpath, $]
     subjects:
-      value: $(id)
+      value: $($.id)
       type: blank
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
@@ -2010,7 +2353,7 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:subjectMap [
-    rml:reference &quot;id&quot; ;
+    rml:reference &quot;$.id&quot; ;
     rml:termType rml:BlankNode
   ] .
 </pre></div></div></section></section><section id="ex-mappings-predicates-and-objects"><h2>Mappings &gt; Predicates and objects</h2><section class="case" id="YARRRMLTC-EX-po"><h3>YARRRMLTC-EX-po</h3><dl class="case-meta"><dt>Title</dt><dd>mapping with one predicate and object</dd><dt>Description</dt><dd>The example <code>example-po</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">Mappings &gt; Predicates and objects , example `example-po`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-po-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-po-rml">RML</a></li><li><a href="#YARRRMLTC-EX-po-input">Input</a></li><li><a href="#YARRRMLTC-EX-po-output">Output</a></li><li><a href="#YARRRMLTC-EX-po-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-po-yarrrml"><pre>mappings:
@@ -2340,15 +2683,15 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/knows&gt; &lt;http://example.org/person/2&gt;
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - [a, foaf:Person]
-      - [ex:page, ex:$(id)]
-      - [foaf:homepage, ex:$(id)~iri]
+      - [ex:page, ex:$($.id)]
+      - [foaf:homepage, ex:$($.id)~iri]
       - [ex:active, true]
       - predicates: ex:address
         objects:
-          value: $(address_id)
+          value: $($.address_id)
           type: blank
 </pre></div><div id="YARRRMLTC-EX-po-types-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
@@ -2366,25 +2709,25 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:active ] ;
     rml:objectMap [ rml:constant &quot;true&quot;^^xsd:boolean ]
   ], [
     rml:predicateMap [ rml:constant ex:address ] ;
     rml:objectMap [
-      rml:reference &quot;address_id&quot; ;
+      rml:reference &quot;$.address_id&quot; ;
       rml:termType rml:BlankNode
     ]
   ], [
     rml:predicateMap [ rml:constant ex:page ] ;
     rml:objectMap [
-      rml:template &quot;http://example.org/{id}&quot; ;
+      rml:template &quot;http://example.org/{$.id}&quot; ;
       rml:termType rml:Literal
     ]
   ], [
     rml:predicateMap [ rml:constant foaf:homepage ] ;
-    rml:objectMap [ rml:template &quot;http://example.org/{id}&quot; ]
+    rml:objectMap [ rml:template &quot;http://example.org/{$.id}&quot; ]
   ], [
     rml:predicateMap [ rml:constant rdf:type ] ;
     rml:objectMap [ rml:constant foaf:Person ]
@@ -2401,15 +2744,15 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-po-types-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - [a, foaf:Person]
-      - [ex:page, ex:$(id)]
-      - [foaf:homepage, ex:$(id)~iri]
+      - [ex:page, ex:$($.id)]
+      - [foaf:homepage, ex:$($.id)~iri]
       - [ex:active, true]
       - predicates: ex:address
         objects:
-          value: $(address_id)
+          value: $($.address_id)
           type: blank
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
@@ -2427,25 +2770,25 @@ mappings:
     rml:iterator &quot;$&quot;
   ] ;
   rml:subjectMap [
-    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:template &quot;http://example.org/{$.id}&quot; ;
     rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:predicate ex:page ;
     rml:objectMap [
-      rml:template &quot;http://example.org/{id}&quot; ;
+      rml:template &quot;http://example.org/{$.id}&quot; ;
       rml:termType rml:Literal
     ]
   ], [
     rml:predicate foaf:homepage ;
-    rml:objectMap [ rml:template &quot;http://example.org/{id}&quot; ]
+    rml:objectMap [ rml:template &quot;http://example.org/{$.id}&quot; ]
   ], [
     rml:predicate ex:active ;
     rml:object &quot;true&quot;^^xsd:boolean
   ], [
     rml:predicate ex:address ;
     rml:objectMap [
-      rml:reference &quot;address_id&quot; ;
+      rml:reference &quot;$.address_id&quot; ;
       rml:termType rml:BlankNode
     ]
   ] .
@@ -3120,12 +3463,12 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Jones&quot;@nl .
 </pre></div></div></section><section class="case" id="YARRRMLTC-EX-lang-map"><h3>YARRRMLTC-EX-lang-map</h3><dl class="case-meta"><dt>Title</dt><dd>mapping with the language tag from the data</dd><dt>Description</dt><dd>The example <code>example-lang-map</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#languages">Mappings &gt; Languages , example `example-lang-map`</a></dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-lang-map-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-lang-map-rml">RML</a></li><li><a href="#YARRRMLTC-EX-lang-map-input">Input</a></li><li><a href="#YARRRMLTC-EX-lang-map-output">Output</a></li><li><a href="#YARRRMLTC-EX-lang-map-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-lang-map-yarrrml"><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: foaf:name
         objects:
-          value: $(name)
-          language: $(lang)
+          value: $($.name)
+          language: $($.lang)
 </pre></div><div id="YARRRMLTC-EX-lang-map-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 
@@ -3139,12 +3482,12 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Jones&quot;@nl .
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant foaf:name ] ;
     rml:objectMap [
-      rml:reference &quot;name&quot; ;
-      rml:languageMap [ rml:reference &quot;lang&quot; ]
+      rml:reference &quot;$.name&quot; ;
+      rml:languageMap [ rml:reference &quot;$.lang&quot; ]
     ]
   ] .
 </pre></div><div id="YARRRMLTC-EX-lang-map-input"><p class="input-file"><code>data/person.json</code></p><pre>{
@@ -3156,12 +3499,12 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Jones&quot;@nl .
 </pre></div><div id="YARRRMLTC-EX-lang-map-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: foaf:name
         objects:
-          value: $(name)
-          language: $(lang)
+          value: $($.name)
+          language: $($.lang)
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 
@@ -3175,12 +3518,12 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Jones&quot;@nl .
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate foaf:name ;
     rml:objectMap [
-      rml:reference &quot;name&quot; ;
-      rml:languageMap [ rml:reference &quot;lang&quot; ]
+      rml:reference &quot;$.name&quot; ;
+      rml:languageMap [ rml:reference &quot;$.lang&quot; ]
     ]
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
@@ -4565,15 +4908,15 @@ _:b2 {
 mappings:
   person:
     sources: [data/person.json~jsonpath, &quot;$.people[*]&quot;]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:names
         objects:
-          gather: [$(firstname), $(lastname)]
+          gather: [$($.firstname), $($.lastname)]
           gatherAs: list
       - predicates: ex:knows
         objects:
-          gather: $(friends[*])~iri
+          gather: $($.friends[*])~iri
           gatherAs: bag
 </pre></div><div id="YARRRMLTC-EX-collections-long-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
@@ -4589,12 +4932,12 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.people[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:knows ] ;
     rml:objectMap [
       rml:gather ( [
-        rml:reference &quot;friends[*]&quot; ;
+        rml:reference &quot;$.friends[*]&quot; ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
@@ -4602,7 +4945,7 @@ mappings:
   ], [
     rml:predicateMap [ rml:constant ex:names ] ;
     rml:objectMap [
-      rml:gather ( [ rml:reference &quot;firstname&quot; ] [ rml:reference &quot;lastname&quot; ] ) ;
+      rml:gather ( [ rml:reference &quot;$.firstname&quot; ] [ rml:reference &quot;$.lastname&quot; ] ) ;
       rml:gatherAs rdf:List
     ]
   ] .
@@ -4647,15 +4990,15 @@ _:b5 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www.w3.o
 </pre></div><div id="YARRRMLTC-EX-collections-long-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, &quot;$.people[*]&quot;]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:names
         objects:
-          gather: [$(firstname), $(lastname)]
+          gather: [$($.firstname), $($.lastname)]
           gatherAs: list
       - predicates: ex:knows
         objects:
-          gather: $(friends[*])~iri
+          gather: $($.friends[*])~iri
           gatherAs: bag
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
@@ -4671,18 +5014,18 @@ _:b5 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www.w3.o
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.people[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate ex:names ;
     rml:objectMap [
-      rml:gather ( [ rml:reference &quot;firstname&quot; ] [ rml:reference &quot;lastname&quot; ] ) ;
+      rml:gather ( [ rml:reference &quot;$.firstname&quot; ] [ rml:reference &quot;$.lastname&quot; ] ) ;
       rml:gatherAs rdf:List
     ]
   ], [
     rml:predicate ex:knows ;
     rml:objectMap [
       rml:gather ( [
-        rml:reference &quot;friends[*]&quot; ;
+        rml:reference &quot;$.friends[*]&quot; ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
@@ -4703,14 +5046,14 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
 mappings:
   person:
     sources: [data/person.json~jsonpath, &quot;$.people[*]&quot;]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:names
         objects:
-          list: [$(firstname), $(lastname)]
+          list: [$($.firstname), $($.lastname)]
       - predicates: ex:knows
         objects:
-          bag: $(friends[*])~iri
+          bag: $($.friends[*])~iri
 </pre></div><div id="YARRRMLTC-EX-collections-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
@@ -4725,12 +5068,12 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.people[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:knows ] ;
     rml:objectMap [
       rml:gather ( [
-        rml:reference &quot;friends[*]&quot; ;
+        rml:reference &quot;$.friends[*]&quot; ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
@@ -4738,7 +5081,7 @@ mappings:
   ], [
     rml:predicateMap [ rml:constant ex:names ] ;
     rml:objectMap [
-      rml:gather ( [ rml:reference &quot;firstname&quot; ] [ rml:reference &quot;lastname&quot; ] ) ;
+      rml:gather ( [ rml:reference &quot;$.firstname&quot; ] [ rml:reference &quot;$.lastname&quot; ] ) ;
       rml:gatherAs rdf:List
     ]
   ] .
@@ -4783,14 +5126,14 @@ _:b5 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www.w3.o
 </pre></div><div id="YARRRMLTC-EX-collections-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, &quot;$.people[*]&quot;]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:names
         objects:
-          list: [$(firstname), $(lastname)]
+          list: [$($.firstname), $($.lastname)]
       - predicates: ex:knows
         objects:
-          bag: $(friends[*])~iri
+          bag: $($.friends[*])~iri
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
@@ -4805,18 +5148,18 @@ _:b5 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#rest&gt; &lt;http://www.w3.o
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.people[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate ex:names ;
     rml:objectMap [
-      rml:gather ( [ rml:reference &quot;firstname&quot; ] [ rml:reference &quot;lastname&quot; ] ) ;
+      rml:gather ( [ rml:reference &quot;$.firstname&quot; ] [ rml:reference &quot;$.lastname&quot; ] ) ;
       rml:gatherAs rdf:List
     ]
   ], [
     rml:predicate ex:knows ;
     rml:objectMap [
       rml:gather ( [
-        rml:reference &quot;friends[*]&quot; ;
+        rml:reference &quot;$.friends[*]&quot; ;
         rml:termType rml:IRI
       ] ) ;
       rml:gatherAs rdf:Bag
@@ -5562,22 +5905,22 @@ Alice
 @prefix ex: &lt;http://example.org/&gt; .
 
 [] ex:firstNameLength &quot;5&quot;^^xsd:integer .
-</pre></div></div></section><section class="case" id="YARRRMLTC-EX-subject-fn"><h3>YARRRMLTC-EX-subject-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function on the subject</dd><dt>Description</dt><dd>The example <code>example-subject-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-subject-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>type</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>No output: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-subject-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-subject-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-subject-fn-yarrrml"><pre>prefixes:
+</pre></div></div></section><section class="case" id="YARRRMLTC-EX-subject-fn"><h3>YARRRMLTC-EX-subject-fn</h3><p><span class="badge unchecked" title="spec example: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with a function on the subject</dd><dt>Description</dt><dd>The example <code>example-subject-fn</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#functions">Functions , example `example-subject-fn`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the prefix <code>rml-fn</code> (<code>http://w3id.org/rml/fn/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>No output: BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-subject-fn-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-rml">RML</a></li><li><a href="#YARRRMLTC-EX-subject-fn-input">Input</a></li><li><a href="#YARRRMLTC-EX-subject-fn-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-subject-fn-yarrrml"><pre>prefixes:
   # Not in the spec: the prefix that the examples use without declaring it.
   rml-fn: http://w3id.org/rml/fn/
 
 mappings:
-  type:
+  person:
     # Not in the spec: the source that the example leaves out.
     sources: data/person.csv~csv
     subjects:
-      function: rml-fn:schema
+      function: rml-fn:toUpperCaseURL
       parameters:
-        - [rml-fn:input, $(type)]
+        - [rml-fn:input, $(url)]
 </pre></div><div id="YARRRMLTC-EX-subject-fn-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
-&lt;#type&gt; a rml:TriplesMap ;
+&lt;#person&gt; a rml:TriplesMap ;
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;
@@ -5588,32 +5931,32 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:functionMap [ rml:constant rml-fn:schema ] ;
+      rml:functionMap [ rml:constant rml-fn:toUpperCaseURL ] ;
       rml:input [
         rml:parameterMap [ rml:constant rml-fn:input ] ;
-        rml:inputValueMap [ rml:reference &quot;type&quot; ]
+        rml:inputValueMap [ rml:reference &quot;url&quot; ]
       ]
     ]
   ] .
-</pre></div><div id="YARRRMLTC-EX-subject-fn-input"><p class="input-file"><code>data/person.csv</code></p><pre>type
-type1
-type2
+</pre></div><div id="YARRRMLTC-EX-subject-fn-input"><p class="input-file"><code>data/person.csv</code></p><pre>url
+url1
+url2
 </pre></div><div id="YARRRMLTC-EX-subject-fn-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
-  type:
+  person:
     subjects:
-      function: rml-fn:schema
+      function: rml-fn:toUpperCaseURL
       parameters:
-        - [rml-fn:input, $(type)]
+        - [rml-fn:input, $(url)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
 
-&lt;#type&gt; a rml:TriplesMap ;
+&lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:functionExecution [
-      rml:function rml-fn:schema ;
+      rml:function rml-fn:toUpperCaseURL ;
       rml:input [
         rml:parameter rml-fn:input ;
-        rml:inputValueMap [ rml:reference &quot;type&quot; ]
+        rml:inputValueMap [ rml:reference &quot;url&quot; ]
       ]
     ]
   ] .
@@ -5730,14 +6073,14 @@ Tom &amp; Jerry
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:domain
         objects:
           function: rml-fn:parseURL
           return: rml-fn:domainOutput
           parameters:
-            - [rml-fn:input, $(homepage)]
+            - [rml-fn:input, $($.homepage)]
 </pre></div><div id="YARRRMLTC-EX-fn-return-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
@@ -5752,7 +6095,7 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:domain ] ;
     rml:objectMap [
@@ -5760,7 +6103,7 @@ mappings:
         rml:functionMap [ rml:constant rml-fn:parseURL ] ;
         rml:input [
           rml:parameterMap [ rml:constant rml-fn:input ] ;
-          rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
+          rml:inputValueMap [ rml:reference &quot;$.homepage&quot; ]
         ]
       ] ;
       rml:returnMap [ rml:constant rml-fn:domainOutput ]
@@ -5774,14 +6117,14 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-fn-return-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:domain
         objects:
           function: rml-fn:parseURL
           return: rml-fn:domainOutput
           parameters:
-            - [rml-fn:input, $(homepage)]
+            - [rml-fn:input, $($.homepage)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
@@ -5796,7 +6139,7 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate ex:domain ;
     rml:objectMap [
@@ -5804,7 +6147,7 @@ mappings:
         rml:function rml-fn:parseURL ;
         rml:input [
           rml:parameter rml-fn:input ;
-          rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
+          rml:inputValueMap [ rml:reference &quot;$.homepage&quot; ]
         ]
       ] ;
       rml:return rml-fn:domainOutput
@@ -5820,13 +6163,13 @@ ex:alice ex:domain &quot;alice.example.org&quot; .
 mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:domain
         objects:
           function: [parseURL, domainOutput]
           parameters:
-            - [input, $(homepage)]
+            - [input, $($.homepage)]
 </pre></div><div id="YARRRMLTC-EX-fn-return-sc-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
@@ -5841,7 +6184,7 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:domain ] ;
     rml:objectMap [
@@ -5849,7 +6192,7 @@ mappings:
         rml:functionMap [ rml:constant rml-fn:parseURL ] ;
         rml:input [
           rml:parameterMap [ rml:constant rml-fn:input ] ;
-          rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
+          rml:inputValueMap [ rml:reference &quot;$.homepage&quot; ]
         ]
       ] ;
       rml:returnMap [ rml:constant rml-fn:domainOutput ]
@@ -5863,13 +6206,13 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-fn-return-sc-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>mappings:
   person:
     sources: [data/person.json~jsonpath, $]
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)
     predicateobjects:
       - predicates: ex:domain
         objects:
           function: [parseURL, domainOutput]
           parameters:
-            - [input, $(homepage)]
+            - [input, $($.homepage)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
 @prefix rml-fn: &lt;http://w3id.org/rml/fn/&gt; .
@@ -5884,7 +6227,7 @@ mappings:
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate ex:domain ;
     rml:objectMap [
@@ -5892,7 +6235,7 @@ mappings:
         rml:function rml-fn:parseURL ;
         rml:input [
           rml:parameter rml-fn:input ;
-          rml:inputValueMap [ rml:reference &quot;homepage&quot; ]
+          rml:inputValueMap [ rml:reference &quot;$.homepage&quot; ]
         ]
       ] ;
       rml:return rml-fn:domainOutput
@@ -6337,9 +6680,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
       security: none
       referenceFormulation: jsonpath
       iterator: $.station[*]
-    subjects: http://example.org/station/$(id)
+    subjects: http://example.org/station/$($.id)
     predicateobjects:
-      - [schema:name, $(name)]
+      - [schema:name, $($.name)]
 </pre></div><div id="YARRRMLTC-EX-wot-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix schema: &lt;http://schema.org/&gt; .
 @prefix hctl: &lt;https://www.w3.org/2019/wot/hypermedia#&gt; .
@@ -6352,10 +6695,10 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.station[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/station/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/station/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant schema:name ] ;
-    rml:objectMap [ rml:reference &quot;name&quot; ]
+    rml:objectMap [ rml:reference &quot;$.name&quot; ]
   ] .
 
 &lt;#wot_0&gt; a td:Thing ;
@@ -6379,9 +6722,9 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
       security: none
       referenceFormulation: jsonpath
       iterator: $.station[*]
-    subjects: http://example.org/station/$(id)
+    subjects: http://example.org/station/$($.id)
     predicateobjects:
-      - [schema:name, $(name)]
+      - [schema:name, $($.name)]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix schema: &lt;http://schema.org/&gt; .
 @prefix hctl: &lt;https://www.w3.org/2019/wot/hypermedia#&gt; .
@@ -6394,10 +6737,10 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
     rml:referenceFormulation rml:JSONPath ;
     rml:iterator &quot;$.station[*]&quot;
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/station/{id}&quot; ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/station/{$.id}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicate schema:name ;
-    rml:objectMap [ rml:reference &quot;name&quot; ]
+    rml:objectMap [ rml:reference &quot;$.name&quot; ]
   ] .
 
 &lt;#wot_0&gt; a td:Thing ;
@@ -6411,17 +6754,15 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
     hctl:forContentType &quot;application/json&quot; ;
     hctl:hasOperationType td:readproperty
   ] .
-</pre></div></div></section></section><section id="ex-extensions-authors"><h2>Extensions &gt; Authors</h2><section class="case" id="YARRRMLTC-EX-author"><h3>YARRRMLTC-EX-author</h3><dl class="case-meta"><dt>Title</dt><dd>authors</dd><dt>Description</dt><dd>The example <code>example-author-yarrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">Extensions &gt; Authors , example `example-author-yarrrml`</a></dd><dt>Note</dt><dd>Added a mapping <code>person</code> that uses the authors of the example, as the spec does to generate its RML (<code>tools/generate-examples.js</code>): the YARRRML of the spec has no mappings.</dd><dt>Note</dt><dd>Added the input <code>data.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a document without mappings.</dd><dt>Note</dt><dd><code>mapping.ttl</code> links the dataset of the rules to the added mapping (<code>void:exampleResource &lt;#person&gt;</code>), as the text of the spec says.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-author-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-author-rml">RML</a></li><li><a href="#YARRRMLTC-EX-author-input">Input</a></li><li><a href="#YARRRMLTC-EX-author-output">Output</a></li><li><a href="#YARRRMLTC-EX-author-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-author-yarrrml"><pre>authors:
+</pre></div></div></section></section><section id="ex-extensions-authors"><h2>Extensions &gt; Authors</h2><section class="case" id="YARRRMLTC-EX-author"><h3>YARRRMLTC-EX-author</h3><dl class="case-meta"><dt>Title</dt><dd>authors</dd><dt>Description</dt><dd>The example <code>example-author-yarrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#authors">Extensions &gt; Authors , example `example-author-yarrrml`</a></dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-author-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-author-rml">RML</a></li><li><a href="#YARRRMLTC-EX-author-input">Input</a></li><li><a href="#YARRRMLTC-EX-author-output">Output</a></li><li><a href="#YARRRMLTC-EX-author-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-author-yarrrml"><pre>authors:
   - name: John Doe
     email: john@doe.com
   - Jane Doe (https://janedoe.com)
   - http://example.org/alice#me
-
-# Not in the spec: a mapping that uses the example.
 mappings:
   person:
-    sources: data.csv~csv
-    subjects: http://example.org/$(id)
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
 </pre></div><div id="YARRRMLTC-EX-author-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix dc: &lt;http://purl.org/dc/terms/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
@@ -6444,13 +6785,13 @@ mappings:
   rml:logicalSource [
     rml:source [
       a rml:FilePath ;
-      rml:path &quot;data.csv&quot; ;
+      rml:path &quot;data/person.csv&quot; ;
       rml:root rml:MappingDirectory
     ] ;
     rml:referenceFormulation rml:CSV
   ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] .
-</pre></div><div id="YARRRMLTC-EX-author-input"><p class="input-file"><code>data.csv</code></p><pre>id
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
+</pre></div><div id="YARRRMLTC-EX-author-input"><p class="input-file"><code>data/person.csv</code></p><pre>id
 1
 2
 </pre></div><div id="YARRRMLTC-EX-author-output"><p class="file-note">(empty)</p></div><div id="YARRRMLTC-EX-author-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>authors:
@@ -6458,7 +6799,12 @@ mappings:
     email: john@doe.com
   - Jane Doe (https://janedoe.com)
   - http://example.org/alice#me
-</pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix dc: &lt;http://purl.org/dc/terms/&gt; .
+mappings:
+  person:
+    sources: data/person.csv~csv
+    subjects: http://example.org/person/$(id)
+</pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+@prefix dc: &lt;http://purl.org/dc/terms/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix void: &lt;http://rdfs.org/ns/void#&gt; .
@@ -6472,7 +6818,19 @@ mappings:
     a foaf:Person ;
     rdfs:label &quot;Jane Doe&quot; ;
     foaf:homepage &lt;https://janedoe.com&gt;
-  ], &lt;http://example.org/alice#me&gt; .
+  ], &lt;http://example.org/alice#me&gt; ;
+  void:exampleResource &lt;#person&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
 </pre></div></div></section></section>
 <script>
 document.addEventListener('click', function (e) {
