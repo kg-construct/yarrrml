@@ -1,2 +1,1 @@
-# ex:double is illustrative: this output assumes that it returns twice its input.
-[] ex:age "42"^^xsd:integer .
+[] ex:firstNameLength "5"^^xsd:integer .

@@ -8,8 +8,8 @@
  * (TriG when there are named graphs), without prefix declarations.
  * - A triples map without a logical source reads data/person.csv of the folder, as if the mapping had
  *   `sources: data/person.csv~csv` ("an example leaves out the sources of a mapping when they are not its topic").
- * - A folder with output.ttl has a hand-written output, which is shown instead: for functions that no processor
- *   defines, such as those with the prefix ex.
+ * - A folder with output.ttl has a hand-written output, which is shown instead: for functions that BURP does not
+ *   implement, such as those with the prefix rml-fn.
  * - BURP reads a file as rml:RelativePathSource, the older name of rml:FilePath, so the copy of the rules uses that name.
  *
  * The tabs are replaced every time the script runs. The Input tab has the input files under each other, each with its path.
@@ -35,11 +35,10 @@ const PREFIXES = {
   rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
   xsd: 'http://www.w3.org/2001/XMLSchema#',
   schema: 'http://schema.org/',
-  'idlab-fn': 'https://w3id.org/imec/idlab/function#',
-  grel: 'http://users.ugent.be/~bjdmeest/function/grel.ttl#',
+  'rml-fn': 'http://w3id.org/rml/fn/',
 };
 // The prefixes of the output: those of the examples, without those of the rules.
-const OUTPUT_PREFIXES = Object.entries(PREFIXES).filter(([prefix]) => !['rml', 'idlab-fn', 'grel'].includes(prefix));
+const OUTPUT_PREFIXES = Object.entries(PREFIXES).filter(([prefix]) => !['rml', 'rml-fn'].includes(prefix));
 const RDF = PREFIXES.rdf;
 
 const IMPLIED_SOURCE = 'data/person.csv';
@@ -47,6 +46,9 @@ const IMPLIED_LOGICAL_SOURCE = `rml:logicalSource [
     rml:source [ a rml:RelativePathSource ; rml:path "${IMPLIED_SOURCE}" ; rml:root rml:MappingDirectory ] ;
     rml:referenceFormulation rml:CSV
   ] ;`;
+
+// Files can have Windows line endings (git with core.autocrlf); the script works with \n.
+const readText = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 const unescapeHTML = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -104,7 +106,8 @@ function runBURP(rules, folder, files) {
 const TERM = /<([^>]*)>|_:(\S+)|"((?:[^"\\]|\\.)*)"(?:@([\w-]+)|\^\^<([^>]*)>)?/g;
 
 function parseNQuads(nquads) {
-  return nquads.split('\n').filter(line => line.trim() && !line.startsWith('#')).map(line => {
+  // An RDF dataset is a set: a quad that BURP writes twice is one quad.
+  return [...new Set(nquads.split('\n'))].filter(line => line.trim() && !line.startsWith('#')).map(line => {
     const terms = [...line.matchAll(TERM)].map(m => {
       if (m[1] !== undefined) return { type: 'iri', value: m[1] };
       if (m[2] !== undefined) return { type: 'blank', value: m[2] };
@@ -196,18 +199,33 @@ function formatGraph(quads, shared, labels) {
 
 function toTurtle(nquads) {
   const quads = parseNQuads(nquads);
-  const graphOf = q => (q.graph ? q.graph.value : '');
-  const graphs = [...new Set(quads.map(graphOf))].sort(naturalCompare);
+  const graphOf = q => key(q.graph);
+  const graphs = new Map();
+  quads.forEach(q => {
+    if (!graphs.has(graphOf(q))) graphs.set(graphOf(q), { name: q.graph, quads: [] });
+    graphs.get(graphOf(q)).quads.push(q);
+  });
   const graphsOfBlank = new Map();
   quads.forEach(q => [q.subject, q.object].filter(t => t.type === 'blank').forEach(t => {
     if (!graphsOfBlank.has(key(t))) graphsOfBlank.set(key(t), new Set());
     graphsOfBlank.get(key(t)).add(graphOf(q));
   }));
   const shared = new Set([...graphsOfBlank].filter(([, gs]) => gs.size > 1).map(([k]) => k));
+  // A blank node that is the name of a graph always has a label.
+  graphs.forEach(({ name }, k) => { if (name && name.type === 'blank') shared.add(k); });
+  // The default graph first, then IRIs, in the order of their IRI, then blank nodes, in the order of their triples:
+  // the identifiers that BURP generates differ in every run.
+  const sortKey = ({ name, quads: graphQuads }) => {
+    if (!name) return '';
+    return name.type === 'iri' ? `0 ${name.value}` : `1 ${formatGraph(graphQuads, shared, new Map())}`;
+  };
+  const sorted = [...graphs.values()].sort((a, b) => naturalCompare(sortKey(a), sortKey(b)));
   const labels = new Map();
-  return graphs.map(graph => {
-    const body = formatGraph(quads.filter(q => graphOf(q) === graph), shared, labels);
-    return graph ? `${iri(graph)} {\n${body.split('\n').map(l => (l ? '  ' + l : l)).join('\n')}\n}` : body;
+  return sorted.map(({ name, quads: graphQuads }) => {
+    if (name && name.type === 'blank' && !labels.has(key(name))) labels.set(key(name), `_:b${labels.size}`);
+    const graph = name && (name.type === 'blank' ? labels.get(key(name)) : iri(name.value));
+    const body = formatGraph(graphQuads, shared, labels);
+    return graph ? `${graph} {\n${body.split('\n').map(l => (l ? '  ' + l : l)).join('\n')}\n}` : body;
   }).join('\n\n');
 }
 
@@ -232,14 +250,16 @@ function withIOTabs(html, file, manifest, cache, report) {
     let output;
     const handWritten = folder && path.join(EXAMPLES, folder, 'output.ttl');
     if (handWritten && fs.existsSync(handWritten)) {
-      output = fs.readFileSync(handWritten, 'utf8').trim();
+      output = readText(handWritten).trim();
     } else {
       const cacheKey = `${folder}\n${rules}`;
       if (!cache.has(cacheKey)) {
         try {
           cache.set(cacheKey, toTurtle(runBURP(rules, folder, files)));
         } catch (error) {
-          report.push(`${file} ${exampleID}: BURP failed: ${String(error.stderr || error.message).split('\n').filter(Boolean).slice(-2).join(' ')}`);
+          // BURP writes its errors to stdout; stderr has only logger warnings (SLF4J).
+          const lines = `${error.stdout || ''}\n${error.stderr || error.message}`.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('SLF4J'));
+          report.push(`${file} ${exampleID}: BURP failed: ${lines.slice(0, 3).join(' ')}`);
           return block;
         }
       }
@@ -256,7 +276,7 @@ function withIOTabs(html, file, manifest, cache, report) {
       `${escapeHTML(body).split('\n').map(l => (l ? contentIndent + l : l)).join('\n')}\n${preIndent}</pre>`;
 
     const inputs = files.map((f, i) => `${preIndent}<p class="input-file"><code>${escapeHTML(f)}</code></p>\n` +
-      pre(`${exampleID}-input-${i + 1}`, 'nohighlight', `${title} (input: ${f})`, fs.readFileSync(path.join(EXAMPLES, folder, f), 'utf8').trim()));
+      pre(`${exampleID}-input-${i + 1}`, 'nohighlight', `${title} (input: ${f})`, readText(path.join(EXAMPLES, folder, f)).trim()));
     const tabs = [
       files.length && { id: `${base}-input`, label: 'Input', content: inputs.join('\n') },
       { id: `${base}-output`, label: 'Output', content: pre(`${exampleID}-output`, '', `${title} (output)`, output || '# no triples') },
@@ -283,10 +303,12 @@ function main() {
   const report = [];
   const file = 'standard.html';
   const full = path.join(SPEC_DIR, file);
-  fs.writeFileSync(full, withIOTabs(fs.readFileSync(full, 'utf8'), file, manifest, cache, report));
+  const eol = fs.readFileSync(full, 'utf8').includes('\r\n') ? '\r\n' : '\n';
+  fs.writeFileSync(full, withIOTabs(readText(full), file, manifest, cache, report).replace(/\n/g, eol));
   report.forEach(line => console.log(line));
-  const done = new Set(report.filter(l => !/failed|: no -rml/.test(l)).map(l => l.split(' ')[1].replace(/:$/, '')));
-  const missing = Object.keys(manifest).filter(id => !done.has(id));
+  // An example that BURP failed on, or without an RML tab, is in the report; the rest of the manifest is not in standard.html.
+  const found = new Set(report.map(l => l.split(' ')[1].replace(/:$/, '')));
+  const missing = Object.keys(manifest).filter(id => !found.has(id));
   if (missing.length) console.log(`\nNot found in standard.html: ${missing.join(', ')}`);
 }
 

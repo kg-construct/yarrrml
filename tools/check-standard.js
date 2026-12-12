@@ -1,7 +1,8 @@
 /**
  * Checks standard.html, the input for the standardization of YARRRML, against the rules of STANDARD.md:
  * - leaves out the references that standard.html does not cite;
- * - fails when standard.html mentions what the rules leave out, or when its elements are not balanced.
+ * - fails when standard.html mentions implementations (rule 3), uses a function other than those of rml-fn (rule 8),
+ *   or when its elements are not balanced.
  * It needs no YARRRML-Parser: tools/generate-examples.js writes the RML rules of the examples.
  *
  * Usage: node tools/check-standard.js
@@ -13,9 +14,13 @@ const path = require('path');
 const SPEC_DIR = path.resolve(__dirname, '..');
 const STANDARD = path.join(SPEC_DIR, 'standard.html');
 
-// What standard.html must not mention: profiles, modules, other versions of RML, and implementations.
-const FORBIDDEN = /\b(profiles?|R2RML|\[R2\]RML|RML[- ]Core|RML-IO|RML-FNML|RML-CC|RML-LV|RMLT|RML\.io|RMLMapper|FnML|DataIO|YARRRML[- ]Parser|reference implementation|Yatter|Morph-KGC|external references?)\b/gi;
+// What standard.html must not mention: implementations and the features of a processor (rule 3).
+const FORBIDDEN = /\b(RMLMapper|YARRRML[- ]Parser|reference implementation|Yatter|Morph-KGC|external references?)\b/gi;
 const BALANCED = ['section', 'div', 'pre', 'table', 'dl', 'ul', 'p'];
+// A function in YARRRML (function: f, or function: [f, return]) or in RML (rml:function f) is one of rml-fn,
+// with or without its prefix (rule 8).
+const FUNCTION = /(?:function:\s*\[?|rml:function\s+)([^\s,\]]+)/g;
+const ALLOWED_FUNCTION = name => name.startsWith('rml-fn:') || !name.includes(':');
 
 const bodyOf = html => html.slice(html.indexOf('<body>'));
 
@@ -30,6 +35,11 @@ function check(html, problems) {
   const forbidden = [...new Set(text.match(FORBIDDEN) || [])];
   if (forbidden.length) {
     problems.push(`standard.html mentions ${forbidden.join(', ')}`);
+  }
+
+  const functions = [...new Set([...bodyOf(html).matchAll(FUNCTION)].map(m => m[1]).filter(name => !ALLOWED_FUNCTION(name)))];
+  if (functions.length) {
+    problems.push(`standard.html uses functions other than those of rml-fn: ${functions.join(', ')}`);
   }
 
   BALANCED.forEach(tag => {
