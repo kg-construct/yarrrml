@@ -26,7 +26,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Mappings without a source, when all their terms are constants or blank nodes without a value; the examples leave out sources that are not their topic.
 - Sources: `access` as a list, `compression`, `nullValues`, and `root` (RML-IO), what a null value is without `nullValues`, that `NULL` in `nullValues` needs quotes (a YAML null there gives a warning), the values of `encoding`, CSVW for another delimiter (which has no `root`), the reference formulations `css3` and `sparqlcsv`, the short forms without iterator, `security: none`, and examples of `encoding`, `null`, `delimiter`, `table`, and a Web API source described with the Web of Things.
 - Databases: the SQL query as `iterator` (with `query` as an alternative key), how RML-IO writes a query (`rml:SQL2008Query`), and the SQL version identifiers of R2RML that the query formulations stand for.
-- Databases: a note on a query written as a YAML block: `|` keeps one final line feed, `|-` strips it.
 - Targets on every term; the serialization format of a local file follows from the extension of its path (`dump.ttl.gz` is Turtle), N-Quads otherwise; the defaults of the short form of a target, the target type `sd` (the same as `sparql`), and `root`, `encoding`, and `mode` (RML-IO), with an example of `encoding` and `mode`; `root` has the same default as for sources: the folder of the YARRRML document.
 - The last `~` of a compact source or target separates the access from the reference formulation or type.
 - The profile RML-Core with its modules RML-IO, RML-FNML, RML-CC, and RML-LV, and RML-IO as a profile of the source keys, reference formulations, and source types that it supports.
@@ -78,7 +77,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- The example of a database source writes its SQL query as `iterator: |-`, without the final line feed that `|` keeps, as in its RML.
+- The example of a database source writes its SQL query as `iterator: |-`, without the final line feed that `|` keeps, as in its RML; a note below the example says so.
 - The example of a function with several outputs uses the prefix `rml-fn:` for its parameter (`rml-fn:input`, was `rmlfn:input`).
 - HTTP request access uses generic headers instead of `accept` and `contentType`.
 - The examples of targets leave out the target type (a local file), as their RML in 1.4.0 was a VoID data dump.
