@@ -58,7 +58,7 @@ PREDEFINED = set("as cc csvw ctag dc dc11 dcat dcterms dqv duv foaf gr grddl ica
                  "rdf rdfa rdfs rev rif rr schema sd sioc skos skosxl sosa ssn time v vcard void wdr wdrs xhv xml xsd".split())
 KNOWN_TYPES = {RML[t] for t in ("TriplesMap", "LogicalSource", "SubjectMap", "PredicateMap", "ObjectMap",
                                 "PredicateObjectMap", "RefObjectMap", "GraphMap", "DatatypeMap", "LanguageMap", "TermMap",
-                                "RelativePathSource", "FilePath", "Source", "LogicalView", "ExpressionField", "IterableField",
+                                "RelativePathSource", "FilePath", "Source", "XPathReferenceFormulation", "Namespace", "LogicalView", "ExpressionField", "IterableField",
                                 "LogicalTarget", "Target", "Input", "FunctionExecution", "Execution", "Join",
                                 "ExpressionMap", "GatherMap")} | {D2RQ.Database, CSVW.Table, CSVW.Dialect}
 
@@ -433,7 +433,14 @@ class Converter:
         self.mark_types(ls)
         d = self.source_description(self.one(ls, RML.source))
         rf = self.one(ls, RML.referenceFormulation)
-        if rf is not None:
+        if rf is not None and (rf, RDF.type, RML.XPathReferenceFormulation) in self.g:
+            self.mark_types(rf)
+            d["referenceFormulation"] = "xpath"
+            d["namespaces"] = {}
+            for ns in self.objs(rf, RML.namespace):
+                self.mark_types(ns)
+                d["namespaces"][str(self.one(ns, RML.namespacePrefix))] = str(self.one(ns, RML.namespaceURL))
+        elif rf is not None:
             if rf not in RF:
                 raise Unsupported(f"reference formulation {rf}")
             d["referenceFormulation"] = RF[rf]
