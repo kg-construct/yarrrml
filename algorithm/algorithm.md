@@ -14,7 +14,7 @@ Let **rml** be an empty RDF graph.
 Apply the following steps:
 
 1. Expand the [shortcuts](#shortcuts) of **yarrrml** in their respective contexts. Apply the defaults specified for each construct.
-2. Interpret all [data sources](#data-sources) and [targets](#targets) defined outside the [`mappings`](#mappings) key of **yarrrml** and add their corresponding RML descriptions to **rml**.
+2. Interpret all [sources](#data-sources) and [targets](#targets) defined outside the [`mappings`](#mappings) key of **yarrrml** and add their corresponding RML descriptions to **rml**.
 3. For each **mapping** declared under the [`mappings`](#mappings) key of **yarrrml**, generate its triples maps as described below.
 4. Return **rml**.
 
