@@ -51,7 +51,8 @@ SERIALIZATION = {"N-Quads": "nquads", "JSON-LD": "jsonld", "N3": "n3", "N-Triple
                  "SPARQL_Results_TSV": "sparqltsv", "Turtle": "turtle", "TriG": "trig"}
 DB_TYPES = {"mysql": "mysql", "postgresql": "postgresql", "sqlserver": "mssql"}
 GATHER_AS = {RDF.List: "list", RDF.Bag: "bag", RDF.Seq: "seq", RDF.Alt: "alt"}
-TERM_TYPE = {RML.IRI: "iri", RML.BlankNode: "blank", RML.Literal: "literal", RML.UnsafeIRI: "unsafeiri", RML.URI: "iri"}
+TERM_TYPE = {RML.IRI: "iri", RML.BlankNode: "blank", RML.Literal: "literal", RML.UnsafeIRI: "unsafeiri",
+             RML.URI: "uri", RML.UnsafeURI: "unsafeuri"}
 # Prefixes that YARRRML expands at the start of an expression: a value starting with one is escaped (\:).
 PREDEFINED = set("as cc csvw ctag dc dc11 dcat dcterms dqv duv foaf gr grddl ical jsonld ldp ma oa odrl og org owl prov qb "
                  "rdf rdfa rdfs rev rif rr schema sd sioc skos skosxl sosa ssn time v vcard void wdr wdrs xhv xml xsd".split())

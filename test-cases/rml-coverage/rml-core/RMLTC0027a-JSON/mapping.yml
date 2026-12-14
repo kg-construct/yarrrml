@@ -4,7 +4,9 @@ mappings:
       access: student.json
       referenceFormulation: jsonpath
       iterator: $.students[*]
-    subjects: http://example.com/Person/$($.Name)
+    subjects:
+      value: http://example.com/Person/$($.Name)
+      type: uri
     predicateobjects:
     - predicates: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
       objects: http://xmlns.com/foaf/0.1/Person
