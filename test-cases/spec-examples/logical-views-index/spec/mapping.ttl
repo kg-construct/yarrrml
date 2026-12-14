@@ -2,37 +2,37 @@
 @prefix ex: <http://example.org/> .
 
 <#item> a rml:TriplesMap ;
-  rml:logicalSource [
-    a rml:LogicalView ;
-    rml:viewOn [
-      a rml:LogicalSource ;
-      rml:source [
-        a rml:FilePath ;
-        rml:path "people.json" ;
-        rml:root rml:MappingDirectory
-      ] ;
-      rml:referenceFormulation rml:JSONPath ;
-      rml:iterator "$.people[*]"
-    ] ;
-    rml:field [
-      a rml:ExpressionField ;
-      rml:fieldName "name" ;
-      rml:reference "$.name"
-    ], [
-      a rml:IterableField ;
-      rml:fieldName "item" ;
-      rml:iterator "$.items[*]" ;
-      rml:field [
-        a rml:ExpressionField ;
-        rml:fieldName "type" ;
-        rml:reference "$.type"
-      ]
-    ]
-  ] ;
+  rml:logicalSource <#people-view> ;
   rml:subjectMap [
     rml:template "http://example.org/person/{name}/item/{item.#}"
   ] ;
   rml:predicateObjectMap [
     rml:predicate ex:type ;
     rml:objectMap [ rml:reference "item.type" ]
+  ] .
+
+<#people-json> a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path "people.json" ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator "$.people[*]" .
+
+<#people-view> a rml:LogicalView ;
+  rml:viewOn <#people-json> ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "name" ;
+    rml:reference "$.name"
+  ], [
+    a rml:IterableField ;
+    rml:fieldName "item" ;
+    rml:iterator "$.items[*]" ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName "type" ;
+      rml:reference "$.type"
+    ]
   ] .
