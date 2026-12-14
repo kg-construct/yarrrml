@@ -5,9 +5,11 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+The test cases follow the spec at `yarrrml-kgc` `a9b5174`.
+
 ### Changed
 
-- EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15; spec branch `yarrrml-kgc-db-iterator-strip`).
+- EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
 
 ## 20261210
 
