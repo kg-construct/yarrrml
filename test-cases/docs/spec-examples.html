@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-14",
+  "publishDate": "2026-12-10",
   "latestVersion": null
 };</script>
 <style>
@@ -38,7 +38,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/a9b517473dec553f87c647f5923d29143e69b9e0"><code>a9b5174</code></a> (2026-12-14) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
+<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440"><code>d076db5</code></a> (2026-12-10) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
 <section id="sotd"></section>
 <section id="ex-introduction"><h2>Introduction</h2><section class="case" id="YARRRMLTC-EX-overview"><h3>YARRRMLTC-EX-overview</h3><dl class="case-meta"><dt>Title</dt><dd>a mapping and its rules</dd><dt>Description</dt><dd>The example <code>example-overview</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#introduction">Introduction , example `example-overview`</a></dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-overview-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-overview-rml">RML</a></li><li><a href="#YARRRMLTC-EX-overview-input">Input</a></li><li><a href="#YARRRMLTC-EX-overview-output">Output</a></li><li><a href="#YARRRMLTC-EX-overview-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-overview-yarrrml"><pre>mappings:
   person:
@@ -781,7 +781,7 @@ mappings:
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |-
+      iterator: |
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
@@ -812,7 +812,7 @@ FROM DEPT;&quot;&quot;&quot;
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |-
+      iterator: |
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
