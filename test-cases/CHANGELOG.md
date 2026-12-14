@@ -5,11 +5,12 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
-The test cases follow the spec at `yarrrml-kgc` `a9b5174`.
+The test cases follow the spec at `yarrrml-kgc` `4e046c9`.
 
 ### Changed
 
 - EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
+- EX-logical-views-index, EX-oto and EX-otts name the source, view and targets that their YARRRML defines under a key: `<#people-json>`, `<#people-view>`, `<#person-target>`, `<#person-target1>`, `<#person-target2>` (issue 16, spec pull request 68).
 
 ## 20261210
 
