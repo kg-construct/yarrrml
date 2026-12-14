@@ -638,6 +638,9 @@ def expected_rules(g: Graph, names):
         s, o = rename.get(s0, s0), rename.get(o, o)
         if p == RDF.type and o == RML.RelativePathSource:
             o = RML.FilePath
+        # rml:Execution is not in RML-FNML: RMLFNMLTC0051-CSV means rml:FunctionExecution, which the normalization drops.
+        if p == RDF.type and o == RML.Execution:
+            o = RML.FunctionExecution
         # YARRRML gives an expression with only a reference as rml:reference, never as the template "{ref}";
         # a template is an IRI by default, so the reference keeps that term type.
         if p == RML.template and re.fullmatch(r"\{[^{}\\]*\}", str(o)):

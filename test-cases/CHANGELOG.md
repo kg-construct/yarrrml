@@ -9,6 +9,7 @@ The test cases follow the spec at `yarrrml-kgc` `4e046c9`.
 
 ### Changed
 
+- RMLFNMLTC0051-CSV no longer expects `a rml:Execution` on its nested function execution: the class is not in RML-FNML, and the RML coverage converter now reads it as `rml:FunctionExecution`, which the normalization drops (issue 19).
 - RMLTC0027a-JSON writes `type: uri` on its subject, for the `rml:URI` of its RML: the RML coverage converter wrote `rml:URI` as the default `iri` and now writes `rml:URI` as `uri` and `rml:UnsafeURI` as `unsafeuri` (issue 17).
 - EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
 - EX-logical-views-index, EX-oto and EX-otts name the source, view and targets that their YARRRML defines under a key: `<#people-json>`, `<#people-view>`, `<#person-target>`, `<#person-target1>`, `<#person-target2>` (issue 16, spec pull request 68).
