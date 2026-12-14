@@ -77,6 +77,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- The examples `logical-views-index`, `oto`, and `otts` name the sources, views, and targets that their YARRRML defines under a key (`<#people-json>`, `<#people-view>`, `<#person-target>`, `<#person-target1>`, `<#person-target2>`), as IRIs of the generated rules says.
 - The example of a database source writes its SQL query as `iterator: |-`, without the final line feed that `|` keeps, as in its RML.
 - The example of a function with several outputs uses the prefix `rml-fn:` for its parameter (`rml-fn:input`, was `rmlfn:input`).
 - HTTP request access uses generic headers instead of `accept` and `contentType`.
