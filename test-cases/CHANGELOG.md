@@ -9,6 +9,7 @@ The test cases follow the spec at `yarrrml-kgc` `a9b5174`.
 
 ### Changed
 
+- RMLTC0027a-JSON writes `type: uri` on its subject, for the `rml:URI` of its RML: the RML coverage converter wrote `rml:URI` as the default `iri` and now writes `rml:URI` as `uri` and `rml:UnsafeURI` as `unsafeuri` (issue 17).
 - EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
 
 ## 20261210
