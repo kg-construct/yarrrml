@@ -56,7 +56,7 @@ To generate the [abstract logical source](https://w3id.org/rml/core/spec#dfn-abs
       - with a `value`, an [expression field](https://w3id.org/rml/lv/spec#dfn-expression-field) with the expression map of that value;
       - otherwise, an [iterable field](https://w3id.org/rml/lv/spec#dfn-iterable-field) with its `iterator` and `referenceFormulation`;
       - in both cases, recursively generate its [nested fields](https://w3id.org/rml/lv/spec#fieldparents).
-   4. For each [join](#view-joins) under `leftJoin` and under `innerJoin`, in order, generate a [left join](https://w3id.org/rml/lv/spec#dfn-left-join) or an [inner join](https://w3id.org/rml/lv/spec#dfn-inner-join), and associate it with the logical view:
+   4. For each [join](#view-joins), in order, generate a [left join](https://w3id.org/rml/lv/spec#dfn-left-join) or an [inner join](https://w3id.org/rml/lv/spec#dfn-inner-join), and associate it with the logical view:
       1. [Generate](#generating-a-logical-source) the logical view of `parent`, and associate it as the [parent logical view](https://w3id.org/rml/lv/spec#dfn-parent-logical-view).
       2. Associate each [join condition](https://w3id.org/rml/core/spec#dfn-join-condition) of `condition`.
       3. Generate each field of `fields`, as in step 2.iii, and associate it with the join.
