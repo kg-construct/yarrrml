@@ -5,6 +5,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+### Changed
+
+- EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15; spec branch `yarrrml-kgc-db-iterator-strip`).
+
 ## 20261210
 
 Snapshot: [docs/20261210/](docs/20261210/).

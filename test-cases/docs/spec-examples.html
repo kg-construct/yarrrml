@@ -15,7 +15,7 @@
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-10",
+  "publishDate": "2026-12-14",
   "latestVersion": null
 };</script>
 <style>
@@ -781,7 +781,7 @@ mappings:
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |
+      iterator: |-
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
@@ -812,7 +812,7 @@ FROM DEPT;&quot;&quot;&quot;
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |
+      iterator: |-
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
