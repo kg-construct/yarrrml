@@ -1673,39 +1673,39 @@
           <div id="tablvindex-2">
             <pre id="example-logical-views-index-rml" title="mapping with the index of a field (RML)">
               &lt;#item&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  a rml:LogicalView ;
-                  rml:viewOn [
-                    a rml:LogicalSource ;
-                    rml:source [
-                      a rml:FilePath ;
-                      rml:path "people.json" ;
-                      rml:root rml:MappingDirectory
-                    ] ;
-                    rml:referenceFormulation rml:JSONPath ;
-                    rml:iterator "$.people[*]"
-                  ] ;
-                  rml:field [
-                    a rml:ExpressionField ;
-                    rml:fieldName "name" ;
-                    rml:reference "$.name"
-                  ], [
-                    a rml:IterableField ;
-                    rml:fieldName "item" ;
-                    rml:iterator "$.items[*]" ;
-                    rml:field [
-                      a rml:ExpressionField ;
-                      rml:fieldName "type" ;
-                      rml:reference "$.type"
-                    ]
-                  ]
-                ] ;
+                rml:logicalSource &lt;#people-view&gt; ;
                 rml:subjectMap [
                   rml:template "http://example.org/person/{name}/item/{item.#}"
                 ] ;
                 rml:predicateObjectMap [
                   rml:predicate ex:type ;
                   rml:objectMap [ rml:reference "item.type" ]
+                ] .
+
+              &lt;#people-json&gt; a rml:LogicalSource ;
+                rml:source [
+                  a rml:FilePath ;
+                  rml:path "people.json" ;
+                  rml:root rml:MappingDirectory
+                ] ;
+                rml:referenceFormulation rml:JSONPath ;
+                rml:iterator "$.people[*]" .
+
+              &lt;#people-view&gt; a rml:LogicalView ;
+                rml:viewOn &lt;#people-json&gt; ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "name" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:IterableField ;
+                  rml:fieldName "item" ;
+                  rml:iterator "$.items[*]" ;
+                  rml:field [
+                    a rml:ExpressionField ;
+                    rml:fieldName "type" ;
+                    rml:reference "$.type"
+                  ]
                 ] .
             </pre>
           </div>
@@ -5648,16 +5648,16 @@
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:JSON-LD ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ]
+                  rml:logicalTarget &lt;#person-target&gt;
+                ] .
+
+              &lt;#person-target&gt; a rml:LogicalTarget ;
+                rml:serialization formats:JSON-LD ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump.jsonld.gz" ;
+                  rml:root rml:MappingDirectory ;
+                  rml:compression rml:gzip
                 ] .
             </pre>
           </div>
@@ -5692,24 +5692,24 @@
               &lt;#person&gt; a rml:TriplesMap ;
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
-                  rml:logicalTarget [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:JSON-LD ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump.jsonld.gz" ;
-                      rml:root rml:MappingDirectory ;
-                      rml:compression rml:gzip
-                    ]
-                  ], [
-                    a rml:LogicalTarget ;
-                    rml:serialization formats:RDF_XML ;
-                    rml:target [
-                      a rml:FilePath ;
-                      rml:path "data/dump2.rdf" ;
-                      rml:root rml:MappingDirectory
-                    ]
-                  ]
+                  rml:logicalTarget &lt;#person-target1&gt;, &lt;#person-target2&gt;
+                ] .
+
+              &lt;#person-target1&gt; a rml:LogicalTarget ;
+                rml:serialization formats:JSON-LD ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump.jsonld.gz" ;
+                  rml:root rml:MappingDirectory ;
+                  rml:compression rml:gzip
+                ] .
+
+              &lt;#person-target2&gt; a rml:LogicalTarget ;
+                rml:serialization formats:RDF_XML ;
+                rml:target [
+                  a rml:FilePath ;
+                  rml:path "data/dump2.rdf" ;
+                  rml:root rml:MappingDirectory
                 ] .
             </pre>
           </div>
