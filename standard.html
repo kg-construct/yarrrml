@@ -1082,6 +1082,57 @@
             </p>
           </dd>
 
+          <dt id="namespaces"><dfn>namespaces</dfn></dt>
+          <dd>XML namespaces of the iterator and the references of a source with the reference formulation <code>xpath</code>. <br />
+            Datatype: YAML mapping.
+            <p>
+              Its value is a YAML mapping with a key-value pair for each combination of a prefix and an XML namespace,
+              which the XPath expressions of the iterator and the references use.
+              In RML, they are the <code>rml:namespace</code> of an <code>rml:XPathReferenceFormulation</code>.
+              These prefixes are separate from the prefixes of the document (see <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>).
+              A source with <code>namespaces</code> and another reference formulation than <code>xpath</code> is an error.
+            </p>
+
+            <aside class="example" title="XML namespaces">
+            <div id="tabs-namespaces" class="nanotabs">
+              <ul>
+                <li><a href="#tab-namespaces-1" class="selected">YARRRML</a></li>
+                <li><a href="#tab-namespaces-2">RML</a></li>
+              </ul>
+              <div id="tab-namespaces-1">
+                <pre id="example-namespaces" class="nohighlight" title="XML namespaces">
+                  sources:
+                    friends:
+                      access: friends.xml
+                      referenceFormulation: xpath
+                      namespaces:
+                        ex: http://example.org/
+                      iterator: //ex:Character
+                </pre>
+              </div>
+              <div id="tab-namespaces-2">
+                <pre id="example-namespaces-rml" title="XML namespaces (RML)">
+                  &lt;#friends&gt; a rml:LogicalSource ;
+                    rml:source [
+                      a rml:FilePath ;
+                      rml:path "friends.xml" ;
+                      rml:root rml:MappingDirectory
+                    ] ;
+                    rml:referenceFormulation [
+                      a rml:XPathReferenceFormulation ;
+                      rml:namespace [
+                        a rml:Namespace ;
+                        rml:namespacePrefix "ex" ;
+                        rml:namespaceURL "http://example.org/"
+                      ]
+                    ] ;
+                    rml:iterator "//ex:Character" .
+                </pre>
+              </div>
+            </div>
+            </aside>
+          </dd>
+
           <dt><dfn>iterator</dfn></dt>
           <dd>Path to the records over which to iterate. <br />
             Datatype: string.
@@ -6632,7 +6683,7 @@
           <caption>Values of <code>referenceFormulation</code> (extensions)</caption>
           <tr><th>Value</th><th>Reference formulation</th></tr>
           <tr><td><code>css3</code></td><td><a href="https://www.w3.org/TR/selectors-3/">CSS3 selectors</a></td></tr>
-          <tr><td><code>sparqlcsv</code></td><td>SPARQL results in CSV: the iterator is a SPARQL query on an RDF file, and a reference is a variable of the query</td></tr>
+          <tr><td><code>sparqlcsv</code></td><td>SPARQL results in CSV: the iterator is a SPARQL query on an RDF file, and a reference is a variable of the query; in RML <code>formats:SPARQL_Results_CSV</code></td></tr>
         </table>
       </section>
 
