@@ -9,6 +9,7 @@ The test cases follow the spec at `yarrrml-kgc` `a9b5174`.
 
 ### Changed
 
+- RMLFNMLTC0051-CSV no longer expects `a rml:Execution` on its nested function execution: the class is not in RML-FNML, and the RML coverage converter now reads it as `rml:FunctionExecution`, which the normalization drops (issue 19).
 - EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
 
 ## 20261210

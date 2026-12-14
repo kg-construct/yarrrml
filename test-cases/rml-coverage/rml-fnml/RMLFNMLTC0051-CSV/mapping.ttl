@@ -7,8 +7,7 @@
                     rml:path "student.csv" ;
                     rml:root rml:MappingDirectory ] ] ;
     rml:predicateObjectMap [ rml:objectMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:toUpperCase ] ;
-                            rml:input [ rml:inputValueMap [ rml:functionExecution [ a rml:Execution ;
-                                                    rml:functionMap [ rml:constant grel:string_replace ] ;
+                            rml:input [ rml:inputValueMap [ rml:functionExecution [ rml:functionMap [ rml:constant grel:string_replace ] ;
                                                     rml:input [ rml:inputValueMap [ rml:constant "-" ] ;
                                                             rml:parameterMap [ rml:constant grel:param_replace ] ],
                                                         [ rml:inputValueMap [ rml:reference "Name" ;
