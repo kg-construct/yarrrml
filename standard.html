@@ -1377,7 +1377,7 @@
                     credentials:
                       username: reader
                       password: "&lt;password&gt;"
-                    iterator: |
+                    iterator: |-
                       SELECT DEPTNO, DNAME, LOC,
                       (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
                       FROM DEPT;
