@@ -28,9 +28,9 @@ Let:
 - **subjects** be the [subjects](#subjects) of **mapping**.
 - **base** be the value of `base` in **mapping**, if specified, or otherwise the value of `base` in **yarrrml**, if specified, according to [Base IRI of the mappings](#base-iri-mappings).
 
-If **mapping** has no source, let **sources** contain one alternative without a source. If its subjects are omitted or `null`, let **subjects** contain one description of a [blank node](https://w3id.org/rml/core/spec#dfn-blank-node) subject without a value.
+If the subjects of **mapping** are omitted or `null`, let **subjects** contain one description of a [blank node](https://w3id.org/rml/core/spec#dfn-blank-node) subject without a value.
 
-For each **source** in **sources**, in order, and for each **subject** in **subjects**, in order, apply the following steps:
+For each **source** in **sources**, in order, or once without a source if **mapping** has none, and for each **subject** in **subjects**, in order, apply the following steps:
 
 1. Create a [triples map](https://w3id.org/rml/core/spec#dfn-triples-map) **tm** in **rml**.
 2. Associate **tm** with the [abstract logical source](https://w3id.org/rml/core/spec#dfn-abstract-logical-source) [generated](#generating-a-logical-source) from **source** and with **base**, where specified.
