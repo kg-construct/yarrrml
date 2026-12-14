@@ -20,7 +20,7 @@ rml-star is deprecated and not covered.
 The test cases are based on:
 
 - the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
-  commit [`a9b5174`](https://github.com/RMLio/yarrrml-spec/tree/a9b517473dec553f87c647f5923d29143e69b9e0) (2026-12-14);
+  commit [`4e046c9`](https://github.com/RMLio/yarrrml-spec/tree/4e046c9857c008e55c9e541dd55d55dfbcc86e44) (2026-12-14);
 - the test cases of the RML modules:
 
 | RML module | Commit | Date |
