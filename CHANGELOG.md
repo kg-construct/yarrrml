@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `ruleBase`, the base IRI of the generated rules, and `base` on a mapping.
 - Several documents (informative): the last definition of a name is used.
 - An overview of core YARRRML and its extensions, with what YARRRML-Parser implements, and in-memory sources (proposed by Yatter) as a feature at risk.
-- Extensions: the short form of HTTP request headers; dynamic targets with `sources`, on predicates and objects, and in lists of targets; the IncRML LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied.
+- Extensions: the short form of HTTP request headers; dynamic targets with `sources`, on predicates and objects, and in lists of targets; the IncRML LDES key `shape`, and how `mappingRemove` and `mappingAdd` are applied; the RML of the reference formulation `sparqlcsv`, `formats:SPARQL_Results_CSV`.
 
 ### Changed
 
