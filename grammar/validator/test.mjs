@@ -23,7 +23,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { FORMATS, loadSchema, parseExpression, validate } from './validate.mjs';
+import { FORMATS, forSchema, loadSchema, parseExpression, validate } from './validate.mjs';
 import { ebnfMatcher, parseEbnf } from './ebnf.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -83,9 +83,9 @@ function specValues(file) {
 function randomStrings(count, seed) {
   const pieces = ['a', 'x', 'e', 'i', '1', '_', '-', '.', '/', ':', '$', '$(', '(', ')', '\\', '~', '~iri', '"', ',', '=',
     '<', '>', ' ', '\t', '\n', 'é', '#', 'http://', 'ex:', 'sp: ', 'fn(', 'p = ', '$(x)', '$(a\\)b)', '"a,b"', 'John ',
-    '<a@b>', '(http://w/)', ', ', 'ex:fn(p = "', '")', 'q = '];
-  // the random text alone, and in places of a function and of an author
-  const templates = ['{}', '{}', 'ex:fn(p = {})', 'ex:fn(p = "{}")', 'ex:fn(p = {}, q = "{}")', 'John {} <a@b> (http://w/)'];
+    '<a@b>', '(http://w/)', ', ', 'rml-fn:', 'q = '];
+  // the random text alone, and in places of a function name and of an author
+  const templates = ['{}', '{}', 'ex:{}', 'http://example.org/{}', 'John {} <a@b> ({})', 'John {} <a@b> (http://w/)'];
   const next = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
   const text = () => Array.from({ length: 1 + next(10) }, () => pieces[next(pieces.length)]).join('');
   return Array.from({ length: count }, () => templates[next(templates.length)].replace(/\{\}/g, text));
@@ -241,7 +241,7 @@ if (sets.includes('closed')) {
   const NAME_MAPS = new Set(['prefixes', 'sources', 'source', 'targets', 'target', 't', 'mappings', 'mapping', 'm']);
   let tried = 0, rejected = 0;
   for (const c of closedCases.filter(c => !filter || filter.test(c.id))) {
-    const data = YAML.parse(c.text, { version: '1.2' });
+    const data = forSchema(YAML.parse(c.text, { version: '1.2' }));
     if (!validateSchema(data)) continue; // a known issue
     const visit = (node, path, nameMap) => {
       if (Array.isArray(node)) return node.forEach(v => visit(v, path, false));

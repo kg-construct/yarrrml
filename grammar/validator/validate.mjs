@@ -184,6 +184,17 @@ function relevantErrors(errors) {
  * Validates the text of a YARRRML document.
  * Returns the errors: { layer: 'yaml' | 'schema' | 'expression', message, path, line, col }.
  */
+/**
+ * What YAML reads, as the schema sees it: YAML 1.2 has the numbers .inf, -.inf, and .nan, which JSON has not
+ * (a JSON Schema validator does not take them as numbers), so they become 0: for the schema, only their type counts.
+ */
+export function forSchema(data) {
+  if (typeof data === 'number') return Number.isFinite(data) ? data : 0;
+  if (Array.isArray(data)) return data.map(forSchema);
+  if (data !== null && typeof data === 'object') return Object.fromEntries(Object.entries(data).map(([k, v]) => [k, forSchema(v)]));
+  return data;
+}
+
 export function validate(text, validateSchema) {
   const lineCounter = new LineCounter();
   const docs = YAML.parseAllDocuments(text, {
@@ -205,7 +216,7 @@ export function validate(text, validateSchema) {
   const doc = docs[0];
   let data;
   try {
-    data = doc.toJS({ maxAliasCount: 1000 });
+    data = forSchema(doc.toJS({ maxAliasCount: 1000 }));
   } catch (e) {
     return [{ layer: 'yaml', message: e.message, path: '', line: 1, col: 1 }];
   }

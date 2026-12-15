@@ -6,7 +6,7 @@ The grammar of YARRRML, as specified in [standard.html](../standard.html), in tw
    which applies to what a YAML 1.2 parser reads, whatever the style of the YAML (block or flow, quoted or not).
    It is published as JSON at <https://w3id.org/yarrrml/schema> (its `$id`).
 2. **The syntax of expressions**: an EBNF in the section Grammar of the specification (normative),
-   for the strings that are expressions, such as `ex:$(id)~iri` or `ex:toLowerCase(input = $(firstname))`.
+   for the strings that are expressions, such as `ex:$(id)~iri` or `rml-fn:toUpperCase`.
    An ANTLR 4 grammar ([YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4),
    [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4)) implements it (informative):
    its entry rules have the names of the start symbols of the EBNF, and accept the same strings.
@@ -24,7 +24,7 @@ and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
 | --- | --- |
 | [schema/yarrrml.schema.yml](schema/yarrrml.schema.yml) | The structure of a YARRRML document, as a JSON Schema 2020-12 written in YAML. [../tools/build-schema.js](../tools/build-schema.js) writes it as JSON (`yarrrml.schema.json`); `publish.js` does so for `dist`. |
 | [YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4) | The tokens of an expression. |
-| [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The syntax of an expression: references, prefixes, suffixes, functions on one line, authors. |
+| [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The syntax of an expression: references, prefixes, suffixes, function names, authors. |
 | [validator/](validator/) | The validator (Node), and its test. |
 | [validator/ebnf.mjs](validator/ebnf.mjs) | A matcher for the EBNF of the specification, with which the test checks the ANTLR grammar against it. |
 | [test/layers.csv](test/layers.csv) | For every test case that expects an error, the layer that finds it. |
@@ -74,14 +74,14 @@ with the start rule that fits where the scalar is in the document (see the table
 | `expressionValue` | `foo-$(id)`, `ex:$(id)/test\:hello`, `$(simres:SimModelType)` |
 | `termValue` | `$(colleague)~iri`, `en~lang` |
 | `accessValue` | `data/person.json~jsonpath` |
-| `functionValue` | `ex:toLowerCase`, `ex:toLowerCase(input = $(firstname))` |
+| `functionValue` | `rml-fn:toUpperCase`, `equal` |
 | `authorValue` | `John Doe <john@doe.com> (https://johndoe.com)` |
 
 It covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
 a candidate prefix at the start of an expression (a reference is never expanded),
 absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`
 (in a `termValue` or an `accessValue`; in an `expressionValue`, it is text),
-functions on one line with quoted and nested parameter values (a quoted value can contain references), and the short form of an author.
+function names (the spec has no one-line syntax of functions), and the short form of an author.
 It has no code for a specific target, so ANTLR generates it for any target language (the validator uses JavaScript).
 
 ## What is left to the processor

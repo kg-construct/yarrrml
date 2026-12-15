@@ -2,8 +2,6 @@
 
 ## Now
 
-- simplify language: `triples maps` are RML-specific concepts (and there are more like that) --> the text should only use yarrrml-specific concepts (in this case it would be `mappings`), and relevant RML-specific stuff should move to a note
-
 ## Grammar (branch `yarrrml-kgc-grammar-v2`)
 
 The decisions are in `standard.html` (Terminology, Conformance and errors, Grammar):
@@ -16,16 +14,17 @@ The validator runs in Node with the packages `yaml` (YAML 1.2) and `ajv`, and ne
    `grammar/test/layers.csv` with, for every case that expects an error, the layer that catches it (`schema`, `expression`, or `processor`);
    a validator script: YAML parser, then the schema, then the expression grammar on the strings that the schema marks with a format (`yarrrml-term`, `yarrrml-access`, `yarrrml-function`, …).
 3. Done: the schema (`grammar/schema/yarrrml.schema.yml`) accepts every valid case and spec example, rejects every case of layer `schema` and the placeholder example, and every YAML mapping in it is closed (test set `closed`).
-   Six test cases disagree with the spec (`grammar/test/known-issues.csv`), to report to the test cases: `NULL` unquoted is the YAML null in YAML 1.2 (DS-020, DS-021, DS-022), `type: null` (RMLTC0027b-JSON, RMLTC-CC-0007-NES), and a condition on a subject (RMLFNMLTC0032-CSV).
+   The test cases that disagreed with the spec (`NULL` unquoted in `nullValues`, `type: null`, a condition on a subject) are fixed in the test cases; `grammar/test/known-issues.csv` is empty.
    The test cases have no case for a key that the spec does not define (a warning since the decision on YAML mappings); to suggest to the test cases.
    Still to add: the keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML).
 4. Done: the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`) and its Java test (`run.sh`, `RunTests.java`, `extract-examples.py`) are removed; `npm test` in `grammar/validator` tests the schema and the expression grammar.
-5. The Grammar section of the spec: the schema, the EBNF of expressions, and the list of checks left to the processor; publish the schema at a w3id URL and register it at schemastore.org (`*.yarrrml.yml`).
+5. Done: the Grammar section of the spec: the schema, the EBNF of expressions, and the list of checks left to the processor; the schema has the `$id` `https://w3id.org/yarrrml/schema` and `publish.js` writes it as JSON.
+6. When the spec is public: the w3id redirect for `https://w3id.org/yarrrml/schema` and the SchemaStore catalog entry (`*.yarrrml.yml`).
 
 ## Release 1.5.0
 
 - Release 1.5.0 ([RELEASE.md](RELEASE.md)). 1.5.0 has no breaking changes: the renamed values (`targz`, the database types) are the names that YARRRML-Parser always supported.
-- After the release, decide whether to send `../yatter-divergences.md` to Yatter, `../morph-kgc-divergences.md` to Morph-KGC, and `../yarrrml-cc-divergences.md` to the authors of YARRRML-CC, and post the comments of `../kg-construct-issue-comments.md` on the issues of `kg-construct/yarrrml`.
+- After the release, decide whether to send `../_analysis/yatter-divergences.md` to Yatter, `../_analysis/morph-kgc-divergences.md` to Morph-KGC, and `../_analysis/yarrrml-cc-divergences.md` to the authors of YARRRML-CC, and post the comments of `../_analysis/kg-construct-issue-comments.md` on the issues of `kg-construct/yarrrml`.
 
 ## Later
 

@@ -3,6 +3,7 @@ BASE-004,schema,base is an absolute IRI (format iri)
 BASE-005,schema,base of a mapping is an absolute IRI (format iri)
 BASE-006,schema,ruleBase is an absolute IRI (format iri)
 BASE-016,processor,the names of the generated triples maps collide
+COND-011,processor,a condition on a combination with inverse predicates on a join depends on the object and the predicates
 CONF-001,schema,access of a target is a string (not null)
 CONF-002,schema,type of a term is one of the allowed values (enum)
 DS-003,schema,a source requires access (required)
@@ -13,13 +14,16 @@ DS-030,schema,compression is one of the allowed values (enum)
 DS-032,processor,the source is not defined in the document
 DS-038,processor,the source is not defined in the document
 GRAPH-015,processor,a blank node with a constant value depends on the references in the value
-JOIN-009,schema,a parameter of a join condition has two values (maxItems)
-JOIN-010,schema,the function of a join condition is equal (const)
+JOIN-001,schema,a join condition is a [child expression; parent expression] pair: no long form with function equal (expressionPair)
+JOIN-009,schema,a join condition is a [child expression; parent expression] pair (expressionPair)
+JOIN-010,schema,a join condition is a [child expression; parent expression] pair (expressionPair)
 JOIN-011,schema,an object without mapping has no [child expression; parent expression] condition (if/then)
 PFX-007,schema,a prefix name is a PN_PREFIX (propertyNames pattern)
 PFX-013,schema,a prefix name is not empty (propertyNames pattern)
 PO-022,processor,whether an object is a literal depends on its term type and default
 PO-024,processor,a blank node with a constant value depends on the references in the value
+PO-028,processor,an inverse predicate in a mapping without subjects depends on the subjects of the mapping
+SC-027,schema,a key together with its short key: the document MUST NOT (the processor only warns)
 SUBJ-007,processor,a blank node with a constant value depends on the references in the value
 TERMT-010,processor,the target is not defined in the document
 TGT-003,schema,type of a target is one of the allowed values (enum)
@@ -41,4 +45,3 @@ VIEW-031,processor,the target fields are not fields of the target view
 VIEW-032,processor,the number of target fields differs from the number of fields
 VIEW-033,processor,the target fields have no unique or primaryKey annotation in the target view
 VIEW-034,schema,a view has at most one primaryKey annotation (maxContains)
-SC-027,schema,a key together with its short key: the document MUST NOT (the processor only warns)

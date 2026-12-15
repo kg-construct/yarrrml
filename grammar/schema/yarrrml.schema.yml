@@ -139,9 +139,10 @@ $defs:
           - { type: array, items: { $ref: '#/$defs/securityScheme' } }
     patternProperties:
       ^(nullValues|nullValue)$:
+        description: A YAML null adds no null value (a processor warns that NULL needs quotes).
         anyOf:
-          - type: [string, number, boolean]
-          - { type: array, items: { type: [string, number, boolean] } }
+          - type: [string, number, boolean, 'null']
+          - { type: array, items: { type: [string, number, boolean, 'null'] } }
     additionalProperties: false
     required: [access]
     allOf:
@@ -392,7 +393,7 @@ $defs:
       - { type: string, format: yarrrml-term }
       - type: object
         properties:
-          type: { enum: [iri, blank] }
+          type: { $ref: '#/$defs/iriOrBlankTermType' }
           return: { type: string }
           gather: { $ref: '#/$defs/objects' }
           gatherAs: { $ref: '#/$defs/gatherAs' }
@@ -421,7 +422,7 @@ $defs:
       - { type: string, format: yarrrml-term }
       - type: object
         properties:
-          type: { const: iri }
+          type: { $ref: '#/$defs/iriTermType' }
           return: { type: string }
         patternProperties:
           ^(value|v)$: { $ref: '#/$defs/value' }
@@ -457,7 +458,7 @@ $defs:
     description: An object as a YAML mapping. Its conditions are join conditions when it refers to other mappings (mapping).
     type: object
     properties:
-      type: { enum: [iri, blank, literal] }
+      type: { $ref: '#/$defs/termType' }
       return: { type: string }
       datatype: { $ref: '#/$defs/datatypeOrLanguage' }
       language: { $ref: '#/$defs/datatypeOrLanguage' }
@@ -518,7 +519,7 @@ $defs:
       - { type: string, format: yarrrml-term }
       - type: object
         properties:
-          type: { enum: [iri, blank] }
+          type: { $ref: '#/$defs/iriOrBlankTermType' }
           return: { type: string }
         patternProperties:
           ^(value|v)$: { $ref: '#/$defs/value' }
@@ -633,7 +634,12 @@ $defs:
       - { type: array, items: { $ref: '#/$defs/condition' }, minItems: 1 }
 
   condition:
-    description: A function that returns a boolean; with only parameters, the function equal.
+    description: A function that returns a boolean; with only parameters, the function equal, whose shortcut is [expression, expression].
+    anyOf:
+      - $ref: '#/$defs/expressionPair'
+      - $ref: '#/$defs/conditionFunction'
+
+  conditionFunction:
     type: object
     properties:
       return: { type: string }
@@ -655,38 +661,8 @@ $defs:
       - { type: array, items: { $ref: '#/$defs/joinCondition' }, minItems: 1 }
 
   joinCondition:
-    description: '[child expression, parent expression], or the function equal with the parameters str1 and str2.'
-    anyOf:
-      - $ref: '#/$defs/expressionPair'
-      - type: object
-        patternProperties:
-          ^(function|fn|f)$: { const: equal }
-          ^(parameters|pms)$:
-            type: array
-            items:
-              anyOf:
-                - type: array
-                  prefixItems:
-                    - { type: string }
-                    - { type: string, format: yarrrml-expression }
-                  items: false
-                  minItems: 2
-                - type: object
-                  patternProperties:
-                    ^(parameter|pm)$: { type: string }
-                    ^(value|v)$: { type: string, format: yarrrml-expression }
-                  additionalProperties: false
-                  allOf:
-                    - $ref: '#/$defs/has-parameter'
-                    - $ref: '#/$defs/has-value'
-                    - $ref: '#/$defs/one-of-parameter'
-                    - $ref: '#/$defs/one-of-value'
-        additionalProperties: false
-        allOf:
-          - $ref: '#/$defs/has-function'
-          - $ref: '#/$defs/has-parameters'
-          - $ref: '#/$defs/one-of-function'
-          - $ref: '#/$defs/one-of-parameters'
+    description: '[child expression, parent expression].'
+    $ref: '#/$defs/expressionPair'
 
   expressionPair:
     type: array
@@ -713,6 +689,16 @@ $defs:
           website: { type: string, format: iri }
         additionalProperties: false
         minProperties: 1
+
+  # ================================================================ term types
+
+  iriTermType:
+    description: The IRI term types of RML (iri, and unsafeiri, uri, unsafeuri).
+    enum: [iri, unsafeiri, uri, unsafeuri]
+  iriOrBlankTermType:
+    anyOf: [{ $ref: '#/$defs/iriTermType' }, { const: blank }]
+  termType:
+    anyOf: [{ $ref: '#/$defs/iriTermType' }, { enum: [blank, literal] }]
 
   # ================================================================ keys and their short keys
   # has-…: the YAML mapping has the key or one of its short keys.
