@@ -2445,7 +2445,7 @@
 
         <p>
           A mapping is a YAML mapping with the keys described below.
-          All keys are optional.
+          All keys are optional, but a mapping has at least one of them.
         </p>
 
         <dl>
@@ -6561,6 +6561,7 @@
       <p>
         A processor SHOULD reject a YARRRML document that contains invalid YARRRML rules:
         a document that uses a source or a target that is not defined, a target without a valid type,
+        an object that refers to a mapping that is not defined, a mapping without content (<code>person:</code> or <code>person: {}</code>),
         a required key without a value (such as the <code>access</code> of a target),
         a blank node with a constant value (such as <code>value: abc</code> with <code>type: blank</code>),
         an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair (such as a function, or three expressions), an inverse predicate with a literal object,
