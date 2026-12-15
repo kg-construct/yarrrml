@@ -1259,8 +1259,7 @@
           </div>
           <div id="tab1-2">
             <pre id="example-ds1-yarrrml-rml" title="one data source (RML)">
-              &lt;#person-source&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#person-source&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "data/person.json" ;
                   rml:root rml:MappingDirectory
@@ -1290,8 +1289,7 @@
             </div>
             <div id="tab2-2">
               <pre id="example-ds1-sc-rml" title="one data source using shortcuts (RML)">
-                &lt;#person-source&gt; a rml:LogicalSource ;
-                  rml:source [
+                &lt;#person-source&gt; rml:source [
                     a rml:FilePath ;
                     rml:path "data/person.json" ;
                     rml:root rml:MappingDirectory
@@ -1340,9 +1338,8 @@
           </div>
           <div id="tab2e-2">
             <pre id="example-csv-keys-rml" title="a CSV file with an encoding, a delimiter, and null values (RML)">
-              &lt;#person-source&gt; a rml:LogicalSource ;
-                rml:source [
-                  a rml:Source, csvw:Table ;
+              &lt;#person-source&gt; rml:source [
+                  a csvw:Table ;
                   csvw:url "data/person.csv" ;
                   csvw:dialect [
                     a csvw:Dialect ;
@@ -1554,8 +1551,7 @@
                   rml:objectMap [ rml:reference "pets.pet.species" ]
                 ] .
 
-              &lt;#people-json&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#people-json&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "people.json" ;
                   rml:root rml:MappingDirectory
@@ -1563,8 +1559,7 @@
                 rml:referenceFormulation rml:JSONPath ;
                 rml:iterator "$.people[*]" .
 
-              &lt;#people-view&gt; a rml:LogicalView ;
-                rml:viewOn &lt;#people-json&gt; ;
+              &lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
                 rml:field [
                   a rml:ExpressionField ;
                   rml:fieldName "name" ;
@@ -1682,8 +1677,7 @@
                   rml:objectMap [ rml:reference "item.type" ]
                 ] .
 
-              &lt;#people-json&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#people-json&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "people.json" ;
                   rml:root rml:MappingDirectory
@@ -1691,8 +1685,7 @@
                 rml:referenceFormulation rml:JSONPath ;
                 rml:iterator "$.people[*]" .
 
-              &lt;#people-view&gt; a rml:LogicalView ;
-                rml:viewOn &lt;#people-json&gt; ;
+              &lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
                 rml:field [
                   a rml:ExpressionField ;
                   rml:fieldName "name" ;
@@ -1838,30 +1831,7 @@
                   rml:objectMap [ rml:reference "email" ]
                 ] .
 
-              &lt;#json-view&gt; a rml:LogicalView ;
-                rml:viewOn [
-                  a rml:LogicalSource ;
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "people.json" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:JSONPath ;
-                  rml:iterator "$.people[*]"
-                ] ;
-                rml:field [
-                  a rml:ExpressionField ;
-                  rml:fieldName "nameJson" ;
-                  rml:reference "$.name"
-                ], [
-                  a rml:ExpressionField ;
-                  rml:fieldName "email" ;
-                  rml:reference "$.email"
-                ] .
-
-              &lt;#csv-view&gt; a rml:LogicalView ;
-                rml:viewOn [
-                  a rml:LogicalSource ;
+              &lt;#csv-view&gt; rml:viewOn [
                   rml:source [
                     a rml:FilePath ;
                     rml:path "people.csv" ;
@@ -1889,6 +1859,25 @@
                     rml:fieldName "email" ;
                     rml:reference "email"
                   ]
+                ] .
+
+              &lt;#json-view&gt; rml:viewOn [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "people.json" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:JSONPath ;
+                  rml:iterator "$.people[*]"
+                ] ;
+                rml:field [
+                  a rml:ExpressionField ;
+                  rml:fieldName "nameJson" ;
+                  rml:reference "$.name"
+                ], [
+                  a rml:ExpressionField ;
+                  rml:fieldName "email" ;
+                  rml:reference "$.email"
                 ] .
             </pre>
           </div>
@@ -2037,9 +2026,7 @@
           </div>
           <div id="tablvann-2">
             <pre id="example-logical-views-annotations-rml" title="views with annotations (RML)">
-              &lt;#people-view&gt; a rml:LogicalView ;
-                rml:viewOn [
-                  a rml:LogicalSource ;
+              &lt;#people-view&gt; rml:viewOn [
                   rml:source [
                     a rml:FilePath ;
                     rml:path "people.csv" ;
@@ -2064,9 +2051,7 @@
                   rml:onFields ( "name" "birthyear" )
                 ] .
 
-              &lt;#items-view&gt; a rml:LogicalView ;
-                rml:viewOn [
-                  a rml:LogicalSource ;
+              &lt;#items-view&gt; rml:viewOn [
                   rml:source [
                     a rml:FilePath ;
                     rml:path "items.csv" ;
@@ -2268,8 +2253,7 @@
           </div>
           <div id="tab37-2">
             <pre id="example-singletarget-yarrrrml-rml" title="one target (RML)">
-              &lt;#person-target&gt; a rml:LogicalTarget ;
-                rml:serialization formats:Turtle ;
+              &lt;#person-target&gt; rml:serialization formats:Turtle ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.ttl.gz" ;
@@ -2297,8 +2281,7 @@
           </div>
           <div id="tab38-2">
             <pre id="example-st-shortcut-yarrrrml-rml" title="one target using shortcuts (RML)">
-              &lt;#person-target&gt; a rml:LogicalTarget ;
-                rml:serialization formats:Turtle ;
+              &lt;#person-target&gt; rml:serialization formats:Turtle ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.ttl.gz" ;
@@ -2338,8 +2321,7 @@
           </div>
           <div id="tab37e-2">
             <pre id="example-target-encoding-mode-rml" title="target with an encoding and a mode (RML)">
-              &lt;#person-target&gt; a rml:LogicalTarget ;
-                rml:serialization formats:N-Quads ;
+              &lt;#person-target&gt; rml:serialization formats:N-Quads ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.nq" ;
@@ -2726,8 +2708,7 @@
                 rml:logicalSource &lt;#person-source&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              &lt;#person-source&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#person-source&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "data/person.json" ;
                   rml:root rml:MappingDirectory
@@ -2770,8 +2751,7 @@
                 rml:logicalSource &lt;#person-source2&gt; ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              &lt;#person-source&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#person-source&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "data/person.json" ;
                   rml:root rml:MappingDirectory
@@ -2779,8 +2759,7 @@
                 rml:referenceFormulation rml:JSONPath ;
                 rml:iterator "$" .
 
-              &lt;#person-source2&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#person-source2&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "data/person2.json" ;
                   rml:root rml:MappingDirectory
@@ -2830,8 +2809,7 @@
                 ] ;
                 rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-              &lt;#person-source&gt; a rml:LogicalSource ;
-                rml:source [
+              &lt;#person-source&gt; rml:source [
                   a rml:FilePath ;
                   rml:path "data/person.json" ;
                   rml:root rml:MappingDirectory
@@ -4722,8 +4700,8 @@
                   ] ;
                   rml:subjectMap [
                     rml:template "http://example.org/{ID}" ;
-                    rml:class foaf:Person ;
-                    rml:graph ex:myGraph
+                    rml:graph ex:myGraph ;
+                    rml:class foaf:Person
                   ] ;
                   rml:predicateObjectMap [
                     rml:predicate foaf:firstName ;
@@ -4929,8 +4907,8 @@
                   ] ;
                   rml:subjectMap [
                     rml:template "http://example.org/{ID}" ;
-                    rml:class foaf:Person ;
-                    rml:graph ex:people
+                    rml:graph ex:people ;
+                    rml:class foaf:Person
                   ] ;
                   rml:predicateObjectMap [
                     rml:graph ex:names, ex:public ;
@@ -5027,8 +5005,8 @@
                   ] ;
                   rml:subjectMap [
                     rml:template "http://example.org/{ID}" ;
-                    rml:class foaf:Person ;
-                    rml:graph rml:defaultGraph
+                    rml:graph rml:defaultGraph ;
+                    rml:class foaf:Person
                   ] ;
                   rml:predicateObjectMap [
                     rml:graph ex:names ;
@@ -5181,8 +5159,8 @@
                   ] ;
                   rml:subjectMap [
                     rml:template "http://example.org/{ID}" ;
-                    rml:class foaf:Person ;
-                    rml:graphMap [ rml:termType rml:BlankNode ]
+                    rml:graphMap [ rml:termType rml:BlankNode ] ;
+                    rml:class foaf:Person
                   ] ;
                   rml:predicateObjectMap [
                     rml:predicate foaf:firstName ;
@@ -5473,7 +5451,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:Turtle ;
                     rml:target [
                       a rml:FilePath ;
@@ -5512,7 +5489,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:Turtle ;
                     rml:target [
                       a rml:FilePath ;
@@ -5554,7 +5530,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
@@ -5562,7 +5537,6 @@
                       rml:root rml:MappingDirectory
                     ]
                   ], [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
@@ -5601,7 +5575,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
@@ -5609,7 +5582,6 @@
                       rml:root rml:MappingDirectory
                     ]
                   ], [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
@@ -5651,8 +5623,7 @@
                   rml:logicalTarget &lt;#person-target&gt;
                 ] .
 
-              &lt;#person-target&gt; a rml:LogicalTarget ;
-                rml:serialization formats:JSON-LD ;
+              &lt;#person-target&gt; rml:serialization formats:JSON-LD ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.jsonld.gz" ;
@@ -5695,8 +5666,7 @@
                   rml:logicalTarget &lt;#person-target1&gt;, &lt;#person-target2&gt;
                 ] .
 
-              &lt;#person-target1&gt; a rml:LogicalTarget ;
-                rml:serialization formats:JSON-LD ;
+              &lt;#person-target1&gt; rml:serialization formats:JSON-LD ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump.jsonld.gz" ;
@@ -5704,8 +5674,7 @@
                   rml:compression rml:gzip
                 ] .
 
-              &lt;#person-target2&gt; a rml:LogicalTarget ;
-                rml:serialization formats:RDF_XML ;
+              &lt;#person-target2&gt; rml:serialization formats:RDF_XML ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump2.rdf" ;
@@ -5744,7 +5713,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget &lt;#person-target&gt;, [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a rml:FilePath ;
@@ -5754,8 +5722,7 @@
                   ]
                 ] .
 
-              &lt;#person-target&gt; a rml:LogicalTarget ;
-                rml:serialization formats:N-Quads ;
+              &lt;#person-target&gt; rml:serialization formats:N-Quads ;
                 rml:target [
                   a rml:FilePath ;
                   rml:path "data/dump1.nq" ;
@@ -6670,7 +6637,6 @@
                 rml:subjectMap [
                   rml:template "http://example.org/{id}" ;
                   rml:logicalTarget [
-                    a rml:LogicalTarget ;
                     rml:serialization formats:N-Quads ;
                     rml:target [
                       a sd:Service ;
@@ -6890,6 +6856,17 @@
           </div>
           <div id="tab-author-2">
             <pre id="example-author-yarrrml-rml" title="authors (RML)">
+              &lt;#person&gt; a rml:TriplesMap ;
+                rml:logicalSource [
+                  rml:source [
+                    a rml:FilePath ;
+                    rml:path "data/person.csv" ;
+                    rml:root rml:MappingDirectory
+                  ] ;
+                  rml:referenceFormulation rml:CSV
+                ] ;
+                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
+
               &lt;#rules&gt; a void:Dataset ;
                 dc:contributor [
                   a foaf:Person ;
@@ -6901,17 +6878,6 @@
                   foaf:homepage &lt;https://janedoe.com&gt;
                 ], &lt;http://example.org/alice#me&gt; ;
                 void:exampleResource &lt;#person&gt; .
-
-              &lt;#person&gt; a rml:TriplesMap ;
-                rml:logicalSource [
-                  rml:source [
-                    a rml:FilePath ;
-                    rml:path "data/person.csv" ;
-                    rml:root rml:MappingDirectory
-                  ] ;
-                  rml:referenceFormulation rml:CSV
-                ] ;
-                rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
             </pre>
           </div>
         </div>
