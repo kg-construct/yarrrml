@@ -3,8 +3,7 @@
 // It answers whether a whole string matches a symbol, without lexer and without tie-breaking rules:
 // it computes every end position, so an ambiguous grammar is fine. A grammar must not be left-recursive.
 //
-// Used by test.mjs to check the EBNF of the expressions in the specification against its examples
-// and against the ANTLR grammar, which implements it.
+// The validator checks the expressions of a document with it (../expressions.ebnf, a copy of the EBNF of the specification).
 
 /** Parses the productions of an EBNF text; returns a Map from symbol to expression tree. */
 export function parseEbnf(text) {
@@ -103,16 +102,27 @@ class ExprParser {
   }
 }
 
-/** A matcher of a grammar: matches(symbol, text) is true when the whole text matches the symbol. */
+/**
+ * A matcher of a grammar: matches(symbol, text) is true when the whole text matches the symbol;
+ * matches.explain(symbol, text) also gives, when it does not, the position (0-based, in characters) of the first character
+ * that no way of matching gets past: text.length when the text ends too early.
+ */
 export function ebnfMatcher(rules, externals = new Map()) {
   const all = new Map([...externals, ...rules]);
   for (const [name, e] of all) checkRefs(e, all, name);
-  return (symbol, text) => {
+  const explain = (symbol, text) => {
     if (!all.has(symbol)) throw new Error(`EBNF: no symbol ${symbol}`);
     const cps = Array.from(text, ch => ch.codePointAt(0));
-    const memo = new Map();
-    return ends({ t: 'ref', name: symbol }, 0, cps, all, memo).has(cps.length);
+    // the B of A - B is matched apart (sub): what it consumes is not progress
+    const ctx = { memo: new Map(), furthest: 0, record: true };
+    ctx.sub = { memo: new Map(), furthest: 0, record: false, sub: null };
+    ctx.sub.sub = ctx.sub;
+    const matches = ends({ t: 'ref', name: symbol }, 0, cps, all, ctx).has(cps.length);
+    return { matches, position: matches ? null : Math.min(ctx.furthest, cps.length) };
   };
+  const matches = (symbol, text) => explain(symbol, text).matches;
+  matches.explain = explain;
+  return matches;
 }
 
 function checkRefs(e, all, where) {
@@ -122,40 +132,47 @@ function checkRefs(e, all, where) {
 }
 
 /** Every position where e, starting at i, can end. */
-function ends(e, i, cps, all, memo) {
-  let byPos = memo.get(e);
-  if (!byPos) memo.set(e, byPos = new Map());
+function ends(e, i, cps, all, ctx) {
+  let byPos = ctx.memo.get(e);
+  if (!byPos) ctx.memo.set(e, byPos = new Map());
   const known = byPos.get(i);
   if (known) return known;
   const out = new Set();
   byPos.set(i, out); // a left-recursive grammar would see this empty set
+  const reached = j => { if (ctx.record && j > ctx.furthest) ctx.furthest = j; };
   switch (e.t) {
-    case 'ref': for (const j of ends(all.get(e.name), i, cps, all, memo)) out.add(j); break;
-    case 'str': if (e.cps.every((c, k) => cps[i + k] === c)) out.add(i + e.cps.length); break;
-    case 'class': {
-      const c = cps[i];
-      if (c !== undefined && e.ranges.some(([a, b]) => c >= a && c <= b) !== e.neg) out.add(i + 1);
+    case 'ref': for (const j of ends(all.get(e.name), i, cps, all, ctx)) out.add(j); break;
+    case 'str': {
+      let k = 0;
+      while (k < e.cps.length && cps[i + k] === e.cps[k]) k++;
+      reached(i + k); // also a part of the string
+      if (k === e.cps.length) out.add(i + k);
       break;
     }
-    case 'alt': for (const x of e.items) for (const j of ends(x, i, cps, all, memo)) out.add(j); break;
+    case 'class': {
+      const c = cps[i];
+      if (c !== undefined && e.ranges.some(([a, b]) => c >= a && c <= b) !== e.neg) { out.add(i + 1); reached(i + 1); }
+      break;
+    }
+    case 'alt': for (const x of e.items) for (const j of ends(x, i, cps, all, ctx)) out.add(j); break;
     case 'seq': {
       let from = new Set([i]);
       for (const x of e.items) {
         const next = new Set();
-        for (const p of from) for (const j of ends(x, p, cps, all, memo)) next.add(j);
+        for (const p of from) for (const j of ends(x, p, cps, all, ctx)) next.add(j);
         from = next;
       }
       for (const j of from) out.add(j);
       break;
     }
-    case 'opt': out.add(i); for (const j of ends(e.e, i, cps, all, memo)) out.add(j); break;
+    case 'opt': out.add(i); for (const j of ends(e.e, i, cps, all, ctx)) out.add(j); break;
     case 'star': case 'plus': {
       if (e.t === 'star') out.add(i);
       let frontier = [i];
       const seen = new Set([i]);
       while (frontier.length) {
         const next = [];
-        for (const p of frontier) for (const j of ends(e.e, p, cps, all, memo)) {
+        for (const p of frontier) for (const j of ends(e.e, p, cps, all, ctx)) {
           out.add(j);
           if (!seen.has(j)) { seen.add(j); next.push(j); }
         }
@@ -164,8 +181,12 @@ function ends(e, i, cps, all, memo) {
       break;
     }
     case 'diff': {
-      const not = ends(e.b, i, cps, all, memo);
-      for (const j of ends(e.a, i, cps, all, memo)) if (!not.has(j)) out.add(j);
+      // A is matched apart, and its progress counts only up to the character before the shortest match of B
+      // (such as the $ of $( in TEXT ::= CHAR+ - ( CHAR* '$(' CHAR* )), which is where B starts to rule A out.
+      const not = ends(e.b, i, cps, all, ctx.sub);
+      const inA = { memo: new Map(), furthest: 0, record: true, sub: ctx.sub };
+      for (const j of ends(e.a, i, cps, all, inA)) if (!not.has(j)) out.add(j);
+      reached(Math.min(inA.furthest, not.size ? Math.min(...not) - 1 : Infinity));
       break;
     }
     default: throw new Error(`EBNF: unknown node ${e.t}`);

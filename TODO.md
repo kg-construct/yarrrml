@@ -6,7 +6,7 @@
 
 The decisions are in `standard.html` (Terminology, Conformance and errors, Grammar):
 YAML 1.2 with the core schema; the structure of a document as a JSON Schema (2020-12, written in YAML) with closed YAML mappings, which lists the keys of the extensions;
-the syntax of expressions in EBNF, with the ANTLR expression grammar as its implementation; checks across the document left to the processor.
+the syntax of expressions in EBNF, which the validator uses directly (`grammar/expressions.ebnf`, a copy checked against the spec); checks across the document left to the processor.
 The validator runs in Node with the packages `yaml` (YAML 1.2) and `ajv`, and needs Node 20 or later (`yaml` 2 does not run on Node 12).
 
 2. Done: test harness: the YARRRML test cases ([RMLio/yarrrml-test-cases](https://github.com/RMLio/yarrrml-test-cases)) at a pinned commit;
@@ -17,7 +17,8 @@ The validator runs in Node with the packages `yaml` (YAML 1.2) and `ajv`, and ne
    The test cases that disagreed with the spec (`NULL` unquoted in `nullValues`, `type: null`, a condition on a subject) are fixed in the test cases; `grammar/test/known-issues.csv` is empty.
    The test cases have no case for a key that the spec does not define (a warning since the decision on YAML mappings); to suggest to the test cases.
    Still to add: the keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML).
-4. Done: the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`) and its Java test (`run.sh`, `RunTests.java`, `extract-examples.py`) are removed; `npm test` in `grammar/validator` tests the schema and the expression grammar.
+4. Done: the ANTLR document grammar (`YarrrmlLexer`, `YarrrmlParser`, `YarrrmlLexerBase.java`) and its Java test (`run.sh`, `RunTests.java`, `extract-examples.py`) are removed; `npm test` in `grammar/validator` tests the schema and the syntax of expressions.
+   The ANTLR expression grammar is removed too: the validator matches expressions with the EBNF (`grammar/validator/ebnf.mjs`), and needs no Java.
 5. Done: the Grammar section of the spec: the schema, the EBNF of expressions, and the list of checks left to the processor; the schema has the `$id` `https://w3id.org/yarrrml/schema` and `publish.js` writes it as JSON.
 6. When the spec is public: the w3id redirect for `https://w3id.org/yarrrml/schema` and the SchemaStore catalog entry (`*.yarrrml.yml`).
 

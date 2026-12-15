@@ -2,10 +2,11 @@
 // Validates YARRRML documents in three layers:
 //   yaml        the document is one YAML 1.2 document (core schema, unique keys);
 //   schema      what YAML reads conforms to the JSON Schema of YARRRML (../schema/yarrrml.schema.yml);
-//   expression  the strings that the schema marks with a yarrrml-* format parse with the expression grammar.
+//   expression  the strings that the schema marks with a yarrrml-* format match the syntax of expressions
+//               (../expressions.ebnf, the EBNF of the specification, with ../turtle.ebnf).
 // What these cannot check (names defined elsewhere in the document, …) is left to the processor.
 //
-// Usage: node validate.mjs file.yml … (run `npm run build` first)
+// Usage: node validate.mjs file.yml …
 
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,23 +14,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import YAML, { LineCounter, isAlias, isMap, isScalar, isSeq } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import antlr4 from 'antlr4';
+import { ebnfMatcher, parseEbnf } from './ebnf.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const SCHEMA_FILE = join(here, '..', 'schema', 'yarrrml.schema.yml');
+export const EBNF_FILE = join(here, '..', 'expressions.ebnf');
+export const TURTLE_FILE = join(here, '..', 'turtle.ebnf');
 
-// ------------------------------------------------------------ the expression grammar
+// ------------------------------------------------------------ the syntax of expressions
 
-let ExpressionLexer, ExpressionParser;
-try {
-  ExpressionLexer = (await import('./build/YarrrmlExpressionLexer.js')).default;
-  ExpressionParser = (await import('./build/YarrrmlExpressionParser.js')).default;
-} catch {
-  console.error('The expression parser is not generated: run `npm run build` in grammar/validator.');
-  process.exit(2);
-}
-
-/** The formats of the schema, and the start rule of the expression grammar that checks each. */
+/** The formats of the schema, and the start symbol of the syntax of expressions that checks each. */
 export const FORMATS = {
   'yarrrml-expression': 'expressionValue',
   'yarrrml-term': 'termValue',
@@ -38,22 +32,21 @@ export const FORMATS = {
   'yarrrml-author': 'authorValue',
 };
 
-class CollectErrors extends antlr4.error.ErrorListener {
-  constructor() { super(); this.errors = []; }
-  syntaxError(recognizer, symbol, line, column, message) { this.errors.push(`${column}: ${message}`); }
+/** A matcher of the syntax of expressions, from an EBNF text (by default ../expressions.ebnf). */
+export function loadExpressions(ebnf = readFileSync(EBNF_FILE, 'utf8')) {
+  return ebnfMatcher(parseEbnf(ebnf), parseEbnf(readFileSync(TURTLE_FILE, 'utf8')));
 }
 
-/** Parses text with a start rule of the expression grammar; returns the syntax errors (none: it parses). */
-export function parseExpression(text, rule) {
-  const errors = new CollectErrors();
-  const lexer = new ExpressionLexer(antlr4.CharStreams.fromString(text));
-  lexer.removeErrorListeners();
-  lexer.addErrorListener(errors);
-  const parser = new ExpressionParser(new antlr4.CommonTokenStream(lexer));
-  parser.removeErrorListeners();
-  parser.addErrorListener(errors);
-  parser[rule]();
-  return errors.errors;
+const expressions = loadExpressions();
+
+/** Matches text with a start symbol of the syntax of expressions; returns the errors (none: it matches). */
+export function parseExpression(text, symbol) {
+  const { matches, position } = expressions.explain(symbol, text);
+  if (matches) return [];
+  const chars = Array.from(text);
+  return [position >= chars.length
+    ? `does not match ${symbol}: it ends too early`
+    : `does not match ${symbol} at character ${position + 1} (${JSON.stringify(chars[position])})`];
 }
 
 // ------------------------------------------------------------ the schema
@@ -181,10 +174,6 @@ function relevantErrors(errors) {
 }
 
 /**
- * Validates the text of a YARRRML document.
- * Returns the errors: { layer: 'yaml' | 'schema' | 'expression', message, path, line, col }.
- */
-/**
  * What YAML reads, as the schema sees it: YAML 1.2 has the numbers .inf, -.inf, and .nan, which JSON has not
  * (a JSON Schema validator does not take them as numbers), so they become 0: for the schema, only their type counts.
  */
@@ -195,6 +184,10 @@ export function forSchema(data) {
   return data;
 }
 
+/**
+ * Validates the text of a YARRRML document.
+ * Returns the errors: { layer: 'yaml' | 'schema' | 'expression', message, path, line, col }.
+ */
 export function validate(text, validateSchema) {
   const lineCounter = new LineCounter();
   const docs = YAML.parseAllDocuments(text, {

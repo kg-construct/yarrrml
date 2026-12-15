@@ -7,26 +7,24 @@ The grammar of YARRRML, as specified in [standard.html](../standard.html), in tw
    It is published as JSON at <https://w3id.org/yarrrml/schema> (its `$id`).
 2. **The syntax of expressions**: an EBNF in the section Grammar of the specification (normative),
    for the strings that are expressions, such as `ex:$(id)~iri` or `rml-fn:toUpperCase`.
-   An ANTLR 4 grammar ([YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4),
-   [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4)) implements it (informative):
-   its entry rules have the names of the start symbols of the EBNF, and accept the same strings.
+   [expressions.ebnf](expressions.ebnf) is a copy of it, which the validator uses and the test checks against the specification.
 
 The [validator](#validator) checks a document with both, and its test runs on the examples of the specification
 and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
 
 > **Status:** every YARRRML example of `standard.html` and every valid test case is accepted,
 > except the test cases in [test/known-issues.csv](test/known-issues.csv), which disagree with the specification;
-> every test case whose error the schema or the expression grammar can find is rejected.
+> every test case whose error the schema or the syntax of expressions can find is rejected.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | [schema/yarrrml.schema.yml](schema/yarrrml.schema.yml) | The structure of a YARRRML document, as a JSON Schema 2020-12 written in YAML. [../tools/build-schema.js](../tools/build-schema.js) writes it as JSON (`yarrrml.schema.json`); `publish.js` does so for `dist`. |
-| [YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4) | The tokens of an expression. |
-| [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The syntax of an expression: references, prefixes, suffixes, function names, authors. |
+| [expressions.ebnf](expressions.ebnf) | The syntax of expressions: a copy of the EBNF of the specification. |
+| [turtle.ebnf](turtle.ebnf) | The productions of Turtle that the EBNF uses (`PN_PREFIX`). |
 | [validator/](validator/) | The validator (Node), and its test. |
-| [validator/ebnf.mjs](validator/ebnf.mjs) | A matcher for the EBNF of the specification, with which the test checks the ANTLR grammar against it. |
+| [validator/ebnf.mjs](validator/ebnf.mjs) | A matcher for grammars in the EBNF notation of XML, which the validator uses for the syntax of expressions. |
 | [test/layers.csv](test/layers.csv) | For every test case that expects an error, the layer that finds it. |
 | [test/known-issues.csv](test/known-issues.csv) | The test cases that disagree with the specification. |
 | [test/yarrrml-test-cases/](test/yarrrml-test-cases/) | The YARRRML test cases, a git submodule. |
@@ -48,9 +46,9 @@ The schema describes what the YAML parser reads: YAML mappings, YAML sequences, 
 - **Short forms.** A short form of a value is one alternative of an `anyOf`, such as `[access~referenceFormulation, iterator]` for a source.
 - **Required keys and values.** The keys that are required or that require other keys (`required`, `dependentRequired`),
   and the values that are allowed (`enum`, `const`, `pattern`), such as the compressions, the term types, a prefix name, or a field name.
-- **Expressions.** A string that is an expression has a format, which the validator checks with the expression grammar:
+- **Expressions.** A string that is an expression has a format, which the validator checks with the syntax of expressions:
 
-| Format | For | Start rule |
+| Format | For | Start symbol |
 | --- | --- | --- |
 | `yarrrml-expression` | an expression, such as the `value` of a term | `expressionValue` |
 | `yarrrml-term` | an expression with a suffix, such as a term in the short form | `termValue` |
@@ -58,18 +56,17 @@ The schema describes what the YAML parser reads: YAML mappings, YAML sequences, 
 | `yarrrml-function` | the value of the key `function` | `functionValue` |
 | `yarrrml-author` | an author in the short form, or a WebID | `authorValue` |
 
-## The syntax of expressions: the EBNF and the expression grammar
+## The syntax of expressions: the EBNF
 
 The section Grammar of [standard.html](../standard.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
 with a table of examples (`<table id="expression-examples">`).
-The ANTLR grammar implements it: the test checks that both give the result of every example,
-and that both accept the same random strings (see [Test](#test)).
-A change of the syntax is made in both.
+[expressions.ebnf](expressions.ebnf) is a copy of the EBNF: a change of the syntax is made in the specification, then in the copy,
+and the test fails while they differ (see [Test](#test)).
 
-The expression grammar parses the text of a scalar after YAML has read it (quotes removed, escapes resolved),
-with the start rule that fits where the scalar is in the document (see the table above):
+The syntax applies to the text of a scalar after YAML has read it (quotes removed, escapes resolved),
+with the start symbol that fits where the scalar is in the document (see the table above):
 
-| Start rule | Examples |
+| Start symbol | Examples |
 | --- | --- |
 | `expressionValue` | `foo-$(id)`, `ex:$(id)/test\:hello`, `$(simres:SimModelType)` |
 | `termValue` | `$(colleague)~iri`, `en~lang` |
@@ -82,7 +79,12 @@ a candidate prefix at the start of an expression (a reference is never expanded)
 absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`
 (in a `termValue` or an `accessValue`; in an `expressionValue`, it is text),
 function names (the spec has no one-line syntax of functions), and the short form of an author.
-It has no code for a specific target, so ANTLR generates it for any target language (the validator uses JavaScript).
+
+[validator/ebnf.mjs](validator/ebnf.mjs) matches a string with the EBNF directly, without a generated parser:
+it finds every way in which the string can match (an ambiguous grammar is fine),
+and when it does not match, the first character that no way gets past.
+It says whether a string matches, and does not build a parse tree:
+a processor that needs the parts of an expression (its candidate prefix, references, and suffix) reads them as the specification says.
 
 ## What is left to the processor
 
@@ -90,7 +92,7 @@ It has no code for a specific target, so ANTLR generates it for any target langu
   For the same reason, some short forms can only be told apart by the processor:
   `sources: [a, b]` is either two source names or one source `[access~referenceFormulation, iterator]`,
   and the same holds for a YAML sequence of targets. The schema accepts both.
-- **Prefix expansion.** The expression grammar marks a candidate prefix (`ex:` in `ex:$(id)`);
+- **Prefix expansion.** The syntax of expressions gives a candidate prefix (`ex:` in `ex:$(id)`);
   whether it is expanded depends on the declared and predefined prefixes.
 - **Other checks of "Conformance and errors"** that depend on more than one place in the document or on the data,
   such as a reference formulation that follows from the extension of a file, a blank node with a constant value,
@@ -105,19 +107,20 @@ It has no code for a specific target, so ANTLR generates it for any target langu
 | --- | --- |
 | `yaml` | the document is one YAML 1.2 document (core schema, unique keys) |
 | `schema` | what YAML reads conforms to the schema |
-| `expression` | the strings that the schema marks with a format parse with the expression grammar |
+| `expression` | the strings that the schema marks with a format match the syntax of expressions |
 
 It reports the errors of the schema without the alternatives that do not apply, with the line and column of the value,
 such as `must have one of the keys objects, object, o` or `uses more than one of the key subjects and its short keys`.
 
-It needs Node 20 or later, Java, and the ANTLR tool, to generate the JavaScript parser of the expression grammar:
-[antlr-4.13.2-complete.jar](https://www.antlr.org/download/antlr-4.13.2-complete.jar), in this folder (git ignores it).
+An error of the syntax of expressions gives the start symbol and the character where the match stops,
+such as `not a yarrrml-expression: "$(a(b))" (does not match expressionValue at character 4 ("("))`.
+
+It needs Node 20 or later.
 
 ```sh
 git submodule update --init      # the YARRRML test cases, in test/yarrrml-test-cases
 cd validator
 npm install
-npm run build                    # or: ANTLR_JAR=path/to/antlr-4.13.2-complete.jar npm run build
 node validate.mjs mapping.yml    # file:line:column: [layer] path message
 npm test
 ```
@@ -128,8 +131,8 @@ npm test
 
 | Set | Cases |
 | --- | --- |
-| `values` | the examples of expressions of the specification (`#expression-examples`), with the ANTLR grammar and with the EBNF (`#expression-grammar`) |
-| `ebnf` | random strings, alone and in a function or an author, for every start symbol: the ANTLR grammar and the EBNF must agree on each |
+| `values` | the examples of expressions of the specification (`#expression-examples`), with the syntax of expressions of the validator |
+| `ebnf` | [expressions.ebnf](expressions.ebnf) has the productions of the EBNF of the specification (`#expression-grammar`), the same and in the same order |
 | `examples` | the YARRRML examples of `../standard.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
 | `compliance` | the YARRRML compliance cases (atomic version) of the YARRRML test cases |
 | `spec` | the spec examples of the YARRRML test cases |
