@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 
+- The section Grammar: when a document conforms (one YAML 1.2 document, valid against the JSON Schema of YARRRML, and expressions that match their syntax), how to read the schema, the syntax of expressions in EBNF with examples, and what is left to the processor.
+- The limits of the short form of an author: what its name, email, and website may contain; the website is more flexible than the absolute IRIs of functions.
+- The JSON Schema of YARRRML has the `$id` `https://w3id.org/yarrrml/schema`; `publish.js` writes it as JSON (`yarrrml.schema.json`) in `dist`.
+
 - Release instructions.
 - Prefixed names: where they are expanded, names with an undeclared prefix, and the escapes `\:`, `\(`, `\)`, and `\`.
 - Term types: the default by position (objects are literals, the objects of `rdf:type` are IRIs, also for functions and graphs), blank nodes with `type: blank`, the suffixes `~blank` and `~literal`, and what a number or a boolean in YAML gives (the value that YAML reads, with `xsd:integer`, `xsd:double`, or `xsd:boolean`, in the short and the long form alike; a number with a fraction is an `xsd:double`, not an `xsd:decimal` as in Turtle).

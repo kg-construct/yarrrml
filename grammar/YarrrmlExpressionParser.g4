@@ -1,6 +1,8 @@
 /*
  * ANTLR 4 parser for the content of YARRRML scalars (https://w3id.org/yarrrml, standard.html):
  * the text of a scalar after YAML has read it (quotes removed, YAML escapes resolved).
+ * It implements the EBNF of the section Grammar of the specification, which is normative:
+ * the entry rules have the names of its start symbols, and accept the same strings (the test checks this).
  *
  * Entry rules, by where the scalar is in the document:
  *   expressionValue   an expression                     foo-$(id), ex:$(id)/test\:hello, $(simres:SimModelType)
@@ -20,8 +22,9 @@ options {
 
 // ================================================================ entry rules
 
+// A ~name at the end is text here (SUFFIX is a token of the lexer, not a suffix).
 expressionValue
-    : expression EOF
+    : expression SUFFIX? EOF
     ;
 
 // ~iri, ~blank, ~literal (term types) and ~lang (the expression is a language tag)
@@ -77,7 +80,8 @@ constant
     | WS
     | PNAME_NS
     | COLON
-    | COLON_SPACE         // a colon followed by a space never ends a prefix
+    | PNAME_SPACE         // a colon followed by a space never ends a prefix
+    | COLON_SPACE
     | ESC_COLON           // \: is a colon that never ends a prefix
     | ABSOLUTE_IRI_START
     | TILDE
@@ -89,7 +93,7 @@ constant
     | EQUALS
     | LT
     | GT
-    | DQ_STRING
+    | DQ
     ;
 
 // ================================================================ one-line functions
@@ -104,9 +108,14 @@ parameterAssignment
     ;
 
 parameterValue
-    : DQ_STRING           // may contain , and =; the quotes are removed
+    : quotedValue         // may contain , and =; the quotes are removed
     | functionCall        // a nested function
     | inlineValue
+    ;
+
+// "…": text and references, without "
+quotedValue
+    : DQ ( reference | ~( DQ | REF_OPEN ) )* DQ
     ;
 
 // An expression without unquoted , = ( and )
@@ -127,10 +136,13 @@ inlineAtom
     | BACKSLASH
     | LT
     | GT
+    | PNAME_SPACE
+    | COLON_SPACE
     ;
 
 iri
     : PNAME_NS NAME?      // prefixed name
+    | PNAME_SPACE         // prefixed name without local name, followed by white space
     | NAME                // a parameter without prefix
     | absoluteIri
     ;
@@ -144,7 +156,11 @@ iriPart
     | TEXT
     | PNAME_NS
     | COLON
+    | PNAME_SPACE         // ends the IRI: the white space follows it
+    | COLON_SPACE
+    | ABSOLUTE_IRI_START
     | TILDE
+    | SUFFIX              // a ~name at the end is part of the IRI
     | DOLLAR
     ;
 
@@ -164,18 +180,24 @@ nameAtom
     | TEXT
     | PNAME_NS
     | COLON
+    | PNAME_SPACE
     | COLON_SPACE
     | TILDE
     | DOLLAR
     | COMMA
     | EQUALS
-    | DQ_STRING
+    | DQ
+    | ABSOLUTE_IRI_START
+    | SUFFIX
+    | ESC_COLON
+    | BACKSLASH
     ;
 
+// no white space, quotes, < > ( or )
 email
-    : ~( GT )+
+    : ~( GT | LT | LPAREN | RPAREN | REF_OPEN | DQ | WS | PNAME_SPACE | COLON_SPACE )+
     ;
 
 website
-    : ~( RPAREN )+
+    : ~( GT | LT | LPAREN | RPAREN | REF_OPEN | DQ | WS | PNAME_SPACE | COLON_SPACE )+
     ;

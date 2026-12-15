@@ -27,6 +27,17 @@
             status: "Draft Community Group Report",
             publisher: "W3C Knowledge Graph Construction Community Group",
           },
+          "JSON-SCHEMA": {
+            title: "JSON Schema: A Media Type for Describing JSON Documents (draft 2020-12)",
+            href: "https://json-schema.org/draft/2020-12/json-schema-core",
+            authors: [
+              "Austin Wright",
+              "Henry Andrews",
+              "Ben Hutton",
+              "Greg Dennis"
+            ],
+            status: "Internet-Draft",
+          },
         },
         specStatus: "unofficial",
         editors: [{
@@ -6266,19 +6277,234 @@
     <section id="grammar">
       <h2>Grammar</h2>
 
-      <p class="ednote">
-        This section will give the grammar of YARRRML in two parts.
-        The structure of a YARRRML document (which keys a YAML mapping can have, and which values) will be given as a JSON Schema,
-        which applies to the YAML mappings, YAML sequences, and scalars that a YAML parser reads, whatever their style:
-        it describes every key and short key, the short forms of values, the keys that are required or that require other keys,
-        and the values that are allowed.
-        Its YAML mappings are closed: a key that neither this specification nor an extension defines does not conform.
-        The syntax of the strings that are expressions (references, prefixes, suffixes such as <code>~iri</code>, functions on one line, and authors)
-        will be given in EBNF.
-        What a schema and a grammar cannot check, such as a source or a target that is not defined,
-        is left to the processor (see <a href="#conformance-and-errors">Conformance and errors</a>).
-        A draft of the schema and of the grammar of expressions (in ANTLR) is in the folder <code>grammar</code> of the repository of this specification.
+      <p>
+        A YARRRML document conforms to this specification when all of the following hold:
       </p>
+
+      <ol>
+        <li>it is one YAML 1.2 document [[YAML]], read with the core schema of YAML 1.2 (see <a href="#terminology">Terminology</a>), and the keys of each of its YAML mappings are unique;</li>
+        <li>what YAML reads from it is valid against the JSON Schema of YARRRML (see <a href="#grammar-structure">The structure of a document</a>); and</li>
+        <li>every string that the schema marks as an expression matches the syntax of expressions (see <a href="#grammar-expressions">The syntax of expressions</a>).</li>
+      </ol>
+
+      <p>
+        A document that conforms can still be rejected by a processor, for what neither the schema nor the syntax of expressions can check
+        (see <a href="#grammar-processor">What is left to the processor</a>).
+      </p>
+
+      <section id="grammar-structure">
+        <h2>The structure of a document</h2>
+
+        <p>
+          The structure of a YARRRML document is given by a JSON Schema [[JSON-SCHEMA]] (version 2020-12),
+          at <a href="https://w3id.org/yarrrml/schema"><code>https://w3id.org/yarrrml/schema</code></a>.
+          The schema applies to what YAML reads, whatever the style of the YAML: a YAML mapping is an object, a YAML sequence an array,
+          and a scalar a string, a number, a boolean, or null, as the core schema of YAML 1.2 reads it.
+          The schema defines the structure; the rest of this section explains how to read it.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Keys by position.</strong>
+            Which keys a YAML mapping can have depends on where it is: the root, a source, a view, a field, a join, an annotation, a target,
+            a mapping, a subject, a predicate, an object, a graph, a datatype or language, a function, a parameter, or a condition.
+            Each of these positions is a definition of the schema.
+          </li>
+          <li>
+            <strong>Closed YAML mappings.</strong>
+            A key that the schema does not have at a position does not conform,
+            except in the YAML mappings whose keys are names: <code>prefixes</code>, <code>sources</code>, <code>targets</code>, <code>mappings</code>, and fields.
+          </li>
+          <li>
+            <strong>Short keys.</strong>
+            A key and its short keys (see <a href="#shortcuts">Shortcuts</a>) are one pattern property, such as <code>^(subjects|subject|s)$</code>,
+            and a definition <code>one-of-…</code> makes sure that a YAML mapping has at most one of them.
+          </li>
+          <li>
+            <strong>Short forms.</strong>
+            Each short form of a value is one alternative of an <code>anyOf</code>,
+            such as <code>[access~referenceFormulation, iterator]</code> for a source.
+          </li>
+          <li>
+            <strong>Required keys and allowed values.</strong>
+            The keys that are required or that require other keys are listed with <code>required</code> and <code>dependentRequired</code>,
+            and the values that are allowed with <code>enum</code>, <code>const</code>, and <code>pattern</code>,
+            such as the compressions, the term types, the name of a prefix, or the name of a field.
+          </li>
+          <li>
+            <strong>Expressions.</strong>
+            A string that is an expression has a <code>format</code>, which names the start symbol of the syntax of expressions that the string matches
+            (see <a href="#expression-formats">Formats of expressions</a>).
+          </li>
+        </ul>
+
+        <table class="values" id="expression-formats">
+          <caption>Formats of expressions</caption>
+          <tr><th>Format</th><th>For</th><th>Start symbol</th></tr>
+          <tr><td><code>yarrrml-expression</code></td><td>an expression, such as the <code>value</code> of a term</td><td><code>expressionValue</code></td></tr>
+          <tr><td><code>yarrrml-term</code></td><td>an expression with a suffix, such as a term in the short form</td><td><code>termValue</code></td></tr>
+          <tr><td><code>yarrrml-access</code></td><td>an access with a reference formulation or a target type, such as a source in the short form</td><td><code>accessValue</code></td></tr>
+          <tr><td><code>yarrrml-function</code></td><td>the value of the key <code>function</code></td><td><code>functionValue</code></td></tr>
+          <tr><td><code>yarrrml-author</code></td><td>an author in the short form, or a WebID</td><td><code>authorValue</code></td></tr>
+        </table>
+
+        <p class="note">
+          A JSON Schema validator that does not know these formats ignores them:
+          it checks the structure of a document, but not its expressions.
+        </p>
+
+        <p class="ednote">
+          The keys of the extensions in other specifications (see <a href="#extensions">Extensions</a>) are not in the schema yet.
+        </p>
+      </section>
+
+      <section id="grammar-expressions">
+        <h2>The syntax of expressions</h2>
+
+        <p>
+          The syntax of the strings that are expressions is given by the following grammar,
+          in the EBNF notation of XML [[XML]], which Turtle [[TURTLE]] uses too.
+          It applies to the value of a string after YAML has read it, with its quotes removed and its YAML escapes resolved (see <a href="#expressions">Expressions</a>).
+          A string matches a start symbol when the whole string matches it.
+          There is no white space between the symbols of a production, other than where the production has <code>WS</code>.
+          <code>PN_PREFIX</code> is the production of Turtle [[TURTLE]].
+        </p>
+
+        <pre class="nohighlight" id="expression-grammar">
+[1]  expressionValue ::= expression
+[2]  termValue       ::= expression SUFFIX?
+[3]  accessValue     ::= expression SUFFIX?
+[4]  functionValue   ::= WS? ( functionCall | functionName ) WS?
+[5]  authorValue     ::= WS? ( author | ABSOLUTE_IRI ) WS?
+
+[6]  expression      ::= PNAME_NS? TEXT? ( REFERENCE TEXT? )*
+[7]  functionCall    ::= functionName WS? '(' WS? ( parameter ( WS? ',' WS? parameter )* )? WS? ')'
+[8]  functionName    ::= PNAME_NS LOCAL_NAME? | LOCAL_NAME | ABSOLUTE_IRI
+[9]  parameter       ::= functionName WS? '=' WS? parameterValue
+[10] parameterValue  ::= STRING | functionCall | inlineValue
+[11] inlineValue     ::= INLINE_TEXT ( WS INLINE_TEXT )*
+[12] author          ::= ( NAME_PART ( WS NAME_PART )* ( WS? '&lt;' EMAIL '&gt;' )? ( WS? '(' WEBSITE ')' )? )
+                         - ( CHAR* '$(' CHAR* )
+
+[13] REFERENCE       ::= '$(' ( [^()#x5C] | #x5C CHAR )* ')'
+[14] TEXT            ::= CHAR+ - ( CHAR* '$(' CHAR* )
+[15] PNAME_NS        ::= PN_PREFIX ':'
+[16] SUFFIX          ::= '~' [A-Za-z0-9_#x2D]+
+[17] LOCAL_NAME      ::= [A-Za-z0-9_] [A-Za-z0-9_.#x2D]*
+[18] ABSOLUTE_IRI    ::= [A-Za-z] [A-Za-z0-9+.#x2D]* '://' [^()&lt;&gt;",=#x5C#x20#x9#xD#xA]*
+[19] STRING          ::= '"' STRING_TEXT? ( REFERENCE STRING_TEXT? )* '"'
+[20] STRING_TEXT     ::= [^"]+ - ( CHAR* '$(' CHAR* )
+[21] INLINE_TEXT     ::= ( REFERENCE | [^()",=#x20#x9#xD#xA] )+
+[22] NAME_PART       ::= [^()&lt;&gt;#x20#x9#xD#xA]+
+[23] EMAIL           ::= [^()&lt;&gt;"#x20#x9#xD#xA]+
+[24] WEBSITE         ::= [^()&lt;&gt;"#x20#x9#xD#xA]+
+[25] WS              ::= [#x20#x9#xD#xA]+
+[26] CHAR            ::= [#x0-#x10FFFF]
+        </pre>
+
+        <p>
+          Where a string matches in more than one way, it is read as follows.
+        </p>
+
+        <ul>
+          <li>
+            <code>$(</code> always starts a <code>REFERENCE</code>, which ends at the first <code>)</code> that is not escaped:
+            a <code>(</code> or a <code>)</code> in a reference is written <code>\(</code> or <code>\)</code> (see <a href="#escapes">Escapes</a>).
+          </li>
+          <li>
+            An expression has a <code>PNAME_NS</code>, its candidate prefix, when the string starts with a <code>PN_PREFIX</code> and a colon,
+            and the colon is followed by neither a space, a tab, nor <code>//</code>.
+            Whether the candidate prefix is expanded is given in <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>.
+          </li>
+          <li>
+            In a <code>termValue</code> or an <code>accessValue</code>, a <code>~</code> that is followed by the characters of a <code>SUFFIX</code> up to the end of the string starts its <code>SUFFIX</code>:
+            the term type or <code>~lang</code> of a term, the reference formulation of a source, or the type of a target.
+            In an <code>expressionValue</code>, such a <code>~</code> is text.
+          </li>
+          <li>
+            A <code>parameterValue</code> that matches <code>functionCall</code> is a nested function, and a <code>STRING</code> is the text between its quotes
+            (see <a href="#functions">Functions</a>).
+          </li>
+          <li>
+            An <code>authorValue</code> that matches <code>ABSOLUTE_IRI</code> is a WebID.
+          </li>
+        </ul>
+
+        <details id="expression-examples-details">
+          <summary><span class="when-closed">Show</span><span class="when-open">Hide</span> the table with examples of expressions</summary>
+
+          <table class="values" id="expression-examples">
+            <caption>Examples of expressions</caption>
+            <tr><th>Start symbol</th><th>String</th><th>Matches</th></tr>
+            <tr><td><code>expressionValue</code></td><td><code>foo</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(id)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>foo-$(id)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(\(test\))</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>ex:$(id)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>ex:$(id)/test\:hello</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(id)\:\:number</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(simres:SimModelType)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(simres\:LibraryName)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>x-$(simres:SimModelType)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>ex:a:b</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>urn:isbn:$(id)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>sp: $(name)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>http://www.example.com/ex:a</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>http://example.org/~alice</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(item.#)</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(friends[*])</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>"$(name)"</code></td><td>yes</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(a(b))</code></td><td>no</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>$(id</code></td><td>no</td></tr>
+            <tr><td><code>expressionValue</code></td><td><code>ex:$(id\)</code></td><td>no</td></tr>
+            <tr><td><code>termValue</code></td><td><code>$(colleague)~iri</code></td><td>yes</td></tr>
+            <tr><td><code>termValue</code></td><td><code>en~lang</code></td><td>yes</td></tr>
+            <tr><td><code>termValue</code></td><td><code>ex:$(id)~blank</code></td><td>yes</td></tr>
+            <tr><td><code>accessValue</code></td><td><code>data/person.json~jsonpath</code></td><td>yes</td></tr>
+            <tr><td><code>accessValue</code></td><td><code>data/dump.ttl.gz</code></td><td>yes</td></tr>
+            <tr><td><code>accessValue</code></td><td><code>jdbc:mysql://localhost/example</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase(ex:input = $(firstname))</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase(input = $(firstname))</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>grel:string_split(p_string_sep = ",", s = $(list))</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>equal</code></td><td>yes</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase($(firstname))</code></td><td>no</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase(input = $(firstname),)</code></td><td>no</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:toLowerCase(input = $(firstname)</code></td><td>no</td></tr>
+            <tr><td><code>functionValue</code></td><td><code>ex:to lower case</code></td><td>no</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>John Doe &lt;john@doe.com&gt; (https://johndoe.com)</code></td><td>yes</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>Jane Doe (https://janedoe.com)</code></td><td>yes</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>http://example.org/alice#me</code></td><td>yes</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>José O'Brien &lt;jose@example.org&gt;</code></td><td>yes</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>John Doe &lt;john@doe.com</code></td><td>no</td></tr>
+            <tr><td><code>authorValue</code></td><td><code>John Doe &lt;john doe@doe.com&gt;</code></td><td>no</td></tr>
+          </table>
+        </details>
+      </section>
+
+      <section id="grammar-processor">
+        <h2>What is left to the processor</h2>
+
+        <p>
+          The schema and the syntax of expressions check each value where it is. They leave the following to the processor:
+        </p>
+
+        <ul>
+          <li>
+            whether a source, a target, a view, a mapping, or a field that a document refers to is defined in the document;
+            for the same reason, some short forms are told apart only by the processor:
+            <code>sources: [a, b]</code> is either two source names or one source <code>[access~referenceFormulation, iterator]</code>,
+            and the same holds for a YAML sequence of targets, so the schema allows both;
+          </li>
+          <li>
+            whether a candidate prefix is a prefixed name, which depends on the declared and predefined prefixes (see <a href="#prefixes-and-namespaces">Prefixes and namespaces</a>); and
+          </li>
+          <li>
+            the checks that depend on more than one place in the document or on the data (see <a href="#conformance-and-errors">Conformance and errors</a>).
+          </li>
+        </ul>
+      </section>
     </section>
 
     <section id="algorithm">
@@ -6521,6 +6747,22 @@
           a string <code>name &lt;email&gt; (website)</code>, the short form of that YAML mapping;
           or the WebID of the author.
           In the following example, the three authors use these three forms.
+        </p>
+
+        <p>
+          In the short form, the email and the website are optional, and each part has limits
+          (see the production <code>author</code> in <a href="#grammar-expressions">The syntax of expressions</a>):
+          the name is one or more words separated by white space, without <code>&lt;</code>, <code>&gt;</code>, <code>(</code>, or <code>)</code>;
+          the email is between <code>&lt;</code> and <code>&gt;</code>, without white space, double quotes, <code>&lt;</code>, <code>&gt;</code>, <code>(</code>, or <code>)</code>;
+          and the website is between <code>(</code> and <code>)</code>, without white space, double quotes, <code>&lt;</code>, <code>&gt;</code>, <code>(</code>, or <code>)</code>.
+          An author whose name, email, or website does not fit these limits is written as a YAML mapping.
+        </p>
+
+        <p class="note">
+          The website of the short form is not limited to the absolute IRIs of functions (<code>ABSOLUTE_IRI</code>),
+          which need <code>://</code> after their scheme and have no commas or equal signs:
+          it may be any IRI without the characters above, such as <code>mailto:john@doe.com</code> or <code>https://example.org/?id=john</code>.
+          In the YAML mapping, the website is an IRI too.
         </p>
 
         <p>

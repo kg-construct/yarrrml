@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Tests the validator on
-//   values       the value cases of the expression grammar (from the text of the specification);
+//   values       the examples of expressions of the specification (the table #expression-examples of ../../standard.html),
+//                with the ANTLR grammar and with the EBNF of the specification (#expression-grammar);
+//   ebnf         the ANTLR grammar and the EBNF accept the same strings: random strings, for every start symbol;
 //   examples     the YARRRML examples of the specification (../../standard.html);
 //   compliance   the YARRRML compliance cases (atomic version) of the YARRRML test cases;
 //   spec         the spec examples of the YARRRML test cases;
@@ -15,13 +17,14 @@
 // A case in ../test/known-issues.csv disagrees with the specification: it is reported, but does not fail the test,
 // until it gives the expected result, which fails the test so that the issue is removed from the CSV.
 //
-// Usage: node test.mjs [--set values,examples,compliance,spec,rml,closed] [--filter regex] [--spec file.html] [-v]
+// Usage: node test.mjs [--set values,ebnf,examples,compliance,spec,rml,closed] [--filter regex] [--spec file.html] [-v]
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { loadSchema, parseExpression, validate } from './validate.mjs';
+import { FORMATS, loadSchema, parseExpression, validate } from './validate.mjs';
+import { ebnfMatcher, parseEbnf } from './ebnf.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEST_CASES = join(here, '..', 'test', 'yarrrml-test-cases');
@@ -36,7 +39,7 @@ const option = name => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const sets = (option('--set') ?? 'values,examples,compliance,spec,rml,closed').split(',');
+const sets = (option('--set') ?? 'values,ebnf,examples,compliance,spec,rml,closed').split(',');
 const filter = option('--filter') ? new RegExp(option('--filter')) : null;
 const specFile = option('--spec') ?? join(here, '..', '..', 'standard.html');
 const verbose = args.includes('-v');
@@ -46,37 +49,55 @@ const verbose = args.includes('-v');
 /** Examples of the specification that are not valid YARRRML on purpose. */
 const EXPECTED_INVALID = new Set(['example-mappings-yarrrrml']); // person: ... is a placeholder
 
-/** Value cases of the expression grammar: [start rule, text]. */
-const VALUES = [
-  ['expressionValue', 'foo'], ['expressionValue', '$(id)'], ['expressionValue', 'foo-$(id)'],
-  ['expressionValue', '$(\\(test\\))'], ['expressionValue', 'ex:$(id)'],
-  ['expressionValue', 'ex:$(id)/test\\:hello'], ['expressionValue', '$(id)\\:\\:number'],
-  ['expressionValue', '$(simres:SimModelType)'], ['expressionValue', '$(simres\\:LibraryName)'],
-  ['expressionValue', 'x-$(simres:SimModelType)'], ['expressionValue', 'ex:a:b'],
-  ['expressionValue', 'urn:isbn:$(id)'], ['expressionValue', 'sp: $(name)'],
-  ['expressionValue', 'http://www.example.com/ex:a'], ['expressionValue', '$(item.#)'],
-  ['expressionValue', '$(friends[*])'],
-  ['termValue', '$(colleague)~iri'], ['termValue', 'en~lang'], ['termValue', 'ex:$(id)~blank'],
-  ['accessValue', 'data/person.json~jsonpath'], ['accessValue', 'data/dump.ttl.gz'],
-  ['accessValue', 'jdbc:mysql://localhost/example'],
-  ['functionValue', 'ex:toLowerCase'], ['functionValue', 'ex:toLowerCase(ex:input = $(firstname))'],
-  ['functionValue', 'ex:toLowerCase(input = $(firstname))'],
-  ['functionValue', 'grel:string_split(p_string_sep = ",", s = $(list))'],
-  ['functionValue', 'grel:toUpperCase(valueParam = grel:string_trim(valueParam = $(name)))'],
-  ['functionValue', 'equal'],
-  ['authorValue', 'John Doe <john@doe.com> (https://johndoe.com)'],
-  ['authorValue', 'Jane Doe (https://janedoe.com)'], ['authorValue', 'http://example.org/alice#me'],
-  ['authorValue', "José O'Brien <jose@example.org>"],
-];
+const unescapeHtml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
-/** The YARRRML examples of a specification: its <pre> elements, without the RML and the data of the examples. */
+/** The productions of Turtle that the EBNF of the specification uses: PN_PREFIX. */
+const TURTLE = `
+[163s] PN_CHARS_BASE ::= [A-Z] | [a-z] | [#x00C0-#x00D6] | [#x00D8-#x00F6] | [#x00F8-#x02FF] | [#x0370-#x037D] | [#x037F-#x1FFF]
+                       | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF] | [#xF900-#xFDCF] | [#xFDF0-#xFFFD]
+                       | [#x10000-#xEFFFF]
+[164s] PN_CHARS_U    ::= PN_CHARS_BASE | '_'
+[166s] PN_CHARS      ::= PN_CHARS_U | '-' | [0-9] | #x00B7 | [#x0300-#x036F] | [#x203F-#x2040]
+[167s] PN_PREFIX     ::= PN_CHARS_BASE ((PN_CHARS | '.')* PN_CHARS)?
+`;
+
+/** The EBNF of the expressions of a specification, as a matcher. */
+function specEbnf(file) {
+  const page = readFileSync(file, 'utf8');
+  const pre = page.match(/<pre\b[^>]*\bid="expression-grammar"[^>]*>([\s\S]*?)<\/pre>/);
+  if (!pre) throw new Error(`${file} has no <pre id="expression-grammar">`);
+  return ebnfMatcher(parseEbnf(unescapeHtml(pre[1].replace(/<[^>]+>/g, ''))), parseEbnf(TURTLE));
+}
+
+/** The examples of expressions of a specification: [start symbol, text, matches]. */
+function specValues(file) {
+  const page = readFileSync(file, 'utf8');
+  const table = page.match(/<table\b[^>]*\bid="expression-examples"[^>]*>([\s\S]*?)<\/table>/);
+  if (!table) throw new Error(`${file} has no <table id="expression-examples">`);
+  const rows = [...table[1].matchAll(/<tr><td><code>(\w+)<\/code><\/td><td><code>([\s\S]*?)<\/code><\/td><td>(yes|no)<\/td><\/tr>/g)];
+  if (!rows.length) throw new Error(`${file}: the table expression-examples has no rows`);
+  return rows.map(([, rule, text, matches]) => [rule, unescapeHtml(text), matches === 'yes']);
+}
+
+/** Random strings from pieces of expressions, the same for every run. */
+function randomStrings(count, seed) {
+  const pieces = ['a', 'x', 'e', 'i', '1', '_', '-', '.', '/', ':', '$', '$(', '(', ')', '\\', '~', '~iri', '"', ',', '=',
+    '<', '>', ' ', '\t', '\n', 'é', '#', 'http://', 'ex:', 'sp: ', 'fn(', 'p = ', '$(x)', '$(a\\)b)', '"a,b"', 'John ',
+    '<a@b>', '(http://w/)', ', ', 'ex:fn(p = "', '")', 'q = '];
+  // the random text alone, and in places of a function and of an author
+  const templates = ['{}', '{}', 'ex:fn(p = {})', 'ex:fn(p = "{}")', 'ex:fn(p = {}, q = "{}")', 'John {} <a@b> (http://w/)'];
+  const next = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+  const text = () => Array.from({ length: 1 + next(10) }, () => pieces[next(pieces.length)]).join('');
+  return Array.from({ length: count }, () => templates[next(templates.length)].replace(/\{\}/g, text));
+}
+
+/** The YARRRML examples of a specification: its <pre> elements, without the RML and the data of the examples, and the EBNF. */
 function specExamples(file) {
   const page = readFileSync(file, 'utf8');
-  const unescape = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
   const cases = [];
   for (const [, id, body] of page.matchAll(/<pre id="([^"]+)"[^>]*>([\s\S]*?)<\/pre>/g)) {
-    if (/-rml(core|io)?$/.test(id) || /-(input|output)(-\d+)?$/.test(id)) continue;
-    const text = unescape(body.replace(/<[^>]+>/g, ''));
+    if (/-rml(core|io)?$/.test(id) || /-(input|output)(-\d+)?$/.test(id) || id === 'expression-grammar') continue;
+    const text = unescapeHtml(body.replace(/<[^>]+>/g, ''));
     const lines = text.replace(/^\n+|\s+$/g, '').split('\n');
     const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
     cases.push({ set: 'examples', id, text: lines.map(l => l.slice(indent)).join('\n') + '\n', expect: EXPECTED_INVALID.has(id) ? 'invalid' : 'valid' });
@@ -134,15 +155,38 @@ const FOLDERS = { compliance: 'yarrrml-compliance', spec: 'spec-examples', rml: 
 const failures = [];
 const summary = [];
 
+const RULES = Object.values(FORMATS);
+const matchEbnf = sets.includes('values') || sets.includes('ebnf') ? specEbnf(specFile) : null;
+
+// values: every example matches (or not) with the ANTLR grammar and with the EBNF
 if (sets.includes('values')) {
   let passed = 0;
-  const values = VALUES.filter(([rule, text]) => !filter || filter.test(text));
-  for (const [rule, text] of values) {
+  const values = specValues(specFile).filter(([rule, text]) => !filter || filter.test(text));
+  for (const [rule, text, matches] of values) {
+    if (!RULES.includes(rule)) throw new Error(`expression-examples: unknown start symbol ${rule}`);
     const errors = parseExpression(text, rule);
-    if (errors.length) failures.push({ set: 'values', id: `${rule} ${JSON.stringify(text)}`, problem: errors.join('; ') });
+    const problems = [];
+    if (matches && errors.length) problems.push(`the ANTLR grammar rejects it: ${errors.join('; ')}`);
+    if (!matches && !errors.length) problems.push('the ANTLR grammar accepts it');
+    if (matchEbnf(rule, text) !== matches) problems.push(`the EBNF ${matches ? 'rejects' : 'accepts'} it`);
+    if (problems.length) failures.push({ set: 'values', id: `${rule} ${JSON.stringify(text)}`, problem: problems.join('; ') });
     else passed++;
   }
   summary.push(['values', passed, values.length]);
+}
+
+// ebnf: the ANTLR grammar and the EBNF agree on random strings
+if (sets.includes('ebnf')) {
+  let agreed = 0, tried = 0;
+  for (const rule of RULES) {
+    for (const text of randomStrings(3000, 42 + tried)) {
+      tried++;
+      const antlr = parseExpression(text, rule).length === 0;
+      if (antlr === matchEbnf(rule, text)) agreed++;
+      else failures.push({ set: 'ebnf', id: `${rule} ${JSON.stringify(text)}`, problem: `the ANTLR grammar ${antlr ? 'accepts' : 'rejects'} it, the EBNF does not` });
+    }
+  }
+  summary.push(['ebnf', agreed, tried]);
 }
 
 const validateSchema = loadSchema();
@@ -164,7 +208,7 @@ if (filter) cases = cases.filter(c => filter.test(c.id));
 
 const describe = errors => errors.map(e => `${e.line}:${e.col} [${e.layer}] ${e.path ? `${e.path} ` : ''}${e.message}`).join('\n      ');
 
-for (const set of sets.filter(s => !['values', 'closed'].includes(s))) {
+for (const set of sets.filter(s => !['values', 'ebnf', 'closed'].includes(s))) {
   const ofSet = cases.filter(c => c.set === set);
   let passed = 0;
   for (const c of ofSet) {
@@ -229,6 +273,7 @@ for (const f of failures) {
 }
 console.log('');
 for (const [set, passed, total, issues] of summary) {
-  console.log(`${set.padEnd(11)} ${passed}/${total} ${set === 'closed' ? 'renamed keys rejected' : 'passed'}${issues ? `, ${issues} known issues` : ''}`);
+  const what = { closed: 'renamed keys rejected', ebnf: 'random strings on which the grammars agree' }[set] ?? 'passed';
+  console.log(`${set.padEnd(11)} ${passed}/${total} ${what}${issues ? `, ${issues} known issues` : ''}`);
 }
 process.exit(failures.length ? 1 : 0);

@@ -4,9 +4,12 @@ The grammar of YARRRML, as specified in [standard.html](../standard.html), in tw
 
 1. **The structure of a document**: a JSON Schema ([schema/yarrrml.schema.yml](schema/yarrrml.schema.yml)),
    which applies to what a YAML 1.2 parser reads, whatever the style of the YAML (block or flow, quoted or not).
-2. **The syntax of expressions**: an ANTLR 4 grammar ([YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4),
-   [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4)) for the strings that are expressions,
-   such as `ex:$(id)~iri` or `ex:toLowerCase(input = $(firstname))`.
+   It is published as JSON at <https://w3id.org/yarrrml/schema> (its `$id`).
+2. **The syntax of expressions**: an EBNF in the section Grammar of the specification (normative),
+   for the strings that are expressions, such as `ex:$(id)~iri` or `ex:toLowerCase(input = $(firstname))`.
+   An ANTLR 4 grammar ([YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4),
+   [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4)) implements it (informative):
+   its entry rules have the names of the start symbols of the EBNF, and accept the same strings.
 
 The [validator](#validator) checks a document with both, and its test runs on the examples of the specification
 and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
@@ -19,10 +22,11 @@ and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
 
 | File | What it is |
 | --- | --- |
-| [schema/yarrrml.schema.yml](schema/yarrrml.schema.yml) | The structure of a YARRRML document, as a JSON Schema 2020-12 written in YAML. |
+| [schema/yarrrml.schema.yml](schema/yarrrml.schema.yml) | The structure of a YARRRML document, as a JSON Schema 2020-12 written in YAML. [../tools/build-schema.js](../tools/build-schema.js) writes it as JSON (`yarrrml.schema.json`); `publish.js` does so for `dist`. |
 | [YarrrmlExpressionLexer.g4](YarrrmlExpressionLexer.g4) | The tokens of an expression. |
 | [YarrrmlExpressionParser.g4](YarrrmlExpressionParser.g4) | The syntax of an expression: references, prefixes, suffixes, functions on one line, authors. |
 | [validator/](validator/) | The validator (Node), and its test. |
+| [validator/ebnf.mjs](validator/ebnf.mjs) | A matcher for the EBNF of the specification, with which the test checks the ANTLR grammar against it. |
 | [test/layers.csv](test/layers.csv) | For every test case that expects an error, the layer that finds it. |
 | [test/known-issues.csv](test/known-issues.csv) | The test cases that disagree with the specification. |
 | [test/yarrrml-test-cases/](test/yarrrml-test-cases/) | The YARRRML test cases, a git submodule. |
@@ -54,7 +58,13 @@ The schema describes what the YAML parser reads: YAML mappings, YAML sequences, 
 | `yarrrml-function` | the value of the key `function` | `functionValue` |
 | `yarrrml-author` | an author in the short form, or a WebID | `authorValue` |
 
-## The syntax of expressions: the expression grammar
+## The syntax of expressions: the EBNF and the expression grammar
+
+The section Grammar of [standard.html](../standard.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
+with a table of examples (`<table id="expression-examples">`).
+The ANTLR grammar implements it: the test checks that both give the result of every example,
+and that both accept the same random strings (see [Test](#test)).
+A change of the syntax is made in both.
 
 The expression grammar parses the text of a scalar after YAML has read it (quotes removed, escapes resolved),
 with the start rule that fits where the scalar is in the document (see the table above):
@@ -69,8 +79,9 @@ with the start rule that fits where the scalar is in the document (see the table
 
 It covers references `$(…)` with the escapes `\(`, `\)` and `\:`,
 a candidate prefix at the start of an expression (a reference is never expanded),
-absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`,
-functions on one line with quoted and nested parameter values, and the short form of an author.
+absolute IRIs (`scheme://`: a colon followed by `//` never ends a prefix), the suffix after the last `~`
+(in a `termValue` or an `accessValue`; in an `expressionValue`, it is text),
+functions on one line with quoted and nested parameter values (a quoted value can contain references), and the short form of an author.
 It has no code for a specific target, so ANTLR generates it for any target language (the validator uses JavaScript).
 
 ## What is left to the processor
@@ -113,11 +124,12 @@ npm test
 
 ### Test
 
-`npm test` ([validator/test.mjs](validator/test.mjs)) runs the validator on six sets of cases:
+`npm test` ([validator/test.mjs](validator/test.mjs)) runs the validator on seven sets of cases:
 
 | Set | Cases |
 | --- | --- |
-| `values` | the value cases of the expression grammar, from the text of the specification |
+| `values` | the examples of expressions of the specification (`#expression-examples`), with the ANTLR grammar and with the EBNF (`#expression-grammar`) |
+| `ebnf` | random strings, alone and in a function or an author, for every start symbol: the ANTLR grammar and the EBNF must agree on each |
 | `examples` | the YARRRML examples of `../standard.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
 | `compliance` | the YARRRML compliance cases (atomic version) of the YARRRML test cases |
 | `spec` | the spec examples of the YARRRML test cases |
