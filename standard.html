@@ -1425,7 +1425,8 @@
           <dt><dfn>viewOn</dfn></dt>
           <dd>The source or the view that the view is on:
             the name of a source or a view under the key <code>sources</code>,
-            or an inline source description, with the same keys and shortcuts as a source under the key <code>sources</code> (see <a href="#data-sources">Data sources</a>).<br />
+            or an inline source description, with the same keys and shortcuts as a source under the key <code>sources</code> (see <a href="#data-sources">Data sources</a>).
+            A source with several values of <code>access</code> is an error here: a view is on one source.<br />
             Datatype: string, YAML sequence, or YAML mapping.
           </dd>
 
@@ -6571,6 +6572,7 @@
         target fields that the target view does not have, or not as many as the fields of the annotation,
         a <code>foreignKey</code> whose target fields have no <code>unique</code> or <code>primaryKey</code> annotation in the target view,
         more than one <code>primaryKey</code> annotation on a view, a view or a join without fields,
+        a view on a source with several values of <code>access</code>,
         a field with neither a value nor nested fields, a field of a join without a value or with nested fields,
         a source whose reference formulation is neither given nor follows from the source, values of <code>access</code> with different reference formulations,
         a field name that is not alphanumeric,

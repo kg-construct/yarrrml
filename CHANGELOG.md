@@ -94,6 +94,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - An inverse predicate in a mapping whose subjects are blank nodes without a value is an error (Conformance and errors).
 - The dataset of the authors links to every triples map with `void:exampleResource`, as in 1.4.0, where the examples showed it without saying so.
 - Conformance and errors: a join condition that is not a `[child expression, parent expression]` pair is an error, instead of a join condition other than `equal`, as join conditions no longer name a function.
+- A view on a source with several values of `access` is an error (Views, Conformance and errors).
 - The database types `mysql`, `postgresql`, `mssql`, `oracle`, and `db2`, with the JDBC driver of each (`d2rq:jdbcDriver`); another type gets no driver and a warning.
 - ReSpec fixes and typos.
 
