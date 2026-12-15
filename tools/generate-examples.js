@@ -8,8 +8,7 @@
  * which YARRRML-Parser runs as tests.
  * An example that cannot be expressed in RML keeps its tabs, and the script fails.
  *
- * Usage: node tools/generate-examples.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
- * The script is disabled until YARRRML-Parser implements PARSER-TODO.md (see tools/parser-pending.js); --force runs it anyway.
+ * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
  * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
  * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
  * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
@@ -20,15 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const { refuseWhilePending } = require('./parser-pending.js');
-
-if (require.main === module) {
-  refuseWhilePending('tools/generate-examples.js');
-}
-
-const ARGS = process.argv.slice(2).filter(arg => arg !== '--force');
 const SPEC = path.resolve(__dirname, '..', 'standard.html');
-const PARSER = path.resolve(ARGS[0] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
+const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
 
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
 const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();
