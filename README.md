@@ -12,7 +12,7 @@ a human readable text-based representation for declarative generation rules.
 - run `node tools/check-standard.js` to check `standard.html` against the rules of [STANDARD.md](STANDARD.md)
 - save as snapshot to `index.html` [using the respec functionality](https://respec.org/docs/#using-browser)
 - run `npm install` to install package dependencies
-- run `node publish.js index.html` to get the index.html + archived version in the `dist` folder
+- run `node publish.js index.html` to get the index.html + archived version in the `dist` folder, each with the JSON Schema of YARRRML (`yarrrml.schema.json`, from `grammar/schema/yarrrml.schema.yml`)
 - copy the folder `./resources` into your `dist` folder.
 
 The `dist` folder contents should mimic the contents on `https://w3id.org/yarrrml/spec`
