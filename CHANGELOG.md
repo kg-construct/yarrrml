@@ -91,7 +91,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - A YAML sequence of strings under `sources` of a mapping or `targets` of a term is a sequence of sources or targets when every string is the name of one at the root or has a `~` (a short form), and otherwise one source or target in the short form; several short forms can also be nested.
 - The local names of the sources of a source under a key whose `access` is a YAML sequence: the key, an underscore, and the number of the value (`person-source_0`, `person-source_1`).
 - A YARRRML document is YAML 1.2 with its core schema. The lexical form of a YAML number is its text (`1.50` gives `"1.50"^^xsd:double`; issue 61), its datatype follows from how it is written (`1e3` is an `xsd:double`), and `.inf`, `-.inf`, and `.nan` give `"INF"`, `"-INF"`, and `"NaN"`.
-- An inverse predicate in a mapping whose subjects are blank nodes without a value is an error (Conformance and errors).
+- An inverse predicate with a subject, object, or graph that is a blank node, a collection, or a container without a value is an error (Conformance and errors).
 - The dataset of the authors links to every triples map with `void:exampleResource`, as in 1.4.0, where the examples showed it without saying so.
 - Conformance and errors: a join condition that is not a `[child expression, parent expression]` pair is an error, instead of a join condition other than `equal`, as join conditions no longer name a function.
 - The database types `mysql`, `postgresql`, `mssql`, `oracle`, and `db2`, with the JDBC driver of each (`d2rq:jdbcDriver`); another type gets no driver and a warning.
