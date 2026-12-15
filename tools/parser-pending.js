@@ -5,7 +5,7 @@
  * Set PARSER_PENDING to false once the parser implements PARSER-TODO.md.
  */
 
-const PARSER_PENDING = true;
+const PARSER_PENDING = false;
 
 function refuseWhilePending(script) {
   if (PARSER_PENDING && !process.argv.includes('--force')) {

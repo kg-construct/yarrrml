@@ -11,6 +11,7 @@ The Input and Output tabs of the examples in `standard.html` (issue 23) are gene
   A folder with `output.ttl` has a hand-written output instead, which the script shows as it is:
   - the functions of RML-FNML with the prefix `rml-fn` (`example-fn`, `example-fn-datatype`, `example-fn-recursive`, `example-fn-return`, `example-cond`, `example-cond2`, `example-cond-several`, `example-cond-object`);
   - `example-graphs-several`: BURP rejects a subject map or predicate-object map with several graphs, because the SHACL shapes of RML Core allow only one, although RML Core allows zero or more ([RML Core, "Assigning Triples to Named Graphs"](https://kg-construct.github.io/rml-core/spec/docs/#graphmaps)). The output is that of equivalent rules, with one predicate-object map per graph;
+  - `example-graphs-blank`, `example-graphs-null`: BURP drops a graph whose name is a blank node;
   - `example-logical-views`: BURP fails on a left join with a record that has no match (carol, who has no email);
   - `example-mapping-without-source`: BURP requires a logical source in every triples map, although RML Core allows a triples map without one ([RML Core, "Mapping"](https://kg-construct.github.io/rml-core/spec/docs/#mapping)). Its folder has only `output.ttl`, so the example has no Input tab.
 
