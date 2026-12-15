@@ -538,7 +538,7 @@ $defs:
 
   term-map:
     description: A term map has a value or a function, not both, and a key at most once.
-    not: { allOf: [{ $ref: '#/$defs/has-value' }, { $ref: '#/$defs/has-function' }] }
+    not: { type: object, allOf: [{ $ref: '#/$defs/has-value' }, { $ref: '#/$defs/has-function' }] }
     allOf:
       - $ref: '#/$defs/one-of-value'
       - $ref: '#/$defs/one-of-function'
