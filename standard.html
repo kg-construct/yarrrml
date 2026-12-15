@@ -3414,7 +3414,8 @@
           the subject of <code>o ip s</code> is the subject of the other mapping, and the join condition applies with its sides swapped.
           The conditions of the mapping, of the predicate-object combination, and of the object hold for <code>o ip s</code> as for <code>s p o</code>.
           With an object that refers to another mapping, the triples <code>o ip s</code> come from the records of the other mapping,
-          so a condition of the mapping or of the predicate-object combination is an error there.
+          so a condition of the mapping or of the predicate-object combination is an error there, and so is a graph or an inverse predicate that is not a constant.
+          The triples <code>o ip s</code> are in the same graphs as the triples <code>s p o</code>.
         </p>
 
         <aside class="example" title="mapping with one inverse predicate">
@@ -6567,6 +6568,7 @@
         an unknown compression, a join condition that is not a <code>[child expression, parent expression]</code> pair (such as a function, or three expressions), an inverse predicate with a literal object,
         an inverse predicate with a subject, object, or graph that is a blank node, a collection, or a container without a value (such as the subject of a mapping without <code>subjects</code>),
         a condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping,
+        a graph or an inverse predicate there that is not a constant,
         an annotation with no annotation key or more than one,
         an annotation on a field that the view does not have, a <code>foreignKey</code> or <code>inclusion</code> annotation without a target view or target fields,
         target fields that the target view does not have, or not as many as the fields of the annotation,
