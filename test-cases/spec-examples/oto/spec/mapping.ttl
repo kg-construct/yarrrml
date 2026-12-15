@@ -7,8 +7,7 @@
     rml:logicalTarget <#person-target>
   ] .
 
-<#person-target> a rml:LogicalTarget ;
-  rml:serialization formats:JSON-LD ;
+<#person-target> rml:serialization formats:JSON-LD ;
   rml:target [
     a rml:FilePath ;
     rml:path "data/dump.jsonld.gz" ;

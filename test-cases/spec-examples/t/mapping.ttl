@@ -13,7 +13,6 @@
   rml:subjectMap [
     rml:template "http://example.org/{id}" ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:Turtle ;
       rml:target [
         a rml:FilePath ;

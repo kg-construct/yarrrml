@@ -11,8 +11,7 @@
     rml:objectMap [ rml:reference "item.type" ]
   ] .
 
-<#people-json> a rml:LogicalSource ;
-  rml:source [
+<#people-json> rml:source [
     a rml:FilePath ;
     rml:path "people.json" ;
     rml:root rml:MappingDirectory
@@ -20,8 +19,7 @@
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator "$.people[*]" .
 
-<#people-view> a rml:LogicalView ;
-  rml:viewOn <#people-json> ;
+<#people-view> rml:viewOn <#people-json> ;
   rml:field [
     a rml:ExpressionField ;
     rml:fieldName "name" ;

@@ -15,8 +15,7 @@
     rml:logicalTarget <#person-target1>, <#person-target2>
   ] .
 
-<#person-target1> a rml:LogicalTarget ;
-  rml:serialization formats:JSON-LD ;
+<#person-target1> rml:serialization formats:JSON-LD ;
   rml:target [
     a rml:FilePath ;
     rml:path "data/dump.jsonld.gz" ;
@@ -24,8 +23,7 @@
     rml:compression rml:gzip
   ] .
 
-<#person-target2> a rml:LogicalTarget ;
-  rml:serialization formats:RDF_XML ;
+<#person-target2> rml:serialization formats:RDF_XML ;
   rml:target [
     a rml:FilePath ;
     rml:path "data/dump2.rdf" ;
