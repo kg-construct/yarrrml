@@ -10,12 +10,44 @@
   "editors": [
     {
       "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
       "company": "IDLab \u2013 Ghent University \u2013 imec",
-      "companyURL": "https://knows.idlab.ugent.be/"
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    },
+    {
+      "name": "Ben De Meester",
+      "url": "https://ben.de-meester.org/#me",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0003-0248-0987"
+    },
+    {
+      "name": "David Chaves-Fraga",
+      "url": "https://davidchavesfraga.com",
+      "company": "CiTIUS \u2013 University of Santiago de Compostela",
+      "companyURL": "https://citius.gal",
+      "orcid": "https://orcid.org/0000-0003-3236-2789"
+    },
+    {
+      "name": "Christophe Debruyne",
+      "url": "http://www.christophedebruyne.be/",
+      "company": "Montefiore Institute, University of Li\u00e8ge",
+      "companyURL": "https://www.montefiore.uliege.be/",
+      "orcid": "https://orcid.org/0000-0003-4734-3847"
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-10",
+  "publishDate": "2026-12-16",
   "latestVersion": null
 };</script>
 <style>
@@ -38,7 +70,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Test cases for every key, short key and syntax form of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440"><code>d076db5</code></a> (2026-12-10), one section per section of the spec, each case testing one feature with one value.</p></section>
+<section id="abstract"><p>Test cases for every key, short key and syntax form of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/138cbc16c581ca0d5edf5b533543c44a0b788f7b"><code>138cbc1</code></a> (2026-12-16), one section per section of the spec, each case testing one feature with one value.</p></section>
 <section id="sotd"></section>
 <section id="expressions"><h2>Expressions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#expressions">Expressions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/expressions/README.md">expressions/README.md</a>. 17 cases.</p><section class="case" id="YARRRMLTC-EXPR-001"><h3>YARRRMLTC-EXPR-001</h3><dl class="case-meta"><dt>Title</dt><dd>Constant expression</dd><dt>Description</dt><dd>An expression with only a constant string gives a constant term: here the subject IRI.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#expressions">expressions</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXPR-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXPR-001-rml">RML</a></li><li><a href="#YARRRMLTC-EXPR-001-input">Input</a></li><li><a href="#YARRRMLTC-EXPR-001-output">Output</a></li></ul><div id="YARRRMLTC-EXPR-001-yarrrml"><pre>mappings:
   person:
@@ -2379,7 +2411,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-PFX-014-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-PFX-014-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;:name&quot; .
-</pre></div></div></section></section><section id="data-sources"><h2>Data sources</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#data-sources">Data sources</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/data-sources/README.md">data-sources/README.md</a>. 78 cases.</p><section id="data-sources-ds"><h3>Keys and short forms</h3><section class="case" id="YARRRMLTC-DS-001"><h4>YARRRMLTC-DS-001</h4><dl class="case-meta"><dt>Title</dt><dd>Source with access and referenceFormulation</dd><dt>Description</dt><dd>A source under <code>sources</code> with <code>access</code> and <code>referenceFormulation</code>; without <code>type</code>, a path is a local file.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-001-rml">RML</a></li><li><a href="#YARRRMLTC-DS-001-input">Input</a></li><li><a href="#YARRRMLTC-DS-001-output">Output</a></li></ul><div id="YARRRMLTC-DS-001-yarrrml"><pre>sources:
+</pre></div></div></section></section><section id="data-sources"><h2>Data sources</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#data-sources">Data sources</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/data-sources/README.md">data-sources/README.md</a>. 81 cases.</p><section id="data-sources-ds"><h3>Keys and short forms</h3><section class="case" id="YARRRMLTC-DS-001"><h4>YARRRMLTC-DS-001</h4><dl class="case-meta"><dt>Title</dt><dd>Source with access and referenceFormulation</dd><dt>Description</dt><dd>A source under <code>sources</code> with <code>access</code> and <code>referenceFormulation</code>; without <code>type</code>, a path is a local file.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#data-sources">data-sources</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-DS-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-DS-001-rml">RML</a></li><li><a href="#YARRRMLTC-DS-001-input">Input</a></li><li><a href="#YARRRMLTC-DS-001-output">Output</a></li></ul><div id="YARRRMLTC-DS-001-yarrrml"><pre>sources:
   s:
     access: data.csv
     referenceFormulation: csv
@@ -5131,6 +5163,60 @@ mappings:
 </pre></div><div id="YARRRMLTC-VIEW-035-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,alice
 </pre></div><div id="YARRRMLTC-VIEW-035-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;ALICE&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-VIEW-036"><h4>YARRRMLTC-VIEW-036</h4><dl class="case-meta"><dt>Title</dt><dd>View on a named source with several values of access</dd><dt>Description</dt><dd>A view is on one source: a view on a source under a key with several values of <code>access</code> is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#views">views</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-VIEW-036-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-VIEW-036-input">Input</a></li></ul><div id="YARRRMLTC-VIEW-036-yarrrml"><pre>sources:
+  s:
+    access: [a.csv, b.csv]
+    referenceFormulation: csv
+  v:
+    viewOn: s
+    fields:
+      id: $(id)
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-VIEW-036-input"><p class="input-file"><code>a.csv</code></p><pre>id
+1
+</pre><p class="input-file"><code>b.csv</code></p><pre>id
+2
+</pre></div></div></section><section class="case" id="YARRRMLTC-VIEW-037"><h4>YARRRMLTC-VIEW-037</h4><dl class="case-meta"><dt>Title</dt><dd>View on an inline source with several values of access</dd><dt>Description</dt><dd>A view is on one source: a view on an inline source with several values of <code>access</code> is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#views">views</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-VIEW-037-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-VIEW-037-input">Input</a></li></ul><div id="YARRRMLTC-VIEW-037-yarrrml"><pre>sources:
+  v:
+    viewOn:
+      access: [a.csv, b.csv]
+      referenceFormulation: csv
+    fields:
+      id: $(id)
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-VIEW-037-input"><p class="input-file"><code>a.csv</code></p><pre>id
+1
+</pre><p class="input-file"><code>b.csv</code></p><pre>id
+2
+</pre></div></div></section><section class="case" id="YARRRMLTC-VIEW-038"><h4>YARRRMLTC-VIEW-038</h4><dl class="case-meta"><dt>Title</dt><dd>viewOn with a YAML sequence of several sources</dd><dt>Description</dt><dd>A view is on one source: a <code>viewOn</code> with a YAML sequence of several sources is an error. (A YAML sequence of strings, such as <code>[a.csv~csv, $]</code>, is one source in the short form.)</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#views">views</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-VIEW-038-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-VIEW-038-input">Input</a></li></ul><div id="YARRRMLTC-VIEW-038-yarrrml"><pre>sources:
+  v:
+    viewOn:
+      - access: a.csv
+        referenceFormulation: csv
+      - access: b.csv
+        referenceFormulation: csv
+    fields:
+      id: $(id)
+mappings:
+  person:
+    sources: v
+    subjects: http://example.org/$(id)
+    po:
+      - [a, foaf:Person]
+</pre></div><div id="YARRRMLTC-VIEW-038-input"><p class="input-file"><code>a.csv</code></p><pre>id
+1
+</pre><p class="input-file"><code>b.csv</code></p><pre>id
+2
 </pre></div></div></section></section></section><section id="targets"><h2>Targets</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#targets">Targets</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/targets/README.md">targets/README.md</a>. 54 cases.</p><section class="case" id="YARRRMLTC-TGT-001"><h3>YARRRMLTC-TGT-001</h3><p><span class="badge unchecked" title="BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>Target with access and type</dd><dt>Description</dt><dd>A target under <code>targets</code> with <code>access</code> and <code>type: localfile</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#targets">targets</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-TGT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-TGT-001-rml">RML</a></li><li><a href="#YARRRMLTC-TGT-001-input">Input</a></li><li><a href="#YARRRMLTC-TGT-001-output">Output</a></li></ul><div id="YARRRMLTC-TGT-001-yarrrml"><pre>targets:
   t:
     type: localfile
@@ -7445,7 +7531,7 @@ mappings:
   ] .
 </pre></div><div id="YARRRMLTC-TGT-054-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
-</pre></div><div id="YARRRMLTC-TGT-054-output"><p class="file-note">(empty)</p></div></div></section></section><section id="mappings"><h2>Mappings</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#mappings">Mappings</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/mappings/README.md">mappings/README.md</a>. 112 cases.</p><section id="mappings-coll"><h3>Collections and containers</h3><section class="case" id="YARRRMLTC-COLL-001"><h4>YARRRMLTC-COLL-001</h4><dl class="case-meta"><dt>Title</dt><dd>gatherAs: list</dd><dt>Description</dt><dd><code>gather</code> with <code>gatherAs: list</code> gives an RDF list of the values of the members.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#collections-and-containers">collections-and-containers</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COLL-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COLL-001-rml">RML</a></li><li><a href="#YARRRMLTC-COLL-001-input">Input</a></li><li><a href="#YARRRMLTC-COLL-001-output">Output</a></li></ul><div id="YARRRMLTC-COLL-001-yarrrml"><pre>prefixes:
+</pre></div><div id="YARRRMLTC-TGT-054-output"><p class="file-note">(empty)</p></div></div></section></section><section id="mappings"><h2>Mappings</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#mappings">Mappings</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/mappings/README.md">mappings/README.md</a>. 122 cases.</p><section id="mappings-coll"><h3>Collections and containers</h3><section class="case" id="YARRRMLTC-COLL-001"><h4>YARRRMLTC-COLL-001</h4><dl class="case-meta"><dt>Title</dt><dd>gatherAs: list</dd><dt>Description</dt><dd><code>gather</code> with <code>gatherAs: list</code> gives an RDF list of the values of the members.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#collections-and-containers">collections-and-containers</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-COLL-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-COLL-001-rml">RML</a></li><li><a href="#YARRRMLTC-COLL-001-input">Input</a></li><li><a href="#YARRRMLTC-COLL-001-output">Output</a></li></ul><div id="YARRRMLTC-COLL-001-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
   person:
@@ -8813,6 +8899,169 @@ _:l0 &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#_2&gt; &quot;Smith&quot; .
         objects: $(name)
 </pre></div><div id="YARRRMLTC-GRAPH-015-input"><p class="input-file"><code>data.csv</code></p><pre>id,name
 1,Alice
+</pre></div></div></section><section class="case" id="YARRRMLTC-GRAPH-016"><h4>YARRRMLTC-GRAPH-016</h4><dl class="case-meta"><dt>Title</dt><dd>Graph from the data with an inverse predicate on a join</dd><dt>Description</dt><dd>With an object that refers to another mapping, a graph of the predicate-object combination that is not a constant is an error: the inverse triples come from the records of the other mapping.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-GRAPH-016-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-GRAPH-016-input">Input</a></li></ul><div id="YARRRMLTC-GRAPH-016-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+        graphs: ex:$(projectID)
+  project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+</pre></div><div id="YARRRMLTC-GRAPH-016-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
+1,p1
+2,p2
+</pre><p class="input-file"><code>project.csv</code></p><pre>ID
+p1
+</pre></div></div></section><section class="case" id="YARRRMLTC-GRAPH-017"><h4>YARRRMLTC-GRAPH-017</h4><dl class="case-meta"><dt>Title</dt><dd>Blank-node graph without a value with an inverse predicate</dd><dt>Description</dt><dd>An inverse predicate with a graph that is a blank node without a value is an error: the two triples would not share the graph.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-GRAPH-017-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-GRAPH-017-input">Input</a></li></ul><div id="YARRRMLTC-GRAPH-017-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects: http://example.org/$(friend)~iri
+        graphs:
+          type: blank
+</pre></div><div id="YARRRMLTC-GRAPH-017-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div></div></section><section class="case" id="YARRRMLTC-GRAPH-018"><h4>YARRRMLTC-GRAPH-018</h4><dl class="case-meta"><dt>Title</dt><dd>Inverse triples in the graphs of the mapping and of the combination</dd><dt>Description</dt><dd>The inverse triples are in the same graphs as the triples: the graphs of the mapping and of the predicate-object combination.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-GRAPH-018-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-GRAPH-018-rml">RML</a></li><li><a href="#YARRRMLTC-GRAPH-018-input">Input</a></li><li><a href="#YARRRMLTC-GRAPH-018-output">Output</a></li></ul><div id="YARRRMLTC-GRAPH-018-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    graphs: ex:people
+    po:
+      - predicates: ex:knows
+        inversepredicates: ex:knownBy
+        objects: http://example.org/$(friend)~iri
+        graphs: ex:friends
+</pre></div><div id="YARRRMLTC-GRAPH-018-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;data.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{id}&quot; ;
+    rml:graphMap [ rml:constant &lt;http://example.org/people&gt; ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant &lt;http://example.org/knows&gt; ] ;
+    rml:objectMap [ rml:template &quot;http://example.org/{friend}&quot; ; rml:termType rml:IRI ] ;
+    rml:graphMap [ rml:constant &lt;http://example.org/friends&gt; ]
+  ] .
+
+&lt;#person_inverse_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;data.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/{friend}&quot; ;
+    rml:termType rml:IRI ;
+    rml:graphMap [ rml:constant &lt;http://example.org/people&gt; ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant &lt;http://example.org/knownBy&gt; ] ;
+    rml:objectMap [ rml:template &quot;http://example.org/{id}&quot; ; rml:termType rml:IRI ] ;
+    rml:graphMap [ rml:constant &lt;http://example.org/friends&gt; ]
+  ] .
+</pre></div><div id="YARRRMLTC-GRAPH-018-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div><div id="YARRRMLTC-GRAPH-018-output"><pre>&lt;http://example.org/1&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/2&gt; &lt;http://example.org/friends&gt; .
+&lt;http://example.org/1&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/2&gt; &lt;http://example.org/people&gt; .
+&lt;http://example.org/1&gt; &lt;http://example.org/knows&gt; &lt;http://example.org/2&gt; &lt;http://example.org/friends&gt; .
+&lt;http://example.org/1&gt; &lt;http://example.org/knows&gt; &lt;http://example.org/2&gt; &lt;http://example.org/people&gt; .
+&lt;http://example.org/2&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/1&gt; &lt;http://example.org/friends&gt; .
+&lt;http://example.org/2&gt; &lt;http://example.org/knownBy&gt; &lt;http://example.org/1&gt; &lt;http://example.org/people&gt; .
+&lt;http://example.org/2&gt; &lt;http://example.org/knows&gt; &lt;http://example.org/1&gt; &lt;http://example.org/friends&gt; .
+&lt;http://example.org/2&gt; &lt;http://example.org/knows&gt; &lt;http://example.org/1&gt; &lt;http://example.org/people&gt; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-GRAPH-019"><h4>YARRRMLTC-GRAPH-019</h4><dl class="case-meta"><dt>Title</dt><dd>Inverse triples on a join in the graphs of the mapping and of the combination</dd><dt>Description</dt><dd>With an object that refers to another mapping, the inverse triples are in the graphs of the mapping and of the predicate-object combination, not in those of the other mapping.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-GRAPH-019-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-GRAPH-019-rml">RML</a></li><li><a href="#YARRRMLTC-GRAPH-019-input">Input</a></li><li><a href="#YARRRMLTC-GRAPH-019-output">Output</a></li></ul><div id="YARRRMLTC-GRAPH-019-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    graphs: ex:people
+    po:
+      - predicates: ex:worksFor
+        inversepredicates: ex:hasMember
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+        graphs: ex:work
+  project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+    graphs: ex:projects
+</pre></div><div id="YARRRMLTC-GRAPH-019-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;person.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/person/{id}&quot; ;
+    rml:graphMap [ rml:constant &lt;http://example.org/people&gt; ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant &lt;http://example.org/worksFor&gt; ] ;
+    rml:objectMap [
+      rml:parentTriplesMap &lt;#project&gt; ;
+      rml:joinCondition [ rml:childMap [ rml:reference &quot;projectID&quot; ] ; rml:parentMap [ rml:reference &quot;ID&quot; ] ]
+    ] ;
+    rml:graphMap [ rml:constant &lt;http://example.org/work&gt; ]
+  ] .
+
+&lt;#project&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;project.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/project/{ID}&quot; ;
+    rml:graphMap [ rml:constant &lt;http://example.org/projects&gt; ]
+  ] .
+
+&lt;#person_inverse_0&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;project.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [
+    rml:template &quot;http://example.org/project/{ID}&quot; ;
+    rml:graphMap [ rml:constant &lt;http://example.org/people&gt; ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant &lt;http://example.org/hasMember&gt; ] ;
+    rml:objectMap [
+      rml:parentTriplesMap &lt;#person&gt; ;
+      rml:joinCondition [ rml:childMap [ rml:reference &quot;ID&quot; ] ; rml:parentMap [ rml:reference &quot;projectID&quot; ] ]
+    ] ;
+    rml:graphMap [ rml:constant &lt;http://example.org/work&gt; ]
+  ] .
+</pre></div><div id="YARRRMLTC-GRAPH-019-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
+1,p1
+2,p2
+</pre><p class="input-file"><code>project.csv</code></p><pre>ID
+p1
+</pre></div><div id="YARRRMLTC-GRAPH-019-output"><pre>&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; &lt;http://example.org/people&gt; .
+&lt;http://example.org/person/1&gt; &lt;http://example.org/worksFor&gt; &lt;http://example.org/project/p1&gt; &lt;http://example.org/work&gt; .
+&lt;http://example.org/project/p1&gt; &lt;http://example.org/hasMember&gt; &lt;http://example.org/person/1&gt; &lt;http://example.org/people&gt; .
+&lt;http://example.org/project/p1&gt; &lt;http://example.org/hasMember&gt; &lt;http://example.org/person/1&gt; &lt;http://example.org/work&gt; .
 </pre></div></div></section></section><section id="mappings-join"><h3>Joins</h3><section class="case" id="YARRRMLTC-JOIN-001"><h4>YARRRMLTC-JOIN-001</h4><dl class="case-meta"><dt>Title</dt><dd>Join condition in the long form</dd><dt>Description</dt><dd>A join condition is a <code>[child expression, parent expression]</code> pair; the long form with <code>function: equal</code> and the parameters <code>str1</code> and <code>str2</code> is left out of the spec, so it is a value that the spec does not allow: an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#joins">joins</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-JOIN-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-JOIN-001-input">Input</a></li></ul><div id="YARRRMLTC-JOIN-001-yarrrml"><pre>prefixes:
   ex: http://example.org/
 mappings:
@@ -9618,6 +9867,24 @@ mappings:
 </pre></div><div id="YARRRMLTC-MAP-006-input"><p class="input-file"><code>data.csv</code></p><pre>id
 1
 </pre></div><div id="YARRRMLTC-MAP-006-output"><pre>&lt;http://example.org/1&gt; &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt; &lt;http://xmlns.com/foaf/0.1/Person&gt; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-MAP-007"><h4>YARRRMLTC-MAP-007</h4><dl class="case-meta"><dt>Title</dt><dd>Object that refers to an undefined mapping</dd><dt>Description</dt><dd>An object that refers to a mapping that is not defined is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-MAP-007-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-MAP-007-input">Input</a></li></ul><div id="YARRRMLTC-MAP-007-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+</pre></div><div id="YARRRMLTC-MAP-007-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
+1,p1
+2,p2
+</pre></div></div></section><section class="case" id="YARRRMLTC-MAP-008"><h4>YARRRMLTC-MAP-008</h4><dl class="case-meta"><dt>Title</dt><dd>Mapping without content (null)</dd><dt>Description</dt><dd>A mapping without content, written <code>person:</code> (a YAML null), is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-MAP-008-yarrrml" class="selected">YARRRML</a></li></ul><div id="YARRRMLTC-MAP-008-yarrrml"><pre>mappings:
+  person:
+</pre></div></div></section><section class="case" id="YARRRMLTC-MAP-009"><h4>YARRRMLTC-MAP-009</h4><dl class="case-meta"><dt>Title</dt><dd>Mapping without content (empty YAML mapping)</dd><dt>Description</dt><dd>A mapping without content, written <code>person: {}</code>, is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-MAP-009-yarrrml" class="selected">YARRRML</a></li></ul><div id="YARRRMLTC-MAP-009-yarrrml"><pre>mappings:
+  person: {}
 </pre></div></div></section></section><section id="mappings-po"><h3>Predicates and objects</h3><section class="case" id="YARRRMLTC-PO-001"><h4>YARRRMLTC-PO-001</h4><dl class="case-meta"><dt>Title</dt><dd>Long form</dd><dt>Description</dt><dd><code>predicateobjects</code> with <code>predicates</code> and <code>objects</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-PO-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-PO-001-rml">RML</a></li><li><a href="#YARRRMLTC-PO-001-input">Input</a></li><li><a href="#YARRRMLTC-PO-001-output">Output</a></li></ul><div id="YARRRMLTC-PO-001-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
@@ -10567,6 +10834,53 @@ mappings:
 </pre></div><div id="YARRRMLTC-PO-034-input"><p class="input-file"><code>data.csv</code></p><pre>id,path
 1,a/b
 </pre></div><div id="YARRRMLTC-PO-034-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/homepage&gt; &lt;http://example.org/a/b&gt; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-PO-035"><h4>YARRRMLTC-PO-035</h4><dl class="case-meta"><dt>Title</dt><dd>Inverse predicate with a blank-node object without a value</dd><dt>Description</dt><dd>An inverse predicate with an object that is a blank node without a value is an error: the two triples would not share the blank node.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-PO-035-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-PO-035-input">Input</a></li></ul><div id="YARRRMLTC-PO-035-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:knows
+        inversepredicates: foaf:knows
+        objects:
+          type: blank
+</pre></div><div id="YARRRMLTC-PO-035-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div></div></section><section class="case" id="YARRRMLTC-PO-036"><h4>YARRRMLTC-PO-036</h4><dl class="case-meta"><dt>Title</dt><dd>Inverse predicate with a collection object without a value</dd><dt>Description</dt><dd>An inverse predicate with an object that is a collection without a value is an error: the two triples would not share the head of the list.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-PO-036-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-PO-036-input">Input</a></li></ul><div id="YARRRMLTC-PO-036-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: ex:names
+        inversepredicates: ex:namesOf
+        objects:
+          gather: [$(name)]
+          gatherAs: list
+</pre></div><div id="YARRRMLTC-PO-036-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div></div></section><section class="case" id="YARRRMLTC-PO-037"><h4>YARRRMLTC-PO-037</h4><dl class="case-meta"><dt>Title</dt><dd>Inverse predicate from the data on a join</dd><dt>Description</dt><dd>With an object that refers to another mapping, an inverse predicate that is not a constant is an error: the inverse triples come from the records of the other mapping.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#predicates-and-objects">predicates-and-objects</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-PO-037-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-PO-037-input">Input</a></li></ul><div id="YARRRMLTC-PO-037-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: person.csv~csv
+    subjects: http://example.org/person/$(id)
+    po:
+      - predicates: ex:worksFor
+        inversepredicates: ex:$(projectID)
+        objects:
+          mapping: project
+          condition: [$(projectID), $(ID)]
+  project:
+    sources: project.csv~csv
+    subjects: http://example.org/project/$(ID)
+</pre></div><div id="YARRRMLTC-PO-037-input"><p class="input-file"><code>person.csv</code></p><pre>id,projectID
+1,p1
+2,p2
+</pre><p class="input-file"><code>project.csv</code></p><pre>ID
+p1
 </pre></div></div></section></section><section id="mappings-subj"><h3>Subjects</h3><section class="case" id="YARRRMLTC-SUBJ-001"><h4>YARRRMLTC-SUBJ-001</h4><dl class="case-meta"><dt>Title</dt><dd>Subject as a YAML mapping with value</dd><dt>Description</dt><dd><code>subjects</code> as a YAML mapping with <code>value</code>.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#subjects">subjects</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-SUBJ-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-SUBJ-001-rml">RML</a></li><li><a href="#YARRRMLTC-SUBJ-001-input">Input</a></li><li><a href="#YARRRMLTC-SUBJ-001-output">Output</a></li></ul><div id="YARRRMLTC-SUBJ-001-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
@@ -13325,7 +13639,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-SC-027-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend
 1,alice,2
 </pre></div><div id="YARRRMLTC-SC-027-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;alice&quot; .
-</pre></div></div></section></section><section id="conformance-and-errors"><h2>Conformance and errors</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#conformance-and-errors">Conformance and errors</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/conformance-and-errors/README.md">conformance-and-errors/README.md</a>. 3 cases.</p><section class="case" id="YARRRMLTC-CONF-001"><h3>YARRRMLTC-CONF-001</h3><dl class="case-meta"><dt>Title</dt><dd>Required key without a value</dd><dt>Description</dt><dd>A required key without a value, such as the <code>access</code> of a target, is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-CONF-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-CONF-001-input">Input</a></li></ul><div id="YARRRMLTC-CONF-001-yarrrml"><pre>targets:
+</pre></div></div></section></section><section id="conformance-and-errors"><h2>Conformance and errors</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#conformance-and-errors">Conformance and errors</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/conformance-and-errors/README.md">conformance-and-errors/README.md</a>. 5 cases.</p><section class="case" id="YARRRMLTC-CONF-001"><h3>YARRRMLTC-CONF-001</h3><dl class="case-meta"><dt>Title</dt><dd>Required key without a value</dd><dt>Description</dt><dd>A required key without a value, such as the <code>access</code> of a target, is an error.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-CONF-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-CONF-001-input">Input</a></li></ul><div id="YARRRMLTC-CONF-001-yarrrml"><pre>targets:
   t:
     access:
     serialization: turtle
@@ -13352,7 +13666,66 @@ mappings:
 1,alice
 </pre></div></div></section><section class="case" id="YARRRMLTC-CONF-003"><h3>YARRRMLTC-CONF-003</h3><dl class="case-meta"><dt>Title</dt><dd>Document without mappings</dd><dt>Description</dt><dd>A document without <code>mappings</code> gives (empty) rules, with a warning.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>No</dd><dt>Warning expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-CONF-003-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-CONF-003-rml">RML</a></li><li><a href="#YARRRMLTC-CONF-003-output">Output</a></li></ul><div id="YARRRMLTC-CONF-003-yarrrml"><pre>prefixes:
   ex: http://example.org/
-</pre></div><div id="YARRRMLTC-CONF-003-rml"><p class="file-note">(empty)</p></div><div id="YARRRMLTC-CONF-003-output"><p class="file-note">(empty)</p></div></div></section></section><section id="extensions"><h2>Extensions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#extensions">Extensions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/extensions/README.md">extensions/README.md</a>. 14 cases.</p><section class="case" id="YARRRMLTC-EXT-001"><h3>YARRRMLTC-EXT-001</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>SPARQL endpoint as target (type: sparql)</dd><dt>Description</dt><dd>A target with the type <code>sparql</code> is a SPARQL endpoint, updated with SPARQL Update.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#sparql-endpoints">sparql-endpoints</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXT-001-rml">RML</a></li><li><a href="#YARRRMLTC-EXT-001-input">Input</a></li></ul><div id="YARRRMLTC-EXT-001-yarrrml"><pre>mappings:
+</pre></div><div id="YARRRMLTC-CONF-003-rml"><p class="file-note">(empty)</p></div><div id="YARRRMLTC-CONF-003-output"><p class="file-note">(empty)</p></div></div></section><section class="case" id="YARRRMLTC-CONF-004"><h3>YARRRMLTC-CONF-004</h3><dl class="case-meta"><dt>Title</dt><dd>Key that the spec does not define</dd><dt>Description</dt><dd>A key that neither the spec nor an extension defines, such as the misspelled <code>objectz</code>, gives a warning and is ignored: the rules are those of the document without it.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#conformance-and-errors">conformance-and-errors</a></dd><dt>Error expected?</dt><dd>No</dd><dt>Warning expected?</dt><dd>Yes</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-CONF-004-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-CONF-004-rml">RML</a></li><li><a href="#YARRRMLTC-CONF-004-input">Input</a></li><li><a href="#YARRRMLTC-CONF-004-output">Output</a></li></ul><div id="YARRRMLTC-CONF-004-yarrrml"><pre>mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - predicates: foaf:name
+        objects: $(name)
+        objectz: $(nickname)
+</pre></div><div id="YARRRMLTC-CONF-004-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;data.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [
+    rml:predicateMap [ rml:constant &lt;http://xmlns.com/foaf/0.1/name&gt; ] ;
+    rml:objectMap [ rml:reference &quot;name&quot; ]
+  ] .
+</pre></div><div id="YARRRMLTC-CONF-004-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div><div id="YARRRMLTC-CONF-004-output"><pre>&lt;http://example.org/1&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Alice&quot; .
+&lt;http://example.org/2&gt; &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
+</pre></div></div></section><section class="case" id="YARRRMLTC-CONF-005"><h3>YARRRMLTC-CONF-005</h3><dl class="case-meta"><dt>Title</dt><dd>yes, no, on and off are strings (YAML 1.2)</dd><dt>Description</dt><dd>A plain scalar is read with the core schema of YAML 1.2: <code>yes</code>, <code>no</code>, <code>on</code> and <code>off</code> are strings, not booleans as in YAML 1.1.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#terminology">terminology</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-CONF-005-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-CONF-005-rml">RML</a></li><li><a href="#YARRRMLTC-CONF-005-input">Input</a></li><li><a href="#YARRRMLTC-CONF-005-output">Output</a></li></ul><div id="YARRRMLTC-CONF-005-yarrrml"><pre>prefixes:
+  ex: http://example.org/
+mappings:
+  person:
+    sources: data.csv~csv
+    subjects: http://example.org/$(id)
+    po:
+      - [ex:a, yes]
+      - [ex:b, no]
+      - [ex:c, on]
+      - [ex:d, off]
+</pre></div><div id="YARRRMLTC-CONF-005-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [ a rml:FilePath ; rml:path &quot;data.csv&quot; ; rml:root rml:MappingDirectory ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant &lt;http://example.org/a&gt; ] ; rml:objectMap [ rml:constant &quot;yes&quot; ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant &lt;http://example.org/b&gt; ] ; rml:objectMap [ rml:constant &quot;no&quot; ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant &lt;http://example.org/c&gt; ] ; rml:objectMap [ rml:constant &quot;on&quot; ] ] ;
+  rml:predicateObjectMap [ rml:predicateMap [ rml:constant &lt;http://example.org/d&gt; ] ; rml:objectMap [ rml:constant &quot;off&quot; ] ] .
+</pre></div><div id="YARRRMLTC-CONF-005-input"><p class="input-file"><code>data.csv</code></p><pre>id,name,friend,g
+1,Alice,2,ex1
+2,Bob,1,ex2
+</pre></div><div id="YARRRMLTC-CONF-005-output"><pre>&lt;http://example.org/1&gt; &lt;http://example.org/a&gt; &quot;yes&quot; .
+&lt;http://example.org/1&gt; &lt;http://example.org/b&gt; &quot;no&quot; .
+&lt;http://example.org/1&gt; &lt;http://example.org/c&gt; &quot;on&quot; .
+&lt;http://example.org/1&gt; &lt;http://example.org/d&gt; &quot;off&quot; .
+&lt;http://example.org/2&gt; &lt;http://example.org/a&gt; &quot;yes&quot; .
+&lt;http://example.org/2&gt; &lt;http://example.org/b&gt; &quot;no&quot; .
+&lt;http://example.org/2&gt; &lt;http://example.org/c&gt; &quot;on&quot; .
+&lt;http://example.org/2&gt; &lt;http://example.org/d&gt; &quot;off&quot; .
+</pre></div></div></section></section><section id="extensions"><h2>Extensions</h2><p>Spec: <a href="https://w3id.org/yarrrml/spec#extensions">Extensions</a>. Checklist: <a href="https://github.com/RMLio/yarrrml-test-cases/tree/main/yarrrml-compliance/extensions/README.md">extensions/README.md</a>. 14 cases.</p><section class="case" id="YARRRMLTC-EXT-001"><h3>YARRRMLTC-EXT-001</h3><p><span class="badge unchecked">no output (database, Web API or endpoint)</span></p><dl class="case-meta"><dt>Title</dt><dd>SPARQL endpoint as target (type: sparql)</dd><dt>Description</dt><dd>A target with the type <code>sparql</code> is a SPARQL endpoint, updated with SPARQL Update.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#sparql-endpoints">sparql-endpoints</a></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EXT-001-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EXT-001-rml">RML</a></li><li><a href="#YARRRMLTC-EXT-001-input">Input</a></li></ul><div id="YARRRMLTC-EXT-001-yarrrml"><pre>mappings:
   person:
     sources: data.csv~csv
     subjects:

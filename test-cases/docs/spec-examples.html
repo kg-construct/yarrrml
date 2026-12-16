@@ -10,12 +10,44 @@
   "editors": [
     {
       "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
       "company": "IDLab \u2013 Ghent University \u2013 imec",
-      "companyURL": "https://knows.idlab.ugent.be/"
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    },
+    {
+      "name": "Ben De Meester",
+      "url": "https://ben.de-meester.org/#me",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0003-0248-0987"
+    },
+    {
+      "name": "David Chaves-Fraga",
+      "url": "https://davidchavesfraga.com",
+      "company": "CiTIUS \u2013 University of Santiago de Compostela",
+      "companyURL": "https://citius.gal",
+      "orcid": "https://orcid.org/0000-0003-3236-2789"
+    },
+    {
+      "name": "Christophe Debruyne",
+      "url": "http://www.christophedebruyne.be/",
+      "company": "Montefiore Institute, University of Li\u00e8ge",
+      "companyURL": "https://www.montefiore.uliege.be/",
+      "orcid": "https://orcid.org/0000-0003-4734-3847"
     }
   ],
   "github": "RMLio/yarrrml-test-cases",
-  "publishDate": "2026-12-10",
+  "publishDate": "2026-12-16",
   "latestVersion": null
 };</script>
 <style>
@@ -38,7 +70,7 @@ dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
 </style>
 </head>
 <body>
-<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440"><code>d076db5</code></a> (2026-12-10) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
+<section id="abstract"><p>Every example of the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/138cbc16c581ca0d5edf5b533543c44a0b788f7b"><code>138cbc1</code></a> (2026-12-16) as a test case. The spec shows what an example is about, not always a complete document: each case completes it with as little as possible (marked “Not in the spec” in the YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as N-Quads. The tab “In the spec” shows the example as the spec has it.</p></section>
 <section id="sotd"></section>
 <section id="ex-introduction"><h2>Introduction</h2><section class="case" id="YARRRMLTC-EX-overview"><h3>YARRRMLTC-EX-overview</h3><dl class="case-meta"><dt>Title</dt><dd>a mapping and its rules</dd><dt>Description</dt><dd>The example <code>example-overview</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#introduction">Introduction , example `example-overview`</a></dd><dt>Note</dt><dd><code>output.nq</code> is the Output tab of the spec as N-Quads.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-overview-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-overview-rml">RML</a></li><li><a href="#YARRRMLTC-EX-overview-input">Input</a></li><li><a href="#YARRRMLTC-EX-overview-output">Output</a></li><li><a href="#YARRRMLTC-EX-overview-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-overview-yarrrml"><pre>mappings:
   person:
@@ -640,6 +672,73 @@ mappings:
 &lt;http://example.org/person/1&gt; &lt;http://example.org/myschema/name&gt; &quot;Alice&quot; .
 
 &lt;http://example.org/person/2&gt; &lt;http://example.org/myschema/name&gt; &quot;Bob&quot; .
+</pre></div></div></section></section><section id="ex-data-sources-keys"><h2>Data sources &gt; Keys</h2><section class="case" id="YARRRMLTC-EX-namespaces"><h3>YARRRMLTC-EX-namespaces</h3><dl class="case-meta"><dt>Title</dt><dd>XML namespaces</dd><dt>Description</dt><dd>The example <code>example-namespaces</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#keys">Data sources &gt; Keys , example `example-namespaces`</a></dd><dt>Note</dt><dd>Added a mapping <code>person</code> that uses the sources of the example, as the spec does to generate its RML (<code>tools/generate-examples.js</code>): the YARRRML of the spec has no mappings.</dd><dt>Note</dt><dd>Added the prefix <code>ex</code> (<code>http://example.org/</code>), which the examples use without declaring it.</dd><dt>Note</dt><dd>Added the input <code>friends.xml</code>: the spec gives no input for this example. The third <code>Character</code> is not in the namespace, so the iterator <code>//ex:Character</code> skips it.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a document without mappings.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-namespaces-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-namespaces-rml">RML</a></li><li><a href="#YARRRMLTC-EX-namespaces-input">Input</a></li><li><a href="#YARRRMLTC-EX-namespaces-output">Output</a></li><li><a href="#YARRRMLTC-EX-namespaces-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-namespaces-yarrrml"><pre>prefixes:
+  # Not in the spec: the prefix that the examples use without declaring it.
+  ex: http://example.org/
+
+sources:
+  friends:
+    access: friends.xml
+    referenceFormulation: xpath
+    namespaces:
+      ex: http://example.org/
+    iterator: //ex:Character
+
+# Not in the spec: a mapping that uses the example.
+mappings:
+  person:
+    sources: friends
+    subjects: http://example.org/$(id)
+</pre></div><div id="YARRRMLTC-EX-namespaces-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#friends&gt; a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path &quot;friends.xml&quot; ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation [
+    a rml:XPathReferenceFormulation ;
+    rml:namespace [
+      a rml:Namespace ;
+      rml:namespacePrefix &quot;ex&quot; ;
+      rml:namespaceURL &quot;http://example.org/&quot;
+    ]
+  ] ;
+  rml:iterator &quot;//ex:Character&quot; .
+
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource &lt;#friends&gt; ;
+  rml:subjectMap [ rml:template &quot;http://example.org/{id}&quot; ] .
+</pre></div><div id="YARRRMLTC-EX-namespaces-input"><p class="input-file"><code>friends.xml</code></p><pre>&lt;friends xmlns:ex=&quot;http://example.org/&quot;&gt;
+  &lt;ex:Character&gt;&lt;id&gt;1&lt;/id&gt;&lt;/ex:Character&gt;
+  &lt;ex:Character&gt;&lt;id&gt;2&lt;/id&gt;&lt;/ex:Character&gt;
+  &lt;Character&gt;&lt;id&gt;3&lt;/id&gt;&lt;/Character&gt;
+&lt;/friends&gt;
+</pre></div><div id="YARRRMLTC-EX-namespaces-output"><p class="file-note">(empty)</p></div><div id="YARRRMLTC-EX-namespaces-in the spec"><p class="input-file"><code>spec/mapping.yml</code></p><pre>sources:
+  friends:
+    access: friends.xml
+    referenceFormulation: xpath
+    namespaces:
+      ex: http://example.org/
+    iterator: //ex:Character
+</pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
+
+&lt;#friends&gt; a rml:LogicalSource ;
+  rml:source [
+    a rml:FilePath ;
+    rml:path &quot;friends.xml&quot; ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation [
+    a rml:XPathReferenceFormulation ;
+    rml:namespace [
+      a rml:Namespace ;
+      rml:namespacePrefix &quot;ex&quot; ;
+      rml:namespaceURL &quot;http://example.org/&quot;
+    ]
+  ] ;
+  rml:iterator &quot;//ex:Character&quot; .
 </pre></div></div></section></section><section id="ex-data-sources-examples"><h2>Data sources &gt; Examples</h2><section class="case" id="YARRRMLTC-EX-ds1"><h3>YARRRMLTC-EX-ds1</h3><dl class="case-meta"><dt>Title</dt><dd>one data source</dd><dt>Description</dt><dd>The example <code>example-ds1-yarrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#examples">Data sources &gt; Examples , example `example-ds1-yarrrml`</a></dd><dt>Note</dt><dd>Added a mapping <code>person</code> that uses the sources of the example, as the spec does to generate its RML (<code>tools/generate-examples.js</code>): the YARRRML of the spec has no mappings.</dd><dt>Note</dt><dd>Added the input <code>data/person.json</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd><code>output.nq</code> is BURP&#x27;s output of <code>mapping.ttl</code>: the spec has no Output tab for this example.</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a document without mappings.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-ds1-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-ds1-rml">RML</a></li><li><a href="#YARRRMLTC-EX-ds1-input">Input</a></li><li><a href="#YARRRMLTC-EX-ds1-output">Output</a></li><li><a href="#YARRRMLTC-EX-ds1-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-ds1-yarrrml"><pre>sources:
   person-source:
     access: data/person.json
@@ -653,8 +752,7 @@ mappings:
     subjects: http://example.org/$(id)
 </pre></div><div id="YARRRMLTC-EX-ds1-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -673,8 +771,7 @@ mappings:
     iterator: $
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -691,8 +788,7 @@ mappings:
     subjects: http://example.org/$(id)
 </pre></div><div id="YARRRMLTC-EX-ds1-sc-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -708,8 +804,7 @@ mappings:
   person-source: [data/person.json~jsonpath, $]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -732,9 +827,8 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-csv-keys-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix csvw: &lt;http://www.w3.org/ns/csvw#&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
-    a rml:Source, csvw:Table ;
+&lt;#person-source&gt; rml:source [
+    a csvw:Table ;
     rml:encoding rml:UTF-16 ;
     rml:null &quot;&quot;, &quot;NULL&quot; ;
     csvw:dialect [
@@ -761,9 +855,8 @@ mappings:
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix csvw: &lt;http://www.w3.org/ns/csvw#&gt; .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
-    a rml:Source, csvw:Table ;
+&lt;#person-source&gt; rml:source [
+    a csvw:Table ;
     csvw:url &quot;data/person.csv&quot; ;
     csvw:dialect [
       a csvw:Dialect ;
@@ -781,7 +874,7 @@ mappings:
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |
+      iterator: |-
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
@@ -812,7 +905,7 @@ FROM DEPT;&quot;&quot;&quot;
       credentials:
         username: reader
         password: &quot;&lt;password&gt;&quot;
-      iterator: |
+      iterator: |-
         SELECT DEPTNO, DNAME, LOC,
         (SELECT COUNT(*) FROM EMP WHERE EMP.DEPTNO=DEPT.DEPTNO) AS STAFF
         FROM DEPT;
@@ -878,8 +971,7 @@ mappings:
     rml:objectMap [ rml:reference &quot;pets.pet.species&quot; ]
   ] .
 
-&lt;#people-json&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#people-json&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;people.json&quot; ;
     rml:root rml:MappingDirectory
@@ -887,8 +979,7 @@ mappings:
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator &quot;$.people[*]&quot; .
 
-&lt;#people-view&gt; a rml:LogicalView ;
-  rml:viewOn &lt;#people-json&gt; ;
+&lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
   rml:field [
     a rml:ExpressionField ;
     rml:field [
@@ -987,8 +1078,7 @@ mappings:
     rml:objectMap [ rml:reference &quot;pets.pet.species&quot; ]
   ] .
 
-&lt;#people-json&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#people-json&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;people.json&quot; ;
     rml:root rml:MappingDirectory
@@ -996,8 +1086,7 @@ mappings:
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator &quot;$.people[*]&quot; .
 
-&lt;#people-view&gt; a rml:LogicalView ;
-  rml:viewOn &lt;#people-json&gt; ;
+&lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
   rml:field [
     a rml:ExpressionField ;
     rml:fieldName &quot;name&quot; ;
@@ -1058,37 +1147,35 @@ mappings:
 @prefix ex: &lt;http://example.org/&gt; .
 
 &lt;#item&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    a rml:LogicalView ;
-    rml:viewOn [
-      a rml:LogicalSource ;
-      rml:source [
-        a rml:FilePath ;
-        rml:path &quot;people.json&quot; ;
-        rml:root rml:MappingDirectory
-      ] ;
-      rml:referenceFormulation rml:JSONPath ;
-      rml:iterator &quot;$.people[*]&quot;
-    ] ;
-    rml:field [
-      a rml:ExpressionField ;
-      rml:fieldName &quot;name&quot; ;
-      rml:reference &quot;$.name&quot;
-    ], [
-      a rml:IterableField ;
-      rml:iterator &quot;$.items[*]&quot; ;
-      rml:field [
-        a rml:ExpressionField ;
-        rml:fieldName &quot;type&quot; ;
-        rml:reference &quot;$.type&quot;
-      ] ;
-      rml:fieldName &quot;item&quot;
-    ]
-  ] ;
+  rml:logicalSource &lt;#people-view&gt; ;
   rml:subjectMap [ rml:template &quot;http://example.org/person/{name}/item/{item.#}&quot; ] ;
   rml:predicateObjectMap [
     rml:predicateMap [ rml:constant ex:type ] ;
     rml:objectMap [ rml:reference &quot;item.type&quot; ]
+  ] .
+
+&lt;#people-json&gt; rml:source [
+    a rml:FilePath ;
+    rml:path &quot;people.json&quot; ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator &quot;$.people[*]&quot; .
+
+&lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;name&quot; ;
+    rml:reference &quot;$.name&quot;
+  ], [
+    a rml:IterableField ;
+    rml:iterator &quot;$.items[*]&quot; ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName &quot;type&quot; ;
+      rml:reference &quot;$.type&quot;
+    ] ;
+    rml:fieldName &quot;item&quot;
   ] .
 </pre></div><div id="YARRRMLTC-EX-logical-views-index-input"><p class="input-file"><code>people.json</code></p><pre>{
   &quot;people&quot;: [
@@ -1137,39 +1224,37 @@ mappings:
 @prefix ex: &lt;http://example.org/&gt; .
 
 &lt;#item&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    a rml:LogicalView ;
-    rml:viewOn [
-      a rml:LogicalSource ;
-      rml:source [
-        a rml:FilePath ;
-        rml:path &quot;people.json&quot; ;
-        rml:root rml:MappingDirectory
-      ] ;
-      rml:referenceFormulation rml:JSONPath ;
-      rml:iterator &quot;$.people[*]&quot;
-    ] ;
-    rml:field [
-      a rml:ExpressionField ;
-      rml:fieldName &quot;name&quot; ;
-      rml:reference &quot;$.name&quot;
-    ], [
-      a rml:IterableField ;
-      rml:fieldName &quot;item&quot; ;
-      rml:iterator &quot;$.items[*]&quot; ;
-      rml:field [
-        a rml:ExpressionField ;
-        rml:fieldName &quot;type&quot; ;
-        rml:reference &quot;$.type&quot;
-      ]
-    ]
-  ] ;
+  rml:logicalSource &lt;#people-view&gt; ;
   rml:subjectMap [
     rml:template &quot;http://example.org/person/{name}/item/{item.#}&quot;
   ] ;
   rml:predicateObjectMap [
     rml:predicate ex:type ;
     rml:objectMap [ rml:reference &quot;item.type&quot; ]
+  ] .
+
+&lt;#people-json&gt; rml:source [
+    a rml:FilePath ;
+    rml:path &quot;people.json&quot; ;
+    rml:root rml:MappingDirectory
+  ] ;
+  rml:referenceFormulation rml:JSONPath ;
+  rml:iterator &quot;$.people[*]&quot; .
+
+&lt;#people-view&gt; rml:viewOn &lt;#people-json&gt; ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;name&quot; ;
+    rml:reference &quot;$.name&quot;
+  ], [
+    a rml:IterableField ;
+    rml:fieldName &quot;item&quot; ;
+    rml:iterator &quot;$.items[*]&quot; ;
+    rml:field [
+      a rml:ExpressionField ;
+      rml:fieldName &quot;type&quot; ;
+      rml:reference &quot;$.type&quot;
+    ]
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix ex: &lt;http://example.org/&gt; .
 
@@ -1224,30 +1309,7 @@ mappings:
     rml:objectMap [ rml:reference &quot;email&quot; ]
   ] .
 
-&lt;#json-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;people.json&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:iterator &quot;$.people[*]&quot;
-  ] ;
-  rml:field [
-    a rml:ExpressionField ;
-    rml:fieldName &quot;email&quot; ;
-    rml:reference &quot;$.email&quot;
-  ], [
-    a rml:ExpressionField ;
-    rml:fieldName &quot;nameJson&quot; ;
-    rml:reference &quot;$.name&quot;
-  ] .
-
-&lt;#csv-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#csv-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;people.csv&quot; ;
@@ -1275,6 +1337,25 @@ mappings:
       rml:childMap [ rml:reference &quot;nameCsv&quot; ] ;
       rml:parentMap [ rml:reference &quot;nameJson&quot; ]
     ]
+  ] .
+
+&lt;#json-view&gt; rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;people.json&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator &quot;$.people[*]&quot;
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;email&quot; ;
+    rml:reference &quot;$.email&quot;
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;nameJson&quot; ;
+    rml:reference &quot;$.name&quot;
   ] .
 </pre></div><div id="YARRRMLTC-EX-logical-views-input"><p class="input-file"><code>people.csv</code></p><pre>name,birthyear
 alice,1995
@@ -1339,30 +1420,7 @@ mappings:
     rml:objectMap [ rml:reference &quot;email&quot; ]
   ] .
 
-&lt;#json-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;people.json&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:iterator &quot;$.people[*]&quot;
-  ] ;
-  rml:field [
-    a rml:ExpressionField ;
-    rml:fieldName &quot;nameJson&quot; ;
-    rml:reference &quot;$.name&quot;
-  ], [
-    a rml:ExpressionField ;
-    rml:fieldName &quot;email&quot; ;
-    rml:reference &quot;$.email&quot;
-  ] .
-
-&lt;#csv-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#csv-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;people.csv&quot; ;
@@ -1390,6 +1448,25 @@ mappings:
       rml:fieldName &quot;email&quot; ;
       rml:reference &quot;email&quot;
     ]
+  ] .
+
+&lt;#json-view&gt; rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;people.json&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator &quot;$.people[*]&quot;
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;nameJson&quot; ;
+    rml:reference &quot;$.name&quot;
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName &quot;email&quot; ;
+    rml:reference &quot;$.email&quot;
   ] .
 </pre><p class="input-file"><code>spec/output.ttl</code></p><pre>@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 @prefix ex: &lt;http://example.org/&gt; .
@@ -1433,9 +1510,7 @@ mappings:
     subjects: http://example.org/item/$(id)
 </pre></div><div id="YARRRMLTC-EX-logical-views-annotations-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#people-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#people-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;people.csv&quot; ;
@@ -1460,9 +1535,7 @@ mappings:
     rml:onFields ( &quot;name&quot; &quot;birthyear&quot; )
   ] .
 
-&lt;#items-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#items-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;items.csv&quot; ;
@@ -1532,9 +1605,7 @@ Bob,1985
         targetFields: [name, birthyear]
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 
-&lt;#people-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#people-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;people.csv&quot; ;
@@ -1559,9 +1630,7 @@ Bob,1985
     rml:onFields ( &quot;name&quot; &quot;birthyear&quot; )
   ] .
 
-&lt;#items-view&gt; a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+&lt;#items-view&gt; rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path &quot;items.csv&quot; ;
@@ -1610,8 +1679,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-singletarget-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:Turtle ;
+&lt;#person-target&gt; rml:serialization formats:Turtle ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.ttl.gz&quot; ;
@@ -1643,8 +1711,7 @@ mappings:
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:Turtle ;
+&lt;#person-target&gt; rml:serialization formats:Turtle ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.ttl.gz&quot; ;
@@ -1664,8 +1731,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-st-shortcut-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:Turtle ;
+&lt;#person-target&gt; rml:serialization formats:Turtle ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.ttl.gz&quot; ;
@@ -1694,8 +1760,7 @@ mappings:
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:Turtle ;
+&lt;#person-target&gt; rml:serialization formats:Turtle ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.ttl.gz&quot; ;
@@ -1718,8 +1783,7 @@ mappings:
 </pre></div><div id="YARRRMLTC-EX-target-encoding-mode-rml"><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+&lt;#person-target&gt; rml:serialization formats:N-Quads ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.nq&quot; ;
@@ -1752,8 +1816,7 @@ mappings:
 </pre><p class="input-file"><code>spec/mapping.ttl</code></p><pre>@prefix rml: &lt;http://w3id.org/rml/&gt; .
 @prefix formats: &lt;http://www.w3.org/ns/formats/&gt; .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+&lt;#person-target&gt; rml:serialization formats:N-Quads ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump.nq&quot; ;
@@ -2070,8 +2133,7 @@ mappings:
   rml:logicalSource &lt;#person-source&gt; ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2091,8 +2153,7 @@ mappings:
   rml:logicalSource &lt;#person-source&gt; ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2118,8 +2179,7 @@ mappings:
   rml:logicalSource &lt;#person-source2&gt; ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2127,8 +2187,7 @@ mappings:
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator &quot;$&quot; .
 
-&lt;#person-source2&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source2&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person2.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2156,8 +2215,7 @@ mappings:
   rml:logicalSource &lt;#person-source2&gt; ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2165,8 +2223,7 @@ mappings:
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator &quot;$&quot; .
 
-&lt;#person-source2&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source2&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person2.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2199,8 +2256,7 @@ mappings:
   ] ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -2235,8 +2291,7 @@ mappings:
   ] ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-&lt;#person-source&gt; a rml:LogicalSource ;
-  rml:source [
+&lt;#person-source&gt; rml:source [
     a rml:FilePath ;
     rml:path &quot;data/person.json&quot; ;
     rml:root rml:MappingDirectory
@@ -4357,8 +4412,8 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
-    rml:class foaf:Person ;
-    rml:graph ex:myGraph
+    rml:graph ex:myGraph ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:predicate foaf:firstName ;
@@ -4595,8 +4650,8 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
-    rml:class foaf:Person ;
-    rml:graph ex:people
+    rml:graph ex:people ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:graph ex:names, ex:public ;
@@ -4706,8 +4761,8 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
-    rml:class foaf:Person ;
-    rml:graph rml:defaultGraph
+    rml:graph rml:defaultGraph ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:graph ex:names ;
@@ -4878,8 +4933,8 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{ID}&quot; ;
-    rml:class foaf:Person ;
-    rml:graphMap [ rml:termType rml:BlankNode ]
+    rml:graphMap [ rml:termType rml:BlankNode ] ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:predicate foaf:firstName ;
@@ -5198,7 +5253,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:Turtle ;
       rml:target [
         a rml:FilePath ;
@@ -5226,7 +5280,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:Turtle ;
       rml:target [
         a rml:FilePath ;
@@ -5259,7 +5312,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:Turtle ;
       rml:target [
         a rml:FilePath ;
@@ -5285,7 +5337,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:Turtle ;
       rml:target [
         a rml:FilePath ;
@@ -5319,7 +5370,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5327,7 +5377,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
         rml:root rml:MappingDirectory
       ]
     ], [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5353,7 +5402,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5361,7 +5409,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
         rml:root rml:MappingDirectory
       ]
     ], [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5394,7 +5441,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5402,7 +5448,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
         rml:root rml:MappingDirectory
       ]
     ], [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5428,7 +5473,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5436,7 +5480,6 @@ ex:bob ex:knows [ a rdf:Bag ; rdf:_1 ex:alice ] ;
         rml:root rml:MappingDirectory
       ]
     ], [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5469,16 +5512,15 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
-    rml:logicalTarget [
-      a rml:LogicalTarget ;
-      rml:serialization formats:JSON-LD ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump.jsonld.gz&quot; ;
-        rml:root rml:MappingDirectory ;
-        rml:compression rml:gzip
-      ]
-    ]
+    rml:logicalTarget &lt;#person-target&gt;
+  ] .
+
+&lt;#person-target&gt; rml:serialization formats:JSON-LD ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump.jsonld.gz&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
   ] .
 </pre></div><div id="YARRRMLTC-EX-oto-input"><p class="input-file"><code>data/person.csv</code></p><pre>id
 1
@@ -5497,16 +5539,15 @@ mappings:
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
-    rml:logicalTarget [
-      a rml:LogicalTarget ;
-      rml:serialization formats:JSON-LD ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump.jsonld.gz&quot; ;
-        rml:root rml:MappingDirectory ;
-        rml:compression rml:gzip
-      ]
-    ]
+    rml:logicalTarget &lt;#person-target&gt;
+  ] .
+
+&lt;#person-target&gt; rml:serialization formats:JSON-LD ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump.jsonld.gz&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
   ] .
 </pre></div></div></section><section class="case" id="YARRRMLTC-EX-otts"><h3>YARRRMLTC-EX-otts</h3><p><span class="badge unchecked" title="spec example: BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with two targets for subject</dd><dt>Description</dt><dd>The example <code>example-otts-yarrrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#mapping-targets">Mappings &gt; Targets , example `example-otts-yarrrrml`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>Every triple goes to a target: the default output is empty (the content of the targets is not checked).</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-otts-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-otts-rml">RML</a></li><li><a href="#YARRRMLTC-EX-otts-input">Input</a></li><li><a href="#YARRRMLTC-EX-otts-output">Output</a></li><li><a href="#YARRRMLTC-EX-otts-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-otts-yarrrml"><pre>targets:
   person-target1: [data/dump.jsonld.gz, jsonld, gzip]
@@ -5535,24 +5576,22 @@ mappings:
   ] ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
-    rml:logicalTarget [
-      a rml:LogicalTarget ;
-      rml:serialization formats:JSON-LD ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump.jsonld.gz&quot; ;
-        rml:root rml:MappingDirectory ;
-        rml:compression rml:gzip
-      ]
-    ], [
-      a rml:LogicalTarget ;
-      rml:serialization formats:RDF_XML ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump2.rdf&quot; ;
-        rml:root rml:MappingDirectory
-      ]
-    ]
+    rml:logicalTarget &lt;#person-target1&gt;, &lt;#person-target2&gt;
+  ] .
+
+&lt;#person-target1&gt; rml:serialization formats:JSON-LD ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump.jsonld.gz&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+&lt;#person-target2&gt; rml:serialization formats:RDF_XML ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump2.rdf&quot; ;
+    rml:root rml:MappingDirectory
   ] .
 </pre></div><div id="YARRRMLTC-EX-otts-input"><p class="input-file"><code>data/person.csv</code></p><pre>id
 1
@@ -5574,24 +5613,22 @@ mappings:
 &lt;#person&gt; a rml:TriplesMap ;
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
-    rml:logicalTarget [
-      a rml:LogicalTarget ;
-      rml:serialization formats:JSON-LD ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump.jsonld.gz&quot; ;
-        rml:root rml:MappingDirectory ;
-        rml:compression rml:gzip
-      ]
-    ], [
-      a rml:LogicalTarget ;
-      rml:serialization formats:RDF_XML ;
-      rml:target [
-        a rml:FilePath ;
-        rml:path &quot;data/dump2.rdf&quot; ;
-        rml:root rml:MappingDirectory
-      ]
-    ]
+    rml:logicalTarget &lt;#person-target1&gt;, &lt;#person-target2&gt;
+  ] .
+
+&lt;#person-target1&gt; rml:serialization formats:JSON-LD ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump.jsonld.gz&quot; ;
+    rml:root rml:MappingDirectory ;
+    rml:compression rml:gzip
+  ] .
+
+&lt;#person-target2&gt; rml:serialization formats:RDF_XML ;
+  rml:target [
+    a rml:FilePath ;
+    rml:path &quot;data/dump2.rdf&quot; ;
+    rml:root rml:MappingDirectory
   ] .
 </pre></div></div></section><section class="case" id="YARRRMLTC-EX-otc"><h3>YARRRMLTC-EX-otc</h3><p><span class="badge unchecked" title="spec example: BURP does not write logical targets (RML-IO)">output not checked by BURP</span></p><dl class="case-meta"><dt>Title</dt><dd>mapping with two targets for subject</dd><dt>Description</dt><dd>The example <code>example-otc-yarrrrml</code> of the spec as a test case.</dd><dt>Specification</dt><dd><a href="https://w3id.org/yarrrml/spec#mapping-targets">Mappings &gt; Targets , example `example-otc-yarrrrml`</a></dd><dt>Note</dt><dd>Added <code>sources: data/person.csv~csv</code> to the mapping <code>person</code>: the example leaves out its source, which the spec reads from that file.</dd><dt>Note</dt><dd>Added the input <code>data/person.csv</code>: the spec gives no input for this example.</dd><dt>Note</dt><dd>Every triple goes to a target: the default output is empty (the content of the targets is not checked).</dd><dt>Note</dt><dd>The YARRRML of the spec on its own gives a warning: a mapping without a source that uses references.</dd><dt>Note</dt><dd>The spec&#x27;s own tabs are in <code>spec/</code>; <code>mapping.ttl</code> holds the spec&#x27;s RML with the shortcuts expanded.</dd><dt>Default base IRI</dt><dd><code>http://example.org/</code></dd><dt>Error expected?</dt><dd>No</dd></dl><div class="nanotabs"><ul><li><a href="#YARRRMLTC-EX-otc-yarrrml" class="selected">YARRRML</a></li><li><a href="#YARRRMLTC-EX-otc-rml">RML</a></li><li><a href="#YARRRMLTC-EX-otc-input">Input</a></li><li><a href="#YARRRMLTC-EX-otc-output">Output</a></li><li><a href="#YARRRMLTC-EX-otc-in the spec">In the spec</a></li></ul><div id="YARRRMLTC-EX-otc-yarrrml"><pre>targets:
   person-target: data/dump1.nq
@@ -5620,7 +5657,6 @@ mappings:
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5630,8 +5666,7 @@ mappings:
     ], &lt;#person-target&gt;
   ] .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+&lt;#person-target&gt; rml:serialization formats:N-Quads ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump1.nq&quot; ;
@@ -5657,7 +5692,6 @@ mappings:
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget &lt;#person-target&gt;, [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -5667,8 +5701,7 @@ mappings:
     ]
   ] .
 
-&lt;#person-target&gt; a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+&lt;#person-target&gt; rml:serialization formats:N-Quads ;
   rml:target [
     a rml:FilePath ;
     rml:path &quot;data/dump1.nq&quot; ;
@@ -6634,7 +6667,6 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a sd:Service ;
@@ -6661,7 +6693,6 @@ _:b1 &lt;http://xmlns.com/foaf/0.1/name&gt; &quot;Bob&quot; .
   rml:subjectMap [
     rml:template &quot;http://example.org/{id}&quot; ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a sd:Service ;
@@ -6769,6 +6800,17 @@ mappings:
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix void: &lt;http://rdfs.org/ns/void#&gt; .
 
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
+
 &lt;#rules&gt; a void:Dataset ;
   dc:contributor [
     a foaf:Person ;
@@ -6780,17 +6822,6 @@ mappings:
     foaf:mbox &lt;mailto:john@doe.com&gt;
   ], &lt;http://example.org/alice#me&gt; ;
   void:exampleResource &lt;#person&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data/person.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
 </pre></div><div id="YARRRMLTC-EX-author-input"><p class="input-file"><code>data/person.csv</code></p><pre>id
 1
 2
@@ -6809,6 +6840,17 @@ mappings:
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix void: &lt;http://rdfs.org/ns/void#&gt; .
 
+&lt;#person&gt; a rml:TriplesMap ;
+  rml:logicalSource [
+    rml:source [
+      a rml:FilePath ;
+      rml:path &quot;data/person.csv&quot; ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:CSV
+  ] ;
+  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
+
 &lt;#rules&gt; a void:Dataset ;
   dc:contributor [
     a foaf:Person ;
@@ -6820,17 +6862,6 @@ mappings:
     foaf:homepage &lt;https://janedoe.com&gt;
   ], &lt;http://example.org/alice#me&gt; ;
   void:exampleResource &lt;#person&gt; .
-
-&lt;#person&gt; a rml:TriplesMap ;
-  rml:logicalSource [
-    rml:source [
-      a rml:FilePath ;
-      rml:path &quot;data/person.csv&quot; ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:CSV
-  ] ;
-  rml:subjectMap [ rml:template &quot;http://example.org/person/{id}&quot; ] .
 </pre></div></div></section></section>
 <script>
 document.addEventListener('click', function (e) {

@@ -8,11 +8,40 @@
       "name": "Els de Vleeschauwer",
       "company": "IDLab – Ghent University – imec",
       "companyURL": "https://knows.idlab.ugent.be/",
-      "url": "",
-      "orcid": ""
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
     }
   ],
   "formerEditors": [],
-  "authors": [],
+  "authors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "company": "IDLab – Ghent University – imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    },
+    {
+      "name": "Ben De Meester",
+      "company": "IDLab – Ghent University – imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "url": "https://ben.de-meester.org/#me",
+      "orcid": "https://orcid.org/0000-0003-0248-0987"
+    },
+    {
+      "name": "David Chaves-Fraga",
+      "company": "CiTIUS – University of Santiago de Compostela",
+      "companyURL": "https://citius.gal",
+      "url": "https://davidchavesfraga.com",
+      "orcid": "https://orcid.org/0000-0003-3236-2789"
+    },
+    {
+      "name": "Christophe Debruyne",
+      "company": "Montefiore Institute, University of Liège",
+      "companyURL": "https://www.montefiore.uliege.be/",
+      "url": "http://www.christophedebruyne.be/",
+      "orcid": "https://orcid.org/0000-0003-4734-3847"
+    }
+  ],
   "github": "RMLio/yarrrml-test-cases"
 }
