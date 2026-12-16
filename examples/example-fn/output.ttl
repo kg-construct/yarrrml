@@ -1,3 +1,0 @@
-[] foaf:firstName "ALICE" .
-
-[] foaf:firstName "BOB" .

@@ -20,7 +20,7 @@ Every edit of it follows the rules below.
 ## Rules
 
 1. **Only RML.**
-   The spec has one version of RML: the RML Core output of YARRRML-Parser (its RMLKGC generator), called RML, cited as `[[RML]]`, the RML of the W3C KG-Construct Community Group (https://w3id.org/rml/portal/).
+   The spec has one version of RML: the RML KGC output of YARRRML-Parser (its RMLKGC generator), called RML, cited as `[[RML]]`, the RML of the W3C KG-Construct Community Group (https://w3id.org/rml/portal/).
    Every example has two tabs, YARRRML and RML.
    It keeps everything that this generator supports, also what RML Core itself does not define (such as conditions on mappings and objects), except where rule 7 says otherwise.
    It leaves out what the generator does not produce: XQuery, and the query formulations (SQL versions), which RML does not use.
