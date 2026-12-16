@@ -182,7 +182,9 @@ $defs:
         anyOf:
           - { type: string, format: yarrrml-access }
           - $ref: '#/$defs/sourceShortcut'
-          - $ref: '#/$defs/sourceDescription'
+          - allOf:
+              - $ref: '#/$defs/sourceDescription'
+              - properties: { access: { not: { type: array } } }
       fields: { $ref: '#/$defs/fields' }
       leftJoin: { $ref: '#/$defs/joins' }
       innerJoin: { $ref: '#/$defs/joins' }
