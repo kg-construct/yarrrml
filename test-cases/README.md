@@ -35,7 +35,7 @@ The test cases are based on:
 The cases were checked with:
 
 - [BURP](https://github.com/kg-construct/BURP) 0.1.2-SNAPSHOT, branch `kgc-2025-conformance`, commit [`5b68450`](https://github.com/kg-construct/BURP/tree/5b6845034557a3ac1923a96140f987c0b6ce285a) (2025-11-07);
-- [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `f849818` (2026-11-04).
+- [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `a6cbf96` (2026-12-15).
 
 [tools/versions.json](tools/versions.json) records these versions; the web pages show the versions of the spec and of the RML test cases.
 
