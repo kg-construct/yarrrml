@@ -9,7 +9,7 @@ The test cases follow the spec at `yarrrml-kgc` `4e046c9`.
 
 ### Added
 
-- RML coverage case RMLSTC0003, the reference formulation `sparqlcsv` (`formats:SPARQL_Results_CSV`, spec pull request 71): RML coverage has 258 cases, 14 RML test cases not expressible in YARRRML.
+- RML coverage cases RMLSTC0003 (the reference formulation `sparqlcsv`, spec pull request 71), RMLSTC0007d and RMLIOREGTC0003d (the XML namespaces of an XPath source, key `namespaces`, spec pull request 70): RML coverage has 260 cases, 12 RML test cases not expressible in YARRRML.
 
 ### Changed
 
