@@ -7,14 +7,15 @@ A YARRRML processor only checks the YARRRML document: whether the generated RML 
 processor, so no case expects a YARRRML error for invalid RML.
 
 Errors (processor SHOULD reject):
-- [x] undefined source — DS-032 / target — TERMT-010
+- [x] undefined source — DS-032 / target — TERMT-010; object that refers to an undefined mapping — MAP-007
+- [x] mapping without content — MAP-008 (`person:`), MAP-009 (`person: {}`)
 - [x] target without a valid type — TGT-003
 - [x] required key without a value (target `access`) — CONF-001; missing `access` — DS-003, TGT-004
 - [x] unknown compression — DS-030, TGT-032
 - [x] join condition that is not a `[child, parent]` pair — JOIN-010, JOIN-001 (long form), JOIN-009 (three expressions)
 - [x] inverse predicate with a literal object — PO-022
-- [x] inverse predicate in a mapping whose subjects are blank nodes without a value — PO-028
-- [x] condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping — COND-011
+- [x] inverse predicate with a subject, object, or graph that is a blank node, a collection, or a container without a value — PO-028 (subject), PO-035 (object), PO-036 (collection), GRAPH-017 (graph)
+- [x] condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping — COND-011; a graph or an inverse predicate there that is not a constant — GRAPH-016, PO-037
 - [x] annotation errors — VIEW-026…VIEW-034
 - [x] view without fields — VIEW-004; join without fields — VIEW-017; field with neither value nor nested fields — VIEW-012; join field without value — VIEW-019 or with nested fields — VIEW-018
 - [x] reference formulation neither given nor derivable — DS-014, DS-015; `access` values with different reference formulations — DS-005
@@ -29,4 +30,5 @@ Warnings (rules still generated):
 - [x] key together with its short key (last one used) — SC-027
 - [x] YAML null in `nullValues` — DS-039
 - [x] database type not in the table of `type` — DS-043
+- [x] key that neither the spec nor an extension defines (the key is ignored) — CONF-004
 - [ ] feature the generated rules cannot express — no example in the spec of such a feature

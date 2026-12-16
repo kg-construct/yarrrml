@@ -68,7 +68,7 @@ KNOWN_TYPES = {RML[t] for t in ("TriplesMap", "LogicalSource", "SubjectMap", "Pr
 BURP_KNOWN = {
     **{c: "BURP output differs from the RML test case also for the original RML" for c in (
         "RMLTC-CC-0010-Listb", "RMLTC0027a-JSON", "RMLFNMLTC0032-CSV", "RMLFNMLTC0081-CSV",
-        "RMLSTC0012b", "RMLSTC0012c", "RMLSTC0012e", "RMLLVTC0010b")},
+        "RMLSTC0003", "RMLSTC0012b", "RMLSTC0012c", "RMLSTC0012e", "RMLLVTC0010b")},
     **{c: "BURP needs a logical source in every triples map (RML Core does not)" for c in (
         "RMLTC0032a", "RMLTC0032d", "RMLFNMLTC0200")},
     "RMLTC0027b-JSON": "the output of the RML test case has an IRI with a space (rml:UnsafeIRI), which is not valid "

@@ -6,8 +6,8 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 370 |
-| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 81 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 382 |
+| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 333; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
 
 rml-star is deprecated and not covered.
@@ -20,7 +20,7 @@ rml-star is deprecated and not covered.
 The test cases are based on:
 
 - the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
-  commit [`a2b973c`](https://github.com/RMLio/yarrrml-spec/tree/a2b973c7a4f8b9696138cc1cc9085ba287eaf9ed) (2026-12-15);
+  commit [`4b2f855`](https://github.com/RMLio/yarrrml-spec/tree/4b2f85577fbb2e35164b3b14db950b94ae8a0f0c) (2026-12-16);
 - the test cases of the RML modules:
 
 | RML module | Commit | Date |
@@ -35,7 +35,7 @@ The test cases are based on:
 The cases were checked with:
 
 - [BURP](https://github.com/kg-construct/BURP) 0.1.2-SNAPSHOT, branch `kgc-2025-conformance`, commit [`5b68450`](https://github.com/kg-construct/BURP/tree/5b6845034557a3ac1923a96140f987c0b6ce285a) (2025-11-07);
-- [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `a6cbf96` (2026-12-15).
+- [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `b72e29d` (2026-12-15).
 
 [tools/versions.json](tools/versions.json) records these versions; the web pages show the versions of the spec and of the RML test cases.
 

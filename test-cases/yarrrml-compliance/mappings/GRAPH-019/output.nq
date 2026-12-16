@@ -1,0 +1,4 @@
+<http://example.org/person/1> <http://example.org/worksFor> <http://example.org/project/p1> <http://example.org/people> .
+<http://example.org/person/1> <http://example.org/worksFor> <http://example.org/project/p1> <http://example.org/work> .
+<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/1> <http://example.org/people> .
+<http://example.org/project/p1> <http://example.org/hasMember> <http://example.org/person/1> <http://example.org/work> .

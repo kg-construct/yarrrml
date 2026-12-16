@@ -5,10 +5,14 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
-The test cases follow the spec at `yarrrml-kgc` `a2b973c`.
+The test cases follow the spec at `yarrrml-kgc` `4b2f855`.
 
 ### Added
 
+- Compliance cases for the errors and warnings of spec pull requests 77, 79 and 80: MAP-007 (an object that refers to an undefined mapping), MAP-008 and MAP-009 (a mapping without content), PO-035, PO-036 and GRAPH-017 (an inverse predicate with an object, a collection or a graph without a value), PO-037 and GRAPH-016 (an inverse predicate or a graph that is not a constant, on a join), and CONF-004 (a key that the spec does not define gives a warning, issue 8).
+- GRAPH-018 and GRAPH-019: the inverse triples are in the graphs of the mapping and of the predicate-object combination, also on a join (spec pull request 80).
+- CONF-005: `yes`, `no`, `on` and `off` are strings, as YAML 1.2 reads them (spec pull request 77).
+- Spec example EX-namespaces (the XML namespaces of an XPath source, spec pull request 70), with the input `friends.xml`.
 - RML coverage cases RMLSTC0003 (the reference formulation `sparqlcsv`, spec pull request 71), RMLSTC0007d and RMLIOREGTC0003d (the XML namespaces of an XPath source, key `namespaces`, spec pull request 70): RML coverage has 260 cases, 12 RML test cases not expressible in YARRRML.
 
 ### Changed
@@ -19,6 +23,8 @@ The test cases follow the spec at `yarrrml-kgc` `a2b973c`.
 - EX-db writes its SQL query with `|-`, without a final line feed, as in its RML (issue 15, spec pull request 66).
 - EX-logical-views-index, EX-oto and EX-otts name the source, view and targets that their YARRRML defines under a key: `<#people-json>`, `<#people-view>`, `<#person-target>`, `<#person-target1>`, `<#person-target2>` (issue 16, spec pull request 68).
 - The cases are checked with YARRRML-Parser `a6cbf96`, which passes the cases of rows 59–61, 64, 65, and 78–82 of `todo.csv`.
+- BURP does not check the output of RMLSTC0003 (`tools/burp-limitations.csv`): for the original RML too, it gives the age as a plain literal instead of `xsd:integer`.
+- The cases are checked with YARRRML-Parser `b72e29d`. Rows 83–86 of `todo.csv` list what it does not do yet of the spec at `4b2f855`.
 
 ## 20261210
 
