@@ -2,8 +2,8 @@
   "yarrrml_spec": {
     "repository": "https://github.com/RMLio/yarrrml-spec",
     "branch": "yarrrml-kgc",
-    "commit": "4e046c9857c008e55c9e541dd55d55dfbcc86e44",
-    "date": "2026-12-14"
+    "commit": "a2b973c7a4f8b9696138cc1cc9085ba287eaf9ed",
+    "date": "2026-12-15"
   },
   "rml_test_cases": [
     {"module": "rml-core", "repository": "https://github.com/kg-construct/rml-core", "commit": "304871a73f1f578f9489b350d8ee8af50c39dcb2", "date": "2026-12-02"},

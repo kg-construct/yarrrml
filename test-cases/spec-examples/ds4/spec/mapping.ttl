@@ -8,8 +8,7 @@
   rml:logicalSource <#person-source2> ;
   rml:subjectMap [ rml:termType rml:BlankNode ] .
 
-<#person-source> a rml:LogicalSource ;
-  rml:source [
+<#person-source> rml:source [
     a rml:FilePath ;
     rml:path "data/person.json" ;
     rml:root rml:MappingDirectory
@@ -17,8 +16,7 @@
   rml:referenceFormulation rml:JSONPath ;
   rml:iterator "$" .
 
-<#person-source2> a rml:LogicalSource ;
-  rml:source [
+<#person-source2> rml:source [
     a rml:FilePath ;
     rml:path "data/person2.json" ;
     rml:root rml:MappingDirectory

@@ -5,7 +5,6 @@
   rml:subjectMap [
     rml:template "http://example.org/{id}" ;
     rml:logicalTarget <#person-target>, [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -15,8 +14,7 @@
     ]
   ] .
 
-<#person-target> a rml:LogicalTarget ;
-  rml:serialization formats:N-Quads ;
+<#person-target> rml:serialization formats:N-Quads ;
   rml:target [
     a rml:FilePath ;
     rml:path "data/dump1.nq" ;

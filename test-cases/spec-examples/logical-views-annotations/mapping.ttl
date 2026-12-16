@@ -1,8 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 
-<#people-view> a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+<#people-view> rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path "people.csv" ;
@@ -27,9 +25,7 @@
     rml:onFields ( "name" "birthyear" )
   ] .
 
-<#items-view> a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+<#items-view> rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path "items.csv" ;

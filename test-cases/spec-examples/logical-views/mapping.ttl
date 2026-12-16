@@ -16,30 +16,7 @@
     rml:objectMap [ rml:reference "email" ]
   ] .
 
-<#json-view> a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
-    rml:source [
-      a rml:FilePath ;
-      rml:path "people.json" ;
-      rml:root rml:MappingDirectory
-    ] ;
-    rml:referenceFormulation rml:JSONPath ;
-    rml:iterator "$.people[*]"
-  ] ;
-  rml:field [
-    a rml:ExpressionField ;
-    rml:fieldName "email" ;
-    rml:reference "$.email"
-  ], [
-    a rml:ExpressionField ;
-    rml:fieldName "nameJson" ;
-    rml:reference "$.name"
-  ] .
-
-<#csv-view> a rml:LogicalView ;
-  rml:viewOn [
-    a rml:LogicalSource ;
+<#csv-view> rml:viewOn [
     rml:source [
       a rml:FilePath ;
       rml:path "people.csv" ;
@@ -67,4 +44,23 @@
       rml:childMap [ rml:reference "nameCsv" ] ;
       rml:parentMap [ rml:reference "nameJson" ]
     ]
+  ] .
+
+<#json-view> rml:viewOn [
+    rml:source [
+      a rml:FilePath ;
+      rml:path "people.json" ;
+      rml:root rml:MappingDirectory
+    ] ;
+    rml:referenceFormulation rml:JSONPath ;
+    rml:iterator "$.people[*]"
+  ] ;
+  rml:field [
+    a rml:ExpressionField ;
+    rml:fieldName "email" ;
+    rml:reference "$.email"
+  ], [
+    a rml:ExpressionField ;
+    rml:fieldName "nameJson" ;
+    rml:reference "$.name"
   ] .

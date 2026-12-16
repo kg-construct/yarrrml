@@ -13,8 +13,8 @@
   ] ;
   rml:subjectMap [
     rml:template "http://example.org/{ID}" ;
-    rml:class foaf:Person ;
-    rml:graph rml:defaultGraph
+    rml:graph rml:defaultGraph ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:graph ex:names ;

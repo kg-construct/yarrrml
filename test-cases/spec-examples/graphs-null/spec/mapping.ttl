@@ -12,8 +12,8 @@
   ] ;
   rml:subjectMap [
     rml:template "http://example.org/{ID}" ;
-    rml:class foaf:Person ;
-    rml:graphMap [ rml:termType rml:BlankNode ]
+    rml:graphMap [ rml:termType rml:BlankNode ] ;
+    rml:class foaf:Person
   ] ;
   rml:predicateObjectMap [
     rml:predicate foaf:firstName ;

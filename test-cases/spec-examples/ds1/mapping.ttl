@@ -1,7 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 
-<#person-source> a rml:LogicalSource ;
-  rml:source [
+<#person-source> rml:source [
     a rml:FilePath ;
     rml:path "data/person.json" ;
     rml:root rml:MappingDirectory

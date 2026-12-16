@@ -13,7 +13,6 @@
   rml:subjectMap [
     rml:template "http://example.org/{id}" ;
     rml:logicalTarget [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
@@ -21,7 +20,6 @@
         rml:root rml:MappingDirectory
       ]
     ], [
-      a rml:LogicalTarget ;
       rml:serialization formats:N-Quads ;
       rml:target [
         a rml:FilePath ;
