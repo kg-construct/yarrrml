@@ -42,7 +42,7 @@ MODULE_SPEC = {"rml-core": "https://w3id.org/rml/core/spec", "rml-io": "https://
 # http://example.com/base/; the other modules do not state one (see todo.csv).
 DEFAULT_BASE = {"rml-cc": "http://example.com/base/"}
 RF = {RML.CSV: "csv", RML.JSONPath: "jsonpath", RML.XPath: "xpath", RML.SQL2008Query: "sql2008query",
-      RML.SQL2008Table: "sql2008table"}
+      RML.SQL2008Table: "sql2008table", URIRef(FORMATS + "SPARQL_Results_CSV"): "sparqlcsv"}
 SERIALIZATION = {"N-Quads": "nquads", "JSON-LD": "jsonld", "N3": "n3", "N-Triples": "ntriples", "LD_Patch": "ldpatch",
                  "microdata": "microdata", "OWL_XML": "owlxml", "OWL_Functional": "owlfunctional",
                  "OWL_Manchester": "owlmanchester", "POWDER": "powder", "POWDER-S": "powder-s", "PROV-N": "prov-n",

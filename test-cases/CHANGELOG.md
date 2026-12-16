@@ -7,6 +7,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 The test cases follow the spec at `yarrrml-kgc` `4e046c9`.
 
+### Added
+
+- RML coverage case RMLSTC0003, the reference formulation `sparqlcsv` (`formats:SPARQL_Results_CSV`, spec pull request 71): RML coverage has 258 cases, 14 RML test cases not expressible in YARRRML.
+
 ### Changed
 
 - RMLFNMLTC0051-CSV no longer expects `a rml:Execution` on its nested function execution: the class is not in RML-FNML, and the RML coverage converter now reads it as `rml:FunctionExecution`, which the normalization drops (issue 19).
