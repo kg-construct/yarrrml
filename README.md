@@ -3,7 +3,7 @@
 YARRRML is a human readable text-based representation for declarative generation rules.
 
 - Specification: http://w3id.org/rml/yarrrml/spec
-<!-- - Test-cases: [test-cases](./test-cases) -->
+- Test-cases: [test-cases](./test-cases)
 
 ## Specification
 
