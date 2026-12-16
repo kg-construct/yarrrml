@@ -11,11 +11,13 @@
  * - sets correct current and previous dates in the provided content
  * - creates a new dedicated version folder with the new content
  * - replaces the current root index.html with the new content
+ * - writes the JSON Schema of YARRRML (yarrrml.schema.json) next to both, from grammar/schema/yarrrml.schema.yml
  */
 
 var fs = require('fs');
 var path = require('path');
 var copydir = require('copy-dir');
+var buildSchema = require('./tools/build-schema.js').buildSchema;
 
 if (process.argv.length != 3 && process.argv.length != 4) {
     console.log("");
@@ -66,3 +68,7 @@ copydir.sync(path.resolve(__dirname, 'resources'), path.resolve(__dirname, 'dist
 
 // Next to the dist root, the current version will also reside in its dedicated version directory for which paths need to be adapted
 fs.writeFileSync(path.resolve(__dirname, 'dist', dateString, 'index.html'), html);
+
+// The JSON Schema of YARRRML, for https://w3id.org/yarrrml/schema
+buildSchema(path.resolve(__dirname, 'dist', 'yarrrml.schema.json'));
+buildSchema(path.resolve(__dirname, 'dist', dateString, 'yarrrml.schema.json'));

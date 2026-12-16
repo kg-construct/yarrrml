@@ -2,14 +2,13 @@
  * Generates the rules of the YARRRML examples in standard.html with YARRRML-Parser.
  *
  * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
- * RML, the RML Core output of the parser (its RMLKGC generator), without the link of the authors to the triples maps.
- * The tabs of an example are written without its Input and Output tabs: run tools/generate-io.js afterwards.
+ * RML, the RML Core output of the parser (its RMLKGC generator).
+ * The Input and Output tabs of an example are kept as they are: run tools/generate-io.js afterwards to update them.
  * The test cases of the examples are in yarrrml-test-cases (spec-examples, written by its tools/spec_examples.py),
  * which YARRRML-Parser runs as tests.
  * An example that cannot be expressed in RML keeps its tabs, and the script fails.
  *
- * Usage: node tools/generate-examples.js [--force] [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
- * The script is disabled until YARRRML-Parser implements PARSER-TODO.md (see tools/parser-pending.js); --force runs it anyway.
+ * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
  * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
  * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
  * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
@@ -20,15 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const { refuseWhilePending } = require('./parser-pending.js');
-
-if (require.main === module) {
-  refuseWhilePending('tools/generate-examples.js');
-}
-
-const ARGS = process.argv.slice(2).filter(arg => arg !== '--force');
 const SPEC = path.resolve(__dirname, '..', 'standard.html');
-const PARSER = path.resolve(ARGS[0] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
+const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
 
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
 const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();
@@ -170,8 +162,9 @@ function specTurtle(result, { focus, prefixes, declare = false }) {
 
 /* Generation */
 
-function convert(Generator, yarrrml, includeMetadata) {
-  const generator = new Generator({ includeMetadata });
+function convert(Generator, yarrrml) {
+  // The parser describes the rules as a dataset only when the document has authors.
+  const generator = new Generator({ includeMetadata: true });
   const quads = generator.convert(yarrrml);
   const warnings = Logger.getAll().filter(l => l.level === 'WARN').map(l => l.message);
   // The parser warns, with the name of the format, about what the format does not define: such an example has no tab for it.
@@ -203,8 +196,10 @@ function tabbedExamples(html) {
   });
 }
 
-// The block of a tabbed example with the given tabs ({label, id, cls, title, body}), the first one selected.
-function renderTabs({ tabsID, base, indent }, tabs) {
+// The block of a tabbed example with the given tabs ({label, id, cls, title, body}), the first one selected,
+// followed by the Input and Output tabs that the example has (written by tools/generate-io.js).
+function renderTabs({ block, tabsID, base, indent }, tabs) {
+  const ioTabs = pattern => (block.match(new RegExp(pattern, 'g')) || []).map(html => html.replace(/\r/g, ''));
   const i1 = indent + '  ';
   const i2 = i1 + '  ';
   // The tabs are one example (an aside.example around the tabs, with the title of the example), so their pre elements are not examples themselves.
@@ -213,8 +208,10 @@ function renderTabs({ tabsID, base, indent }, tabs) {
     `<div id="${tabsID}" class="nanotabs">`,
     `${i1}<ul>`,
     ...tabs.map((tab, i) => `${i1}  <li><a href="#${base}-${i + 1}"${i === 0 ? ' class="selected"' : ''}>${tab.label}</a></li>`),
+    ...ioTabs(`[ \\t]*<li><a href="#${base}-(?:input|output)">[^<]*</a></li>`),
     `${i1}</ul>`,
     ...tabs.flatMap((tab, i) => [`${i1}<div id="${base}-${i + 1}">`, pre(tab.id, tab.cls, tab.title, tab.body), `${i1}</div>`]),
+    ...ioTabs(`[ \\t]*<div id="${base}-(?:input|output)">[\\s\\S]*?</pre>\\s*</div>`),
     `${indent}</div>`,
   ].join('\n');
 }
@@ -234,10 +231,9 @@ async function main() {
     }
 
     const { document, focus } = completed;
-    const includeMetadata = focus === 'Dataset';
     let core;
     try {
-      core = convert(RMLKGCGenerator, document, includeMetadata);
+      core = convert(RMLKGCGenerator, document);
     } catch (error) {
       report.failed.push(`${exampleID}: ${error.message}`);
       continue;
