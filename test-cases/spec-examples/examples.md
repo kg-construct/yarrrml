@@ -1,6 +1,6 @@
 # Spec examples
 
-Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `4b2f85577fbb2e35164b3b14db950b94ae8a0f0c`.
+Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `138cbc16c581ca0d5edf5b533543c44a0b788f7b`.
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |

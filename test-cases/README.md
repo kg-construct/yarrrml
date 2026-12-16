@@ -6,7 +6,7 @@ Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-b
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 382 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 385 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 333; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
 
@@ -20,7 +20,7 @@ rml-star is deprecated and not covered.
 The test cases are based on:
 
 - the YARRRML spec: [RMLio/yarrrml-spec](https://github.com/RMLio/yarrrml-spec), branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc),
-  commit [`4b2f855`](https://github.com/RMLio/yarrrml-spec/tree/4b2f85577fbb2e35164b3b14db950b94ae8a0f0c) (2026-12-16);
+  commit [`138cbc1`](https://github.com/RMLio/yarrrml-spec/tree/138cbc16c581ca0d5edf5b533543c44a0b788f7b) (2026-12-16);
 - the test cases of the RML modules:
 
 | RML module | Commit | Date |

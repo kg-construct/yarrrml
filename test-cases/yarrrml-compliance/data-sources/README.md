@@ -29,6 +29,7 @@ Spec: <https://w3id.org/yarrrml/spec#data-sources>
 ### Views (`#views`)
 - [x] `viewOn`: source name — VIEW-001, view name — VIEW-002, inline long form — VIEW-003, inline short form — BASE-013
 - [x] view without `fields`: error — VIEW-004
+- [x] a view is on one source: a source with several values of `access` — VIEW-036 (named), VIEW-037 (inline); a YAML sequence of several sources — VIEW-038: errors
 
 #### Fields (`#view-fields`)
 - [x] field shortcut — BASE-013; long form `value` — VIEW-006
