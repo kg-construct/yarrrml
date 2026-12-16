@@ -1,6 +1,6 @@
 # Spec examples
 
-Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `a2b973c7a4f8b9696138cc1cc9085ba287eaf9ed`.
+Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `4b2f85577fbb2e35164b3b14db950b94ae8a0f0c`.
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |
@@ -9,6 +9,7 @@ Extracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `a2b973c7a4f8b9696138c
 | Base IRI | [base-mapping](base-mapping/) | base IRIs | ✓ |  |  |
 | Prefixes and namespaces | [custom-prefixes](custom-prefixes/) | custom prefixes | ✓ | ✓ | ✓ |
 | Prefixes and namespaces | [override-prefix](override-prefix/) | overriding a predefined prefix | ✓ | ✓ | ✓ |
+| Data sources > Keys | [namespaces](namespaces/) | XML namespaces |  |  |  |
 | Data sources > Examples | [ds1](ds1/) | one data source |  |  |  |
 | Data sources > Examples | [ds1-sc](ds1-sc/) | one data source using shortcuts |  |  |  |
 | Data sources > Examples | [csv-keys](csv-keys/) | a CSV file with an encoding, a delimiter, and null values |  |  |  |

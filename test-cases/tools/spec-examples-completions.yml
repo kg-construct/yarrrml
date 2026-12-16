@@ -99,6 +99,12 @@ ds1-sc:
   notes:
     - "Added the input `data/person.json`: the spec gives no input for this example."
 
+namespaces:
+  data:
+    friends.xml: "<friends xmlns:ex=\"http://example.org/\">\n  <ex:Character><id>1</id></ex:Character>\n  <ex:Character><id>2</id></ex:Character>\n  <Character><id>3</id></Character>\n</friends>\n"
+  notes:
+    - "Added the input `friends.xml`: the spec gives no input for this example. The third `Character` is not in the namespace, so the iterator `//ex:Character` skips it."
+
 csv-keys:
   data:
     data/person.csv: "id;name\n1;Alice\n2;NULL\n"

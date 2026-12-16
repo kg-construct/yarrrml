@@ -1,0 +1,7 @@
+sources:
+  friends:
+    access: friends.xml
+    referenceFormulation: xpath
+    namespaces:
+      ex: http://example.org/
+    iterator: //ex:Character

@@ -155,6 +155,7 @@ RMLTC0032d,known: BURP needs a logical source in every triples map (RML Core doe
 RMLFNMLTC0032-CSV,known: BURP output differs from the RML test case also for the original RML
 RMLFNMLTC0081-CSV,known: BURP output differs from the RML test case also for the original RML
 RMLLVTC0010b,known: BURP output differs from the RML test case also for the original RML
+RMLSTC0003,known: BURP output differs from the RML test case also for the original RML
 RMLSTC0012b,known: BURP output differs from the RML test case also for the original RML
 RMLSTC0012c,known: BURP output differs from the RML test case also for the original RML
 RMLSTC0012e,known: BURP output differs from the RML test case also for the original RML
