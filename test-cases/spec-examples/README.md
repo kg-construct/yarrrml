@@ -1,8 +1,7 @@
 # Spec examples
 
-Every tabbed example of the YARRRML spec (RMLio/yarrrml-spec, branch
-[`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc), `standard.html`) as a test case that is checked
-like the other cases. [examples.md](examples.md) lists them by spec section, with the spec commit they come from.
+Every tabbed example of the [YARRRML spec](../../spec/index.html) as a test case that is checked
+like the other cases. [examples.md](examples.md) lists them by spec section.
 
 ```
 spec-examples/<case>/
@@ -22,7 +21,7 @@ The folders are generated; do not edit them. To rebuild after a change of the sp
 
 ```sh
 pip install -r tools/requirements.txt
-python tools/spec_examples.py --burp <burp.jar> <yarrrml-spec checkout on yarrrml-kgc> spec-examples
+python tools/spec_examples.py --burp <burp.jar>
 ```
 
 ## From example to test case
@@ -38,7 +37,7 @@ the RML (`tools/generate-examples.js`) and the output (`tools/generate-io.js`) o
 - **Part of a document**: a document with only sources, targets or authors gets the mapping `person` that uses them,
   as the spec's tools add it.
 - **By hand**, in [tools/spec-examples-completions.yml](../tools/spec-examples-completions.yml): the examples with `...`
-  (`mappings`), with only views (`logical-views-annotations`), the input of the examples for which the spec gives none,
+  (`mappings`), with only views (`logical-views-annotations`), with only a JSON source (`ds1`, `ds1-sc`), the input of the examples for which the spec gives none,
   and why BURP cannot check an output.
 
 The expected RML is the RML of the spec plus the rules of what was added, with all shortcuts of the RML specs expanded

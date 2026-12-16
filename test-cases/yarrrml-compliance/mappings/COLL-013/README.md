@@ -4,7 +4,7 @@
 
 **Description**: With a `value` and `type: blank`, the RDF collection is a blank node generated from that value.
 
-**Spec**: <https://w3id.org/yarrrml/spec#collections-and-containers>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#collections-and-containers>
 
 **Error expected?** No
 

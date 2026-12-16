@@ -4,7 +4,7 @@
 
 **Description**: Without `serialization`, a path whose extension is not in the table of serialization formats gives N-Quads.
 
-**Spec**: <https://w3id.org/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
 
 **Error expected?** No
 

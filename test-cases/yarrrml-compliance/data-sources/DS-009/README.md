@@ -4,7 +4,7 @@
 
 **Description**: A database with `sql2008table`: the iterator is the name of a table.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

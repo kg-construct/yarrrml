@@ -4,7 +4,7 @@
 
 **Description**: `serialization: rdfa` is `formats:RDFa`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
 
 **Error expected?** No
 

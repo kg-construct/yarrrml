@@ -1,3 +1,0 @@
-[submodule "grammar/test/yarrrml-test-cases"]
-	path = spec/grammar/test/yarrrml-test-cases
-	url = https://github.com/RMLio/yarrrml-test-cases.git

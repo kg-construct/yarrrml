@@ -4,7 +4,7 @@
 
 **Description**: A YAML sequence of conditions with a `[$(name), alice]` pair and a function: both have to hold, as two `rml:condition` of the subject map.
 
-**Spec**: <https://w3id.org/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
 
 **Error expected?** No
 

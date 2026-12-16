@@ -4,7 +4,7 @@
 
 **Description**: A mapping without subjects has blank-node subjects without a value, which the inverse triples cannot refer to: an inverse predicate there is an error.
 
-**Spec**: <https://w3id.org/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** Yes
 

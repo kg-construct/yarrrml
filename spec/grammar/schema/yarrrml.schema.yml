@@ -129,6 +129,10 @@ $defs:
       encoding: { $ref: '#/$defs/encoding' }
       compression: { $ref: '#/$defs/compression' }
       root: { $ref: '#/$defs/root' }
+      namespaces:
+        description: The XML namespaces of an XPath source, by prefix.
+        type: object
+        additionalProperties: { type: string }
       # extension: Web of Things
       contentType: { type: string }
       operationType: { enum: [read, write] }

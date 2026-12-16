@@ -4,7 +4,7 @@
 
 **Description**: In a single-quoted YAML string the backslash is an ordinary character: `'foaf\:abc'` is the literal `foaf:abc`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

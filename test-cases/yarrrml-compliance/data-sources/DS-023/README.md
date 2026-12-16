@@ -4,7 +4,7 @@
 
 **Description**: `root: mapping` (the default): a relative path is relative to the folder of the YARRRML document.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

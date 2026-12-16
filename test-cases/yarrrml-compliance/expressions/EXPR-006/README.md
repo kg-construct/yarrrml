@@ -4,7 +4,7 @@
 
 **Description**: In a double-quoted YAML string the backslash is doubled: `"foaf\\:abc"` gives the value `foaf\:abc`, which is the literal `foaf:abc`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

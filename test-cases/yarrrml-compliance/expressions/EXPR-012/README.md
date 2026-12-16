@@ -4,7 +4,7 @@
 
 **Description**: A reference that starts with a prefix is not expanded: `$(foaf:name)` refers to `foaf:name` in the data.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

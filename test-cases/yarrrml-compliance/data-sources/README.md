@@ -1,6 +1,6 @@
 # Data sources (document root)
 
-Spec: <https://w3id.org/yarrrml/spec#data-sources>
+Spec: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 ### Keys
 - [x] `access`, `referenceFormulation` — DS-001; missing `access`: error — DS-003

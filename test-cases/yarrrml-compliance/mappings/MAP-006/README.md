@@ -4,7 +4,7 @@
 
 **Description**: `sources` of a mapping as a YAML mapping.
 
-**Spec**: <https://w3id.org/yarrrml/spec#mapping-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#mapping-sources>
 
 **Error expected?** No
 

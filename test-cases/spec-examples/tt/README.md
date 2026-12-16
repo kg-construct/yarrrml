@@ -4,7 +4,7 @@
 
 **Description**: The example `example-tt-yarrrrml` of the spec as a test case.
 
-**Spec**: Mappings > Targets (<https://w3id.org/yarrrml/spec#mapping-targets>), example `example-tt-yarrrrml`
+**Spec**: Mappings > Targets (<https://w3id.org/rml/yarrrml/spec#mapping-targets>), example `example-tt-yarrrrml`
 
 **Error expected?** No
 

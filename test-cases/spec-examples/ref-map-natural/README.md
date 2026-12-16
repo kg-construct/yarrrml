@@ -4,7 +4,7 @@
 
 **Description**: The example `example-ref-map-natural` of the spec as a test case.
 
-**Spec**: Mappings > Joins between mappings (<https://w3id.org/yarrrml/spec#joins>), example `example-ref-map-natural`
+**Spec**: Mappings > Joins between mappings (<https://w3id.org/rml/yarrrml/spec#joins>), example `example-ref-map-natural`
 
 **Error expected?** No
 

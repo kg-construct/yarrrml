@@ -4,7 +4,7 @@
 
 **Description**: The example `example-overview` of the spec as a test case.
 
-**Spec**: Introduction (<https://w3id.org/yarrrml/spec#introduction>), example `example-overview`
+**Spec**: Introduction (<https://w3id.org/rml/yarrrml/spec#introduction>), example `example-overview`
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: The example `example-fn-sc` of the spec as a test case.
 
-**Spec**: Functions (<https://w3id.org/yarrrml/spec#functions>), example `example-fn-sc`
+**Spec**: Functions (<https://w3id.org/rml/yarrrml/spec#functions>), example `example-fn-sc`
 
 **Error expected?** No
 

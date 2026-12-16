@@ -4,7 +4,7 @@
 
 **Description**: The example `example-po2` of the spec as a test case.
 
-**Spec**: Mappings > Predicates and objects (<https://w3id.org/yarrrml/spec#predicates-and-objects>), example `example-po2`
+**Spec**: Mappings > Predicates and objects (<https://w3id.org/rml/yarrrml/spec#predicates-and-objects>), example `example-po2`
 
 **Error expected?** No
 

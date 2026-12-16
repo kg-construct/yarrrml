@@ -4,7 +4,7 @@
 
 **Description**: `[access~type, serialization, compression]`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#examples-0>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#examples-0>
 
 **Error expected?** No
 

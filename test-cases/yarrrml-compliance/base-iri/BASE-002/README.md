@@ -4,7 +4,7 @@
 
 **Description**: A mapping with its own `base` uses it instead of the `base` at the root.
 
-**Spec**: <https://w3id.org/yarrrml/spec#base-iri-mappings>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri-mappings>
 
 **Error expected?** No
 

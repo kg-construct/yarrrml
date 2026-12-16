@@ -10,4 +10,4 @@
 
 <#person> a rml:TriplesMap ;
   rml:logicalSource <#person-source> ;
-  rml:subjectMap [ rml:template "http://example.org/{id}" ] .
+  rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .

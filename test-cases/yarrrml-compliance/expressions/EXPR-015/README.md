@@ -4,7 +4,7 @@
 
 **Description**: When an expression is a template in RML, the processor escapes every `\` of its constant strings: `x-\o/ $(name) \o/` gives the template `x-\\o/ {name} \\o/`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: The triples maps are numbered with the sources in their order and, for each source, the subjects in their order.
 
-**Spec**: <https://w3id.org/yarrrml/spec#base-iri-rules>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri-rules>
 
 **Error expected?** No
 

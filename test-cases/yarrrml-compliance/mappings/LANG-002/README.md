@@ -4,7 +4,7 @@
 
 **Description**: `en~lang` as third element.
 
-**Spec**: <https://w3id.org/yarrrml/spec#languages>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#languages>
 
 **Error expected?** No
 

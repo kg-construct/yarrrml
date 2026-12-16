@@ -4,7 +4,7 @@
 
 **Description**: The example `example-db-yarrrrml` of the spec as a test case.
 
-**Spec**: Data sources > Examples (<https://w3id.org/yarrrml/spec#examples>), example `example-db-yarrrrml`
+**Spec**: Data sources > Examples (<https://w3id.org/rml/yarrrml/spec#examples>), example `example-db-yarrrrml`
 
 **Error expected?** No
 

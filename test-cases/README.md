@@ -1,13 +1,13 @@
 # YARRRML test cases
 
-Test suite for [YARRRML](https://w3id.org/yarrrml/spec), a human-friendly YAML-based syntax for declarative knowledge graph construction rules (RML).
+Test suite for [YARRRML](https://w3id.org/rml/yarrrml/spec), a human-friendly YAML-based syntax for declarative knowledge graph construction rules (RML).
 
 ## Structure
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the YARRRML spec, branch [`yarrrml-kgc`](https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc); one feature with one value per case | 385 |
-| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `standard.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the [YARRRML spec](../spec/index.html); one feature with one value per case | 385 |
+| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `../spec/index.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 333; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
 
 rml-star is deprecated and not covered.
@@ -36,7 +36,7 @@ The cases were checked with:
 - [BURP](https://github.com/kg-construct/BURP) 0.1.2-SNAPSHOT, branch `kgc-2025-conformance`, commit [`5b68450`](https://github.com/kg-construct/BURP/tree/5b6845034557a3ac1923a96140f987c0b6ce285a) (2025-11-07);
 - [YARRRML-Parser](https://gitlab.ilabt.imec.be/yarrrml/yarrrml-parser) 1.12.2, branch `fix/spec-alignment`, commit `b72e29d` (2026-12-15).
 
-[tools/versions.json](tools/versions.json) records these versions; the web pages show the versions of the spec and of the RML test cases.
+[tools/versions.json](tools/versions.json) records the versions of the RML test cases, YARRRML-Parser, and BURP; the web pages show those of the RML test cases.
 
 ## Test cases
 
@@ -89,7 +89,7 @@ information only: the parser may lag behind the spec).
 
 | Tool | Generates |
 | --- | --- |
-| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `standard.html` of the spec: each example completed into a case by [tools/spec_example_cases.py](tools/spec_example_cases.py), with what an example needs beyond the automatic completion in [tools/spec-examples-completions.yml](tools/spec-examples-completions.yml) |
+| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `../spec/index.html`: each example completed into a case by [tools/spec_example_cases.py](tools/spec_example_cases.py), with what an example needs beyond the automatic completion in [tools/spec-examples-completions.yml](tools/spec-examples-completions.yml) |
 | [tools/rml_coverage.py](tools/rml_coverage.py) | `rml-coverage/manifest.csv`: the RML test cases, grouped after normalization |
 | [tools/build_rml_coverage.py](tools/build_rml_coverage.py) | `rml-coverage/<module>/<case>/` from the RML test cases (YARRRML converted from their RML) |
 | [tools/build_site.py](tools/build_site.py) | `docs/`: the web pages (editor's draft) |

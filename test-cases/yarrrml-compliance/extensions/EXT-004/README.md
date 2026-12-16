@@ -4,7 +4,7 @@
 
 **Description**: `security: none` is short for `security: [{type: none}]`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#web-of-things>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#web-of-things>
 
 **Error expected?** No
 

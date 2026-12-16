@@ -4,7 +4,7 @@
 
 **Description**: The value of a parameter is the result of another function.
 
-**Spec**: <https://w3id.org/yarrrml/spec#functions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#functions>
 
 **Error expected?** No
 

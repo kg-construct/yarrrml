@@ -4,7 +4,7 @@
 
 **Description**: The example `example-author-yarrrml` of the spec as a test case.
 
-**Spec**: Extensions > Authors (<https://w3id.org/yarrrml/spec#authors>), example `example-author-yarrrml`
+**Spec**: Extensions > Authors (<https://w3id.org/rml/yarrrml/spec#authors>), example `example-author-yarrrml`
 
 **Error expected?** No
 

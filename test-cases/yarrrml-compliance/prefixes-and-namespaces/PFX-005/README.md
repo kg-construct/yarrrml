@@ -4,7 +4,7 @@
 
 **Description**: Prefix names follow `PN_PREFIX`: `my-vocab` and `v2.core` are prefix names.
 
-**Spec**: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

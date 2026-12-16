@@ -4,7 +4,7 @@
 
 **Description**: The example `example-singletarget-yarrrrml` of the spec as a test case.
 
-**Spec**: Targets > Examples (<https://w3id.org/yarrrml/spec#examples-0>), example `example-singletarget-yarrrrml`
+**Spec**: Targets > Examples (<https://w3id.org/rml/yarrrml/spec#examples-0>), example `example-singletarget-yarrrrml`
 
 **Error expected?** No
 

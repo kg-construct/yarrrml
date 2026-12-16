@@ -1,6 +1,6 @@
 # Functions
 
-Spec: <https://w3id.org/yarrrml/spec#functions>
+Spec: <https://w3id.org/rml/yarrrml/spec#functions>
 
 The cases use GREL functions (`grel:` declared in each document), so BURP can run them; FN-010 and FN-017 use the
 functions of RML-FNML (`rml-fn`), the names without a prefix, which BURP does not implement.

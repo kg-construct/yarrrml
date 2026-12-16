@@ -4,7 +4,7 @@
 
 **Description**: `target` is the same key as `targets`: the same rules as the full key.
 
-**Spec**: <https://w3id.org/yarrrml/spec#keys-1>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#keys-1>
 
 **Error expected?** No
 

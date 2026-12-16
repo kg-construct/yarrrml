@@ -4,7 +4,7 @@
 
 **Description**: `[access~referenceFormulation, iterator]` is the short form of a source.
 
-**Spec**: <https://w3id.org/yarrrml/spec#examples>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#examples>
 
 **Error expected?** No
 

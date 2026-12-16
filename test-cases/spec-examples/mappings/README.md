@@ -4,7 +4,7 @@
 
 **Description**: The example `example-mappings-yarrrrml` of the spec as a test case.
 
-**Spec**: Mappings (<https://w3id.org/yarrrml/spec#mappings>), example `example-mappings-yarrrrml`
+**Spec**: Mappings (<https://w3id.org/rml/yarrrml/spec#mappings>), example `example-mappings-yarrrrml`
 
 **Error expected?** No
 

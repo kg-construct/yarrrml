@@ -1,7 +1,6 @@
 @prefix rml: <http://w3id.org/rml/> .
 
-<#friends> a rml:LogicalSource ;
-  rml:source [
+<#friends> rml:source [
     a rml:FilePath ;
     rml:path "friends.xml" ;
     rml:root rml:MappingDirectory

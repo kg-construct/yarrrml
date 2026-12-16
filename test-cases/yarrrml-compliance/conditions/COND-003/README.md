@@ -4,7 +4,7 @@
 
 **Description**: A condition on a mapping applies to the subjects: no triples for a record for which it is false.
 
-**Spec**: <https://w3id.org/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
 
 **Error expected?** No
 

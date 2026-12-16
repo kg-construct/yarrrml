@@ -1,6 +1,6 @@
 """Extract the examples of the YARRRML spec as test cases.
 
-Every tabbed example of standard.html (branch yarrrml-kgc of RMLio/yarrrml-spec) becomes a folder
+Every tabbed example of the spec (../spec/index.html) becomes a folder
 spec-examples/<id>/ with the spec's own tabs, for reference:
 
   spec/mapping.yml       the YARRRML tab, as in the spec
@@ -13,7 +13,7 @@ and the rules of what was added, without RML shortcuts), output.nq, and README.m
 added. tools/spec-examples-completions.yml gives what an example needs beyond the automatic completion.
 
 Usage:
-    python tools/spec_examples.py [--burp burp.jar] <path to yarrrml-spec checkout> spec-examples
+    python tools/spec_examples.py [--burp burp.jar]
 
 BURP gives the output of the examples without an Output tab; without --burp they get no output.nq.
 """
@@ -21,7 +21,6 @@ import argparse
 import csv
 import re
 import shutil
-import subprocess
 import textwrap
 from pathlib import Path
 
@@ -31,8 +30,10 @@ from rdflib import Dataset, Graph
 
 import spec_example_cases as cases
 
-SPEC_URL = "https://w3id.org/yarrrml/spec"
+SPEC_URL = "https://w3id.org/rml/yarrrml/spec"
 TOOLS = Path(__file__).resolve().parent
+SPEC = TOOLS.parent.parent / "spec" / "index.html"
+OUT = TOOLS.parent / "spec-examples"
 COMPLETIONS = TOOLS / "spec-examples-completions.yml"
 LIMITS = TOOLS / "burp-limitations.csv"
 LIMIT_PREFIX = "spec example: "
@@ -153,22 +154,17 @@ def write_case(d: Path, case, spec_yarrrml, spec_rml, output, prefixes, conf, bu
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--burp")
-    ap.add_argument("spec_dir")
-    ap.add_argument("out_dir")
     a = ap.parse_args()
-    spec_dir, out_dir = Path(a.spec_dir), Path(a.out_dir)
-    soup = BeautifulSoup((spec_dir / "standard.html").read_text(encoding="utf-8"), "html.parser")
+    soup = BeautifulSoup(SPEC.read_text(encoding="utf-8"), "html.parser")
     prefixes = prefix_table(soup, "Predefined prefixes")
     prefixes.update(prefix_table(soup, "Prefixes of the examples"))
     prefixes = {"rml": "http://w3id.org/rml/", **prefixes}
     anchors = section_anchors(soup)
     completions = yaml.safe_load(COMPLETIONS.read_text(encoding="utf-8")) or {}
 
-    if out_dir.exists():
-        for d in out_dir.iterdir():
-            if d.is_dir():
-                shutil.rmtree(d)
-    out_dir.mkdir(exist_ok=True)
+    for d in OUT.iterdir():
+        if d.is_dir():
+            shutil.rmtree(d)
 
     rows, problems, limits = [], [], []
     for aside in soup.select("aside.example"):
@@ -181,7 +177,7 @@ def main():
         case = re.sub(r"-y+a?r+m+l(?=-|$)", "", ex_id.removeprefix("example-"))
         title = y_pre.get("title", "")
         section, anchor = section_path(aside, anchors)
-        d = out_dir / case
+        d = OUT / case
         (d / "spec").mkdir(parents=True)
 
         yarrrml = text_of(y_pre)
@@ -254,17 +250,15 @@ def main():
         w.writerow(["case", "reason"])
         w.writerows(sorted([(r["case"], r["reason"]) for r in old] + limits, key=lambda r: (r[1], r[0])))  # stable order, whichever writer runs last
 
-    sha = subprocess.run(["git", "-C", str(spec_dir), "rev-parse", "HEAD"],
-                         capture_output=True, text=True).stdout.strip()
     lines = ["| Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |",
              "| --- | --- | --- | :-: | :-: | :-: |"]
     for section, anchor, case, title, complete, i, o in rows:
         yes = lambda b: "✓" if b else ""
         lines.append(f"| {section} | [{case}]({case}/) | {title} | {yes(complete)} | {yes(i)} | {yes(o)} |")
-    (out_dir / "examples.md").write_text(
-        f"# Spec examples\n\nExtracted from RMLio/yarrrml-spec `yarrrml-kgc` at commit `{sha}`.\n\n"
+    (OUT / "examples.md").write_text(
+        f"# Spec examples\n\nExtracted from [the spec](../../spec/index.html).\n\n"
         + "\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(rows)} examples written to {out_dir}")
+    print(f"{len(rows)} examples written to {OUT}")
     print(f"complete YARRRML in the spec: {sum(r[4] for r in rows)}, with input: {sum(r[5] for r in rows)}, "
           f"with output: {sum(r[6] for r in rows)}; not checked by BURP: {len(limits)}")
     for p in problems:

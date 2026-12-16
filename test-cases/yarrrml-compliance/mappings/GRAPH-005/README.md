@@ -4,7 +4,7 @@
 
 **Description**: A graph is an expression: `http://example.org/graph/$(id)`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

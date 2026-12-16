@@ -1,6 +1,6 @@
 # Prefixes and namespaces
 
-Spec: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+Spec: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 - [x] predefined prefixes (46, RDFa initial context of 9 May 2020), one predicate per prefix — PFX-001
 - [x] custom `prefixes` at the root, in subject and predicate — PFX-002

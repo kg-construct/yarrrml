@@ -4,7 +4,7 @@
 
 **Description**: `data.csv~csv` without the YAML sequence.
 
-**Spec**: <https://w3id.org/yarrrml/spec#examples>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#examples>
 
 **Error expected?** No
 

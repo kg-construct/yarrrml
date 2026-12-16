@@ -4,7 +4,7 @@
 
 **Description**: A YAML mapping with `value: http://example.org/g`: the same as the expression `http://example.org/g`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

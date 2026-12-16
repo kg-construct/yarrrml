@@ -4,7 +4,7 @@
 
 **Description**: `bag: [...]` is the same as `gather: [...]` with `gatherAs: bag`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#collections-and-containers>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#collections-and-containers>
 
 **Error expected?** No
 

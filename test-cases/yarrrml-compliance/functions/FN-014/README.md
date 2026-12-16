@@ -4,7 +4,7 @@
 
 **Description**: `return` selects the output of the function.
 
-**Spec**: <https://w3id.org/yarrrml/spec#functions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#functions>
 
 **Error expected?** No
 

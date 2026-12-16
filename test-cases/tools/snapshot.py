@@ -1,6 +1,6 @@
 """Export the ReSpec pages of docs/ as static snapshots in docs/YYYYMMDD/ (as the RML modules publish them).
 
-    python tools/snapshot.py --browser <chrome or chrome-headless-shell> [--date YYYYMMDD]
+    python tools/snapshot.py --browser <chrome, msedge or chrome-headless-shell> [--date YYYYMMDD]
 
 Every page is rendered in a headless browser and exported with ReSpec's own exporter (document.respec.toHTML(),
 the same as "Export" in the ReSpec menu): the rendered document without the ReSpec script.
@@ -34,7 +34,7 @@ def export(browser, page: Path):
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / page.name
         src.write_text(page.read_text(encoding="utf-8").replace("</head>", EXPORT + "</head>", 1), encoding="utf-8")
-        r = subprocess.run([browser, "--no-sandbox", "--disable-gpu", "--virtual-time-budget=120000", "--dump-dom",
+        r = subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=120000", "--dump-dom",
                             src.as_uri()], capture_output=True, text=True, timeout=600)
     m = re.search(r'<textarea id="snapshot-export">(.*?)</textarea>', r.stdout, re.S)
     if not m:
@@ -50,7 +50,12 @@ def main():
     out = ROOT / "docs" / a.date
     out.mkdir(parents=True, exist_ok=True)
     for name in PAGES:
-        text = export(a.browser, ROOT / "docs" / name)
+        for _ in range(5):  # ReSpec's highlighter sometimes times out in the headless browser: the code is then not highlighted
+            text = export(a.browser, ROOT / "docs" / name)
+            if 'aria-busy="true"' not in text:
+                break
+        else:
+            raise SystemExit(f"{name}: ReSpec did not highlight the code")
         if "respec-w3c" in text and 'class="remove"' in text:
             raise SystemExit(f"{name}: export still has the ReSpec script")
         (out / name).write_text(text, encoding="utf-8")

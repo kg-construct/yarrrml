@@ -4,7 +4,7 @@
 
 **Description**: With an object that refers to another mapping, the inverse triples are in the graphs of the mapping and of the predicate-object combination, not in those of the other mapping.
 
-**Spec**: <https://w3id.org/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** No
 

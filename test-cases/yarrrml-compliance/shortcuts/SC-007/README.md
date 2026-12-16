@@ -4,7 +4,7 @@
 
 **Description**: `po` is the same key as `predicateobjects` (used in most cases of this suite).
 
-**Spec**: <https://w3id.org/yarrrml/spec#keys-1>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#keys-1>
 
 **Error expected?** No
 

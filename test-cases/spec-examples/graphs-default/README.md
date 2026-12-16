@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-default` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > The default graph and named graphs (<https://w3id.org/yarrrml/spec#the-default-graph-and-named-graphs>), example `example-graphs-default`
+**Spec**: Mappings > Graphs > The default graph and named graphs (<https://w3id.org/rml/yarrrml/spec#the-default-graph-and-named-graphs>), example `example-graphs-default`
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: A CSV file with another delimiter is a CSVW table, which has no root: `root` does not apply.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

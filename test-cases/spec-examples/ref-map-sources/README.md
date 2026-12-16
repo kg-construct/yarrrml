@@ -4,7 +4,7 @@
 
 **Description**: The example `example-ref-map-sources` of the spec as a test case.
 
-**Spec**: Mappings > Joins between mappings (<https://w3id.org/yarrrml/spec#joins>), example `example-ref-map-sources`
+**Spec**: Mappings > Joins between mappings (<https://w3id.org/rml/yarrrml/spec#joins>), example `example-ref-map-sources`
 
 **Error expected?** No
 

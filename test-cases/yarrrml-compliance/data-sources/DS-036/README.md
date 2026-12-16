@@ -4,7 +4,7 @@
 
 **Description**: The last `~` separates the access from the reference formulation, so the access may contain `~`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#examples>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#examples>
 
 **Error expected?** No
 

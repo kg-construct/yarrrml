@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-s` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > All triples (<https://w3id.org/yarrrml/spec#all-triples>), example `example-graphs-s`
+**Spec**: Mappings > Graphs > All triples (<https://w3id.org/rml/yarrrml/spec#all-triples>), example `example-graphs-s`
 
 **Error expected?** No
 

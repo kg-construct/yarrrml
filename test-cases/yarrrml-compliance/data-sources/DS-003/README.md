@@ -4,7 +4,7 @@
 
 **Description**: A source always needs `access`: a source without it is an error.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** Yes
 

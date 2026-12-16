@@ -4,7 +4,7 @@
 
 **Description**: A join with several `[child, parent]` conditions: all of them must hold.
 
-**Spec**: <https://w3id.org/yarrrml/spec#view-joins>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#view-joins>
 
 **Error expected?** No
 

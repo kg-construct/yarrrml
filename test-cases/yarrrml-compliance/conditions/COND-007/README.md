@@ -4,7 +4,7 @@
 
 **Description**: `condition: [$(name), alice]` on a predicate-object combination: the shortcut of `equal`, a condition of every predicate map of the combination.
 
-**Spec**: <https://w3id.org/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
 
 **Error expected?** No
 

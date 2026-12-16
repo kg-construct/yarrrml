@@ -4,7 +4,7 @@
 
 **Description**: A prefix name that YAML reads as a boolean is quoted as a key: `"true": http://example.org/true/`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: The triples of a combination are in the graphs of the mapping and in the graphs of the combination.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

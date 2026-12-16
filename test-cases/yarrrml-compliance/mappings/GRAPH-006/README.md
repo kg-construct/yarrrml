@@ -4,7 +4,7 @@
 
 **Description**: `defaultGraph` on the mapping and a named graph on a combination: the triples are in the default graph and in the named graph.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

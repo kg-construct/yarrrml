@@ -4,7 +4,7 @@
 
 **Description**: The predicate `a` is `rdf:type`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#predicates>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates>
 
 **Error expected?** No
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Tests the validator on
-//   values       the examples of expressions of the specification (the table #expression-examples of ../../standard.html),
+//   values       the examples of expressions of the specification (the table #expression-examples of ../../index.html),
 //                with the syntax of expressions of the validator (../expressions.ebnf);
 //   ebnf         ../expressions.ebnf has the productions of the EBNF of the specification (#expression-grammar);
-//   examples     the YARRRML examples of the specification (../../standard.html);
+//   examples     the YARRRML examples of the specification (../../index.html);
 //   compliance   the YARRRML compliance cases (atomic version) of the YARRRML test cases;
 //   spec         the spec examples of the YARRRML test cases;
 //   rml          the RML coverage cases of the YARRRML test cases;
@@ -27,7 +27,7 @@ import { EBNF_FILE, FORMATS, forSchema, loadSchema, parseExpression, validate } 
 import { parseEbnf } from './ebnf.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const TEST_CASES = join(here, '..', 'test', 'yarrrml-test-cases');
+const TEST_CASES = join(here, '..', '..', '..', 'test-cases');
 const LAYERS_CSV = join(here, '..', 'test', 'layers.csv');
 const KNOWN_ISSUES_CSV = join(here, '..', 'test', 'known-issues.csv');
 const LAYERS = ['yaml', 'schema', 'expression', 'processor'];
@@ -41,7 +41,7 @@ const option = name => {
 };
 const sets = (option('--set') ?? 'values,ebnf,examples,compliance,spec,rml,closed').split(',');
 const filter = option('--filter') ? new RegExp(option('--filter')) : null;
-const specFile = option('--spec') ?? join(here, '..', '..', 'standard.html');
+const specFile = option('--spec') ?? join(here, '..', '..', 'index.html');
 const verbose = args.includes('-v');
 
 // ------------------------------------------------------------ cases
@@ -167,10 +167,6 @@ const validateSchema = loadSchema();
 let cases = [];
 if (sets.includes('examples')) cases.push(...specExamples(specFile));
 const needTestCases = sets.some(s => FOLDERS[s] || s === 'closed');
-if (needTestCases && !existsSync(join(TEST_CASES, 'README.md'))) {
-  console.error(`The YARRRML test cases are missing: run \`git submodule update --init\` (${TEST_CASES}).`);
-  process.exit(2);
-}
 const layers = needTestCases ? caseLayers() : new Map();
 const knownIssues = new Map(needTestCases ? csvRows(KNOWN_ISSUES_CSV) : []);
 const known = [];
@@ -231,8 +227,8 @@ if (sets.includes('closed')) {
           for (const k of Object.keys(node)) delete node[k];
           for (const [k, v] of original) node[k] = v;
         }
-        // the keys of these YAML mappings are names: at the root (prefixes, sources, targets, mappings), and fields
-        const names = !nameMap && ((path.length === 0 && NAME_MAPS.has(key)) || key === 'fields');
+        // the keys of these YAML mappings are names: at the root (prefixes, sources, targets, mappings), fields, and XML namespaces
+        const names = !nameMap && ((path.length === 0 && NAME_MAPS.has(key)) || key === 'fields' || key === 'namespaces');
         visit(node[key], [...path, key], names);
       }
     };

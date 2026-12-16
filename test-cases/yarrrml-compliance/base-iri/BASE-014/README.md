@@ -4,7 +4,7 @@
 
 **Description**: A character of a local name that is not in `iunreserved` (here a space) is percent-encoded as UTF-8 bytes.
 
-**Spec**: <https://w3id.org/yarrrml/spec#base-iri-rules>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri-rules>
 
 **Error expected?** No
 

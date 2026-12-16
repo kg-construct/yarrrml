@@ -4,7 +4,7 @@
 
 **Description**: A custom prefix with the name of a predefined prefix replaces it: `schema:name` is `http://example.org/myschema/name`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

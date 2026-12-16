@@ -4,7 +4,7 @@
 
 **Description**: The example `example-subject2` of the spec as a test case.
 
-**Spec**: Mappings > Subjects (<https://w3id.org/yarrrml/spec#subjects>), example `example-subject2`
+**Spec**: Mappings > Subjects (<https://w3id.org/rml/yarrrml/spec#subjects>), example `example-subject2`
 
 **Error expected?** No
 

@@ -1,21 +1,18 @@
 # Standardization input
 
-`standard.html` is the input for the standardization of YARRRML, and the source of the spec in this repository.
+`index.html` is the input for the standardization of YARRRML, and the source of the spec in this repository.
 Every edit of it follows the rules below.
 
 ## How to edit
 
-1. Edit `standard.html`.
+1. Edit `index.html`.
    For an example, only its YARRRML matters: the script writes its RML tab.
    A new example is a `div.nanotabs` with a YARRRML tab inside an `aside class="example"` with the title of the example; its other tabs may be left as they are.
 2. Run `node tools/generate-examples.js [path to yarrrml-parser]` in the spec folder.
-   It writes the RML tab of every example with YARRRML-Parser (its RML Core output); the examples are test cases in yarrrml-test-cases (`spec-examples`).
+   It writes the RML tab of every example with YARRRML-Parser (its RML Core output); the examples are test cases in [../test-cases](../test-cases) (`spec-examples`).
    The examples in `DECLARED_PREFIXES` (`tools/generate-examples.js`) are shown with their prefix declarations.
    The script keeps the Input and Output tabs of an example as they are: run `node tools/generate-io.js` afterwards to update them (see `examples/README.md`).
    It fails when an example cannot be expressed in RML.
-3. Run `node tools/check-standard.js`.
-   It leaves out the references that are no longer cited,
-   and writes nothing when `standard.html` mentions what rule 3 leaves out, or when its elements are not balanced: fix `standard.html` and run it again.
 
 ## Rules
 
@@ -29,7 +26,7 @@ Every edit of it follows the rules below.
 2. **Purely a spec.**
    No mention of implementations (YARRRML-Parser, Yatter, Morph-KGC, the RMLMapper), and no features of a processor rather than of the language:
    external references, several documents, naming the rules after `base` when `ruleBase` is missing, and the deprecated target types `void` and `dcat`.
-   The link of the dataset of the authors to the triples maps (`void:exampleResource`) is part of the language: without it, the authors are not linked to the rules in a knowledge graph (row 41 of `todo.csv` in yarrrml-test-cases).
+   The link of the dataset of the authors to the triples maps (`void:exampleResource`) is part of the language: without it, the authors are not linked to the rules in a knowledge graph (row 41 of `../test-cases/todo.csv`).
    Respec has no links to versions of the spec at w3id.org/yarrrml/spec (`previousURI`, `canonicalURI`, "This Version", "Previous Version").
 3. **Sources and targets follow the [RML IO Registry](https://kg-construct.github.io/rml-io-registry/).**
    Everything that the registry does not mark "RML-IO-Registry Community" is in the main part: JSONPath, XPath, CSV, CSVW, SQL, logical views, D2RQ, and file paths.
@@ -39,7 +36,7 @@ Every edit of it follows the rules below.
    `s` is only the short key of `subjects`.
 5. **Left out because it does not help a standard** (decided by Ben):
    the list of database systems was left out (one row said that the type of a database is its system, such as `mysql`).
-   It is back as a table of the database types with the JDBC driver of each (`d2rq:jdbcDriver`), so that the RML of a type is defined (row 18 of `todo.csv` in yarrrml-test-cases); to be confirmed by Ben.
+   It is back as a table of the database types with the JDBC driver of each (`d2rq:jdbcDriver`), so that the RML of a type is defined (row 18 of `../test-cases/todo.csv`); to be confirmed by Ben.
    The serialization formats are all kept (issue 17).
 6. **A join condition is always `equal`** (decided by Ben):
    no other function, and no functions on its values; any other join condition is an error (Conformance).

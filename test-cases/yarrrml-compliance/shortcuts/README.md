@@ -1,6 +1,6 @@
 # Shortcuts
 
-Spec: <https://w3id.org/yarrrml/spec#shortcuts>
+Spec: <https://w3id.org/rml/yarrrml/spec#shortcuts>
 
 Each short key gives the same RML as its key.
 

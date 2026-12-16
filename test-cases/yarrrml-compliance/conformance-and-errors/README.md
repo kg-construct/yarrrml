@@ -1,6 +1,6 @@
 # Conformance and errors
 
-Spec: <https://w3id.org/yarrrml/spec#conformance-and-errors>
+Spec: <https://w3id.org/rml/yarrrml/spec#conformance-and-errors>
 
 Error and warning cases live next to the feature they break; this list maps every error and warning of the spec to its case.
 A YARRRML processor only checks the YARRRML document: whether the generated RML rules are valid is checked by the RML

@@ -4,7 +4,7 @@
 
 **Description**: A value that the spec does not allow, such as `type: x` on a term, is an error.
 
-**Spec**: <https://w3id.org/yarrrml/spec#conformance-and-errors>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#conformance-and-errors>
 
 **Error expected?** Yes
 

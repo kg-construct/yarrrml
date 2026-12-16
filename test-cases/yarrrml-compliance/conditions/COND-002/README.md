@@ -4,7 +4,7 @@
 
 **Description**: A condition on an object applies to that object only.
 
-**Spec**: <https://w3id.org/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
 
 **Error expected?** No
 

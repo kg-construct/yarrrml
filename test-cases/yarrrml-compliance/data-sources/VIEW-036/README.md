@@ -4,7 +4,7 @@
 
 **Description**: A view is on one source: a view on a source under a key with several values of `access` is an error.
 
-**Spec**: <https://w3id.org/yarrrml/spec#views>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#views>
 
 **Error expected?** Yes
 

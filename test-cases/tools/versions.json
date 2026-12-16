@@ -1,10 +1,4 @@
 {
-  "yarrrml_spec": {
-    "repository": "https://github.com/RMLio/yarrrml-spec",
-    "branch": "yarrrml-kgc",
-    "commit": "138cbc16c581ca0d5edf5b533543c44a0b788f7b",
-    "date": "2026-12-16"
-  },
   "rml_test_cases": [
     {"module": "rml-core", "repository": "https://github.com/kg-construct/rml-core", "commit": "304871a73f1f578f9489b350d8ee8af50c39dcb2", "date": "2026-12-02"},
     {"module": "rml-io", "repository": "https://github.com/kg-construct/rml-io", "commit": "dee0087c4f80451a4b5c25296140753a7133a439", "date": "2026-11-30"},

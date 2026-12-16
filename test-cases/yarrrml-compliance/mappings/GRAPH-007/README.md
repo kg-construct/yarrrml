@@ -4,7 +4,7 @@
 
 **Description**: `graphs: [defaultGraph, ex:g]`: every triple in both.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

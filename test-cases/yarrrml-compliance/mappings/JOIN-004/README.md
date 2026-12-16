@@ -4,7 +4,7 @@
 
 **Description**: `conditions` with a YAML sequence of `[child expression, parent expression]` pairs: all have to hold.
 
-**Spec**: <https://w3id.org/yarrrml/spec#joins>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#joins>
 
 **Error expected?** No
 

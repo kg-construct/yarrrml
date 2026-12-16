@@ -4,7 +4,7 @@
 
 **Description**: A field with a `value` and nested fields that iterate over this value with their own `referenceFormulation`: the rows of an embedded CSV text.
 
-**Spec**: <https://w3id.org/yarrrml/spec#view-fields>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#view-fields>
 
 **Error expected?** No
 

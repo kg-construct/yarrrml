@@ -4,7 +4,7 @@
 
 **Description**: The example `example-wot` of the spec as a test case.
 
-**Spec**: Extensions > Web of Things > Example (<https://w3id.org/yarrrml/spec#example>), example `example-wot`
+**Spec**: Extensions > Web of Things > Example (<https://w3id.org/rml/yarrrml/spec#example>), example `example-wot`
 
 **Error expected?** No
 

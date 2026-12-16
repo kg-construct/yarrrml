@@ -4,7 +4,7 @@
 
 **Description**: A mapping with two sources gives one triples map per source, named after the mapping with `_0`, `_1` in the order of the sources.
 
-**Spec**: <https://w3id.org/yarrrml/spec#base-iri-rules>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri-rules>
 
 **Error expected?** No
 

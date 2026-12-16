@@ -4,7 +4,7 @@
 
 **Description**: `serialization: sparqlxml` is `formats:SPARQL_Results_XML`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
 
 **Error expected?** No
 

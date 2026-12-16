@@ -17,8 +17,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "https://github.com/RMLio/yarrrml-test-cases/tree/main"
-SPEC = "https://w3id.org/yarrrml/spec"
+REPO = "https://github.com/kg-construct/yarrrml/tree/main/test-cases"
+SPEC = "https://w3id.org/rml/yarrrml/spec"
+SPEC_LINK = f'the <a href="{SPEC}">YARRRML spec</a>'
 RULES_FILES = {"mapping.yml", "mapping.ttl", "README.md"}
 OUTPUT_FILES = ("output.nq", "output.ttl", "output.trig")
 MAX_SHOWN = 200_000  # characters of a file shown inline
@@ -65,7 +66,7 @@ def file_text(path: Path):
     data = path.read_bytes()
     for enc in ("utf-8", "utf-16"):
         try:
-            text = data.decode(enc)
+            text = data.decode(enc).replace("\r\n", "\n")  # the same pages from a CRLF checkout
             if enc == "utf-16":
                 return text, "UTF-16"
             return text, None
@@ -234,14 +235,6 @@ def commit_link(v):
             f'({E(v.get("date", ""))})')
 
 
-def spec_version():
-    v = versions().get("yarrrml_spec")
-    if not v:
-        return "the YARRRML spec"
-    return (f'the YARRRML spec, branch <a href="{E(v["repository"])}/tree/{E(v["branch"])}"><code>{E(v["branch"])}</code></a>, '
-            f"commit {commit_link(v)}")
-
-
 def rml_versions_table():
     rows = "".join(f'<tr><td>{E(m["module"])}</td><td>{commit_link(m)}</td></tr>' for m in versions().get("rml_test_cases", []))
     return f'<table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody>{rows}</tbody></table>'
@@ -264,7 +257,7 @@ def respec_config(subtitle, short_name):
     c = header_config()
     cfg = {"specStatus": c.get("status_respec", "unofficial"), "shortName": short_name,
            "editors": respec_people(c.get("editors")), "formerEditors": respec_people(c.get("formerEditors")),
-           "authors": respec_people(c.get("authors")), "github": c.get("github", "RMLio/yarrrml-test-cases"),
+           "authors": respec_people(c.get("authors")), "github": c.get("github", "kg-construct/yarrrml"),
            "publishDate": date.today().isoformat()}
     if c.get("maxTocLevel"):
         cfg["maxTocLevel"] = c["maxTocLevel"]
@@ -321,7 +314,7 @@ def compliance_page(limits):
         parts.append("</section>")
         body.append("".join(parts))
     return page("YARRRML: Test Cases – Compliance", "Compliance", "yarrrml-test-cases-compliance",
-                f"Test cases for every key, short key and syntax form of {spec_version()}, "
+                f"Test cases for every key, short key and syntax form of {SPEC_LINK}, "
                 "one section per section of the spec, each case testing one feature with one value.",
                 "".join(body)), counts
 
@@ -330,7 +323,6 @@ def spec_examples_page(limits):
     base = ROOT / "spec-examples"
     text = (base / "examples.md").read_text(encoding="utf-8")
     order = re.findall(r"\| ([^|]+) \| \[([^\]]+)\]\(", text)
-    commit = re.search(r"commit `([0-9a-f]+)`", text)
     body, current = [], None
     for section, name in order:
         section = section.strip()
@@ -342,7 +334,7 @@ def spec_examples_page(limits):
             current = section
         body.append(case_block(f"YARRRMLTC-EX-{name}", base / name, readme_fields(base / name / "README.md"), limits, 3))
     body.append("</section>")
-    abstract = (f"Every example of {spec_version()} as a test case. The spec shows what an example is about, not always a "
+    abstract = (f"Every example of {SPEC_LINK} as a test case. The spec shows what an example is about, not always a "
                 "complete document: each case completes it with as little as possible (marked “Not in the spec” in the "
                 "YARRRML, listed in its notes), gives the expected RML without RML shortcuts and the expected output as "
                 "N-Quads. The tab “In the spec” shows the example as the spec has it.")
@@ -397,7 +389,7 @@ def rml_coverage_page(limits):
         n_cases += done
         body.append("".join(parts))
     return (page("YARRRML: Test Cases – RML Coverage", "RML Coverage", "yarrrml-test-cases-rml-coverage",
-                 "YARRRML cases (" + spec_version() + ") for the test cases of the RML modules, one per distinct RML mapping "
+                 "YARRRML cases (" + SPEC_LINK + ") for the test cases of the RML modules, one per distinct RML mapping "
                  "after normalization. The RML test cases are those of the following commits.</p>" + rml_versions_table() + "<p>",
                  "".join(body)), n_cases, sum(r["representative"] == "yes" for r in rows))
 
@@ -416,7 +408,7 @@ def index_page(counts, n_examples, n_rml, n_rml_total):
 <section id="sections"><h2>Sections</h2>
 <table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody>{rows}</tbody></table></section>
 <section id="versions"><h2>Versions</h2>
-<p>The test cases are based on {spec_version()}, and on the test cases of the RML modules at the following commits.</p>
+<p>The test cases are based on {SPEC_LINK}, and on the test cases of the RML modules at the following commits.</p>
 {rml_versions_table()}
 </section>
 <section id="test-cases"><h2>Test cases</h2>
@@ -431,7 +423,7 @@ on the input and must give <code>output.nq</code>.</p>
 </section>"""
     c = header_config()
     return page(c.get("title", "YARRRML: Test Cases"), "", "yarrrml-test-cases",
-                'This document lists the test cases of <a href="https://w3id.org/yarrrml/spec">YARRRML</a>, '
+                f'This document lists the test cases of <a href="{SPEC}">YARRRML</a>, '
                 "to determine the conformance of tools that interpret YARRRML as RML.", body)
 
 

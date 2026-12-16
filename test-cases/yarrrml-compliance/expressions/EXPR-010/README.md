@@ -4,7 +4,7 @@
 
 **Description**: `\\` inside a reference is a backslash: `$(a\\b)` refers to `a\b`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

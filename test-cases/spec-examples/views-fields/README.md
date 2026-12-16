@@ -4,7 +4,7 @@
 
 **Description**: The example `example-views-fields` of the spec as a test case.
 
-**Spec**: Data sources > Views > Fields (<https://w3id.org/yarrrml/spec#view-fields>), example `example-views-fields`
+**Spec**: Data sources > Views > Fields (<https://w3id.org/rml/yarrrml/spec#view-fields>), example `example-views-fields`
 
 **Error expected?** No
 

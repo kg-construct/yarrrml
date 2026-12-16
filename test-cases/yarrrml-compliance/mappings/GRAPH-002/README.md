@@ -4,7 +4,7 @@
 
 **Description**: `graphs` on a predicate-object combination applies to its triples.
 
-**Spec**: <https://w3id.org/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: `serialization: prov-xml` is `formats:PROV-XML`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
 
 **Error expected?** No
 

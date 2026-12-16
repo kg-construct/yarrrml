@@ -4,7 +4,7 @@
 
 **Description**: `primaryKey` on a YAML sequence of fields; annotations never change the generated RDF.
 
-**Spec**: <https://w3id.org/yarrrml/spec#view-annotations>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#view-annotations>
 
 **Error expected?** No
 

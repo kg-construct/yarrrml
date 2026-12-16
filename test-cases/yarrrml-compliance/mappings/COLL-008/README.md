@@ -4,7 +4,7 @@
 
 **Description**: A member with a template is a literal by default; in RML a template is an IRI by default, so the rules have `rml:Literal` explicitly.
 
-**Spec**: <https://w3id.org/yarrrml/spec#collections-and-containers>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#collections-and-containers>
 
 **Error expected?** No
 

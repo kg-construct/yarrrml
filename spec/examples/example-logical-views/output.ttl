@@ -1,0 +1,7 @@
+<http://example.org/person/alice> ex:birthYear "1995"^^xsd:gYear ;
+  ex:email "alice@example.org" .
+
+<http://example.org/person/bob> ex:birthYear "1999"^^xsd:gYear ;
+  ex:email "bob@example.org" .
+
+<http://example.org/person/carol> ex:birthYear "2001"^^xsd:gYear .

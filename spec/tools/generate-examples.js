@@ -1,14 +1,14 @@
 /**
- * Generates the rules of the YARRRML examples in standard.html with YARRRML-Parser.
+ * Generates the rules of the YARRRML examples in index.html with YARRRML-Parser.
  *
  * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
  * RML, the RML Core output of the parser (its RMLKGC generator).
  * The Input and Output tabs of an example are kept as they are: run tools/generate-io.js afterwards to update them.
- * The test cases of the examples are in yarrrml-test-cases (spec-examples, written by its tools/spec_examples.py),
+ * The test cases of the examples are in ../test-cases (spec-examples, written by its tools/spec_examples.py),
  * which YARRRML-Parser runs as tests.
  * An example that cannot be expressed in RML keeps its tabs, and the script fails.
  *
- * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: ../yarrrml-parser next to the spec)
+ * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: yarrrml-parser next to this repository)
  * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
  * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
  * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
@@ -19,8 +19,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SPEC = path.resolve(__dirname, '..', 'standard.html');
-const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', 'yarrrml-parser'));
+const SPEC = path.resolve(__dirname, '..', 'index.html');
+const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', '..', 'yarrrml-parser'));
 
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
 const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();

@@ -4,7 +4,7 @@
 
 **Description**: `nullValues: ["", "NULL"]`: the empty string and `NULL` are missing.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

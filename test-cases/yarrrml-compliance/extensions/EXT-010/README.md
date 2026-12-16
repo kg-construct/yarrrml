@@ -4,7 +4,7 @@
 
 **Description**: The short form with a name and an email.
 
-**Spec**: <https://w3id.org/yarrrml/spec#authors>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#authors>
 
 **Error expected?** No
 

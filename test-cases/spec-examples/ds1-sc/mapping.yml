@@ -5,4 +5,4 @@ sources:
 mappings:
   person:
     sources: person-source
-    subjects: http://example.org/$(id)
+    subjects: http://example.org/$($.id)

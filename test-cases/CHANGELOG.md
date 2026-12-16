@@ -22,6 +22,8 @@ The test cases follow the spec at `yarrrml-kgc` `138cbc1`.
 
 ### Changed
 
+- The test cases are in [kg-construct/yarrrml](https://github.com/kg-construct/yarrrml), next to the spec (`../spec`), and link to the spec at `https://w3id.org/rml/yarrrml/spec`; `tools/spec_examples.py` reads `../spec/index.html`.
+- EX-ds1 and EX-ds1-sc use the JSONPath reference `$($.id)` in the mapping that is added to the example, as their source is JSON (`tools/spec-examples-completions.yml`).
 - The web pages name their authors: Els de Vleeschauwer, Ben De Meester, David Chaves-Fraga, and Christophe Debruyne (`tools/site-header.json`).
 - The expected rules of the spec examples are the rules that YARRRML-Parser generates for the spec: the order of the triples, and without the classes that the range or the domain of a link implies (`rml:LogicalSource`, `rml:LogicalView`, `rml:LogicalTarget`), nor `rml:Source`. The YARRRML, inputs, and outputs are the same.
 - RMLFNMLTC0051-CSV no longer expects `a rml:Execution` on its nested function execution: the class is not in RML-FNML, and the RML coverage converter now reads it as `rml:FunctionExecution`, which the normalization drops (issue 19).

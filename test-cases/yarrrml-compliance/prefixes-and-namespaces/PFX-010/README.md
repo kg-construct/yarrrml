@@ -4,7 +4,7 @@
 
 **Description**: A colon followed by a space never ends a prefix: `"foaf: x"` is kept as it is.
 
-**Spec**: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

@@ -6,6 +6,7 @@ BASE-016,processor,the names of the generated triples maps collide
 COND-011,processor,a condition on a combination with inverse predicates on a join depends on the object and the predicates
 CONF-001,schema,access of a target is a string (not null)
 CONF-002,schema,type of a term is one of the allowed values (enum)
+CONF-004,schema,a key that the specification does not define (closed mapping); a processor only warns
 DS-003,schema,a source requires access (required)
 DS-005,processor,the reference formulations follow from the extensions of the values of access
 DS-014,processor,the reference formulation follows from the extension of access
@@ -14,15 +15,23 @@ DS-030,schema,compression is one of the allowed values (enum)
 DS-032,processor,the source is not defined in the document
 DS-038,processor,the source is not defined in the document
 GRAPH-015,processor,a blank node with a constant value depends on the references in the value
+GRAPH-016,processor,the graph of a join with inverse predicates is not a constant
+GRAPH-017,processor,a graph without a value with an inverse predicate depends on the predicates
 JOIN-001,schema,a join condition is a [child expression; parent expression] pair: no long form with function equal (expressionPair)
 JOIN-009,schema,a join condition is a [child expression; parent expression] pair (expressionPair)
 JOIN-010,schema,a join condition is a [child expression; parent expression] pair (expressionPair)
 JOIN-011,schema,an object without mapping has no [child expression; parent expression] condition (if/then)
+MAP-007,processor,the mapping is not defined in the document
+MAP-008,schema,a mapping is a YAML mapping (not null)
+MAP-009,processor,the schema accepts an empty YAML mapping
 PFX-007,schema,a prefix name is a PN_PREFIX (propertyNames pattern)
 PFX-013,schema,a prefix name is not empty (propertyNames pattern)
 PO-022,processor,whether an object is a literal depends on its term type and default
 PO-024,processor,a blank node with a constant value depends on the references in the value
 PO-028,processor,an inverse predicate in a mapping without subjects depends on the subjects of the mapping
+PO-035,processor,an object without a value with an inverse predicate depends on the predicates
+PO-036,processor,a collection without a value with an inverse predicate depends on the predicates
+PO-037,processor,the inverse predicate of a join is not a constant
 SC-027,schema,a key together with its short key: the document MUST NOT (the processor only warns)
 SUBJ-007,processor,a blank node with a constant value depends on the references in the value
 TERMT-010,processor,the target is not defined in the document
@@ -45,3 +54,6 @@ VIEW-031,processor,the target fields are not fields of the target view
 VIEW-032,processor,the number of target fields differs from the number of fields
 VIEW-033,processor,the target fields have no unique or primaryKey annotation in the target view
 VIEW-034,schema,a view has at most one primaryKey annotation (maxContains)
+VIEW-036,processor,the number of values of access is in the source that the view refers to
+VIEW-037,schema,an inline source of a view has one value of access
+VIEW-038,schema,a YAML sequence in viewOn is one source in the short form (strings)

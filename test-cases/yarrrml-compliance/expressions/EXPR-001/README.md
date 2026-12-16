@@ -4,7 +4,7 @@
 
 **Description**: An expression with only a constant string gives a constant term: here the subject IRI.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

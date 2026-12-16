@@ -1,6 +1,6 @@
 # Extensions
 
-Spec: <https://w3id.org/yarrrml/spec#extensions>
+Spec: <https://w3id.org/rml/yarrrml/spec#extensions>
 
 The spec gives the RML of only some extensions; the others have no cases yet (see todo.csv).
 

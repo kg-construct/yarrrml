@@ -1,6 +1,6 @@
 # YARRRML grammar
 
-The grammar of YARRRML, as specified in [standard.html](../standard.html), in two parts:
+The grammar of YARRRML, as specified in [index.html](../index.html), in two parts:
 
 1. **The structure of a document**: a JSON Schema ([schema/yarrrml.schema.yml](schema/yarrrml.schema.yml)),
    which applies to what a YAML 1.2 parser reads, whatever the style of the YAML (block or flow, quoted or not).
@@ -10,9 +10,9 @@ The grammar of YARRRML, as specified in [standard.html](../standard.html), in tw
    [expressions.ebnf](expressions.ebnf) is a copy of it, which the validator uses and the test checks against the specification.
 
 The [validator](#validator) checks a document with both, and its test runs on the examples of the specification
-and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
+and the [YARRRML test cases](../../test-cases).
 
-> **Status:** every YARRRML example of `standard.html` and every valid test case is accepted,
+> **Status:** every YARRRML example of `index.html` and every valid test case is accepted,
 > except the test cases in [test/known-issues.csv](test/known-issues.csv), which disagree with the specification;
 > every test case whose error the schema or the syntax of expressions can find is rejected.
 
@@ -27,7 +27,6 @@ and the [YARRRML test cases](https://github.com/RMLio/yarrrml-test-cases).
 | [validator/ebnf.mjs](validator/ebnf.mjs) | A matcher for grammars in the EBNF notation of XML, which the validator uses for the syntax of expressions. |
 | [test/layers.csv](test/layers.csv) | For every test case that expects an error, the layer that finds it. |
 | [test/known-issues.csv](test/known-issues.csv) | The test cases that disagree with the specification. |
-| [test/yarrrml-test-cases/](test/yarrrml-test-cases/) | The YARRRML test cases, a git submodule. |
 
 ## The structure of a document: the schema
 
@@ -58,7 +57,7 @@ The schema describes what the YAML parser reads: YAML mappings, YAML sequences, 
 
 ## The syntax of expressions: the EBNF
 
-The section Grammar of [standard.html](../standard.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
+The section Grammar of [index.html](../index.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
 with a table of examples (`<table id="expression-examples">`).
 [expressions.ebnf](expressions.ebnf) is a copy of the EBNF: a change of the syntax is made in the specification, then in the copy,
 and the test fails while they differ (see [Test](#test)).
@@ -118,7 +117,6 @@ such as `not a yarrrml-expression: "$(a(b))" (does not match expressionValue at 
 It needs Node 20 or later.
 
 ```sh
-git submodule update --init      # the YARRRML test cases, in test/yarrrml-test-cases
 cd validator
 npm install
 node validate.mjs mapping.yml    # file:line:column: [layer] path message
@@ -133,7 +131,7 @@ npm test
 | --- | --- |
 | `values` | the examples of expressions of the specification (`#expression-examples`), with the syntax of expressions of the validator |
 | `ebnf` | [expressions.ebnf](expressions.ebnf) has the productions of the EBNF of the specification (`#expression-grammar`), the same and in the same order |
-| `examples` | the YARRRML examples of `../standard.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
+| `examples` | the YARRRML examples of `../index.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
 | `compliance` | the YARRRML compliance cases (atomic version) of the YARRRML test cases |
 | `spec` | the spec examples of the YARRRML test cases |
 | `rml` | the RML coverage cases of the YARRRML test cases |
@@ -154,6 +152,3 @@ and when it gives the expected result, the test fails until the case is removed 
 
 Options: `--set compliance,spec` runs some sets, `--filter '^DS-'` the cases whose id matches,
 `--spec file.html` the examples of another specification file, and `-v` prints all errors of a failing case.
-
-The test cases are a submodule at a fixed commit: to test against newer test cases,
-run `git -C test/yarrrml-test-cases pull` and commit the new commit of the submodule.

@@ -88,15 +88,48 @@ logical-views-annotations:
     - "The YARRRML of the spec on its own gives a warning: a document without mappings."
 
 ds1:
+  yarrrml: |
+    sources:
+      person-source:
+        access: data/person.json
+        referenceFormulation: jsonpath
+        iterator: $
+
+    # Not in the spec: a mapping that uses the example.
+    mappings:
+      person:
+        sources: person-source
+        subjects: http://example.org/$($.id)
+  rml: |
+    <#person> a rml:TriplesMap ;
+      rml:logicalSource <#person-source> ;
+      rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .
   data:
     data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
   notes:
+    - "Added a mapping `person` that uses the source of the example: the YARRRML of the spec has no mappings."
+    - "The YARRRML of the spec on its own gives a warning: a document without mappings."
     - "Added the input `data/person.json`: the spec gives no input for this example."
 
 ds1-sc:
+  yarrrml: |
+    sources:
+      person-source: [data/person.json~jsonpath, $]
+
+    # Not in the spec: a mapping that uses the example.
+    mappings:
+      person:
+        sources: person-source
+        subjects: http://example.org/$($.id)
+  rml: |
+    <#person> a rml:TriplesMap ;
+      rml:logicalSource <#person-source> ;
+      rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .
   data:
     data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
   notes:
+    - "Added a mapping `person` that uses the source of the example: the YARRRML of the spec has no mappings."
+    - "The YARRRML of the spec on its own gives a warning: a document without mappings."
     - "Added the input `data/person.json`: the spec gives no input for this example."
 
 namespaces:

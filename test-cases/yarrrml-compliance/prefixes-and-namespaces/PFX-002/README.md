@@ -4,7 +4,7 @@
 
 **Description**: A prefix declared under `prefixes` is expanded in the subject and the predicate; the prefixes are not part of the rules: the template has the full IRI.
 
-**Spec**: <https://w3id.org/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

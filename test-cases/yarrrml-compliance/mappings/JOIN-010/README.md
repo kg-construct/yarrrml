@@ -4,7 +4,7 @@
 
 **Description**: A join condition is always `equal`: another function is an error.
 
-**Spec**: <https://w3id.org/yarrrml/spec#joins>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#joins>
 
 **Error expected?** Yes
 

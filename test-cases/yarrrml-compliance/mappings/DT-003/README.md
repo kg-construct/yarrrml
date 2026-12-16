@@ -4,7 +4,7 @@
 
 **Description**: The second element of an object `[object, datatype]`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#datatypes>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#datatypes>
 
 **Error expected?** No
 

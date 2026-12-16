@@ -4,7 +4,7 @@
 
 **Description**: The two objects of a combination with inverse predicates are numbered one after the other: `person_inverse_0` and `person_inverse_1`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#base-iri-rules>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri-rules>
 
 **Error expected?** No
 

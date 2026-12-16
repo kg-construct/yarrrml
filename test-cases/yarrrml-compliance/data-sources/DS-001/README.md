@@ -4,7 +4,7 @@
 
 **Description**: A source under `sources` with `access` and `referenceFormulation`; without `type`, a path is a local file.
 
-**Spec**: <https://w3id.org/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

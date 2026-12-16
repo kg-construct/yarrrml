@@ -4,7 +4,7 @@
 
 **Description**: `leftJoin` with two joins, each adding its own field.
 
-**Spec**: <https://w3id.org/yarrrml/spec#view-joins>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#view-joins>
 
 **Error expected?** No
 

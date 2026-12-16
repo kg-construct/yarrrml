@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-po` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > All triples with a specific predicate and object (<https://w3id.org/yarrrml/spec#all-triples-with-a-specific-predicate-and-object>), example `example-graphs-po`
+**Spec**: Mappings > Graphs > All triples with a specific predicate and object (<https://w3id.org/rml/yarrrml/spec#all-triples-with-a-specific-predicate-and-object>), example `example-graphs-po`
 
 **Error expected?** No
 

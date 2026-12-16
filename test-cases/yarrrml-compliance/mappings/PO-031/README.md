@@ -4,7 +4,7 @@
 
 **Description**: A URI: the value of the reference is made URI-safe, so also `ë` is percent-encoded.
 
-**Spec**: <https://w3id.org/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** No
 

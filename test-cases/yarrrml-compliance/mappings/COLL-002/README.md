@@ -4,7 +4,7 @@
 
 **Description**: `gatherAs: bag` gives an RDF container `rdf:Bag`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#collections-and-containers>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#collections-and-containers>
 
 **Error expected?** No
 

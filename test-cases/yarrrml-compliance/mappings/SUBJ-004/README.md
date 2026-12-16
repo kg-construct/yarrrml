@@ -4,7 +4,7 @@
 
 **Description**: `type: blank` without a value: every record gets a new blank node.
 
-**Spec**: <https://w3id.org/yarrrml/spec#subjects>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#subjects>
 
 **Error expected?** No
 

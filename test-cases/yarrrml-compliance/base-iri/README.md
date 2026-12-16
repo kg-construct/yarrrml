@@ -1,6 +1,6 @@
 # Base IRI
 
-Spec: <https://w3id.org/yarrrml/spec#base-iri>
+Spec: <https://w3id.org/rml/yarrrml/spec#base-iri>
 
 ### Base IRI of the mappings (`#base-iri-mappings`)
 - [x] `base` at the root — BASE-001

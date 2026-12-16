@@ -4,7 +4,7 @@
 
 **Description**: `\:` inside a reference is a colon (not needed, since a reference is never expanded): `$(a\:b)` refers to `a:b`.
 
-**Spec**: <https://w3id.org/yarrrml/spec#expressions>
+**Spec**: <https://w3id.org/rml/yarrrml/spec#expressions>
 
 **Error expected?** No
 

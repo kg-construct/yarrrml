@@ -1,6 +1,6 @@
 # Mappings
 
-Spec: <https://w3id.org/yarrrml/spec#mappings>
+Spec: <https://w3id.org/rml/yarrrml/spec#mappings>
 
 - [x] several mappings — MAP-001; short keys `mapping`, `m` — see [shortcuts](../shortcuts/)
 - [x] mapping without sources: constants, triples generated once — MAP-002
