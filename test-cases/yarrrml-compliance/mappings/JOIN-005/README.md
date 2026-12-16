@@ -4,7 +4,7 @@
 
 **Description**: `mapping` with a YAML sequence of names: one object per mapping, with the same conditions.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#joins>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#joins>
 
 **Error expected?** No
 

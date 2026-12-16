@@ -4,7 +4,7 @@
 
 **Description**: The example `example-datatype` of the spec as a test case.
 
-**Spec**: Mappings > Datatypes (<https://w3id.org/rml/yarrrml/spec#datatypes>), example `example-datatype`
+**Spec**: Mappings > Datatypes (<https://w3id.org/kg-construct/yarrrml/spec#datatypes>), example `example-datatype`
 
 **Error expected?** No
 

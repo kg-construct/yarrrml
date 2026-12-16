@@ -4,7 +4,7 @@
 
 **Description**: The language is an expression: `$(lang)` gives the language tag from the data.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#languages>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#languages>
 
 **Error expected?** No
 

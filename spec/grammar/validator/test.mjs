@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Tests the validator on
-//   values       the examples of expressions of the specification (the table #expression-examples of ../../index.html),
+//   values       the examples of expressions of the specification (the table #expression-examples of ../../dev.html),
 //                with the syntax of expressions of the validator (../expressions.ebnf);
 //   ebnf         ../expressions.ebnf has the productions of the EBNF of the specification (#expression-grammar);
-//   examples     the YARRRML examples of the specification (../../index.html);
+//   examples     the YARRRML examples of the specification (../../dev.html);
 //   compliance   the YARRRML compliance cases (atomic version) of the YARRRML test cases;
 //   spec         the spec examples of the YARRRML test cases;
 //   rml          the RML coverage cases of the YARRRML test cases;
@@ -41,7 +41,7 @@ const option = name => {
 };
 const sets = (option('--set') ?? 'values,ebnf,examples,compliance,spec,rml,closed').split(',');
 const filter = option('--filter') ? new RegExp(option('--filter')) : null;
-const specFile = option('--spec') ?? join(here, '..', '..', 'index.html');
+const specFile = option('--spec') ?? join(here, '..', '..', 'dev.html');
 const verbose = args.includes('-v');
 
 // ------------------------------------------------------------ cases

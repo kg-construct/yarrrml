@@ -4,7 +4,7 @@
 
 **Description**: A key that neither the spec nor an extension defines, such as the misspelled `objectz`, gives a warning and is ignored: the rules are those of the document without it.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#conformance-and-errors>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#conformance-and-errors>
 
 **Error expected?** No
 

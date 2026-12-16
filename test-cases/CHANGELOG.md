@@ -5,6 +5,11 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+### Changed
+
+- `tools/spec_examples.py` reads `../spec/dev.html`.
+- The test cases link to the spec at `https://w3id.org/kg-construct/yarrrml/spec`.
+
 ## 20261216
 
 Snapshot: [docs/20261216/](docs/20261216/).

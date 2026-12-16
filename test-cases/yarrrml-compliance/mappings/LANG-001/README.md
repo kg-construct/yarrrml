@@ -4,7 +4,7 @@
 
 **Description**: `language` of an object.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#languages>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#languages>
 
 **Error expected?** No
 

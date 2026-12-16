@@ -4,7 +4,7 @@
 
 **Description**: The extension before the compression extension gives the serialization format: `dump.ttl.gz` is Turtle.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: A field name MUST be alphanumeric: `first_name` is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#view-fields>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#view-fields>
 
 **Error expected?** Yes
 

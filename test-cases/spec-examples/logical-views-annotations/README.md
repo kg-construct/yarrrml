@@ -4,7 +4,7 @@
 
 **Description**: The example `example-logical-views-annotations` of the spec as a test case.
 
-**Spec**: Data sources > Views > Annotations (<https://w3id.org/rml/yarrrml/spec#view-annotations>), example `example-logical-views-annotations`
+**Spec**: Data sources > Views > Annotations (<https://w3id.org/kg-construct/yarrrml/spec#view-annotations>), example `example-logical-views-annotations`
 
 **Error expected?** No
 

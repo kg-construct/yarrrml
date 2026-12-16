@@ -4,7 +4,7 @@
 
 **Description**: The example `example-subject-blank` of the spec as a test case.
 
-**Spec**: Mappings > Subjects (<https://w3id.org/rml/yarrrml/spec#subjects>), example `example-subject-blank`
+**Spec**: Mappings > Subjects (<https://w3id.org/kg-construct/yarrrml/spec#subjects>), example `example-subject-blank`
 
 **Error expected?** No
 

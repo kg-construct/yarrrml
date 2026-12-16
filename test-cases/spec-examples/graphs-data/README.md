@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-data` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > Graph names from the data (<https://w3id.org/rml/yarrrml/spec#graph-names-from-the-data>), example `example-graphs-data`
+**Spec**: Mappings > Graphs > Graph names from the data (<https://w3id.org/kg-construct/yarrrml/spec#graph-names-from-the-data>), example `example-graphs-data`
 
 **Error expected?** No
 

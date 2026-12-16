@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://w3id.org/yarrrml/schema",
+  "$id": "https://w3id.org/kg-construct/yarrrml/schema",
   "title": "YARRRML document",
   "type": "object",
   "properties": {
@@ -228,6 +228,13 @@
         },
         "root": {
           "$ref": "#/$defs/root"
+        },
+        "namespaces": {
+          "description": "The XML namespaces of an XPath source, by prefix.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "contentType": {
           "type": "string"

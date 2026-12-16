@@ -4,7 +4,7 @@
 
 **Description**: A prefix name does not end with `.` (`PN_PREFIX`): `v2.` is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** Yes
 

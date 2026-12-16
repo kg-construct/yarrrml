@@ -1,5 +1,5 @@
 /**
- * Generates the rules of the YARRRML examples in index.html with YARRRML-Parser.
+ * Generates the rules of the YARRRML examples in dev.html with YARRRML-Parser.
  *
  * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
  * RML, the RML Core output of the parser (its RMLKGC generator).
@@ -19,7 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SPEC = path.resolve(__dirname, '..', 'index.html');
+const SPEC = path.resolve(__dirname, '..', 'dev.html');
 const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', '..', 'yarrrml-parser'));
 
 const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));

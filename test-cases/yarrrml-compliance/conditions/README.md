@@ -1,6 +1,6 @@
 # Conditions
 
-Spec: <https://w3id.org/rml/yarrrml/spec#conditions>
+Spec: <https://w3id.org/kg-construct/yarrrml/spec#conditions>
 
 Conditions are `rml:condition` (RML-FNML); BURP does not implement it, so the output of these cases is not checked
 (tools/burp-limitations.csv).

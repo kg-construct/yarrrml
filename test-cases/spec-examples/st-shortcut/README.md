@@ -4,7 +4,7 @@
 
 **Description**: The example `example-st-shortcut-yarrrrml` of the spec as a test case.
 
-**Spec**: Targets > Examples (<https://w3id.org/rml/yarrrml/spec#examples-0>), example `example-st-shortcut-yarrrrml`
+**Spec**: Targets > Examples (<https://w3id.org/kg-construct/yarrrml/spec#examples-0>), example `example-st-shortcut-yarrrrml`
 
 **Error expected?** No
 

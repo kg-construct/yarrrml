@@ -1,6 +1,6 @@
 """Extract the examples of the YARRRML spec as test cases.
 
-Every tabbed example of the spec (../spec/index.html) becomes a folder
+Every tabbed example of the spec (../spec/dev.html) becomes a folder
 spec-examples/<id>/ with the spec's own tabs, for reference:
 
   spec/mapping.yml       the YARRRML tab, as in the spec
@@ -30,9 +30,9 @@ from rdflib import Dataset, Graph
 
 import spec_example_cases as cases
 
-SPEC_URL = "https://w3id.org/rml/yarrrml/spec"
+SPEC_URL = "https://w3id.org/kg-construct/yarrrml/spec"
 TOOLS = Path(__file__).resolve().parent
-SPEC = TOOLS.parent.parent / "spec" / "index.html"
+SPEC = TOOLS.parent.parent / "spec" / "dev.html"
 OUT = TOOLS.parent / "spec-examples"
 COMPLETIONS = TOOLS / "spec-examples-completions.yml"
 LIMITS = TOOLS / "burp-limitations.csv"
@@ -256,7 +256,7 @@ def main():
         yes = lambda b: "✓" if b else ""
         lines.append(f"| {section} | [{case}]({case}/) | {title} | {yes(complete)} | {yes(i)} | {yes(o)} |")
     (OUT / "examples.md").write_text(
-        f"# Spec examples\n\nExtracted from [the spec](../../spec/index.html).\n\n"
+        f"# Spec examples\n\nExtracted from [the spec](../../spec/dev.html).\n\n"
         + "\n".join(lines) + "\n", encoding="utf-8")
     print(f"{len(rows)} examples written to {OUT}")
     print(f"complete YARRRML in the spec: {sum(r[4] for r in rows)}, with input: {sum(r[5] for r in rows)}, "

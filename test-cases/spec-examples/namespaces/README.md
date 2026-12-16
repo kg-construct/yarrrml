@@ -4,7 +4,7 @@
 
 **Description**: The example `example-namespaces` of the spec as a test case.
 
-**Spec**: Data sources > Keys (<https://w3id.org/rml/yarrrml/spec#keys>), example `example-namespaces`
+**Spec**: Data sources > Keys (<https://w3id.org/kg-construct/yarrrml/spec#keys>), example `example-namespaces`
 
 **Error expected?** No
 

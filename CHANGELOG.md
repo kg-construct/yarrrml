@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - The section Grammar: when a document conforms (one YAML 1.2 document, valid against the JSON Schema of YARRRML, and expressions that match their syntax), how to read the schema, the syntax of expressions in EBNF with examples, and what is left to the processor.
 - The limits of the short form of an author: what its name, email, and website may contain; the website is more flexible than the absolute IRIs of functions.
 - The JSON Schema follows the spec: the term types `unsafeiri`, `uri`, and `unsafeuri`, the condition shortcut `[expression, expression]`, a join condition only as a `[child expression, parent expression]` pair, and a YAML null in `nullValues`.
-- The JSON Schema of YARRRML has the `$id` `https://w3id.org/yarrrml/schema`; `publish.js` writes it as JSON (`yarrrml.schema.json`) in `dist`.
+- The JSON Schema of YARRRML has the `$id` `https://w3id.org/kg-construct/yarrrml/schema`; `publish.js` writes it as JSON (`yarrrml.schema.json`) in `dist`.
 
 - Release instructions.
 - Expressions: when an expression is a template in RML (a reference combined with constant strings or with other references), the processor escapes every `{`, `}`, and `\` of its constant strings and references, after the escapes of YARRRML, with examples (issue 47).

@@ -15,7 +15,7 @@
 # Not yet covered: the keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML).
 
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: https://w3id.org/yarrrml/schema
+$id: https://w3id.org/kg-construct/yarrrml/schema
 title: YARRRML document
 type: object
 properties:

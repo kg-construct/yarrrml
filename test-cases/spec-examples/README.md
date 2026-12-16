@@ -1,6 +1,6 @@
 # Spec examples
 
-Every tabbed example of the [YARRRML spec](../../spec/index.html) as a test case that is checked
+Every tabbed example of the [YARRRML spec](../../spec/dev.html) as a test case that is checked
 like the other cases. [examples.md](examples.md) lists them by spec section.
 
 ```

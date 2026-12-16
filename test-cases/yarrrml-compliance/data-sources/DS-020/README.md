@@ -4,7 +4,7 @@
 
 **Description**: `nullValues: "NULL"`: the value `NULL` is missing, so no triple is generated with it.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

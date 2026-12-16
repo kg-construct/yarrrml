@@ -4,7 +4,7 @@
 
 **Description**: An author as a string `name <email> (website)`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#authors>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#authors>
 
 **Error expected?** No
 

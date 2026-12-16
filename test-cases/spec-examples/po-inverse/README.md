@@ -4,7 +4,7 @@
 
 **Description**: The example `example-po-inverse` of the spec as a test case.
 
-**Spec**: Mappings > Predicates and objects (<https://w3id.org/rml/yarrrml/spec#predicates-and-objects>), example `example-po-inverse`
+**Spec**: Mappings > Predicates and objects (<https://w3id.org/kg-construct/yarrrml/spec#predicates-and-objects>), example `example-po-inverse`
 
 **Error expected?** No
 

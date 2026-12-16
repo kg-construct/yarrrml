@@ -1,6 +1,6 @@
 # Targets (document root)
 
-Spec: <https://w3id.org/rml/yarrrml/spec#targets>
+Spec: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 ### Keys
 - [x] `type`: `localfile` — TGT-001; default for a path — TGT-002; invalid type: error — TGT-003

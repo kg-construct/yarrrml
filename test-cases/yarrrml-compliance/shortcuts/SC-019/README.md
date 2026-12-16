@@ -4,7 +4,7 @@
 
 **Description**: `pm` is the same key as `parameter`: the same rules as the full key.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#keys-1>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#keys-1>
 
 **Error expected?** No
 

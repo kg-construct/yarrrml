@@ -4,7 +4,7 @@
 
 **Description**: `type: blank` without a value: a new blank node for every record.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** No
 

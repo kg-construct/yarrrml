@@ -4,7 +4,7 @@
 
 **Description**: A term that uses a target that is not defined is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#conformance-and-errors>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#conformance-and-errors>
 
 **Error expected?** Yes
 

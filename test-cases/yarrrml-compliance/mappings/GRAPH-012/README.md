@@ -4,7 +4,7 @@
 
 **Description**: `graphs` without a value is YAML's null: the same as `graphs: null`, every record gets a new blank node as graph name.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#graphs>
 
 **Error expected?** No
 

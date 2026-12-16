@@ -4,7 +4,7 @@
 
 **Description**: `value: 1.50` with `datatype: xsd:decimal`: the number keeps its text with the given datatype.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** No
 

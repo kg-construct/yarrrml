@@ -4,7 +4,7 @@
 
 **Description**: `serialization: turtle` is `formats:Turtle`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** No
 

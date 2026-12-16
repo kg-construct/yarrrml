@@ -1,6 +1,6 @@
 # Spec examples
 
-Extracted from [the spec](../../spec/index.html).
+Extracted from [the spec](../../spec/dev.html).
 
 | Spec section | Case | Title | Complete YARRRML in the spec | Input in the spec | Output in the spec |
 | --- | --- | --- | :-: | :-: | :-: |

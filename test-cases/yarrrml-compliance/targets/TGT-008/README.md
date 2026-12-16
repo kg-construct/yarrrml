@@ -4,7 +4,7 @@
 
 **Description**: `serialization: ntriples` is `formats:N-Triples`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** No
 

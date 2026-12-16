@@ -4,7 +4,7 @@
 
 **Description**: A parameter as `[parameter, value]`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#functions>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#functions>
 
 **Error expected?** No
 
