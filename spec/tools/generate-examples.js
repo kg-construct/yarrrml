@@ -1,0 +1,279 @@
+/**
+ * Generates the rules of the YARRRML examples in index.html with YARRRML-Parser.
+ *
+ * Every tabbed example (a div.nanotabs whose first tab is the YARRRML) gets one tab with the generated rules:
+ * RML, the RML Core output of the parser (its RMLKGC generator).
+ * The Input and Output tabs of an example are kept as they are: run tools/generate-io.js afterwards to update them.
+ * The test cases of the examples are in ../test-cases (spec-examples, written by its tools/spec_examples.py),
+ * which YARRRML-Parser runs as tests.
+ * An example that cannot be expressed in RML keeps its tabs, and the script fails.
+ *
+ * Usage: node tools/generate-examples.js [path to yarrrml-parser] (default: yarrrml-parser next to this repository)
+ * Examples that are not YARRRML documents (such as `person: ...`) keep their tabs as they are.
+ * An example without mappings (only sources, targets, or authors) is converted with a mapping that uses them,
+ * and its tabs show only the rules of those sources, targets, or authors. An example with only views uses all of them,
+ * and shows the views.
+ * The rules of the examples in DECLARED_PREFIXES are shown with the declarations of the prefixes they use.
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const SPEC = path.resolve(__dirname, '..', 'index.html');
+const PARSER = path.resolve(process.argv[2] || path.resolve(__dirname, '..', '..', '..', 'yarrrml-parser'));
+
+const RMLKGCGenerator = require(path.join(PARSER, 'lib', 'rmlkgc-generator.js'));
+const namespaces = require(path.join(PARSER, 'lib', 'namespaces.js')).asMap();
+const Logger = require(path.join(PARSER, 'lib', 'logger.js'));
+const { prettyTurtle } = require(path.join(PARSER, 'lib', 'pretty-turtle.js'));
+const YAML = require(path.join(PARSER, 'node_modules', 'yaml'));
+
+// The prefixes that the examples use without declaring them (see "Graphs", and "Prefixes of the examples").
+const EXAMPLE_PREFIXES = { ex: 'http://example.org/', 'rml-fn': 'http://w3id.org/rml/fn/' };
+
+const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+
+// The prefixes of the shown rules.
+const RMLCORE_PREFIXES = {
+  ...namespaces,
+  rr: 'http://www.w3.org/ns/r2rml#', ql: 'http://semweb.mmlab.be/ns/ql#', xsd: 'http://www.w3.org/2001/XMLSchema#',
+  formats: 'http://www.w3.org/ns/formats/', csvw: 'http://www.w3.org/ns/csvw#',
+  ...EXAMPLE_PREFIXES,
+  rml: 'http://w3id.org/rml/',
+};
+
+// The examples whose rules are shown with their prefix declarations, because the prefixes are their topic
+// ("Prefixes and namespaces"); the rules of the other examples are shown without them.
+const DECLARED_PREFIXES = new Set(['example-custom-prefixes', 'example-override-prefix']);
+
+// The declarations of the prefixes that the rules use, in the order of their first use (strings and IRIs left out).
+function withDeclarations(turtle, prefixes) {
+  const code = turtle.replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/<[^>\s]*>/g, '<>');
+  const used = [...new Set([...code.matchAll(/(?<![\w:#/-])([A-Za-z][\w-]*):(?=[A-Za-z_])/g)].map(m => m[1]))]
+    .filter(prefix => prefixes[prefix]);
+  const declarations = used.map(prefix => `@prefix ${prefix}: <${prefixes[prefix]}> .`).join('\n');
+  return declarations ? `${declarations}\n\n${turtle}` : turtle;
+}
+
+const unescapeHTML = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function dedent(text) {
+  // Blank lines around the text and carriage returns are not part of the example.
+  const lines = text.replace(/\r/g, '').replace(/^(\s*\n)+/, '').replace(/\s+$/, '').split('\n');
+  const indent = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+  return lines.map(l => l.slice(indent)).join('\n');
+}
+
+const indentBlock = (text, indent) => text.split('\n').map(l => (l ? indent + l : l)).join('\n');
+
+/**
+ * The YARRRML of an example as a complete document: the prefixes that the examples use without declaring them are added,
+ * and an example without mappings gets a mapping that uses its sources, targets, or authors.
+ * @returns {{document: string, focus: string|null}|null} The document and the type of the nodes to show (null: all),
+ *   or null when the example is not a YARRRML document.
+ */
+function completeDocument(yarrrml) {
+  let parsed;
+  try {
+    parsed = YAML.parse(yarrrml);
+  } catch (e) {
+    return null;
+  }
+
+  if (!parsed || typeof parsed !== 'object' || /(^|\s)\.\.\.(\s|$)/.test(yarrrml)) {
+    return null;
+  }
+
+  let focus = null;
+  let hiddenMapping = '';
+  if (!['mappings', 'mapping', 'm'].some(key => parsed[key] && typeof parsed[key] === 'object')) {
+    if (parsed.sources && typeof parsed.sources === 'object') {
+      const names = Object.keys(parsed.sources);
+      const onlyViews = names.every(name => parsed.sources[name] && parsed.sources[name].viewOn !== undefined);
+      focus = onlyViews ? 'LogicalView' : 'LogicalSource';
+      hiddenMapping = [
+        'mappings:', '  person:', `    sources: ${onlyViews ? `[${names.join(', ')}]` : names[0]}`, '    subjects: http://example.org/$(id)',
+      ].join('\n');
+    } else if (parsed.targets && typeof parsed.targets === 'object') {
+      focus = 'LogicalTarget';
+      hiddenMapping = [
+        'mappings:', '  person:', '    sources: data.csv~csv', '    subjects:',
+        '      value: http://example.org/$(id)', `      targets: ${Object.keys(parsed.targets)[0]}`,
+      ].join('\n');
+    } else if (parsed.authors || parsed.author || parsed.a) {
+      focus = 'Dataset';
+      hiddenMapping = ['mappings:', '  person:', '    sources: data.csv~csv', '    subjects: http://example.org/$(id)'].join('\n');
+    } else {
+      return null;
+    }
+  }
+
+  let document = hiddenMapping ?
+    `${yarrrml}\n\n# Not in the spec: a mapping that uses the example.\n${hiddenMapping}\n` :
+    `${yarrrml}\n`;
+
+  const missing = Object.keys(EXAMPLE_PREFIXES)
+    .filter(prefix => new RegExp(`(^|[\\s\\[,{(])${prefix}:`).test(yarrrml) && !(parsed.prefixes && parsed.prefixes[prefix]));
+  if (missing.length > 0) {
+    const lines = missing.map(prefix => `  ${prefix}: ${EXAMPLE_PREFIXES[prefix]}`).join('\n');
+    document = parsed.prefixes ?
+      document.replace(/^prefixes:\n/m, `prefixes:\n${lines}\n`) :
+      `prefixes:\n${lines}\n\n${document}`;
+  }
+
+  return { document, focus };
+}
+
+/* The rules as shown in the spec: the Turtle printer of the parser, on the quads with readable names. */
+
+const termKey = t => `${t.termType}:${t.value}`;
+
+// The quads of the nodes of one type (such as LogicalSource), and of everything they refer to.
+function focusOn(quads, type) {
+  const keep = new Set(quads.filter(q => q.predicate.value === RDF + 'type' && q.object.value.endsWith(type)).map(q => termKey(q.subject)));
+  let size = -1;
+  while (keep.size !== size) {
+    size = keep.size;
+    quads.filter(q => keep.has(termKey(q.subject)) && q.object.termType !== 'Literal').forEach(q => keep.add(termKey(q.object)));
+  }
+  return quads.filter(q => keep.has(termKey(q.subject)));
+}
+
+/**
+ * The quads as the spec shows them: the readable form that the parser writes (compact),
+ * in which the rules without ruleBase have relative IRIs (<#person>).
+ */
+function forSpec({ generator, quads }, focus) {
+  // The part of the rules to show is selected on the explicit rules, whose classes compact leaves out.
+  return generator.compact(focus ? focusOn(quads, focus) : quads);
+}
+
+function specTurtle(result, { focus, prefixes, declare = false }) {
+  // Triples maps first, then the rest, in the order of the parser.
+  const quads = forSpec(result, focus);
+  const isTriplesMapQuad = q => quads.some(t => t.subject.equals(q.subject) && t.predicate.value === RDF + 'type' && /TriplesMap$/.test(t.object.value));
+  const ordered = [...quads.filter(isTriplesMapQuad), ...quads.filter(q => !isTriplesMapQuad(q))];
+  // The rules with a name in the document keep their IRI; the others that are referred to once are nested.
+  const { generator } = result;
+  const turtle = prettyTurtle(ordered, { prefixes, generated: generator.ruleIRIPrefix, named: generator.namedRuleIRIs(), declarations: false }).trim();
+  return declare ? withDeclarations(turtle, prefixes) : turtle;
+}
+
+/* Generation */
+
+function convert(Generator, yarrrml) {
+  // The parser describes the rules as a dataset only when the document has authors.
+  const generator = new Generator({ includeMetadata: true });
+  const quads = generator.convert(yarrrml);
+  const warnings = Logger.getAll().filter(l => l.level === 'WARN').map(l => l.message);
+  // The parser warns, with the name of the format, about what the format does not define: such an example has no tab for it.
+  const unsupported = warnings.filter(w => w.startsWith(`${Generator.formatName}:`));
+  return { generator, quads, warnings, unsupported };
+}
+
+// A tab holds one or more pre elements (the Input tab has one per input file, each with its path).
+const TABS = /<div id="(tabs-[\w-]+)" class="nanotabs">([\s\S]*?)<\/ul>\s*((?:<div id="[^"]+">[\s\S]*?<\/pre>\s*<\/div>\s*)+)<\/div>/g;
+const TAB = /<div id="([^"]+)">\s*<pre ([^>]*)>([\s\S]*?)<\/pre>\s*<\/div>/g;
+
+/**
+ * The tabbed examples of a spec: the block of each, and the YARRRML of its first tab.
+ * @returns {{block, tabsID, indent, base, exampleID, title, yarrrml}[]}
+ */
+function tabbedExamples(html) {
+  return [...html.matchAll(TABS)].map(match => {
+    const [block, tabsID] = match;
+    const [, firstTabID, firstPreAttributes, yarrrmlHTML] = [...match[3].matchAll(TAB)][0];
+    return {
+      block,
+      tabsID,
+      indent: (html.slice(0, match.index).match(/[ \t]*$/) || [''])[0],
+      base: firstTabID.replace(/-\d+$/, ''),
+      exampleID: (firstPreAttributes.match(/id="([^"]+)"/) || [])[1],
+      title: (firstPreAttributes.match(/title="([^"]*)"/) || [])[1] || '',
+      yarrrml: dedent(unescapeHTML(yarrrmlHTML)),
+    };
+  });
+}
+
+// The block of a tabbed example with the given tabs ({label, id, cls, title, body}), the first one selected,
+// followed by the Input and Output tabs that the example has (written by tools/generate-io.js).
+function renderTabs({ block, tabsID, base, indent }, tabs) {
+  const ioTabs = pattern => (block.match(new RegExp(pattern, 'g')) || []).map(html => html.replace(/\r/g, ''));
+  const i1 = indent + '  ';
+  const i2 = i1 + '  ';
+  // The tabs are one example (an aside.example around the tabs, with the title of the example), so their pre elements are not examples themselves.
+  const pre = (id, cls, t, body) => `${i2}<pre id="${id}"${cls ? ` class="${cls}"` : ''} title="${escapeHTML(t)}">\n${indentBlock(escapeHTML(body), i2 + '  ')}\n${i2}</pre>`;
+  return [
+    `<div id="${tabsID}" class="nanotabs">`,
+    `${i1}<ul>`,
+    ...tabs.map((tab, i) => `${i1}  <li><a href="#${base}-${i + 1}"${i === 0 ? ' class="selected"' : ''}>${tab.label}</a></li>`),
+    ...ioTabs(`[ \\t]*<li><a href="#${base}-(?:input|output)">[^<]*</a></li>`),
+    `${i1}</ul>`,
+    ...tabs.flatMap((tab, i) => [`${i1}<div id="${base}-${i + 1}">`, pre(tab.id, tab.cls, tab.title, tab.body), `${i1}</div>`]),
+    ...ioTabs(`[ \\t]*<div id="${base}-(?:input|output)">[\\s\\S]*?</pre>\\s*</div>`),
+    `${indent}</div>`,
+  ].join('\n');
+}
+
+async function main() {
+  let html = fs.readFileSync(SPEC, 'utf8');
+  const report = { generated: [], kept: [], failed: [] };
+  const replacements = [];
+
+  for (const example of tabbedExamples(html)) {
+    const { block, tabsID, exampleID, title, yarrrml } = example;
+    const completed = completeDocument(yarrrml);
+
+    if (!completed || !exampleID) {
+      report.kept.push(exampleID || tabsID);
+      continue;
+    }
+
+    const { document, focus } = completed;
+    let core;
+    try {
+      core = convert(RMLKGCGenerator, document);
+    } catch (error) {
+      report.failed.push(`${exampleID}: ${error.message}`);
+      continue;
+    }
+    if (core.unsupported.length) {
+      report.failed.push(`${exampleID} cannot be expressed in RML: ${core.unsupported.join(' ')}`);
+      continue;
+    }
+    const declare = DECLARED_PREFIXES.has(exampleID);
+    const rml = specTurtle(core, { focus, prefixes: RMLCORE_PREFIXES, declare });
+    if (!rml) {
+      report.failed.push(`${exampleID}: the generated rules to show are empty`);
+      continue;
+    }
+
+    const tabs = [
+      { label: 'YARRRML', id: exampleID, cls: 'nohighlight', title, body: yarrrml },
+      { label: 'RML', id: `${exampleID}-rml`, cls: '', title: `${title} (RML)`, body: rml },
+    ];
+
+    replacements.push([block, renderTabs(example, tabs)]);
+    report.generated.push({ exampleID, warnings: [...new Set(core.warnings)] });
+  }
+
+  replacements.forEach(([block, replacement]) => {
+    html = html.replace(block, () => replacement);
+  });
+  fs.writeFileSync(SPEC, html);
+
+  report.generated.forEach(g => console.log(`${g.exampleID}${g.warnings.length ? '\n    ' + g.warnings.join('\n    ') : ''}`));
+  console.log(`\n${report.generated.length} examples generated; kept as they are: ${report.kept.join(', ') || 'none'}`);
+  if (report.failed.length) {
+    console.log(`\nNot converted (the tabs are kept):\n  ${report.failed.join('\n  ')}`);
+    process.exitCode = 1;
+  }
+}
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error);
+    process.exit(1);
+  });
+}

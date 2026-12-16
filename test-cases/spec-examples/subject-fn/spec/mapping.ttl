@@ -1,0 +1,13 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:functionExecution [
+      rml:function rml-fn:toUpperCaseURL ;
+      rml:input [
+        rml:parameter rml-fn:input ;
+        rml:inputValueMap [ rml:reference "url" ]
+      ]
+    ]
+  ] .

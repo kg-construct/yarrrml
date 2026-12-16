@@ -1,0 +1,12 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+@prefix rml: <http://w3id.org/rml/> .
+@prefix ex: <http://example.org/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [ rml:template "http://www.test.com/{id}" ] ;
+  rml:predicateObjectMap [
+    rml:predicate ex:name ;
+    rml:objectMap [ rml:reference "name" ]
+  ] .

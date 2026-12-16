@@ -1,0 +1,8 @@
+mappings:
+  person:
+    subjects:
+      - value: "http://example.org/$(id)"
+        targets:
+          access: data/dump.ttl.gz
+          serialization: turtle
+          compression: gzip

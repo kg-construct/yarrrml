@@ -1,0 +1,8 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/> .
+
+[] ex:value "3.14"^^xsd:double .
+
+[] ex:value "42"^^xsd:integer .
+
+[] ex:value "true"^^xsd:boolean .

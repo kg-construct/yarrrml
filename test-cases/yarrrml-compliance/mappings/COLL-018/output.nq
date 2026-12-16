@@ -1,0 +1,4 @@
+<http://example.org/1> <http://example.org/names> _:l0 .
+_:l0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Alt> .
+_:l0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1> "Alice" .
+_:l0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2> "Smith" .

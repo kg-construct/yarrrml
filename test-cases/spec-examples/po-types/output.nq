@@ -1,0 +1,5 @@
+<http://example.org/alice> <http://example.org/active> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.org/alice> <http://example.org/address> _:b0 .
+<http://example.org/alice> <http://example.org/page> "http://example.org/alice" .
+<http://example.org/alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+<http://example.org/alice> <http://xmlns.com/foaf/0.1/homepage> <http://example.org/alice> .

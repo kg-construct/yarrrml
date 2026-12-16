@@ -1,0 +1,3 @@
+<http://example.org/1> <http://xmlns.com/foaf/0.1/firstName> "Alice" _:b0 .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/firstName> "Bob" _:b0 .
+<http://example.org/3> <http://xmlns.com/foaf/0.1/firstName> "Carol" _:b1 .

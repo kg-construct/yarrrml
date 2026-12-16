@@ -1,0 +1,2 @@
+ex:persons a ex:Dataset ;
+  ex:title "Persons" .

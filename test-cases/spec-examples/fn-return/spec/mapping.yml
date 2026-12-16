@@ -1,0 +1,11 @@
+mappings:
+  person:
+    sources: [data/person.json~jsonpath, $]
+    subjects: http://example.org/$($.id)
+    predicateobjects:
+      - predicates: ex:domain
+        objects:
+          function: rml-fn:parseURL
+          return: rml-fn:domainOutput
+          parameters:
+            - [rml-fn:input, $($.homepage)]

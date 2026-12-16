@@ -1,0 +1,25 @@
+/* The syntax of YARRRML expressions: a copy of the EBNF in the section Grammar of index.html (#expression-grammar),
+   which npm test in grammar/validator checks. Change the specification, then this copy. PN_PREFIX is in turtle.ebnf. */
+
+[1]  expressionValue ::= expression
+[2]  termValue       ::= expression SUFFIX?
+[3]  accessValue     ::= expression SUFFIX?
+[4]  functionValue   ::= WS? functionName WS?
+[5]  authorValue     ::= WS? ( author | ABSOLUTE_IRI ) WS?
+
+[6]  expression      ::= PNAME_NS? TEXT? ( REFERENCE TEXT? )*
+[7]  functionName    ::= PNAME_NS LOCAL_NAME? | LOCAL_NAME | ABSOLUTE_IRI
+[8]  author          ::= ( NAME_PART ( WS NAME_PART )* ( WS? '<' EMAIL '>' )? ( WS? '(' WEBSITE ')' )? )
+                         - ( CHAR* '$(' CHAR* )
+
+[9]  REFERENCE       ::= '$(' ( [^()#x5C] | #x5C CHAR )* ')'
+[10] TEXT            ::= CHAR+ - ( CHAR* '$(' CHAR* )
+[11] PNAME_NS        ::= PN_PREFIX ':'
+[12] SUFFIX          ::= '~' [A-Za-z0-9_#x2D]+
+[13] LOCAL_NAME      ::= [A-Za-z0-9_] [A-Za-z0-9_.#x2D]*
+[14] ABSOLUTE_IRI    ::= [A-Za-z] [A-Za-z0-9+.#x2D]* '://' [^()<>",=#x5C#x20#x9#xD#xA]*
+[15] NAME_PART       ::= [^()<>#x20#x9#xD#xA]+
+[16] EMAIL           ::= [^()<>"#x20#x9#xD#xA]+
+[17] WEBSITE         ::= [^()<>"#x20#x9#xD#xA]+
+[18] WS              ::= [#x20#x9#xD#xA]+
+[19] CHAR            ::= [#x0-#x10FFFF]

@@ -1,0 +1,10 @@
+mappings:
+  person:
+    predicateobjects:
+      - predicates: foaf:firstName
+        objects: $(firstname)
+        condition:
+          function: notEquals
+          parameters:
+            - [param, $(firstname)]
+            - [compared, unknown]

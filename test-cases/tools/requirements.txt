@@ -1,0 +1,4 @@
+rdflib==7.1.1
+beautifulsoup4==4.12.3
+pyyaml==6.0.2
+ruamel.yaml==0.18.6

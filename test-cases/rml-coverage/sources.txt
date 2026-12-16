@@ -1,0 +1,6 @@
+kg-construct/rml-core 304871a73f1f578f9489b350d8ee8af50c39dcb2
+kg-construct/rml-io dee0087c4f80451a4b5c25296140753a7133a439
+kg-construct/rml-io-registry 2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de
+kg-construct/rml-cc 3490d9010c2e047951cc5e1ca305b895fe7ca5bc
+kg-construct/rml-fnml 40e8f84a34a1bec72ea82aa6747d4b0837116ed6
+kg-construct/rml-lv 1c5ee809f30e855af95e4fc3326c3aff271df397

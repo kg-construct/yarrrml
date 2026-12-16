@@ -1,0 +1,11 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+_:b0 {
+  <http://example.org/1> foaf:firstName "Alice" .
+
+  <http://example.org/2> foaf:firstName "Bob" .
+}
+
+_:b1 {
+  <http://example.org/3> foaf:firstName "Carol" .
+}

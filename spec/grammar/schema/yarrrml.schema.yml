@@ -1,0 +1,737 @@
+# The structure of a YARRRML document, as a JSON Schema (2020-12) over what a YAML 1.2 parser reads (core schema).
+#
+# - Every YAML mapping is closed: a key that neither the specification nor an extension of it defines does not conform.
+# - A key and its short keys (subjects, subject, s) are one pattern property, and a YAML mapping has at most one of them
+#   (the definitions one-of-…).
+# - The strings that are expressions are marked with a format, which the validator checks with the expression grammar:
+#     yarrrml-expression  an expression                                   (start rule expressionValue)
+#     yarrrml-term        an expression with a suffix such as ~iri         (start rule termValue)
+#     yarrrml-access      an access with ~referenceFormulation or ~type    (start rule accessValue)
+#     yarrrml-function    the value of the key function                    (start rule functionValue)
+#     yarrrml-author      an author in the short form, or a WebID          (start rule authorValue)
+# - What a schema cannot check, such as a name that is not defined in the document, is left to the processor
+#   (see "Conformance and errors" in the specification).
+#
+# Not yet covered: the keys of the extensions in other specifications (HTTP request access, dynamic targets, IncRML).
+
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://w3id.org/yarrrml/schema
+title: YARRRML document
+type: object
+properties:
+  base: { $ref: '#/$defs/absoluteIri' }
+  ruleBase: { $ref: '#/$defs/absoluteIri' }
+  prefixes: { $ref: '#/$defs/prefixes' }
+patternProperties:
+  ^(sources|source)$: { $ref: '#/$defs/sourceDefinitions' }
+  ^(targets|target|t)$: { $ref: '#/$defs/targetDefinitions' }
+  ^(mappings|mapping|m)$: { $ref: '#/$defs/mappingDefinitions' }
+  ^(authors|author|a)$: { $ref: '#/$defs/authors' }
+additionalProperties: false
+allOf:
+  - $ref: '#/$defs/one-of-sources'
+  - $ref: '#/$defs/one-of-targets'
+  - $ref: '#/$defs/one-of-mappings'
+  - $ref: '#/$defs/one-of-authors'
+
+$defs:
+
+  # ================================================================ scalars
+
+  absoluteIri:
+    description: An absolute IRI (RFC 3987).
+    type: string
+    format: iri
+
+  expression:
+    description: An expression (a scalar that YAML reads as a number or a boolean is a literal).
+    anyOf:
+      - { type: string, format: yarrrml-expression }
+      - { type: [number, boolean] }
+
+  name:
+    description: The name of a source, a target, a view, or a mapping.
+    type: string
+
+  fieldName:
+    description: The name of a field, which MUST be alphanumeric.
+    type: string
+    pattern: ^[A-Za-z0-9]+$
+
+  fieldNames:
+    anyOf:
+      - type: string
+      - { type: array, items: { type: string }, minItems: 1 }
+
+  compression:
+    enum: [gzip, zip, targz, tarxz]
+
+  encoding:
+    enum: [utf-8, utf-16]
+
+  root:
+    enum: [mapping, cwd]
+
+  # ================================================================ prefixes
+
+  prefixes:
+    description: The custom prefixes; a name follows PN_PREFIX of Turtle and is not empty.
+    type: [object, 'null']
+    propertyNames:
+      pattern: '^\p{L}([\p{L}\p{N}_\-.·̀-ͯ‿⁀]*[\p{L}\p{N}_\-·̀-ͯ‿⁀])?$'
+    additionalProperties:
+      type: string
+      format: iri-reference
+
+  # ================================================================ data sources
+
+  sourceDefinitions:
+    type: [object, 'null']
+    additionalProperties: { $ref: '#/$defs/rootSource' }
+
+  rootSource:
+    description: A source or a view under the key sources at the root of the document.
+    anyOf:
+      - { type: string, format: yarrrml-access }
+      - $ref: '#/$defs/sourceShortcut'
+      - type: object
+        if: { required: [viewOn] }
+        then: { $ref: '#/$defs/view' }
+        else: { $ref: '#/$defs/sourceDescription' }
+
+  sourceShortcut:
+    description: '[access~referenceFormulation, iterator]'
+    type: array
+    prefixItems:
+      - { type: string, format: yarrrml-access }
+      - { type: string }
+    items: false
+    minItems: 1
+
+  sourceDescription:
+    type: object
+    properties:
+      type: { type: string }
+      access:
+        anyOf:
+          - type: string
+          - { type: array, items: { type: string }, minItems: 1 }
+      credentials:
+        type: object
+        properties:
+          username: { type: string }
+          password: { type: string }
+        additionalProperties: false
+      referenceFormulation:
+        enum: [csv, jsonpath, xpath, sql2008query, sql2008table, css3, sparqlcsv]
+      iterator: { type: string }
+      delimiter: { type: string }
+      encoding: { $ref: '#/$defs/encoding' }
+      compression: { $ref: '#/$defs/compression' }
+      root: { $ref: '#/$defs/root' }
+      namespaces:
+        description: The XML namespaces of an XPath source, by prefix.
+        type: object
+        additionalProperties: { type: string }
+      # extension: Web of Things
+      contentType: { type: string }
+      operationType: { enum: [read, write] }
+      security:
+        anyOf:
+          - const: none
+          - $ref: '#/$defs/securityScheme'
+          - { type: array, items: { $ref: '#/$defs/securityScheme' } }
+    patternProperties:
+      ^(nullValues|nullValue)$:
+        description: A YAML null adds no null value (a processor warns that NULL needs quotes).
+        anyOf:
+          - type: [string, number, boolean, 'null']
+          - { type: array, items: { type: [string, number, boolean, 'null'] } }
+    additionalProperties: false
+    required: [access]
+    allOf:
+      - $ref: '#/$defs/one-of-nullValues'
+
+  securityScheme:
+    type: object
+    properties:
+      type: { enum: [apikey, none] }
+      in: { type: string }
+      name: { type: string }
+    patternProperties:
+      ^(value|v)$: { type: string }
+    additionalProperties: false
+    required: [type]
+    allOf:
+      - $ref: '#/$defs/one-of-value'
+
+  mappingSources:
+    description: The sources of a mapping. A string without ~ is the name of a source.
+    anyOf:
+      - { type: string, format: yarrrml-access }
+      - $ref: '#/$defs/sourceDescription'
+      - type: array
+        items:
+          anyOf:
+            - { type: string, format: yarrrml-access }
+            - $ref: '#/$defs/sourceDescription'
+            - $ref: '#/$defs/sourceShortcut'
+
+  # ---------------------------------------------------------------- views
+
+  view:
+    type: object
+    properties:
+      viewOn:
+        anyOf:
+          - { type: string, format: yarrrml-access }
+          - $ref: '#/$defs/sourceShortcut'
+          - allOf:
+              - $ref: '#/$defs/sourceDescription'
+              - properties: { access: { not: { type: array } } }
+      fields: { $ref: '#/$defs/fields' }
+      leftJoin: { $ref: '#/$defs/joins' }
+      innerJoin: { $ref: '#/$defs/joins' }
+      annotations: { $ref: '#/$defs/annotations' }
+    additionalProperties: false
+    required: [viewOn, fields]
+
+  fields:
+    type: object
+    propertyNames: { $ref: '#/$defs/fieldName' }
+    additionalProperties: { $ref: '#/$defs/field' }
+    minProperties: 1
+
+  field:
+    description: 'A field: its value, or a YAML mapping with a value (or a function), or an iterator, and nested fields.'
+    anyOf:
+      - $ref: '#/$defs/expression'
+      - type: object
+        properties:
+          iterator: { type: string }
+          referenceFormulation: { $ref: '#/$defs/sourceDescription/properties/referenceFormulation' }
+          fields: { $ref: '#/$defs/fields' }
+          return: { type: string }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+        additionalProperties: false
+        anyOf:
+          - $ref: '#/$defs/has-value'
+          - $ref: '#/$defs/has-function'
+          - required: [fields]
+        allOf:
+          - $ref: '#/$defs/one-of-value'
+          - $ref: '#/$defs/one-of-function'
+          - $ref: '#/$defs/one-of-parameters'
+
+  joins:
+    type: array
+    items: { $ref: '#/$defs/join' }
+
+  join:
+    type: object
+    properties:
+      parent: { $ref: '#/$defs/name' }
+      fields:
+        type: object
+        propertyNames: { $ref: '#/$defs/fieldName' }
+        additionalProperties: { $ref: '#/$defs/joinField' }
+        minProperties: 1
+    patternProperties:
+      ^(conditions|condition|c)$:
+        anyOf:
+          - $ref: '#/$defs/expressionPair'
+          - { type: array, items: { $ref: '#/$defs/expressionPair' }, minItems: 1 }
+    additionalProperties: false
+    required: [parent, fields]
+    allOf:
+      - $ref: '#/$defs/has-conditions'
+      - $ref: '#/$defs/one-of-conditions'
+
+  joinField:
+    description: 'A field of a join: a value (or a function), without nested fields.'
+    anyOf:
+      - $ref: '#/$defs/expression'
+      - type: object
+        properties:
+          return: { type: string }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+        additionalProperties: false
+        anyOf:
+          - $ref: '#/$defs/has-value'
+          - $ref: '#/$defs/has-function'
+        allOf:
+          - $ref: '#/$defs/one-of-value'
+          - $ref: '#/$defs/one-of-function'
+          - $ref: '#/$defs/one-of-parameters'
+
+  annotations:
+    type: array
+    items: { $ref: '#/$defs/annotation' }
+    contains: { type: object, required: [primaryKey] }
+    minContains: 0
+    maxContains: 1
+
+  annotation:
+    description: Exactly one annotation key; inclusion and foreignKey also have a target view and target fields.
+    type: object
+    properties:
+      iriSafe: { $ref: '#/$defs/fieldNames' }
+      notNull: { $ref: '#/$defs/fieldNames' }
+      unique: { $ref: '#/$defs/fieldNames' }
+      primaryKey: { $ref: '#/$defs/fieldNames' }
+      inclusion: { $ref: '#/$defs/fieldNames' }
+      foreignKey: { $ref: '#/$defs/fieldNames' }
+      targetView: { $ref: '#/$defs/name' }
+      targetFields: { $ref: '#/$defs/fieldNames' }
+    additionalProperties: false
+    oneOf:
+      - required: [iriSafe]
+      - required: [notNull]
+      - required: [unique]
+      - required: [primaryKey]
+      - required: [inclusion]
+      - required: [foreignKey]
+    dependentRequired:
+      inclusion: [targetView, targetFields]
+      foreignKey: [targetView, targetFields]
+    dependentSchemas:
+      targetView: { anyOf: [{ required: [inclusion] }, { required: [foreignKey] }] }
+      targetFields: { anyOf: [{ required: [inclusion] }, { required: [foreignKey] }] }
+
+  # ================================================================ targets
+
+  targetDefinitions:
+    type: [object, 'null']
+    additionalProperties:
+      anyOf:
+        - { type: string, format: yarrrml-access }
+        - $ref: '#/$defs/targetShortcut'
+        - $ref: '#/$defs/targetDescription'
+
+  targetShortcut:
+    description: '[access~type, serialization, compression]'
+    type: array
+    prefixItems:
+      - { type: string, format: yarrrml-access }
+      - $ref: '#/$defs/serialization'
+      - $ref: '#/$defs/compression'
+    items: false
+    minItems: 1
+
+  targetDescription:
+    type: object
+    properties:
+      type: { enum: [localfile, sparql, sd] }
+      access: { type: string }
+      serialization: { $ref: '#/$defs/serialization' }
+      compression: { $ref: '#/$defs/compression' }
+      encoding: { $ref: '#/$defs/encoding' }
+      mode: { enum: [write, append, read, readwrite, writeread, appendread] }
+      root: { $ref: '#/$defs/root' }
+    additionalProperties: false
+    required: [access]
+
+  serialization:
+    enum: [nquads, jsonld, n3, ntriples, ldpatch, microdata, owlxml, owlfunctional, owlmanchester, powder, powder-s,
+           prov-n, prov-xml, rdfa, rdfjson, rdfxml, rifxml, sparqlxml, sparqljson, sparqlcsv, sparqltsv, turtle, trig]
+
+  termTargets:
+    description: The targets of a term. A string is the name of a target.
+    anyOf:
+      - $ref: '#/$defs/name'
+      - $ref: '#/$defs/targetDescription'
+      - type: array
+        items:
+          anyOf:
+            - $ref: '#/$defs/name'
+            - $ref: '#/$defs/targetDescription'
+            - $ref: '#/$defs/targetShortcut'
+
+  # ================================================================ mappings
+
+  mappingDefinitions:
+    type: [object, 'null']
+    additionalProperties: { $ref: '#/$defs/mapping' }
+
+  mapping:
+    type: object
+    properties:
+      base: { $ref: '#/$defs/absoluteIri' }
+    patternProperties:
+      ^(sources|source)$: { $ref: '#/$defs/mappingSources' }
+      ^(subjects|subject|s)$: { $ref: '#/$defs/subjects' }
+      ^(predicateobjects|predicateobject|po)$:
+        type: array
+        items: { $ref: '#/$defs/predicateObject' }
+      ^(graphs|graph|g)$: { $ref: '#/$defs/graphs' }
+      ^(conditions|condition|c)$: { $ref: '#/$defs/conditions' }
+    additionalProperties: false
+    allOf:
+      - $ref: '#/$defs/one-of-sources'
+      - $ref: '#/$defs/one-of-subjects'
+      - $ref: '#/$defs/one-of-predicateobjects'
+      - $ref: '#/$defs/one-of-graphs'
+      - $ref: '#/$defs/one-of-conditions'
+
+  # ---------------------------------------------------------------- terms
+  # Which keys a term map has depends on its position.
+
+  value:
+    description: The value of a term map or a field, an expression or a function.
+    anyOf:
+      - $ref: '#/$defs/expression'
+      - $ref: '#/$defs/function'
+
+  subjects:
+    anyOf:
+      - type: 'null'
+      - $ref: '#/$defs/subject'
+      - { type: array, items: { $ref: '#/$defs/subject' } }
+
+  subject:
+    anyOf:
+      - { type: string, format: yarrrml-term }
+      - type: object
+        properties:
+          type: { $ref: '#/$defs/iriOrBlankTermType' }
+          return: { type: string }
+          gather: { $ref: '#/$defs/objects' }
+          gatherAs: { $ref: '#/$defs/gatherAs' }
+          strategy: { $ref: '#/$defs/strategy' }
+          empty: { type: boolean }
+          list: { $ref: '#/$defs/objects' }
+          bag: { $ref: '#/$defs/objects' }
+          seq: { $ref: '#/$defs/objects' }
+          alt: { $ref: '#/$defs/objects' }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+          ^(targets|target|t)$: { $ref: '#/$defs/termTargets' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/term-map'
+
+  predicates:
+    anyOf:
+      - $ref: '#/$defs/predicate'
+      - { type: array, items: { $ref: '#/$defs/predicate' }, minItems: 1 }
+
+  predicate:
+    anyOf:
+      - { type: string, format: yarrrml-term }
+      - type: object
+        properties:
+          type: { $ref: '#/$defs/iriTermType' }
+          return: { type: string }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+          ^(targets|target|t)$: { $ref: '#/$defs/termTargets' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/term-map'
+
+  objects:
+    description: One object, or a YAML sequence of objects; in the YAML sequence an object can be [value, datatype or language~lang].
+    anyOf:
+      - $ref: '#/$defs/object'
+      - type: array
+        items:
+          anyOf:
+            - $ref: '#/$defs/object'
+            - type: array
+              prefixItems:
+                - $ref: '#/$defs/object'
+                - { type: string, format: yarrrml-term }
+              items: false
+              minItems: 2
+
+  object:
+    anyOf:
+      - { type: string, format: yarrrml-term }
+      - { type: [number, boolean] }
+      - $ref: '#/$defs/objectMap'
+
+  objectMap:
+    description: An object as a YAML mapping. Its conditions are join conditions when it refers to other mappings (mapping).
+    type: object
+    properties:
+      type: { $ref: '#/$defs/termType' }
+      return: { type: string }
+      datatype: { $ref: '#/$defs/datatypeOrLanguage' }
+      language: { $ref: '#/$defs/datatypeOrLanguage' }
+      mapping:
+        anyOf:
+          - $ref: '#/$defs/name'
+          - { type: array, items: { $ref: '#/$defs/name' }, minItems: 1 }
+      gather: { $ref: '#/$defs/objects' }
+      gatherAs: { $ref: '#/$defs/gatherAs' }
+      strategy: { $ref: '#/$defs/strategy' }
+      empty: { type: boolean }
+      list: { $ref: '#/$defs/objects' }
+      bag: { $ref: '#/$defs/objects' }
+      seq: { $ref: '#/$defs/objects' }
+      alt: { $ref: '#/$defs/objects' }
+    patternProperties:
+      ^(value|v)$: { $ref: '#/$defs/value' }
+      ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+      ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+      ^(targets|target|t)$: { $ref: '#/$defs/termTargets' }
+      ^(conditions|condition|c)$: true
+    additionalProperties: false
+    allOf:
+      - $ref: '#/$defs/term-map'
+      - $ref: '#/$defs/one-of-conditions'
+    if: { required: [mapping] }
+    then:
+      patternProperties:
+        ^(conditions|condition|c)$: { $ref: '#/$defs/joinConditions' }
+    else:
+      patternProperties:
+        ^(conditions|condition|c)$: { $ref: '#/$defs/conditions' }
+
+  datatypeOrLanguage:
+    anyOf:
+      - { type: string, format: yarrrml-expression }
+      - type: object
+        properties:
+          return: { type: string }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+          ^(targets|target|t)$: { $ref: '#/$defs/termTargets' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/term-map'
+
+  graphs:
+    anyOf:
+      - $ref: '#/$defs/graph'
+      - { type: array, items: { $ref: '#/$defs/graph' } }
+
+  graph:
+    description: A graph; null is a new blank node for every record, and defaultGraph is the default graph.
+    anyOf:
+      - type: 'null'
+      - { type: string, format: yarrrml-term }
+      - type: object
+        properties:
+          type: { $ref: '#/$defs/iriOrBlankTermType' }
+          return: { type: string }
+        patternProperties:
+          ^(value|v)$: { $ref: '#/$defs/value' }
+          ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+          ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+          ^(targets|target|t)$: { $ref: '#/$defs/termTargets' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/term-map'
+
+  gatherAs:
+    enum: [list, bag, seq, alt]
+
+  strategy:
+    enum: [append, cartesianProduct]
+
+  term-map:
+    description: A term map has a value or a function, not both, and a key at most once.
+    not: { type: object, allOf: [{ $ref: '#/$defs/has-value' }, { $ref: '#/$defs/has-function' }] }
+    allOf:
+      - $ref: '#/$defs/one-of-value'
+      - $ref: '#/$defs/one-of-function'
+      - $ref: '#/$defs/one-of-parameters'
+      - $ref: '#/$defs/one-of-targets'
+
+  # ---------------------------------------------------------------- predicates and objects
+
+  predicateObject:
+    anyOf:
+      - description: '[predicates, objects, datatype or language~lang]'
+        type: array
+        prefixItems:
+          - $ref: '#/$defs/predicates'
+          - $ref: '#/$defs/objects'
+          - { type: string, format: yarrrml-term }
+        items: false
+        minItems: 2
+      - type: object
+        patternProperties:
+          ^(predicates|predicate|p)$: { $ref: '#/$defs/predicates' }
+          ^(inversepredicates|inversepredicate|i)$: { $ref: '#/$defs/predicates' }
+          ^(objects|object|o)$: { $ref: '#/$defs/objects' }
+          ^(graphs|graph|g)$: { $ref: '#/$defs/graphs' }
+          ^(conditions|condition|c)$: { $ref: '#/$defs/conditions' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/has-objects'
+          - anyOf: [{ $ref: '#/$defs/has-predicates' }, { $ref: '#/$defs/has-inversepredicates' }]
+          - $ref: '#/$defs/one-of-predicates'
+          - $ref: '#/$defs/one-of-inversepredicates'
+          - $ref: '#/$defs/one-of-objects'
+          - $ref: '#/$defs/one-of-graphs'
+          - $ref: '#/$defs/one-of-conditions'
+
+  # ================================================================ functions
+
+  function:
+    description: A function as a YAML mapping.
+    type: object
+    properties:
+      return: { type: string }
+    patternProperties:
+      ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+      ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+    additionalProperties: false
+    allOf:
+      - $ref: '#/$defs/has-function'
+      - $ref: '#/$defs/one-of-function'
+      - $ref: '#/$defs/one-of-parameters'
+
+  functionReference:
+    description: A function IRI, a function on one line, or [function IRI, return IRI].
+    anyOf:
+      - { type: string, format: yarrrml-function }
+      - type: array
+        prefixItems:
+          - { type: string, format: yarrrml-function }
+          - { type: string }
+        items: false
+        minItems: 2
+
+  parameters:
+    type: array
+    items: { $ref: '#/$defs/parameter' }
+
+  parameter:
+    anyOf:
+      - description: '[parameter, value]'
+        type: array
+        prefixItems:
+          - { type: string }
+          - $ref: '#/$defs/object'
+        items: false
+        minItems: 2
+      - type: object
+        patternProperties:
+          ^(parameter|pm)$: { type: string }
+          ^(value|v)$: { $ref: '#/$defs/object' }
+        additionalProperties: false
+        allOf:
+          - $ref: '#/$defs/has-parameter'
+          - $ref: '#/$defs/has-value'
+          - $ref: '#/$defs/one-of-parameter'
+          - $ref: '#/$defs/one-of-value'
+
+  # ================================================================ conditions
+
+  conditions:
+    description: One condition, or a YAML sequence of conditions, which all have to hold.
+    anyOf:
+      - $ref: '#/$defs/condition'
+      - { type: array, items: { $ref: '#/$defs/condition' }, minItems: 1 }
+
+  condition:
+    description: A function that returns a boolean; with only parameters, the function equal, whose shortcut is [expression, expression].
+    anyOf:
+      - $ref: '#/$defs/expressionPair'
+      - $ref: '#/$defs/conditionFunction'
+
+  conditionFunction:
+    type: object
+    properties:
+      return: { type: string }
+    patternProperties:
+      ^(function|fn|f)$: { $ref: '#/$defs/functionReference' }
+      ^(parameters|pms)$: { $ref: '#/$defs/parameters' }
+    additionalProperties: false
+    anyOf:
+      - $ref: '#/$defs/has-function'
+      - $ref: '#/$defs/has-parameters'
+    allOf:
+      - $ref: '#/$defs/one-of-function'
+      - $ref: '#/$defs/one-of-parameters'
+
+  joinConditions:
+    description: The conditions of an object that refers to other mappings.
+    anyOf:
+      - $ref: '#/$defs/joinCondition'
+      - { type: array, items: { $ref: '#/$defs/joinCondition' }, minItems: 1 }
+
+  joinCondition:
+    description: '[child expression, parent expression].'
+    $ref: '#/$defs/expressionPair'
+
+  expressionPair:
+    type: array
+    prefixItems:
+      - { type: string, format: yarrrml-expression }
+      - { type: string, format: yarrrml-expression }
+    items: false
+    minItems: 2
+
+  # ================================================================ authors (extension)
+
+  authors:
+    anyOf:
+      - $ref: '#/$defs/author'
+      - { type: array, items: { $ref: '#/$defs/author' } }
+
+  author:
+    anyOf:
+      - { type: string, format: yarrrml-author }
+      - type: object
+        properties:
+          name: { type: string }
+          email: { type: string }
+          website: { type: string, format: iri }
+        additionalProperties: false
+        minProperties: 1
+
+  # ================================================================ term types
+
+  iriTermType:
+    description: The IRI term types of RML (iri, and unsafeiri, uri, unsafeuri).
+    enum: [iri, unsafeiri, uri, unsafeuri]
+  iriOrBlankTermType:
+    anyOf: [{ $ref: '#/$defs/iriTermType' }, { const: blank }]
+  termType:
+    anyOf: [{ $ref: '#/$defs/iriTermType' }, { enum: [blank, literal] }]
+
+  # ================================================================ keys and their short keys
+  # has-…: the YAML mapping has the key or one of its short keys.
+  # one-of-…: the YAML mapping has at most one of the key and its short keys (a value that is not a YAML mapping is not concerned).
+
+  has-value: { anyOf: [{ required: [value] }, { required: [v] }] }
+  has-function: { anyOf: [{ required: [function] }, { required: [fn] }, { required: [f] }] }
+  has-parameters: { anyOf: [{ required: [parameters] }, { required: [pms] }] }
+  has-parameter: { anyOf: [{ required: [parameter] }, { required: [pm] }] }
+  has-conditions: { anyOf: [{ required: [conditions] }, { required: [condition] }, { required: [c] }] }
+  has-objects: { anyOf: [{ required: [objects] }, { required: [object] }, { required: [o] }] }
+  has-predicates: { anyOf: [{ required: [predicates] }, { required: [predicate] }, { required: [p] }] }
+  has-inversepredicates: { anyOf: [{ required: [inversepredicates] }, { required: [inversepredicate] }, { required: [i] }] }
+
+  one-of-mappings: { not: { type: object, anyOf: [{ required: [mappings, mapping] }, { required: [mappings, m] }, { required: [mapping, m] }] } }
+  one-of-sources: { not: { type: object, required: [sources, source] } }
+  one-of-targets: { not: { type: object, anyOf: [{ required: [targets, target] }, { required: [targets, t] }, { required: [target, t] }] } }
+  one-of-authors: { not: { type: object, anyOf: [{ required: [authors, author] }, { required: [authors, a] }, { required: [author, a] }] } }
+  one-of-subjects: { not: { type: object, anyOf: [{ required: [subjects, subject] }, { required: [subjects, s] }, { required: [subject, s] }] } }
+  one-of-predicateobjects: { not: { type: object, anyOf: [{ required: [predicateobjects, predicateobject] }, { required: [predicateobjects, po] }, { required: [predicateobject, po] }] } }
+  one-of-predicates: { not: { type: object, anyOf: [{ required: [predicates, predicate] }, { required: [predicates, p] }, { required: [predicate, p] }] } }
+  one-of-inversepredicates: { not: { type: object, anyOf: [{ required: [inversepredicates, inversepredicate] }, { required: [inversepredicates, i] }, { required: [inversepredicate, i] }] } }
+  one-of-objects: { not: { type: object, anyOf: [{ required: [objects, object] }, { required: [objects, o] }, { required: [object, o] }] } }
+  one-of-graphs: { not: { type: object, anyOf: [{ required: [graphs, graph] }, { required: [graphs, g] }, { required: [graph, g] }] } }
+  one-of-conditions: { not: { type: object, anyOf: [{ required: [conditions, condition] }, { required: [conditions, c] }, { required: [condition, c] }] } }
+  one-of-function: { not: { type: object, anyOf: [{ required: [function, fn] }, { required: [function, f] }, { required: [fn, f] }] } }
+  one-of-parameters: { not: { type: object, required: [parameters, pms] } }
+  one-of-parameter: { not: { type: object, required: [parameter, pm] } }
+  one-of-value: { not: { type: object, required: [value, v] } }
+  one-of-nullValues: { not: { type: object, required: [nullValues, nullValue] } }

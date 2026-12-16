@@ -1,19 +1,34 @@
-# YARRRML specification
+# YARRRML
 
-The specification of YARRRML,
-a human readable text-based representation for declarative generation rules.
+YARRRML is a human readable text-based representation for declarative generation rules.
 
-This is a fork of the spec currently published at https://rml.io/yarrrml/spec/,
-to keep in line with the latest updates of the KG-construct CG.
-The spec published at https://rml.io/yarrrml/spec/ remains the canonical version for the time being.
+- Specification: http://w3id.org/rml/yarrrml/spec
+- Test-cases: [test-cases](./test-cases)
 
-## Quickstart
+## Specification
 
-- edit `dev.html`
-- Make sure all your local assets are in the `resources` folder, and the links in your `dev.html` file are relative (important because the publishing script creates multiple nested paths)
-- save as snapshot to `index.html` [using the respec functionality](https://respec.org/docs/#using-browser)
-- run `npm install` to install package dependencies
-- run `node publish.js index.html` to get the index.html + archived version in the `dist` folder
-- copy the folder `./resources` into your `dist` folder.
+The specification webpage is generated from directory [/spec](spec).
 
-The `dist` folder contents should mimic the contents on `https://w3id.org/yarrrml/spec`
+It is accessible using URL https://w3id.org/rml/yarrrml/spec.
+
+#### Edition quickstart
+
+- cd to [/spec](spec)
+- Edit index.html
+- Make sure all your local assets are in the `resources` folder, and the links in your `index.html` file are relative (important because the publishing script creates multiple nested paths)
+- Run a HTTP server in this directory: `python3 -m http.server`
+- Open `index.html` with a browser as http://localhost:8000/index.html
+- Save as snapshot to `rendered.html` [using the respec functionality](https://respec.org/docs/#using-browser) (button ReSpec/Export/HTML) and copy it to this same folder
+
+URL https://w3id.org/rml/yarrrml/spec must redirect to the `/spec/docs`(docs) folder.
+
+
+## License
+
+YARRRML (c) by W3C Community Group on Knowledge Graph Construction
+
+YARRRML is licensed under a
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+You should have received a copy of the license along with this
+work.  If not, see <https://creativecommons.org/licenses/by/4.0/>.

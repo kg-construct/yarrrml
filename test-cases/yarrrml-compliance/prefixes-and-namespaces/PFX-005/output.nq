@@ -1,0 +1,2 @@
+<http://example.org/1> <http://example.org/my-vocab/p> "x" .
+<http://example.org/1> <http://example.org/v2.core/p> "x" .

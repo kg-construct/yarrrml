@@ -1,0 +1,7 @@
+mappings:
+  work:
+    subjects: http://example.org/work/$(id)
+    predicateobjects:
+      - predicates: ex:createdBy
+        inversepredicates: ex:created
+        objects: $(foafprofile)~iri

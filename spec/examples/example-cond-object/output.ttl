@@ -1,0 +1,3 @@
+[] foaf:name "Alice", "Ally" .
+
+[] foaf:name "Bob" .

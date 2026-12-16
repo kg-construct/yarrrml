@@ -1,0 +1,6 @@
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "Alice" <http://example.org/g> .
+<http://example.org/1> <http://xmlns.com/foaf/0.1/name> "Alice" _:b0 .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/name> "Bob" <http://example.org/g> .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/name> "Bob" _:b1 .
+<http://example.org/3> <http://xmlns.com/foaf/0.1/name> "Carol" <http://example.org/g> .
+<http://example.org/3> <http://xmlns.com/foaf/0.1/name> "Carol" _:b2 .

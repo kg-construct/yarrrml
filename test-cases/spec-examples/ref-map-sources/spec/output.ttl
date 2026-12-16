@@ -1,0 +1,5 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+<http://example.org/person/1> foaf:worksFor <http://example.org/project/p1> .
+
+<http://example.org/person/2> foaf:worksFor <http://example.org/project/p2> .

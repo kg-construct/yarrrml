@@ -1,0 +1,226 @@
+# What a spec example needs to become a test case, beyond the automatic completion of tools/spec_example_cases.py
+# (the prefix ex, the implied source data/person.csv, the mapping of a document without mappings).
+#
+# Per example (the name of its folder in spec-examples/):
+#   yarrrml: the completed YARRRML document (replaces the automatic completion; mark what is added with "# Not in the spec")
+#   rml:     Turtle added to the spec's RML: the rules of what yarrrml adds (prefix rml and rdf are declared)
+#   data:    input files {path: content}, for an example for which the spec gives no input
+#   utf16:   the paths of data that are written in UTF-16
+#   implied_source: false for an example about a mapping without a source (it gets no data/person.csv)
+#   burp:    why BURP cannot give or check the output (without an Output tab in the spec, the example has no output.nq)
+#   notes:   notes for the README: what was added and why
+#   fix:     [old, new, why] replacements of a mistake in the spec's YARRRML and RML, for the test case only (spec/ keeps the spec's tabs)
+
+# ---------------------------------------------------------------- documents that the spec shows in part
+
+mappings:
+  yarrrml: |
+    mappings:
+      person:
+        # Not in the spec: the keys that the example writes as `...`.
+        sources: data/person.csv~csv
+        subjects: http://example.org/person/$(id)
+      project:
+        # Not in the spec: the keys that the example writes as `...`.
+        sources: data/project.csv~csv
+        subjects: http://example.org/project/$(id)
+  rml: |
+    <#person> rml:logicalSource [
+        rml:source [ a rml:FilePath ; rml:path "data/person.csv" ; rml:root rml:MappingDirectory ] ;
+        rml:referenceFormulation rml:CSV ] ;
+      rml:subjectMap [ rml:template "http://example.org/person/{id}" ] .
+    <#project> rml:logicalSource [
+        rml:source [ a rml:FilePath ; rml:path "data/project.csv" ; rml:root rml:MappingDirectory ] ;
+        rml:referenceFormulation rml:CSV ] ;
+      rml:subjectMap [ rml:template "http://example.org/project/{id}" ] .
+  data:
+    data/person.csv: "id\n1\n2\n"
+    data/project.csv: "id\np1\n"
+  notes:
+    - "Replaced the `...` of the mappings `person` and `project` by a source and subjects: the YARRRML of the spec only shows that a document has two mappings."
+    - "Added the inputs `data/person.csv` and `data/project.csv`: the spec gives no input for this example."
+
+logical-views-annotations:
+  yarrrml: |
+    sources:
+      people-view:
+        viewOn: [people.csv~csv]
+        fields:
+          name: $(name)
+          birthyear: $(birthyear)
+        annotations:
+          - primaryKey: [name, birthyear]
+          - iriSafe: [name, birthyear]
+      items-view:
+        viewOn: [items.csv~csv]
+        fields:
+          id: $(id)
+          owner: $(owner)
+          ownerBirthyear: $(ownerBirthyear)
+        annotations:
+          - unique: id
+          - notNull: [owner, ownerBirthyear]
+          - foreignKey: [owner, ownerBirthyear]
+            targetView: people-view
+            targetFields: [name, birthyear]
+
+    # Not in the spec: mappings that use the views.
+    mappings:
+      person:
+        sources: people-view
+        subjects: http://example.org/person/$(name)
+      item:
+        sources: items-view
+        subjects: http://example.org/item/$(id)
+  rml: |
+    <#person> a rml:TriplesMap ;
+      rml:logicalSource <#people-view> ;
+      rml:subjectMap [ rml:template "http://example.org/person/{name}" ] .
+    <#item> a rml:TriplesMap ;
+      rml:logicalSource <#items-view> ;
+      rml:subjectMap [ rml:template "http://example.org/item/{id}" ] .
+  data:
+    people.csv: "name,birthyear\nAlice,1990\nBob,1985\n"
+    items.csv: "id,owner,ownerBirthyear\n1,Alice,1990\n2,Bob,1985\n"
+  notes:
+    - "Added a mapping per view (`person` on `people-view`, `item` on `items-view`): the YARRRML of the spec has only the views. The spec's own tools use one mapping on both views with `$(id)`, which `people-view` does not have."
+    - "Added the inputs `people.csv` and `items.csv`: the spec gives no input for this example."
+    - "The YARRRML of the spec on its own gives a warning: a document without mappings."
+
+ds1:
+  yarrrml: |
+    sources:
+      person-source:
+        access: data/person.json
+        referenceFormulation: jsonpath
+        iterator: $
+
+    # Not in the spec: a mapping that uses the example.
+    mappings:
+      person:
+        sources: person-source
+        subjects: http://example.org/$($.id)
+  rml: |
+    <#person> a rml:TriplesMap ;
+      rml:logicalSource <#person-source> ;
+      rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .
+  data:
+    data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
+  notes:
+    - "Added a mapping `person` that uses the source of the example: the YARRRML of the spec has no mappings."
+    - "The YARRRML of the spec on its own gives a warning: a document without mappings."
+    - "Added the input `data/person.json`: the spec gives no input for this example."
+
+ds1-sc:
+  yarrrml: |
+    sources:
+      person-source: [data/person.json~jsonpath, $]
+
+    # Not in the spec: a mapping that uses the example.
+    mappings:
+      person:
+        sources: person-source
+        subjects: http://example.org/$($.id)
+  rml: |
+    <#person> a rml:TriplesMap ;
+      rml:logicalSource <#person-source> ;
+      rml:subjectMap [ rml:template "http://example.org/{$.id}" ] .
+  data:
+    data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
+  notes:
+    - "Added a mapping `person` that uses the source of the example: the YARRRML of the spec has no mappings."
+    - "The YARRRML of the spec on its own gives a warning: a document without mappings."
+    - "Added the input `data/person.json`: the spec gives no input for this example."
+
+namespaces:
+  data:
+    friends.xml: "<friends xmlns:ex=\"http://example.org/\">\n  <ex:Character><id>1</id></ex:Character>\n  <ex:Character><id>2</id></ex:Character>\n  <Character><id>3</id></Character>\n</friends>\n"
+  notes:
+    - "Added the input `friends.xml`: the spec gives no input for this example. The third `Character` is not in the namespace, so the iterator `//ex:Character` skips it."
+
+csv-keys:
+  data:
+    data/person.csv: "id;name\n1;Alice\n2;NULL\n"
+  utf16: [data/person.csv]
+  burp: "BURP downloads the relative csvw:url of a CSVW table"
+  notes:
+    - "Added the input `data/person.csv` (UTF-16, `;` as delimiter, a value `NULL`): the spec gives no input for this example."
+
+# ---------------------------------------------------------------- complete documents without input in the spec
+
+base-mapping:
+  data:
+    data/person.json: "{\"id\": \"alice\"}\n"
+    data/project.json: "{\"id\": \"p1\"}\n"
+  notes:
+    - "Added the inputs `data/person.json` and `data/project.json`: the spec gives no input for this example."
+
+ds: &person-json
+  data:
+    data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
+  notes:
+    - "Added the input `data/person.json`: the spec gives no input for this example."
+ds-sc: *person-json
+ds3: *person-json
+subject-blank: *person-json
+
+ds2: &person-json-2
+  data:
+    data/person.json: "{\"id\": \"1\", \"name\": \"Alice\"}\n"
+    data/person2.json: "{\"persons\": [{\"id\": \"2\", \"name\": \"Bob\"}, {\"id\": \"3\", \"name\": \"Carol\"}]}\n"
+  notes:
+    - "Added the inputs `data/person.json` and `data/person2.json`: the spec gives no input for this example."
+ds2-sc: *person-json-2
+ds4: *person-json-2
+ds5: *person-json-2
+
+mapping-without-source:
+  implied_source: false
+  burp: "BURP needs a logical source in every triples map (RML Core does not)"
+
+# ---------------------------------------------------------------- outputs that BURP cannot give or check
+
+# BURP implements the GREL functions, not the functions of RML-FNML (prefix rml-fn) that the examples use:
+# the spec writes the output of these examples by hand.
+subject-fn: &rml-fn-function
+  burp: "BURP does not implement the functions of RML-FNML (prefix rml-fn); the output of the spec is written by hand"
+fn: *rml-fn-function
+fn-sc: *rml-fn-function
+fn-datatype: *rml-fn-function
+fn-recursive: *rml-fn-function
+fn-return: *rml-fn-function
+fn-return-sc: *rml-fn-function
+
+cond: &condition
+  burp: "BURP does not implement rml:condition (RML-FNML) nor the functions of RML-FNML (prefix rml-fn)"
+cond2: *condition
+cond-several: *condition
+cond-object: *condition
+
+graphs-several:
+  burp: "RML Core shapes allow one graph map per subject map (see todo.csv)"
+
+logical-views:
+  burp: "BURP fails on these views (NullPointerException); the output of the spec is written by hand"
+
+db:
+  burp: "database: no database server runs where BURP checks the cases"
+
+wot:
+  burp: "Web API (Web of Things): BURP does not read it"
+
+# ---------------------------------------------------------------- examples without input
+
+author:
+  data:
+    data/person.csv: "id\n1\n2\n"
+  notes:
+    - "Added the input `data/person.csv`: the spec gives no input for this example."
+
+base-inverse:
+  data:
+    data/person.csv: "id,name,friend,colleague,projectID\n1,Alice,http://example.org/person/2,http://example.org/person/3,p1\n2,Bob,http://example.org/person/1,http://example.org/person/3,p2\n"
+    data/project.csv: "id\np1\n"
+    data/old-project.csv: "id\np2\n"
+  notes:
+    - "Added the inputs `data/person.csv`, `data/project.csv` and `data/old-project.csv`: the spec gives no input for this example."
