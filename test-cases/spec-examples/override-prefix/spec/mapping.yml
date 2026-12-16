@@ -1,0 +1,8 @@
+prefixes:
+  schema: http://example.org/myschema/
+
+mappings:
+  person:
+    subjects: http://example.org/person/$(id)
+    predicateobjects:
+      - [schema:name, $(name)]

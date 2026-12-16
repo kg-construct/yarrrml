@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.7.3">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+.dfn-panel .dfn-panel-lt{list-style:none;padding:0}
+.dfn-panel .dfn-panel-lt code{-webkit-user-select:all;user-select:all}
+.dfn-panel .dfn-panel-copy-btn{display:inline-flex;align-items:center;gap:.25em;padding:0;border:0;background:0 0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.dfn-panel .dfn-panel-copy-btn svg{display:block;box-sizing:content-box;height:.85em;width:auto;padding:0 .2em;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:.2em;fill:currentColor;opacity:0}
+.dfn-panel .dfn-panel-copy-btn:focus svg,.dfn-panel .dfn-panel-lt li:hover .dfn-panel-copy-btn svg{opacity:1}
+.dfn-panel .dfn-panel-copy-btn:hover svg{background:color-mix(in srgb,currentColor 15%,transparent)}
+.dfn-panel .dfn-panel-copy-btn:active svg{background:color-mix(in srgb,currentColor 30%,transparent);box-shadow:inset 0 1px 2px color-mix(in srgb,currentColor 50%,transparent)}
+.respec-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+</style>
+
+
+<title>YARRRML: Test Cases</title>
+
+
+
+<style>
+
+.nanotabs { text-align:left; width:100%; margin:1em 0 2em; }
+.nanotabs > ul { display:flow-root; margin:0; padding:0; }
+.nanotabs li { float:left; list-style:none; margin:0; }
+.nanotabs li a { display:block; padding:4px 6px; background:#DDD; color:#333; font:bold 11pt Verdana, sans-serif; text-decoration:none; border:0; }
+.nanotabs li a:hover { background:#EEE; color:#000; }
+.nanotabs li a.selected { background:#555; color:#FFF; }
+.nanotabs > div { clear:left; }
+.nanotabs > div:not(:first-of-type) { display:none; }
+.nanotabs > div > pre { margin-top:0; max-height:32em; overflow:auto; }
+.nanotabs .input-file { margin:.8em 0 .2em; }
+dl.case-meta { display:grid; grid-template-columns:max-content 1fr; gap:.1em 1em; margin:.4em 0; }
+dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
+.badge { display:inline-block; font-size:80%; padding:1px 6px; border-radius:3px; margin-right:.3em; }
+.badge.error { background:#fde2e1; color:#8a1f11; } .badge.warning { background:#fff3cd; color:#7a5d00; }
+.badge.checked { background:#dff3e3; color:#1e6b33; } .badge.unchecked { background:#eee; color:#555; }
+.file-note { font-style:italic; color:#555; }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (document.respec ? document.respec.ready : Promise.reject('no ReSpec')).then(function () {
+    return document.respec.toHTML();
+  }).then(function (out) {
+    var t = document.createElement('textarea');
+    t.id = 'snapshot-export';
+    t.textContent = out;
+    document.body.appendChild(t);
+  });
+});
+</script>
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(:where(#toch2))+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.8;text-decoration:none}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§"}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h2,h3)+a.self-link::before{color:var(--heading-text)}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="This document lists the test cases of YARRRML, to determine the conformance of tools that interpret YARRRML as RML.">
+<style>
+var:hover{text-decoration:underline;cursor:pointer}
+var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0 2px var(--bg-color)}
+@media (prefers-color-scheme:dark){
+var.respec-hl{filter:saturate(.9) brightness(.9)}
+}
+var.respec-hl-c1{--bg-color:#f4d200}
+var.respec-hl-c2{--bg-color:#ff87a2}
+var.respec-hl-c3{--bg-color:#96e885}
+var.respec-hl-c4{--bg-color:#3eeed2}
+var.respec-hl-c5{--bg-color:#eacfb6}
+var.respec-hl-c6{--bg-color:#82ddff}
+var.respec-hl-c7{--bg-color:#ffbcf2}
+@media print{
+var.respec-hl{background:0 0;color:#000;box-shadow:unset}
+}
+</style>
+<style>
+var[data-type]{position:relative}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "unofficial",
+  "shortName": "yarrrml-test-cases",
+  "editors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "company": "IDLab – Ghent University – imec",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    }
+  ],
+  "github": "RMLio/yarrrml-test-cases",
+  "publishDate": "2026-12-01",
+  "latestVersion": null,
+  "publishISODate": "2026-12-01T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 01 December 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
+<body class="h-entry informative"><div class="head">
+    
+    <h1 id="title" class="title">YARRRML: Test Cases</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-01">01 December 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                  none
+                </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://rmlio.github.io/yarrrml-test-cases/">https://rmlio.github.io/yarrrml-test-cases/</a></dd>
+        <dt>History:</dt><dd>
+                        <a href="https://github.com/RMLio/yarrrml-test-cases/commits/">Commit history</a>
+                      </dd>
+        
+        
+        
+        
+        
+        <dt>
+                  Editor:
+                </dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Els de Vleeschauwer</span> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">IDLab – Ghent University – imec</a>)
+  </dd>
+        
+        
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/RMLio/yarrrml-test-cases/">GitHub RMLio/yarrrml-test-cases</a>
+        (<a href="https://github.com/RMLio/yarrrml-test-cases/pulls/">pull requests</a>,
+        <a href="https://github.com/RMLio/yarrrml-test-cases/issues/new/choose">new issue</a>,
+        <a href="https://github.com/RMLio/yarrrml-test-cases/issues/">open issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2026
+      the document editors/authors.
+      Text is available under the
+              <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+<section id="abstract" class="introductory"><h2>Abstract</h2><p>This document lists the test cases of <a href="https://w3id.org/yarrrml/spec">YARRRML</a>, to determine the conformance of tools that interpret YARRRML as RML.</p></section>
+<section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This document is a draft of a potential specification. It has no official
+      standing of any kind and does not represent the support or consensus of
+      any standards organization.
+    </p></section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#sections"><bdi class="secno">1. </bdi>Sections</a></li><li class="tocline"><a class="tocxref" href="#versions"><bdi class="secno">2. </bdi>Versions</a></li><li class="tocline"><a class="tocxref" href="#test-cases"><bdi class="secno">3. </bdi>Test cases</a></li></ol></nav>
+
+<section id="sections"><div class="header-wrapper"><h2 id="x1-sections"><bdi class="secno">1. </bdi>Sections</h2><a class="self-link" href="#sections" aria-label="Permalink for Section 1."></a></div>
+<table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody><tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, per section of the spec; one feature with one value per case (atomic version)</td><td>320</td></tr><tr><td><a href="yarrrml-compliance-bis.html">YARRRML compliance (bis)</a></td><td>The same cases, grouped per feature (the values of one feature in one case)</td><td>138</td></tr><tr><td><a href="yarrrml-compliance-ter.html">YARRRML compliance (ter)</a></td><td>The same cases, grouped per spec subsection</td><td>88</td></tr><tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>75</td></tr><tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td><td>311 (of 333 RML test cases; the others are not expressible)</td></tr></tbody></table></section>
+<section id="versions"><div class="header-wrapper"><h2 id="x2-versions"><bdi class="secno">2. </bdi>Versions</h2><a class="self-link" href="#versions" aria-label="Permalink for Section 2."></a></div>
+<p>The test cases are based on the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/8297dfbec249eb4dbc06edfd86fc9d41cc72d6ed"><code>8297dfb</code></a> (2026-12-01), and on the test cases of the RML modules at the following commits.</p>
+<table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody><tr><td>rml-core</td><td><a href="https://github.com/kg-construct/rml-core/tree/868f55a950209eebf8320ed08fba57a06a2116a6"><code>868f55a</code></a> (2026-11-30)</td></tr><tr><td>rml-io</td><td><a href="https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439"><code>dee0087</code></a> (2026-11-30)</td></tr><tr><td>rml-io-registry</td><td><a href="https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de"><code>2a9bddf</code></a> (2026-10-20)</td></tr><tr><td>rml-cc</td><td><a href="https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc"><code>3490d90</code></a> (2026-11-30)</td></tr><tr><td>rml-fnml</td><td><a href="https://github.com/kg-construct/rml-fnml/tree/78d3f9a751e90ee27e600d79df9d692cf1a7640b"><code>78d3f9a</code></a> (2026-11-30)</td></tr><tr><td>rml-lv</td><td><a href="https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397"><code>1c5ee80</code></a> (2026-11-30)</td></tr></tbody></table>
+</section>
+<section id="test-cases"><div class="header-wrapper"><h2 id="x3-test-cases"><bdi class="secno">3. </bdi>Test cases</h2><a class="self-link" href="#test-cases" aria-label="Permalink for Section 3."></a></div>
+<p>Every case is a folder with the YARRRML document <code>mapping.yml</code>, the expected RML <code>mapping.ttl</code>
+(namespace <code>http://w3id.org/rml/</code>, without RML shortcuts), the input data, and the expected RDF <code>output.nq</code>.
+A case where the processor must reject the document has only <code>mapping.yml</code>.</p>
+<p>A processor passes a case when the RML it generates equals <code>mapping.ttl</code> after normalization
+(all shortcuts of the RML specs expanded, defaults made explicit, and the graphs compared up to the names of their blank nodes,
+so that the labels and the layout of blank nodes do not matter), or when it rejects a document that expects an error.
+The expected output checks the expected RML: <a href="https://github.com/kg-construct/BURP">BURP</a> runs <code>mapping.ttl</code>
+on the input and must give <code>output.nq</code>.</p>
+</section>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('.nanotabs > ul a');
+  if (!a) return;
+  e.preventDefault();
+  var box = a.closest('.nanotabs');
+  box.querySelectorAll(':scope > ul a').forEach(function (l) {
+    var on = l === a;
+    l.classList.toggle('selected', on);
+    var pane = box.querySelector(':scope > div[id="' + l.getAttribute('href').slice(1) + '"]');
+    if (pane) pane.style.display = on ? 'block' : 'none';
+  });
+});
+</script>
+
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><script id="respec-highlight-vars">(() => {
+// @ts-check
+
+if (document.respec) {
+  document.respec.ready.then(setupVarHighlighter);
+} else {
+  setupVarHighlighter();
+}
+
+function setupVarHighlighter() {
+  document
+    .querySelectorAll("var")
+    .forEach(varElem => varElem.addEventListener("click", highlightListener));
+}
+
+/**
+ * @param {MouseEvent} ev
+ */
+function highlightListener(ev) {
+  ev.stopPropagation();
+  const varElem = /** @type {HTMLElement} */ (ev.target);
+  const hightligtedElems = highlightVars(varElem);
+  const resetListener = () => {
+    const hlColor = getHighlightColor(varElem);
+    hightligtedElems.forEach(el => removeHighlight(el, hlColor));
+    [...HL_COLORS.keys()].forEach(key => HL_COLORS.set(key, true));
+  };
+  if (hightligtedElems.length) {
+    document.body.addEventListener("click", resetListener, { once: true });
+  }
+}
+
+// availability of highlight colors. colors from var.css
+const HL_COLORS = new Map([
+  ["respec-hl-c1", true],
+  ["respec-hl-c2", true],
+  ["respec-hl-c3", true],
+  ["respec-hl-c4", true],
+  ["respec-hl-c5", true],
+  ["respec-hl-c6", true],
+  ["respec-hl-c7", true],
+]);
+
+/**
+ * @param {HTMLElement} target
+ */
+function getHighlightColor(target) {
+  // return current colors if applicable
+  const { value } = target.classList;
+  const re = /respec-hl-\w+/;
+  const activeClass = re.test(value) && value.match(re);
+  if (activeClass) return activeClass[0];
+
+  // first color preference
+  if (HL_COLORS.get("respec-hl-c1") === true) return "respec-hl-c1";
+
+  // otherwise get some other available color
+  return [...HL_COLORS.keys()].find(c => HL_COLORS.get(c)) || "respec-hl-c1";
+}
+
+/**
+ * @param {HTMLElement} varElem
+ */
+function highlightVars(varElem) {
+  const textContent = norm(varElem.textContent);
+  const parent = /** @type {HTMLElement} */ (
+    varElem.closest(".algorithm, section")
+  );
+  if (!parent) return [];
+  const highlightColor = getHighlightColor(varElem);
+
+  const varsToHighlight = [...parent.querySelectorAll("var")].filter(
+    el =>
+      norm(el.textContent) === textContent &&
+      el.closest(".algorithm, section") === parent
+  );
+
+  // update availability of highlight color
+  const colorStatus = varsToHighlight[0].classList.contains("respec-hl");
+  HL_COLORS.set(highlightColor, colorStatus);
+
+  // highlight vars
+  if (colorStatus) {
+    varsToHighlight.forEach(el => removeHighlight(el, highlightColor));
+    return [];
+  } else {
+    varsToHighlight.forEach(el => addHighlight(el, highlightColor));
+  }
+  return varsToHighlight;
+}
+
+/**
+ * @param {HTMLElement} el
+ * @param {string} highlightColor
+ */
+function removeHighlight(el, highlightColor) {
+  el.classList.remove("respec-hl", highlightColor);
+  // clean up empty class attributes so they don't come in export
+  if (!el.classList.length) el.removeAttribute("class");
+}
+
+/**
+ * @param {HTMLElement} elem
+ * @param {string} highlightColor
+ */
+function addHighlight(elem, highlightColor) {
+  elem.classList.add("respec-hl", highlightColor);
+}
+
+/**
+ * Same as `norm` from src/core/utils, but our build process doesn't allow
+ * imports in runtime scripts, so duplicated here.
+ * @param {string} str
+ */
+function norm(str) {
+  return str.trim().replace(/\s+/g, " ");
+}
+})()</script><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+  setupCopyButtons();
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    // Copy buttons keep the panel open regardless of docked state.
+    if (target.closest(".dfn-panel-copy-btn")) {
+      return "none";
+    }
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLElement> */
+  const focusableElements = panel.querySelectorAll(
+    "a[href], button:not([disabled])"
+  );
+  // No need to trap focus
+  if (!focusableElements.length) return;
+
+  // Move focus to first anchor element
+  const first = focusableElements.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(focusableElements, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLElement>} focusableElements
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(focusableElements, panel, dfn) {
+  const lastIndex = focusableElements.length - 1;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        let index = [...focusableElements].indexOf(
+          /** @type {HTMLElement} */ (document.activeElement)
+        );
+        index += event.shiftKey ? -1 : +1;
+        if (index < 0) {
+          index = lastIndex;
+        } else if (index > lastIndex) {
+          index = 0;
+        }
+        focusableElements.item(index).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        if (
+          event.target instanceof HTMLElement &&
+          event.target.closest("a[href]")
+        ) {
+          hidePanel(panel);
+        }
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+
+function setupCopyButtons() {
+  document.body.addEventListener("click", event => {
+    // The icon is an SVG, which is an Element but not an HTMLElement.
+    const target = event.target;
+    const btn =
+      target instanceof Element && target.closest(".dfn-panel-copy-btn");
+    if (!btn) return;
+    const text = btn.querySelector("code")?.textContent;
+    if (!text) return;
+    navigator.clipboard?.writeText(text).then(
+      () => btn.ariaNotify?.("Copied"),
+      () => {}
+    );
+  });
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>

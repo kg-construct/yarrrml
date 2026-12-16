@@ -1,0 +1,4 @@
+_:b0 <http://xmlns.com/foaf/0.1/name> "Alice"@en .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Smith"@nl .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Bob"@en .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Jones"@nl .

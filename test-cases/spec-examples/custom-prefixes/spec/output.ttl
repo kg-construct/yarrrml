@@ -1,0 +1,5 @@
+@prefix ex: <http://example.org/> .
+
+<http://www.test.com/1> ex:name "Alice" .
+
+<http://www.test.com/2> ex:name "Bob" .

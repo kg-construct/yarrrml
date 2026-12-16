@@ -1,0 +1,4 @@
+<http://example.org/alice> <http://example.org/created> <http://example.org/work/1> .
+<http://example.org/bob> <http://example.org/created> <http://example.org/work/2> .
+<http://example.org/work/1> <http://example.org/createdBy> <http://example.org/alice> .
+<http://example.org/work/2> <http://example.org/createdBy> <http://example.org/bob> .

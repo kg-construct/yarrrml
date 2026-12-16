@@ -1,0 +1,13 @@
+mappings:
+  person:
+    predicateobjects:
+     - predicates: schema:name
+       objects:
+        - function: rml-fn:escape
+          parameters:
+           - parameter: rml-fn:input
+             value:
+               function: rml-fn:toUpperCase
+               parameters:
+                 - [rml-fn:input, $(name)]
+           - [rml-fn:mode, html]

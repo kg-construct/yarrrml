@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/> .
+
+<http://example.org/person/alice> ex:itemType "book", "pen" ;
+  ex:petSpecies "cat", "dog" .
+
+<http://example.org/person/bob> ex:itemType "laptop" ;
+  ex:petSpecies "fish" .

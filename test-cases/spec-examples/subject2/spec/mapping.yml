@@ -1,0 +1,3 @@
+mappings:
+  person:
+    subjects: [http://example.org/person/$(id), http://www.test.com/$(firstname)]

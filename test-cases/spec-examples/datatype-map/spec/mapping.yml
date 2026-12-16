@@ -1,0 +1,7 @@
+mappings:
+  measurement:
+    predicateobjects:
+      - predicates: ex:value
+        objects:
+          value: $(value)
+          datatype: xsd:$(type)

@@ -1,0 +1,2 @@
+_:b1 <http://xmlns.com/foaf/0.1/knows> <http://example.org/2> .
+<http://example.org/2> <http://xmlns.com/foaf/0.1/knows> _:b1 .

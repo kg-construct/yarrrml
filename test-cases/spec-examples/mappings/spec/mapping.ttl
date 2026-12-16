@@ -1,0 +1,4 @@
+@prefix rml: <http://w3id.org/rml/> .
+
+<#person> a rml:TriplesMap .
+<#project> a rml:TriplesMap .

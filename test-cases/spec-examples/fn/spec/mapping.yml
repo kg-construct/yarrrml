@@ -1,0 +1,9 @@
+mappings:
+  person:
+    predicateobjects:
+     - predicates: foaf:firstName
+       objects:
+        - function: rml-fn:toUpperCase
+          parameters:
+           - parameter: rml-fn:input
+             value: $(firstname)

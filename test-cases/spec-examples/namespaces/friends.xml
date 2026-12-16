@@ -1,0 +1,5 @@
+<friends xmlns:ex="http://example.org/">
+  <ex:Character><id>1</id></ex:Character>
+  <ex:Character><id>2</id></ex:Character>
+  <Character><id>3</id></Character>
+</friends>

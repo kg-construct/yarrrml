@@ -1,0 +1,6 @@
+mappings:
+  person:
+    subjects:
+      function: rml-fn:toUpperCaseURL
+      parameters:
+        - [rml-fn:input, $(url)]

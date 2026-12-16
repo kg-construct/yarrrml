@@ -1,0 +1,6 @@
+mappings:
+  person:
+    subjects: http://example.org/$(ID)
+    condition: [$(type), student]
+    predicateobjects:
+      - [foaf:firstName, $(firstname)]

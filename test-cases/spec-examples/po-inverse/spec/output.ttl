@@ -1,0 +1,9 @@
+@prefix ex: <http://example.org/> .
+
+ex:alice ex:created <http://example.org/work/1> .
+
+ex:bob ex:created <http://example.org/work/2> .
+
+<http://example.org/work/1> ex:createdBy ex:alice .
+
+<http://example.org/work/2> ex:createdBy ex:bob .

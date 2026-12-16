@@ -1,0 +1,24 @@
+@prefix rml: <http://w3id.org/rml/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rml-fn: <http://w3id.org/rml/fn/> .
+
+<#person> a rml:TriplesMap ;
+  rml:subjectMap [
+    rml:template "http://example.org/{ID}" ;
+    rml:condition [
+      rml:functionExecution [
+        rml:function rml-fn:equals ;
+        rml:input [
+          rml:parameter rml-fn:param ;
+          rml:inputValueMap [ rml:reference "type" ]
+        ], [
+          rml:parameter rml-fn:compared ;
+          rml:inputValue "student"
+        ]
+      ]
+    ]
+  ] ;
+  rml:predicateObjectMap [
+    rml:predicate foaf:firstName ;
+    rml:objectMap [ rml:reference "firstname" ]
+  ] .

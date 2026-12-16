@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.8.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}.dfn-panel{z-index:35;background:#fff;background:var(--indextable-hover-bg,#fff);color:var(--text,black);min-width:300px;max-width:500px;box-shadow:0 1em 3em -.4em #0000004d,0 0 1px 1px #0000000d;box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,#0000004d), 0 0 1px 1px var(--tocsidebar-shadow,#0000000d);border-radius:2px;margin-top:.6em;padding:.5em .75em;font-family:Helvetica Neue,sans-serif;font-size:small;position:absolute}.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}.dfn-panel:not(.docked)>.caret:before,.dfn-panel:not(.docked)>.caret:after{content:"";border:10px solid #0000;border-top:0;border-bottom-color:#fff;border-bottom-color:var(--indextable-hover-bg,#fff);position:absolute;top:0}.dfn-panel:not(.docked)>.caret:before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}.dfn-panel *{margin:0}.dfn-panel b{color:var(--text,#000);margin-top:.25em;display:block}.dfn-panel ul a[href]{color:var(--text,#333)}.dfn-panel>div{display:flex}.dfn-panel a.self-link{margin-right:auto;font-weight:700}.dfn-panel .marker{text-align:center;white-space:nowrap;color:#040b1c;border-radius:.2em;margin-left:.5em;padding:.1em;font-size:90%}.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}.dfn-panel .marker.idl-block,.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}.dfn-panel a:not(:hover){border-bottom:none!important;text-decoration:none!important}.dfn-panel a[href]:hover{border-bottom-width:1px}.dfn-panel ul{padding:0}.dfn-panel li{margin-left:1em}.dfn-panel.docked{left:.5em;top:unset;max-width:calc(100vw - 2.4em);max-height:30vh;margin:0 auto;position:fixed;bottom:2em;overflow:auto}.dfn-panel .dfn-panel-lt{padding:0;list-style:none}.dfn-panel .dfn-panel-lt code{-webkit-user-select:all;user-select:all}.dfn-panel .dfn-panel-copy-btn{font:inherit;color:inherit;cursor:pointer;text-align:start;background:0 0;border:0;align-items:center;gap:.25em;padding:0;display:inline-flex}.dfn-panel .dfn-panel-copy-btn svg{box-sizing:content-box;border:1px solid color-mix(in srgb, currentColor 30%, transparent);fill:currentColor;opacity:0;border-radius:.2em;width:auto;height:.85em;padding:0 .2em;display:block}.dfn-panel .dfn-panel-lt li:hover .dfn-panel-copy-btn svg,.dfn-panel .dfn-panel-copy-btn:focus svg{opacity:1}.dfn-panel .dfn-panel-copy-btn:hover svg{background:color-mix(in srgb, currentColor 15%, transparent)}.dfn-panel .dfn-panel-copy-btn:active svg{background:color-mix(in srgb, currentColor 30%, transparent);box-shadow:inset 0 1px 2px color-mix(in srgb, currentColor 50%, transparent)}.respec-visually-hidden{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}
+</style>
+
+
+<title>YARRRML: Test Cases</title>
+
+
+
+<style>
+
+.nanotabs { text-align:left; width:100%; margin:1em 0 2em; }
+.nanotabs > ul { display:flow-root; margin:0; padding:0; }
+.nanotabs li { float:left; list-style:none; margin:0; }
+.nanotabs li a { display:block; padding:4px 6px; background:#DDD; color:#333; font:bold 11pt Verdana, sans-serif; text-decoration:none; border:0; }
+.nanotabs li a:hover { background:#EEE; color:#000; }
+.nanotabs li a.selected { background:#555; color:#FFF; }
+.nanotabs > div { clear:left; }
+.nanotabs > div:not(:first-of-type) { display:none; }
+.nanotabs > div > pre { margin-top:0; max-height:32em; overflow:auto; }
+.nanotabs .input-file { margin:.8em 0 .2em; }
+dl.case-meta { display:grid; grid-template-columns:max-content 1fr; gap:.1em 1em; margin:.4em 0; }
+dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
+.badge { display:inline-block; font-size:80%; padding:1px 6px; border-radius:3px; margin-right:.3em; }
+.badge.error { background:#fde2e1; color:#8a1f11; } .badge.warning { background:#fff3cd; color:#7a5d00; }
+.badge.checked { background:#dff3e3; color:#1e6b33; } .badge.unchecked { background:#eee; color:#555; }
+.file-note { font-style:italic; color:#555; }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  (document.respec ? document.respec.ready : Promise.reject('no ReSpec')).then(function () {
+    return document.respec.toHTML();
+  }).then(function (out) {
+    var t = document.createElement('textarea');
+    t.id = 'snapshot-export';
+    t.textContent = out;
+    document.body.appendChild(t);
+  });
+});
+</script>
+<style id="respec-mainstyle">
+@keyframes pop{0%{transform:scale(1)}25%{opacity:.75;transform:scale(1.25)}to{transform:scale(1)}}a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}a.bibref{text-decoration:none}.respec-offending-element:target{animation:.25s ease-in-out pop}.respec-offending-element,a[href].respec-offending-element{-webkit-text-decoration:underline wavy red;text-decoration:underline wavy red}@supports not ((-webkit-text-decoration:red wavy underline) or (text-decoration:red wavy underline)){.respec-offending-element:not(pre){display:inline-block}.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}}#references :target{background:#eaf3ff;animation:.4s ease-in-out pop}@media (prefers-color-scheme:dark){#references :target{background:#eaf3ff26}}body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:#eaf3ff26}cite .bibref{font-style:italic}a[href].orcid{padding-left:4px;padding-right:4px}a[href].orcid>svg{margin-bottom:-2px}ul.tof,ol.tof{list-style:none}.caption{margin-top:.5em;font-style:italic}#issue-summary>ul{column-count:2}#issue-summary li{list-style:none}details.respec-tests-details{vertical-align:top;margin-left:1em;display:inline-block}details.respec-tests-details>*{padding-right:2em}details.respec-tests-details[open]{z-index:999999;background-color:#fff;border:thin solid #cad3e2;border-radius:.3em;padding-bottom:.5em;position:absolute}details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;margin-bottom:1em;padding-left:1em;line-height:2em}details.respec-tests-details>ul{width:100%;margin-top:-.3em}details.respec-tests-details>li{padding-left:1em}.self-link:hover{opacity:1;background-color:#0000;text-decoration:none}aside.example .marker>a.self-link{color:inherit}.header-wrapper{align-items:baseline;display:flex}:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}:is(h2,h3,h4,h5,h6):not(:where(#toc h2))+a.self-link{color:inherit;opacity:.8;order:-1;font-size:1rem;text-decoration:none;position:relative;left:-1.1em}:is(h2,h3,h4,h5,h6)+a.self-link:before{content:"§"}:is(h2,h3)+a.self-link{top:-.2em}:is(h2,h3)+a.self-link:before{color:var(--heading-text)}@media (max-width:767px){dd{margin-left:0}}@media print{.removeOnSave{display:none}}head:not(:has(meta[name=color-scheme][content~=dark]))+body{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=light]:checked){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=dark]:checked){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="This document lists the test cases of YARRRML, to determine the conformance of tools that interpret YARRRML as RML.">
+<style>
+var:hover{cursor:pointer;text-decoration:underline}var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0px 2px var(--bg-color)}@media (prefers-color-scheme:dark){var.respec-hl{filter:saturate(.9)brightness(.9)}}var.respec-hl-c1{--bg-color:#f4d200}var.respec-hl-c2{--bg-color:#ff87a2}var.respec-hl-c3{--bg-color:#96e885}var.respec-hl-c4{--bg-color:#3eeed2}var.respec-hl-c5{--bg-color:#eacfb6}var.respec-hl-c6{--bg-color:#82ddff}var.respec-hl-c7{--bg-color:#ffbcf2}@media print{var.respec-hl{color:#000;box-shadow:unset;background:0 0}}
+</style>
+<style>
+var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opacity:0;pointer-events:none;transition:opacity .4s;position:absolute;top:-6px;left:50%}var[data-type]:before{content:"";border:6px solid #0000;border-top:4px solid #222;border-bottom-width:0;transform:translate(-50%)}var[data-type]:after{content:attr(data-type);text-align:center;color:#daca88;text-indent:0;background:#222;border-radius:3px;padding:6px;font-family:Dank Mono,Fira Code,monospace;font-style:normal;font-weight:400;transform:translate(-50%)translateY(-100%)}var[data-type]:hover:after,var[data-type]:hover:before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "unofficial",
+  "shortName": "yarrrml-test-cases",
+  "editors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "company": "IDLab – Ghent University – imec",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    }
+  ],
+  "github": "RMLio/yarrrml-test-cases",
+  "publishDate": "2026-12-10",
+  "latestVersion": null,
+  "publishISODate": "2026-12-10T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 10 December 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
+<body class="h-entry informative"><div class="head">
+    
+    <h1 id="title" class="title">YARRRML: Test Cases</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-12-10">10 December 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                  none
+                </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://rmlio.github.io/yarrrml-test-cases/">https://rmlio.github.io/yarrrml-test-cases/</a></dd>
+        <dt>History:</dt><dd>
+                        <a href="https://github.com/RMLio/yarrrml-test-cases/commits/">Commit history</a>
+                      </dd>
+        
+        
+        
+        
+        
+        <dt>
+                  Editor:
+                </dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Els de Vleeschauwer</span> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">IDLab – Ghent University – imec</a>)
+  </dd>
+        
+        
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/RMLio/yarrrml-test-cases/">GitHub RMLio/yarrrml-test-cases</a>
+        (<a href="https://github.com/RMLio/yarrrml-test-cases/pulls/">pull requests</a>,
+        <a href="https://github.com/RMLio/yarrrml-test-cases/issues/new/choose">new issue</a>,
+        <a href="https://github.com/RMLio/yarrrml-test-cases/issues/">open issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2026
+      the document editors/authors.
+      Text is available under the
+              <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+<section id="abstract" class="introductory"><h2>Abstract</h2><p>This document lists the test cases of <a href="https://w3id.org/yarrrml/spec">YARRRML</a>, to determine the conformance of tools that interpret YARRRML as RML.</p></section>
+<section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This document is a draft of a potential specification. It has no official
+      standing of any kind and does not represent the support or consensus of
+      any standards organization.
+    </p></section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#sections"><bdi class="secno">1. </bdi>Sections</a></li><li class="tocline"><a class="tocxref" href="#versions"><bdi class="secno">2. </bdi>Versions</a></li><li class="tocline"><a class="tocxref" href="#test-cases"><bdi class="secno">3. </bdi>Test cases</a></li></ol></nav>
+
+<section id="sections"><div class="header-wrapper"><h2 id="x1-sections"><bdi class="secno">1. </bdi>Sections</h2><a class="self-link" href="#sections" aria-label="Permalink for Section 1."></a></div>
+<table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody><tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, per section of the spec; one feature with one value per case</td><td>370</td></tr><tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>81</td></tr><tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td><td>257 (of 333 RML test cases; 15 not expressible in YARRRML, 61 that expect an error, which need no YARRRML version)</td></tr></tbody></table></section>
+<section id="versions"><div class="header-wrapper"><h2 id="x2-versions"><bdi class="secno">2. </bdi>Versions</h2><a class="self-link" href="#versions" aria-label="Permalink for Section 2."></a></div>
+<p>The test cases are based on the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/d076db57e8a79cbda35c12965333ff9390fc5440"><code>d076db5</code></a> (2026-12-10), and on the test cases of the RML modules at the following commits.</p>
+<table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody><tr><td>rml-core</td><td><a href="https://github.com/kg-construct/rml-core/tree/304871a73f1f578f9489b350d8ee8af50c39dcb2"><code>304871a</code></a> (2026-12-02)</td></tr><tr><td>rml-io</td><td><a href="https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439"><code>dee0087</code></a> (2026-11-30)</td></tr><tr><td>rml-io-registry</td><td><a href="https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de"><code>2a9bddf</code></a> (2026-10-20)</td></tr><tr><td>rml-cc</td><td><a href="https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc"><code>3490d90</code></a> (2026-11-30)</td></tr><tr><td>rml-fnml</td><td><a href="https://github.com/kg-construct/rml-fnml/tree/40e8f84a34a1bec72ea82aa6747d4b0837116ed6"><code>40e8f84</code></a> (2026-12-07)</td></tr><tr><td>rml-lv</td><td><a href="https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397"><code>1c5ee80</code></a> (2026-11-30)</td></tr></tbody></table>
+</section>
+<section id="test-cases"><div class="header-wrapper"><h2 id="x3-test-cases"><bdi class="secno">3. </bdi>Test cases</h2><a class="self-link" href="#test-cases" aria-label="Permalink for Section 3."></a></div>
+<p>Every case is a folder with the YARRRML document <code>mapping.yml</code>, the expected RML <code>mapping.ttl</code>
+(namespace <code>http://w3id.org/rml/</code>, without RML shortcuts), the input data, and the expected RDF <code>output.nq</code>.
+A case where the processor must reject the document has only <code>mapping.yml</code>.</p>
+<p>A processor passes a case when the RML it generates equals <code>mapping.ttl</code> after normalization
+(all shortcuts of the RML specs expanded, defaults made explicit, and the graphs compared up to the names of their blank nodes,
+so that the labels and the layout of blank nodes do not matter), or when it rejects a document that expects an error.
+The expected output checks the expected RML: <a href="https://github.com/kg-construct/BURP">BURP</a> runs <code>mapping.ttl</code>
+on the input and must give <code>output.nq</code>.</p>
+</section>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('.nanotabs > ul a');
+  if (!a) return;
+  e.preventDefault();
+  var box = a.closest('.nanotabs');
+  box.querySelectorAll(':scope > ul a').forEach(function (l) {
+    var on = l === a;
+    l.classList.toggle('selected', on);
+    var pane = box.querySelector(':scope > div[id="' + l.getAttribute('href').slice(1) + '"]');
+    if (pane) pane.style.display = on ? 'block' : 'none';
+  });
+});
+</script>
+
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><script id="respec-highlight-vars">(()=>{document.respec?document.respec.ready.then(e):e();function e(){document.querySelectorAll(`var`).forEach(e=>e.addEventListener(`click`,t))}function t(e){e.stopPropagation();let t=e.target,o=i(t);o.length&&document.body.addEventListener(`click`,()=>{let e=r(t);o.forEach(t=>a(t,e)),[...n.keys()].forEach(e=>n.set(e,!0))},{once:!0})}let n=new Map([[`respec-hl-c1`,!0],[`respec-hl-c2`,!0],[`respec-hl-c3`,!0],[`respec-hl-c4`,!0],[`respec-hl-c5`,!0],[`respec-hl-c6`,!0],[`respec-hl-c7`,!0]]);function r(e){let{value:t}=e.classList,r=/respec-hl-\w+/,i=r.test(t)&&t.match(r);return i?i[0]:n.get(`respec-hl-c1`)===!0?`respec-hl-c1`:[...n.keys()].find(e=>n.get(e))||`respec-hl-c1`}function i(e){let t=s(e.textContent),i=e.closest(`.algorithm, section`);if(!i)return[];let c=r(e),l=[...i.querySelectorAll(`var`)].filter(e=>s(e.textContent)===t&&e.closest(`.algorithm, section`)===i),u=l[0].classList.contains(`respec-hl`);return n.set(c,u),u?(l.forEach(e=>a(e,c)),[]):(l.forEach(e=>o(e,c)),l)}function a(e,t){e.classList.remove(`respec-hl`,t),e.classList.length||e.removeAttribute(`class`)}function o(e,t){e.classList.add(`respec-hl`,t)}function s(e){return e.trim().replace(/\s+/g,` `)}})();</script><script id="respec-dfn-panel">(()=>{document.respec?document.respec.ready.then(e):e();function e(){let e=t();document.body.addEventListener(`keydown`,e),document.body.addEventListener(`click`,e),c()}function t(){let e=null;return t=>{let{target:a,type:o}=t;if(!(!(a instanceof HTMLElement)||o===`keydown`&&t.key!==`Enter`))switch(r(t)){case`show`:{s(e);let r=a.closest(`dfn, .index-term`);if(!r?.id||(e=document.getElementById(`dfn-panel-for-${r.id}`),!e))break;let o=n(t);i(r,e,o);break}case`dock`:e&&(e.style.left=``,e.style.top=``,e.classList.add(`docked`));break;case`hide`:s(e),e=null}}}function n(e){let t=e.target.getBoundingClientRect();return e instanceof MouseEvent&&e.clientX>=t.left&&e.clientY>=t.top?{x:e.clientX,y:e.clientY}:{x:t.x+t.width/2,y:t.y+t.height}}function r(e){let t=e.target,n=!!t.closest(`a`);return t.closest(`dfn:not([data-cite]), .index-term`)?n?`none`:`show`:t.closest(`.dfn-panel`)?t.closest(`.dfn-panel-copy-btn`)?`none`:n?t.classList.contains(`self-link`)?`hide`:`dock`:t.closest(`.dfn-panel`).classList.contains(`docked`)?`hide`:`none`:document.querySelector(`.dfn-panel:not([hidden])`)?`hide`:`none`}function i(e,t,{x:n,y:r}){t.hidden=!1;let i=e.getClientRects(),o=0,s=1/0;for(let e of i){let{top:t,bottom:n}=e,i=Math.abs((t+n)/2-r);i<s&&(s=i,o=t)}let c=window.scrollY+o+i[0].height,l=n-20;t.style.left=`${l}px`,t.style.top=`${c}px`;let u=t.getBoundingClientRect(),d=Math.min(window.innerWidth,window.screen.width);if(u.right>d){let e=Math.max(20,n+20-u.width),r=l-e;t.style.left=`${e}px`;let i=t.querySelector(`.caret`);i&&(i.style.left=`${r}px`)}a(t,e)}function a(e,t){let n=e.querySelectorAll(`a[href], button:not([disabled])`);if(!n.length)return;n.item(0).focus();let r=o(n,e,t);e.addEventListener(`keydown`,r);let i=new MutationObserver(t=>{let[n]=t;n.target.hidden&&(e.removeEventListener(`keydown`,r),i.disconnect())});i.observe(e,{attributes:!0,attributeFilter:[`hidden`]})}function o(e,t,n){let r=e.length-1;return i=>{switch(i.key){case`Tab`:{i.preventDefault();let t=[...e].indexOf(document.activeElement);t+=i.shiftKey?-1:1,t<0?t=r:t>r&&(t=0),e.item(t).focus();break}case`Enter`:i.target instanceof HTMLElement&&i.target.closest(`a[href]`)&&s(t);break;case`Escape`:s(t),n.focus();return}}}function s(e){e&&(e.hidden=!0,e.classList.remove(`docked`))}function c(){document.body.addEventListener(`click`,e=>{let t=e.target,n=t instanceof Element&&t.closest(`.dfn-panel-copy-btn`);if(!n)return;let r=n.querySelector(`code`)?.textContent;r&&navigator.clipboard?.writeText(r).then(()=>n.ariaNotify?.(`Copied`),()=>{})})}})();</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>

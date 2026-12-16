@@ -1,0 +1,1 @@
+<http://example.org/1> <http://schema.org/age> "1.50"^^<http://www.w3.org/2001/XMLSchema#double> .

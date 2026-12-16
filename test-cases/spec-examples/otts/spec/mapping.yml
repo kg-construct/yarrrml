@@ -1,0 +1,11 @@
+targets:
+  person-target1: [data/dump.jsonld.gz, jsonld, gzip]
+  person-target2: [data/dump2.rdf, rdfxml]
+
+mappings:
+  person:
+    subjects:
+      - value: "http://example.org/$(id)"
+        targets:
+          - person-target1
+          - person-target2

@@ -1,0 +1,4 @@
+_:b0 <http://xmlns.com/foaf/0.1/name> "Alice"^^<http://example.org/string> .
+_:b0 <http://xmlns.com/foaf/0.1/name> "Smith"^^<http://example.org/anotherString> .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Bob"^^<http://example.org/string> .
+_:b1 <http://xmlns.com/foaf/0.1/name> "Jones"^^<http://example.org/anotherString> .

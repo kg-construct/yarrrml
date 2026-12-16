@@ -1,0 +1,7 @@
+mappings:
+  person:
+    subjects:
+      - value: "http://example.org/$(id)"
+        targets:
+          - access: data/dump1.nq
+          - access: data/dump2.nq

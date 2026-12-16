@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YARRRML: Test Cases</title>
+<script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer></script>
+<script class="remove">var respecConfig = {
+  "specStatus": "unofficial",
+  "shortName": "yarrrml-test-cases",
+  "editors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Els de Vleeschauwer",
+      "url": "https://research.ugent.be/web/person/els-de-vleeschauwer-0/en",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0002-8630-3947"
+    },
+    {
+      "name": "Ben De Meester",
+      "url": "https://ben.de-meester.org/#me",
+      "company": "IDLab \u2013 Ghent University \u2013 imec",
+      "companyURL": "https://knows.idlab.ugent.be/",
+      "orcid": "https://orcid.org/0000-0003-0248-0987"
+    },
+    {
+      "name": "David Chaves-Fraga",
+      "url": "https://davidchavesfraga.com",
+      "company": "CiTIUS \u2013 University of Santiago de Compostela",
+      "companyURL": "https://citius.gal",
+      "orcid": "https://orcid.org/0000-0003-3236-2789"
+    },
+    {
+      "name": "Christophe Debruyne",
+      "url": "http://www.christophedebruyne.be/",
+      "company": "Montefiore Institute, University of Li\u00e8ge",
+      "companyURL": "https://www.montefiore.uliege.be/",
+      "orcid": "https://orcid.org/0000-0003-4734-3847"
+    }
+  ],
+  "github": "RMLio/yarrrml-test-cases",
+  "publishDate": "2026-12-16",
+  "latestVersion": null
+};</script>
+<style>
+.nanotabs { text-align:left; width:100%; margin:1em 0 2em; }
+.nanotabs > ul { display:flow-root; margin:0; padding:0; }
+.nanotabs li { float:left; list-style:none; margin:0; }
+.nanotabs li a { display:block; padding:4px 6px; background:#DDD; color:#333; font:bold 11pt Verdana, sans-serif; text-decoration:none; border:0; }
+.nanotabs li a:hover { background:#EEE; color:#000; }
+.nanotabs li a.selected { background:#555; color:#FFF; }
+.nanotabs > div { clear:left; }
+.nanotabs > div:not(:first-of-type) { display:none; }
+.nanotabs > div > pre { margin-top:0; max-height:32em; overflow:auto; }
+.nanotabs .input-file { margin:.8em 0 .2em; }
+dl.case-meta { display:grid; grid-template-columns:max-content 1fr; gap:.1em 1em; margin:.4em 0; }
+dl.case-meta dt { font-weight:bold; } dl.case-meta dd { margin:0; }
+.badge { display:inline-block; font-size:80%; padding:1px 6px; border-radius:3px; margin-right:.3em; }
+.badge.error { background:#fde2e1; color:#8a1f11; } .badge.warning { background:#fff3cd; color:#7a5d00; }
+.badge.checked { background:#dff3e3; color:#1e6b33; } .badge.unchecked { background:#eee; color:#555; }
+.file-note { font-style:italic; color:#555; }
+</style>
+</head>
+<body>
+<section id="abstract"><p>This document lists the test cases of <a href="https://w3id.org/yarrrml/spec">YARRRML</a>, to determine the conformance of tools that interpret YARRRML as RML.</p></section>
+<section id="sotd"></section>
+
+<section id="sections"><h2>Sections</h2>
+<table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody><tr><td><a href="yarrrml-compliance.html">YARRRML compliance</a></td><td>Every key, short key and syntax form of the spec, per section of the spec; one feature with one value per case</td><td>385</td></tr><tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>82</td></tr><tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td><td>260 (of 333 RML test cases; 12 not expressible in YARRRML, 61 that expect an error, which need no YARRRML version)</td></tr></tbody></table></section>
+<section id="versions"><h2>Versions</h2>
+<p>The test cases are based on the YARRRML spec, branch <a href="https://github.com/RMLio/yarrrml-spec/tree/yarrrml-kgc"><code>yarrrml-kgc</code></a>, commit <a href="https://github.com/RMLio/yarrrml-spec/tree/138cbc16c581ca0d5edf5b533543c44a0b788f7b"><code>138cbc1</code></a> (2026-12-16), and on the test cases of the RML modules at the following commits.</p>
+<table class="simple"><thead><tr><th>RML module</th><th>Test cases at commit</th></tr></thead><tbody><tr><td>rml-core</td><td><a href="https://github.com/kg-construct/rml-core/tree/304871a73f1f578f9489b350d8ee8af50c39dcb2"><code>304871a</code></a> (2026-12-02)</td></tr><tr><td>rml-io</td><td><a href="https://github.com/kg-construct/rml-io/tree/dee0087c4f80451a4b5c25296140753a7133a439"><code>dee0087</code></a> (2026-11-30)</td></tr><tr><td>rml-io-registry</td><td><a href="https://github.com/kg-construct/rml-io-registry/tree/2a9bddfa6af72e518e1eaeb3b316c7a70c77d9de"><code>2a9bddf</code></a> (2026-10-20)</td></tr><tr><td>rml-cc</td><td><a href="https://github.com/kg-construct/rml-cc/tree/3490d9010c2e047951cc5e1ca305b895fe7ca5bc"><code>3490d90</code></a> (2026-11-30)</td></tr><tr><td>rml-fnml</td><td><a href="https://github.com/kg-construct/rml-fnml/tree/40e8f84a34a1bec72ea82aa6747d4b0837116ed6"><code>40e8f84</code></a> (2026-12-07)</td></tr><tr><td>rml-lv</td><td><a href="https://github.com/kg-construct/rml-lv/tree/1c5ee809f30e855af95e4fc3326c3aff271df397"><code>1c5ee80</code></a> (2026-11-30)</td></tr></tbody></table>
+</section>
+<section id="test-cases"><h2>Test cases</h2>
+<p>Every case is a folder with the YARRRML document <code>mapping.yml</code>, the expected RML <code>mapping.ttl</code>
+(namespace <code>http://w3id.org/rml/</code>, without RML shortcuts), the input data, and the expected RDF <code>output.nq</code>.
+A case where the processor must reject the document has only <code>mapping.yml</code>.</p>
+<p>A processor passes a case when the RML it generates equals <code>mapping.ttl</code> after normalization
+(all shortcuts of the RML specs expanded, defaults made explicit, and the graphs compared up to the names of their blank nodes,
+so that the labels and the layout of blank nodes do not matter), or when it rejects a document that expects an error.
+The expected output checks the expected RML: <a href="https://github.com/kg-construct/BURP">BURP</a> runs <code>mapping.ttl</code>
+on the input and must give <code>output.nq</code>.</p>
+</section>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('.nanotabs > ul a');
+  if (!a) return;
+  e.preventDefault();
+  var box = a.closest('.nanotabs');
+  box.querySelectorAll(':scope > ul a').forEach(function (l) {
+    var on = l === a;
+    l.classList.toggle('selected', on);
+    var pane = box.querySelector(':scope > div[id="' + l.getAttribute('href').slice(1) + '"]');
+    if (pane) pane.style.display = on ? 'block' : 'none';
+  });
+});
+</script>
+</body>
+</html>

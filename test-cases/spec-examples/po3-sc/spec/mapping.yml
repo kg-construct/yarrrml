@@ -1,0 +1,4 @@
+mappings:
+  person:
+    predicateobjects:
+      - [foaf:knows, $(colleague)~iri]
