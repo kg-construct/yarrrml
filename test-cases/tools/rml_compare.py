@@ -6,7 +6,8 @@ The rules are compared after `canonical()`:
     rml:subject/predicate/object/graph/datatype/language -> term map with rml:constant;
     rml:function/parameter/return/inputValue -> function/parameter/return/input value map with rml:constant;
     rml:class -> predicate-object map with rdf:type; rml:child/rml:parent -> child/parent map with rml:reference;
-  - rdf:type statements that RML can infer (rml:TriplesMap, rml:SubjectMap, ...) dropped;
+  - rdf:type statements that RML can infer (rml:TriplesMap, rml:SubjectMap, ...) dropped, and the classes that RML-IO
+    and RML-LV imply from the structure (rml:Source, rml:Target, rml:LogicalTarget, rml:LogicalView);
   - RML default term types made explicit, rml:termType on constant term maps dropped;
   - defaults dropped: rml:encoding rml:UTF-8 (RML-IO), rml:strategy rml:append and
     rml:allowEmptyListAndContainer false (RML-CC); the default term type of a gather map made explicit;
@@ -55,6 +56,11 @@ INFERABLE_TYPES = {RML[t] for t in (
     "GraphMap", "TermMap", "DatatypeMap", "LanguageMap", "LogicalSource", "Join", "ChildMap",
     "ParentMap", "ExpressionMap", "FunctionExecution", "Input", "FunctionMap", "ParameterMap",
     "ReturnMap", "InputValueMap")}
+# Classes that RML-IO and RML-LV imply from the structure of the rules: a node that is the object of rml:source is an
+# rml:Source, of rml:target an rml:Target (as an rml:FilePath there), of rml:logicalTarget an rml:LogicalTarget, and a
+# node with rml:viewOn is an rml:LogicalView. The comparison drops them; the expected RML (mapping.ttl) keeps them as
+# the RML test case states them (keep_stated_defaults).
+STRUCTURAL_TYPES = {RML[t] for t in ("Source", "Target", "LogicalTarget", "LogicalView")}
 
 
 def parse_rules(path_or_data, data=False):
@@ -99,10 +105,11 @@ def expand_shortcuts(g: Graph) -> Graph:
 
 def canonical(g: Graph, keep_stated_defaults: bool = False) -> Graph:
     """The rules in canonical form; with keep_stated_defaults, the stated rml:encoding and rml:strategy stay,
-    as YARRRML states them too (encoding: utf-8, strategy: append)."""
+    as YARRRML states them too (encoding: utf-8, strategy: append), and so do the STRUCTURAL_TYPES."""
     g = expand_shortcuts(g)
+    dropped = INFERABLE_TYPES if keep_stated_defaults else INFERABLE_TYPES | STRUCTURAL_TYPES
     for s, o in list(g.subject_objects(RDF_TYPE)):
-        if o in INFERABLE_TYPES:
+        if o in dropped:
             g.remove((s, RDF_TYPE, o))
     if not keep_stated_defaults:
         g.remove((None, RML.encoding, RML["UTF-8"]))  # the default encoding of RML-IO
