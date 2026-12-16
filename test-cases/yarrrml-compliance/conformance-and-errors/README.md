@@ -17,7 +17,7 @@ Errors (processor SHOULD reject):
 - [x] inverse predicate with a subject, object, or graph that is a blank node, a collection, or a container without a value — PO-028 (subject), PO-035 (object), PO-036 (collection), GRAPH-017 (graph)
 - [x] condition on a mapping or a predicate-object combination with inverse predicates and an object that refers to another mapping — COND-011; a graph or an inverse predicate there that is not a constant — GRAPH-016, PO-037
 - [x] annotation errors — VIEW-026…VIEW-034
-- [x] view without fields — VIEW-004; join without fields — VIEW-017; field with neither value nor nested fields — VIEW-012; join field without value — VIEW-019 or with nested fields — VIEW-018
+- [x] view without fields — VIEW-004; view on a source with several values of `access` — VIEW-036 (named), VIEW-037 (inline); `viewOn` with a YAML sequence of several sources — VIEW-038; join without fields — VIEW-017; field with neither value nor nested fields — VIEW-012; join field without value — VIEW-019 or with nested fields — VIEW-018
 - [x] reference formulation neither given nor derivable — DS-014, DS-015; `access` values with different reference formulations — DS-005
 - [x] non-alphanumeric field name — VIEW-011
 - [x] value the spec does not allow (`type: x` on a term) — CONF-002; a join condition in the long form — JOIN-001; with three expressions — JOIN-009

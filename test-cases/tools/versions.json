@@ -2,7 +2,7 @@
   "yarrrml_spec": {
     "repository": "https://github.com/RMLio/yarrrml-spec",
     "branch": "yarrrml-kgc",
-    "commit": "4b2f85577fbb2e35164b3b14db950b94ae8a0f0c",
+    "commit": "138cbc16c581ca0d5edf5b533543c44a0b788f7b",
     "date": "2026-12-16"
   },
   "rml_test_cases": [

@@ -5,10 +5,11 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
-The test cases follow the spec at `yarrrml-kgc` `4b2f855`.
+The test cases follow the spec at `yarrrml-kgc` `138cbc1`.
 
 ### Added
 
+- VIEW-036, VIEW-037 and VIEW-038: a view is on one source, so a view on a source with several values of `access` (named or inline), and a `viewOn` with a YAML sequence of several sources, are errors (spec pull requests 81 and 83).
 - Compliance cases for the errors and warnings of spec pull requests 77, 79 and 80: MAP-007 (an object that refers to an undefined mapping), MAP-008 and MAP-009 (a mapping without content), PO-035, PO-036 and GRAPH-017 (an inverse predicate with an object, a collection or a graph without a value), PO-037 and GRAPH-016 (an inverse predicate or a graph that is not a constant, on a join), and CONF-004 (a key that the spec does not define gives a warning, issue 8).
 - GRAPH-018 and GRAPH-019: the inverse triples are in the graphs of the mapping and of the predicate-object combination, also on a join (spec pull request 80).
 - CONF-005: `yes`, `no`, `on` and `off` are strings, as YAML 1.2 reads them (spec pull request 77).
