@@ -4,7 +4,7 @@
 
 **Description**: `access` is required: a target without it is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** Yes
 

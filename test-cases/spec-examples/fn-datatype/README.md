@@ -4,7 +4,7 @@
 
 **Description**: The example `example-fn-datatype` of the spec as a test case.
 
-**Spec**: Functions (<https://w3id.org/rml/yarrrml/spec#functions>), example `example-fn-datatype`
+**Spec**: Functions (<https://w3id.org/kg-construct/yarrrml/spec#functions>), example `example-fn-datatype`
 
 **Error expected?** No
 

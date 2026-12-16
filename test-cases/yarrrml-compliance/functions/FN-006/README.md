@@ -4,7 +4,7 @@
 
 **Description**: A function generates the predicate: an IRI.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#functions>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#functions>
 
 **Error expected?** No
 

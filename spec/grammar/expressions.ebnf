@@ -1,4 +1,4 @@
-/* The syntax of YARRRML expressions: a copy of the EBNF in the section Grammar of index.html (#expression-grammar),
+/* The syntax of YARRRML expressions: a copy of the EBNF in the section Grammar of dev.html (#expression-grammar),
    which npm test in grammar/validator checks. Change the specification, then this copy. PN_PREFIX is in turtle.ebnf. */
 
 [1]  expressionValue ::= expression

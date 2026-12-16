@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-null` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > Blank nodes as graph names (<https://w3id.org/rml/yarrrml/spec#blank-nodes-as-graph-names>), example `example-graphs-null`
+**Spec**: Mappings > Graphs > Blank nodes as graph names (<https://w3id.org/kg-construct/yarrrml/spec#blank-nodes-as-graph-names>), example `example-graphs-null`
 
 **Error expected?** No
 

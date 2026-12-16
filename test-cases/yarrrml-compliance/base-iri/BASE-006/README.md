@@ -4,7 +4,7 @@
 
 **Description**: The value of `ruleBase` must be an absolute IRI; a relative IRI is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#base-iri>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#base-iri>
 
 **Error expected?** Yes
 

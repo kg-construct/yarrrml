@@ -4,7 +4,7 @@
 
 **Description**: A database without `referenceFormulation` uses `sql2008query`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

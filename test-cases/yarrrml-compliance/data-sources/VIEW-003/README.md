@@ -4,7 +4,7 @@
 
 **Description**: `viewOn` with a source as a YAML mapping.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#views>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#views>
 
 **Error expected?** No
 

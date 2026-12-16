@@ -4,7 +4,7 @@
 
 **Description**: `sources` mixes the name of a source under `sources` and an inline source.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#mapping-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#mapping-sources>
 
 **Error expected?** No
 

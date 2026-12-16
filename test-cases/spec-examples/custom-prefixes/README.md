@@ -4,7 +4,7 @@
 
 **Description**: The example `example-custom-prefixes` of the spec as a test case.
 
-**Spec**: Prefixes and namespaces (<https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>), example `example-custom-prefixes`
+**Spec**: Prefixes and namespaces (<https://w3id.org/kg-construct/yarrrml/spec#prefixes-and-namespaces>), example `example-custom-prefixes`
 
 **Error expected?** No
 

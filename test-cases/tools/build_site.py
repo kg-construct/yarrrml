@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/kg-construct/yarrrml/tree/main/test-cases"
-SPEC = "https://w3id.org/rml/yarrrml/spec"
+SPEC = "https://w3id.org/kg-construct/yarrrml/spec"
 SPEC_LINK = f'the <a href="{SPEC}">YARRRML spec</a>'
 RULES_FILES = {"mapping.yml", "mapping.ttl", "README.md"}
 OUTPUT_FILES = ("output.nq", "output.ttl", "output.trig")

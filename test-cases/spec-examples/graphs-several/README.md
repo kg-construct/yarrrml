@@ -4,7 +4,7 @@
 
 **Description**: The example `example-graphs-several` of the spec as a test case.
 
-**Spec**: Mappings > Graphs > Several graphs (<https://w3id.org/rml/yarrrml/spec#several-graphs>), example `example-graphs-several`
+**Spec**: Mappings > Graphs > Several graphs (<https://w3id.org/kg-construct/yarrrml/spec#several-graphs>), example `example-graphs-several`
 
 **Error expected?** No
 

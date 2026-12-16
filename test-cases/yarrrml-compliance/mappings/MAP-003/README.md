@@ -4,7 +4,7 @@
 
 **Description**: A mapping without a source that uses references gives rules, with a warning: it is probably a mistake.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#conformance-and-errors>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#conformance-and-errors>
 
 **Error expected?** No
 

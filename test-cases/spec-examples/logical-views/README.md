@@ -4,7 +4,7 @@
 
 **Description**: The example `example-logical-views` of the spec as a test case.
 
-**Spec**: Data sources > Views > Joins (<https://w3id.org/rml/yarrrml/spec#view-joins>), example `example-logical-views`
+**Spec**: Data sources > Views > Joins (<https://w3id.org/kg-construct/yarrrml/spec#view-joins>), example `example-logical-views`
 
 **Error expected?** No
 

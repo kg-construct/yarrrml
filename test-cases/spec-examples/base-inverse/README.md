@@ -4,7 +4,7 @@
 
 **Description**: The example `example-base-inverse` of the spec as a test case.
 
-**Spec**: Base IRI > IRIs of the generated rules (<https://w3id.org/rml/yarrrml/spec#base-iri-rules>), example `example-base-inverse`
+**Spec**: Base IRI > IRIs of the generated rules (<https://w3id.org/kg-construct/yarrrml/spec#base-iri-rules>), example `example-base-inverse`
 
 **Error expected?** No
 

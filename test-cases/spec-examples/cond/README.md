@@ -4,7 +4,7 @@
 
 **Description**: The example `example-cond` of the spec as a test case.
 
-**Spec**: Conditions (<https://w3id.org/rml/yarrrml/spec#conditions>), example `example-cond`
+**Spec**: Conditions (<https://w3id.org/kg-construct/yarrrml/spec#conditions>), example `example-cond`
 
 **Error expected?** No
 

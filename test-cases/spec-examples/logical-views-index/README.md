@@ -4,7 +4,7 @@
 
 **Description**: The example `example-logical-views-index` of the spec as a test case.
 
-**Spec**: Data sources > Views > Fields (<https://w3id.org/rml/yarrrml/spec#view-fields>), example `example-logical-views-index`
+**Spec**: Data sources > Views > Fields (<https://w3id.org/kg-construct/yarrrml/spec#view-fields>), example `example-logical-views-index`
 
 **Error expected?** No
 

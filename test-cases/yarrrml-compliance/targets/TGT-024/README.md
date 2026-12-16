@@ -4,7 +4,7 @@
 
 **Description**: `serialization: sparqlcsv` is `formats:SPARQL_Results_CSV`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** No
 

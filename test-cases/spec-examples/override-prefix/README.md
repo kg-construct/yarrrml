@@ -4,7 +4,7 @@
 
 **Description**: The example `example-override-prefix` of the spec as a test case.
 
-**Spec**: Prefixes and namespaces (<https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>), example `example-override-prefix`
+**Spec**: Prefixes and namespaces (<https://w3id.org/kg-construct/yarrrml/spec#prefixes-and-namespaces>), example `example-override-prefix`
 
 **Error expected?** No
 

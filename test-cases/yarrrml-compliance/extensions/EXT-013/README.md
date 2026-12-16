@@ -4,7 +4,7 @@
 
 **Description**: `author` is the same key as `authors`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#authors>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#authors>
 
 **Error expected?** No
 

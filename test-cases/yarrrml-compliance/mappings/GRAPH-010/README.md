@@ -4,7 +4,7 @@
 
 **Description**: `type: blank` without a value: a graph map with the term type `rml:BlankNode` and no expression; every record gets a new blank node as graph name.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#graphs>
 
 **Error expected?** No
 

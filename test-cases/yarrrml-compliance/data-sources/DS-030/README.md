@@ -4,7 +4,7 @@
 
 **Description**: An unknown compression is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#data-sources>
 
 **Error expected?** Yes
 

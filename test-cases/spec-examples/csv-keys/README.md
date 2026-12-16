@@ -4,7 +4,7 @@
 
 **Description**: The example `example-csv-keys` of the spec as a test case.
 
-**Spec**: Data sources > Examples (<https://w3id.org/rml/yarrrml/spec#examples>), example `example-csv-keys`
+**Spec**: Data sources > Examples (<https://w3id.org/kg-construct/yarrrml/spec#examples>), example `example-csv-keys`
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: `operationType: write` is `td:writeproperty`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#web-of-things>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#web-of-things>
 
 **Error expected?** No
 

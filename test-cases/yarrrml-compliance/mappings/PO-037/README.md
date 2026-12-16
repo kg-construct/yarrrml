@@ -4,7 +4,7 @@
 
 **Description**: With an object that refers to another mapping, an inverse predicate that is not a constant is an error: the inverse triples come from the records of the other mapping.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** Yes
 

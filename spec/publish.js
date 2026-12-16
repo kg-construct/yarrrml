@@ -69,6 +69,6 @@ copydir.sync(path.resolve(__dirname, 'resources'), path.resolve(__dirname, 'docs
 // Next to the docs root, the current version will also reside in its dedicated version directory for which paths need to be adapted
 fs.writeFileSync(path.resolve(__dirname, 'docs', dateString, 'index.html'), html);
 
-// The JSON Schema of YARRRML, for https://w3id.org/yarrrml/schema
+// The JSON Schema of YARRRML, for https://w3id.org/kg-construct/yarrrml/schema
 buildSchema(path.resolve(__dirname, 'docs', 'yarrrml.schema.json'));
 buildSchema(path.resolve(__dirname, 'docs', dateString, 'yarrrml.schema.json'));

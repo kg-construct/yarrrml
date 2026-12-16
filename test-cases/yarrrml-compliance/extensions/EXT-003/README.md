@@ -4,7 +4,7 @@
 
 **Description**: A Web API described with the Web of Things: read, JSON, no security.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#web-of-things>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#web-of-things>
 
 **Error expected?** No
 

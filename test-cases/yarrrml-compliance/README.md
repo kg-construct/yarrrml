@@ -1,6 +1,6 @@
 # YARRRML compliance
 
-Test cases for every key, short key and syntax form of the [YARRRML spec](../../spec/index.html).
+Test cases for every key, short key and syntax form of the [YARRRML spec](../../spec/dev.html).
 One folder per spec section; each folder's README is the checklist of what to test.
 Every case tests one feature with one value.
 

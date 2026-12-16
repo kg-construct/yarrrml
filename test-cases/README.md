@@ -1,13 +1,13 @@
 # YARRRML test cases
 
-Test suite for [YARRRML](https://w3id.org/rml/yarrrml/spec), a human-friendly YAML-based syntax for declarative knowledge graph construction rules (RML).
+Test suite for [YARRRML](https://w3id.org/kg-construct/yarrrml/spec), a human-friendly YAML-based syntax for declarative knowledge graph construction rules (RML).
 
 ## Structure
 
 | Section | Question it answers | Organized by | Cases |
 | --- | --- | --- | ---: |
-| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the [YARRRML spec](../spec/index.html); one feature with one value per case | 385 |
-| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `../spec/index.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
+| [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the [YARRRML spec](../spec/dev.html); one feature with one value per case | 385 |
+| [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `../spec/dev.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
 | [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 333; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
 
 rml-star is deprecated and not covered.
@@ -89,7 +89,7 @@ information only: the parser may lag behind the spec).
 
 | Tool | Generates |
 | --- | --- |
-| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `../spec/index.html`: each example completed into a case by [tools/spec_example_cases.py](tools/spec_example_cases.py), with what an example needs beyond the automatic completion in [tools/spec-examples-completions.yml](tools/spec-examples-completions.yml) |
+| [tools/spec_examples.py](tools/spec_examples.py) | `spec-examples/` from `../spec/dev.html`: each example completed into a case by [tools/spec_example_cases.py](tools/spec_example_cases.py), with what an example needs beyond the automatic completion in [tools/spec-examples-completions.yml](tools/spec-examples-completions.yml) |
 | [tools/rml_coverage.py](tools/rml_coverage.py) | `rml-coverage/manifest.csv`: the RML test cases, grouped after normalization |
 | [tools/build_rml_coverage.py](tools/build_rml_coverage.py) | `rml-coverage/<module>/<case>/` from the RML test cases (YARRRML converted from their RML) |
 | [tools/build_site.py](tools/build_site.py) | `docs/`: the web pages (editor's draft) |

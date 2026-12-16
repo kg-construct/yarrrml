@@ -4,7 +4,7 @@
 
 **Description**: The example `example-sparql-target-yarrrrml` of the spec as a test case.
 
-**Spec**: Extensions > SPARQL endpoints (<https://w3id.org/rml/yarrrml/spec#sparql-endpoints>), example `example-sparql-target-yarrrrml`
+**Spec**: Extensions > SPARQL endpoints (<https://w3id.org/kg-construct/yarrrml/spec#sparql-endpoints>), example `example-sparql-target-yarrrrml`
 
 **Error expected?** No
 

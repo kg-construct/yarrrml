@@ -4,7 +4,7 @@
 
 **Description**: `gatherAs: seq` gives an RDF container `rdf:Seq`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#collections-and-containers>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#collections-and-containers>
 
 **Error expected?** No
 

@@ -1,10 +1,10 @@
 # YARRRML grammar
 
-The grammar of YARRRML, as specified in [index.html](../index.html), in two parts:
+The grammar of YARRRML, as specified in [dev.html](../dev.html), in two parts:
 
 1. **The structure of a document**: a JSON Schema ([schema/yarrrml.schema.yml](schema/yarrrml.schema.yml)),
    which applies to what a YAML 1.2 parser reads, whatever the style of the YAML (block or flow, quoted or not).
-   It is published as JSON at <https://w3id.org/yarrrml/schema> (its `$id`).
+   It is published as JSON at <https://w3id.org/kg-construct/yarrrml/schema> (its `$id`).
 2. **The syntax of expressions**: an EBNF in the section Grammar of the specification (normative),
    for the strings that are expressions, such as `ex:$(id)~iri` or `rml-fn:toUpperCase`.
    [expressions.ebnf](expressions.ebnf) is a copy of it, which the validator uses and the test checks against the specification.
@@ -12,7 +12,7 @@ The grammar of YARRRML, as specified in [index.html](../index.html), in two part
 The [validator](#validator) checks a document with both, and its test runs on the examples of the specification
 and the [YARRRML test cases](../../test-cases).
 
-> **Status:** every YARRRML example of `index.html` and every valid test case is accepted,
+> **Status:** every YARRRML example of `dev.html` and every valid test case is accepted,
 > except the test cases in [test/known-issues.csv](test/known-issues.csv), which disagree with the specification;
 > every test case whose error the schema or the syntax of expressions can find is rejected.
 
@@ -57,7 +57,7 @@ The schema describes what the YAML parser reads: YAML mappings, YAML sequences, 
 
 ## The syntax of expressions: the EBNF
 
-The section Grammar of [index.html](../index.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
+The section Grammar of [dev.html](../dev.html) gives the syntax of expressions in EBNF (`<pre id="expression-grammar">`),
 with a table of examples (`<table id="expression-examples">`).
 [expressions.ebnf](expressions.ebnf) is a copy of the EBNF: a change of the syntax is made in the specification, then in the copy,
 and the test fails while they differ (see [Test](#test)).
@@ -131,7 +131,7 @@ npm test
 | --- | --- |
 | `values` | the examples of expressions of the specification (`#expression-examples`), with the syntax of expressions of the validator |
 | `ebnf` | [expressions.ebnf](expressions.ebnf) has the productions of the EBNF of the specification (`#expression-grammar`), the same and in the same order |
-| `examples` | the YARRRML examples of `../index.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
+| `examples` | the YARRRML examples of `../dev.html` (not the RML of the examples, nor their data: ids ending in `-input` or `-output`) |
 | `compliance` | the YARRRML compliance cases (atomic version) of the YARRRML test cases |
 | `spec` | the spec examples of the YARRRML test cases |
 | `rml` | the RML coverage cases of the YARRRML test cases |

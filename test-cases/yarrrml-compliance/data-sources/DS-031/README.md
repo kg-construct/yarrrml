@@ -4,7 +4,7 @@
 
 **Description**: A database of the system `postgresql`, described with D2RQ.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

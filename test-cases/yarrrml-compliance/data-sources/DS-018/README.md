@@ -4,7 +4,7 @@
 
 **Description**: `encoding: utf-16` gives the encoding of the data.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#data-sources>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#data-sources>
 
 **Error expected?** No
 

@@ -1,5 +1,5 @@
 /**
- * Adds an Input and an Output tab to the examples of index.html (issue 23).
+ * Adds an Input and an Output tab to the examples of dev.html (issue 23).
  *
  * examples/examples.json lists the examples that get these tabs, with the folder of examples/ that holds their input
  * files (null: an example without input, such as a mapping without a source). Several examples can share a folder.
@@ -301,15 +301,15 @@ function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(EXAMPLES, 'examples.json'), 'utf8'));
   const cache = new Map();
   const report = [];
-  const file = 'index.html';
+  const file = 'dev.html';
   const full = path.join(SPEC_DIR, file);
   const eol = fs.readFileSync(full, 'utf8').includes('\r\n') ? '\r\n' : '\n';
   fs.writeFileSync(full, withIOTabs(readText(full), file, manifest, cache, report).replace(/\n/g, eol));
   report.forEach(line => console.log(line));
-  // An example that BURP failed on, or without an RML tab, is in the report; the rest of the manifest is not in index.html.
+  // An example that BURP failed on, or without an RML tab, is in the report; the rest of the manifest is not in dev.html.
   const found = new Set(report.map(l => l.split(' ')[1].replace(/:$/, '')));
   const missing = Object.keys(manifest).filter(id => !found.has(id));
-  if (missing.length) console.log(`\nNot found in index.html: ${missing.join(', ')}`);
+  if (missing.length) console.log(`\nNot found in dev.html: ${missing.join(', ')}`);
 }
 
 module.exports = { toTurtle };

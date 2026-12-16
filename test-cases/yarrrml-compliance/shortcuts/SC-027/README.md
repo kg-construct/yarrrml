@@ -4,7 +4,7 @@
 
 **Description**: A YAML mapping MUST NOT use a key with one of its short keys: the processor warns and uses the last one (`s`).
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#keys-1>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#keys-1>
 
 **Error expected?** No
 

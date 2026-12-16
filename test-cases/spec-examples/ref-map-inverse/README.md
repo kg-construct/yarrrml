@@ -4,7 +4,7 @@
 
 **Description**: The example `example-ref-map-inverse` of the spec as a test case.
 
-**Spec**: Mappings > Joins between mappings (<https://w3id.org/rml/yarrrml/spec#joins>), example `example-ref-map-inverse`
+**Spec**: Mappings > Joins between mappings (<https://w3id.org/kg-construct/yarrrml/spec#joins>), example `example-ref-map-inverse`
 
 **Error expected?** No
 

@@ -4,7 +4,7 @@
 
 **Description**: `serialization: sparqljson` is `formats:SPARQL_Results_JSON`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets>
 
 **Error expected?** No
 

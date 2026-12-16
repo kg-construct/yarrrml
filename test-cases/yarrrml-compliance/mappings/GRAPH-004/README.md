@@ -4,7 +4,7 @@
 
 **Description**: A YAML sequence of graphs.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#graphs>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#graphs>
 
 **Error expected?** No
 

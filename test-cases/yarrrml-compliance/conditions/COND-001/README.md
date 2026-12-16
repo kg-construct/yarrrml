@@ -4,7 +4,7 @@
 
 **Description**: A condition on a combination applies to all its objects: the triple is only generated for the records for which it is true.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#conditions>
 
 **Error expected?** No
 

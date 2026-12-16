@@ -4,7 +4,7 @@
 
 **Description**: The example `example-base-mapping` of the spec as a test case.
 
-**Spec**: Base IRI (<https://w3id.org/rml/yarrrml/spec#base-iri>), example `example-base-mapping`
+**Spec**: Base IRI (<https://w3id.org/kg-construct/yarrrml/spec#base-iri>), example `example-base-mapping`
 
 **Error expected?** No
 

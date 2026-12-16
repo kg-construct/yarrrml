@@ -4,7 +4,7 @@
 
 **Description**: `condition: [$(name), alice]` on an object that does not refer to another mapping: the shortcut of `equal`, not a join condition.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#conditions>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#conditions>
 
 **Error expected?** No
 

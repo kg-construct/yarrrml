@@ -1,6 +1,6 @@
 # Input and output of the examples
 
-The Input and Output tabs of the examples in `index.html` (issue 23) are generated from this folder by `tools/generate-io.js`.
+The Input and Output tabs of the examples in `dev.html` (issue 23) are generated from this folder by `tools/generate-io.js`.
 
 - `examples.json` lists the examples that have these tabs, with the folder that holds their input files.
   Several examples can share a folder, such as an example and its short form.
@@ -16,7 +16,7 @@ The Input and Output tabs of the examples in `index.html` (issue 23) are generat
   - `example-mapping-without-source`: BURP requires a logical source in every triples map, although RML Core allows a triples map without one ([RML Core, "Mapping"](https://kg-construct.github.io/rml-core/spec/docs/#mapping)). Its folder has only `output.ttl`, so the example has no Input tab.
 
 Run `node tools/generate-io.js [path to burp.jar]` from the spec folder after a change of an example, its RML, or its input.
-It replaces the Input and Output tabs of `index.html`.
+It replaces the Input and Output tabs of `dev.html`.
 
 Not every example has these tabs: an example with only sources, targets, or subjects generates no triples,
 and an example with a database, a Web API, or a SPARQL endpoint cannot run here.

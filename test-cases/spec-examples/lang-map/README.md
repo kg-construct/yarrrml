@@ -4,7 +4,7 @@
 
 **Description**: The example `example-lang-map` of the spec as a test case.
 
-**Spec**: Mappings > Languages (<https://w3id.org/rml/yarrrml/spec#languages>), example `example-lang-map`
+**Spec**: Mappings > Languages (<https://w3id.org/kg-construct/yarrrml/spec#languages>), example `example-lang-map`
 
 **Error expected?** No
 

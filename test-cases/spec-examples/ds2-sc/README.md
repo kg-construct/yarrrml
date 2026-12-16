@@ -4,7 +4,7 @@
 
 **Description**: The example `example-ds2-sc-yarrrml` of the spec as a test case.
 
-**Spec**: Mappings > Data sources (<https://w3id.org/rml/yarrrml/spec#mapping-sources>), example `example-ds2-sc-yarrrml`
+**Spec**: Mappings > Data sources (<https://w3id.org/kg-construct/yarrrml/spec#mapping-sources>), example `example-ds2-sc-yarrrml`
 
 **Error expected?** No
 

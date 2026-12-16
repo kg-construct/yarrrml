@@ -4,7 +4,7 @@
 
 **Description**: `datatype` of an object.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#datatypes>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#datatypes>
 
 **Error expected?** No
 

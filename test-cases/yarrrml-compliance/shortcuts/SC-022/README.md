@@ -4,7 +4,7 @@
 
 **Description**: `condition` is the same key as `conditions`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#keys-1>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#keys-1>
 
 **Error expected?** No
 

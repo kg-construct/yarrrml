@@ -4,7 +4,7 @@
 
 **Description**: `fields` is required: a view without fields is an error.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#views>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#views>
 
 **Error expected?** Yes
 

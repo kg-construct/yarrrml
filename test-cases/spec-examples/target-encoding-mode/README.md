@@ -4,7 +4,7 @@
 
 **Description**: The example `example-target-encoding-mode` of the spec as a test case.
 
-**Spec**: Targets > Examples (<https://w3id.org/rml/yarrrml/spec#examples-0>), example `example-target-encoding-mode`
+**Spec**: Targets > Examples (<https://w3id.org/kg-construct/yarrrml/spec#examples-0>), example `example-target-encoding-mode`
 
 **Error expected?** No
 

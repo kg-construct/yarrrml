@@ -4,7 +4,7 @@
 
 **Description**: The example `example-collections` of the spec as a test case.
 
-**Spec**: Mappings > Collections and containers (<https://w3id.org/rml/yarrrml/spec#collections-and-containers>), example `example-collections`
+**Spec**: Mappings > Collections and containers (<https://w3id.org/kg-construct/yarrrml/spec#collections-and-containers>), example `example-collections`
 
 **Error expected?** No
 

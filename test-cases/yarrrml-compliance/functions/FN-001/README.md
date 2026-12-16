@@ -4,7 +4,7 @@
 
 **Description**: `function` and `parameters` (`parameter`, `value`) take the place of `value`.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#functions>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#functions>
 
 **Error expected?** No
 

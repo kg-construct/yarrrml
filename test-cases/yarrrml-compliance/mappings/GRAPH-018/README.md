@@ -4,7 +4,7 @@
 
 **Description**: The inverse triples are in the same graphs as the triples: the graphs of the mapping and of the predicate-object combination.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#predicates-and-objects>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#predicates-and-objects>
 
 **Error expected?** No
 

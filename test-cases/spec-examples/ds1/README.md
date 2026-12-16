@@ -4,7 +4,7 @@
 
 **Description**: The example `example-ds1-yarrrml` of the spec as a test case.
 
-**Spec**: Data sources > Examples (<https://w3id.org/rml/yarrrml/spec#examples>), example `example-ds1-yarrrml`
+**Spec**: Data sources > Examples (<https://w3id.org/kg-construct/yarrrml/spec#examples>), example `example-ds1-yarrrml`
 
 **Error expected?** No
 

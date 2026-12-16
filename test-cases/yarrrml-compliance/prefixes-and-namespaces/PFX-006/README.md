@@ -4,7 +4,7 @@
 
 **Description**: Letters of `PN_PREFIX` include letters outside ASCII: `café` is a prefix name.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#prefixes-and-namespaces>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#prefixes-and-namespaces>
 
 **Error expected?** No
 

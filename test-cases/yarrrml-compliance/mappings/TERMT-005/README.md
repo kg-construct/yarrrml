@@ -4,7 +4,7 @@
 
 **Description**: `targets` on languages.
 
-**Spec**: <https://w3id.org/rml/yarrrml/spec#targets-0>
+**Spec**: <https://w3id.org/kg-construct/yarrrml/spec#targets-0>
 
 **Error expected?** No
 

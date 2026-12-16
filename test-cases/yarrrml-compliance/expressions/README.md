@@ -1,6 +1,6 @@
 # Expressions
 
-Spec: <https://w3id.org/rml/yarrrml/spec#expressions>
+Spec: <https://w3id.org/kg-construct/yarrrml/spec#expressions>
 
 - [x] constant only — EXPR-001
 - [x] reference only `$(id)` — EXPR-002 (and BASE-001 as subject)
