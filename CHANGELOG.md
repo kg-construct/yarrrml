@@ -46,7 +46,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 
-- `standard.html` is the source of the spec: `dev.html` is removed, and with it the RML.io tabs of the examples. `tools/derive-standard.js` is replaced by `tools/check-standard.js`, which checks `standard.html` against the rules of `STANDARD.md`.
 - Editor David Chaves-Fraga; authors Christophe Debruyne and David Chaves-Fraga.
 - A mapping with several subjects gives one triples map per subject, as the examples of 1.4.0 showed; the text says so now.
 - A short form such as `[predicate, object, datatype]` is explained as a sequence whose positions have a meaning.

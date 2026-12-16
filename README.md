@@ -1,23 +1,31 @@
-# YARRRML specification
+# YARRRML
 
-The specification of YARRRML,
-a human readable text-based representation for declarative generation rules.
+YARRRML is a human readable text-based representation for declarative generation rules.
 
-## Quickstart
+- Specification: http://w3id.org/rml/yarrrml/spec
+<!-- - Test-cases: [test-cases](./test-cases) -->
 
-- edit `dev.html`, following [STANDARD.md](STANDARD.md)
-- Make sure all your local assets are in the `resources` folder, and the links in your `dev.html` file are relative (important because the publishing script creates multiple nested paths)
-- run `node tools/generate-examples.js` to generate the rules in the tabs of the examples with [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) (expected next to this repository, or pass its path); the test cases of the examples are in [yarrrml-test-cases](https://github.com/RMLio/yarrrml-test-cases) (`spec-examples`), which YARRRML-Parser runs
-- run `node tools/generate-io.js` to generate the Input and Output tabs of the examples with [BURP](https://github.com/kg-construct/BURP) from the input files in `examples/` (see [examples/README.md](examples/README.md)); run it again after `tools/generate-examples.js`, which keeps them as they are
-- run `node tools/check-standard.js` to check `dev.html` against the rules of [STANDARD.md](STANDARD.md)
-- save as snapshot to `index.html` [using the respec functionality](https://respec.org/docs/#using-browser)
-- run `npm install` to install package dependencies
-- run `node publish.js index.html` to get the index.html + archived version in the `dist` folder, each with the JSON Schema of YARRRML (`yarrrml.schema.json`, from `grammar/schema/yarrrml.schema.yml`)
-- copy the folder `./resources` into your `dist` folder.
+## Specification
 
-The `dist` folder contents should mimic the contents on `https://w3id.org/yarrrml/spec`
+The specification webpage is generated from directory [/spec](spec).
+
+It is accessible using URL https://w3id.org/rml/yarrrml/spec.
+
+#### Edition quickstart
+
+- cd to [/spec](spec)
+- Edit index.html
+- Make sure all your local assets are in the `resources` folder, and the links in your `index.html` file are relative (important because the publishing script creates multiple nested paths)
+- Run a HTTP server in this directory: `python3 -m http.server`
+- Open `index.html` with a browser as http://localhost:8000/index.html
+- Save as snapshot to `rendered.html` [using the respec functionality](https://respec.org/docs/#using-browser) (button ReSpec/Export/HTML) and copy it to this same folder
+
+URL https://w3id.org/rml/yarrrml/spec must redirect to the `/spec/docs`(docs) folder.
+
 
 ## License
+
+YARRRML (c) by W3C Community Group on Knowledge Graph Construction
 
 YARRRML is licensed under a
 Creative Commons Attribution 4.0 International License (CC BY 4.0).
