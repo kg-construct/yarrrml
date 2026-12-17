@@ -5,6 +5,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+## 20261217
+
+Snapshot: [docs/20261217/](docs/20261217/).
+
 ### Changed
 
 - RMLTTC0005b expects a warning: its target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).
