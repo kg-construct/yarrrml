@@ -9,6 +9,7 @@ The rules are compared after `canonical()`:
   - rdf:type statements that RML can infer (rml:TriplesMap, rml:SubjectMap, ...) dropped, and the classes that RML-IO
     and RML-LV imply from the structure (rml:Source, rml:Target, rml:LogicalTarget, rml:LogicalView);
   - RML default term types made explicit, rml:termType on constant term maps dropped;
+  - a plain constant literal with a constant language map written as the language-tagged constant (RML Core, 8.5);
   - defaults dropped: rml:encoding rml:UTF-8 (RML-IO), rml:strategy rml:append and
     rml:allowEmptyListAndContainer false (RML-CC); the default term type of a gather map made explicit;
   - blank nodes that are referenced more than once copied per reference, so sharing a node
@@ -105,12 +106,15 @@ def expand_shortcuts(g: Graph) -> Graph:
 
 def canonical(g: Graph, keep_stated_defaults: bool = False) -> Graph:
     """The rules in canonical form; with keep_stated_defaults, the stated rml:encoding and rml:strategy stay,
-    as YARRRML states them too (encoding: utf-8, strategy: append), and so do the STRUCTURAL_TYPES."""
+    as YARRRML states them too (encoding: utf-8, strategy: append), and so do the STRUCTURAL_TYPES and a constant
+    language map next to a plain constant."""
     g = expand_shortcuts(g)
     dropped = INFERABLE_TYPES if keep_stated_defaults else INFERABLE_TYPES | STRUCTURAL_TYPES
     for s, o in list(g.subject_objects(RDF_TYPE)):
         if o in dropped:
             g.remove((s, RDF_TYPE, o))
+    if not keep_stated_defaults:
+        _fold_constant_language(g)
     if not keep_stated_defaults:
         g.remove((None, RML.encoding, RML["UTF-8"]))  # the default encoding of RML-IO
         g.remove((None, RML.strategy, RML.append))  # the default strategy of RML-CC
@@ -144,7 +148,37 @@ def canonical(g: Graph, keep_stated_defaults: bool = False) -> Graph:
             literal = p in (RML.objectMap, RML.inputValueMap) and any(
                 has(tm, q) for q in (RML.reference, RML.datatypeMap, RML.languageMap))
             g.add((tm, RML.termType, RML.Literal if literal else RML.IRI))
-    return _unshare(g)
+    return _lowercase_language_tags(_unshare(g))
+
+
+def _lowercase_language_tags(g: Graph) -> Graph:
+    """Return g with language tags lowercased, as allowed by RDF 1.1."""
+    out = Graph()
+    for s, p, o in g:
+        if isinstance(o, Literal) and o.language:
+            o = Literal(str(o), lang=o.language.lower())
+        out.add((s, p, o))
+    return out
+
+
+def _fold_constant_language(g: Graph) -> None:
+    """A constant term map with a plain literal and a constant language map generates one language-tagged string
+    (RML Core, 8.5): rml:constant "train"; rml:languageMap [ rml:constant "en" ] is written as rml:constant "train"@en.
+    Only a language map with nothing but a constant (and its default term type) is folded."""
+    for tm, lm in list(g.subject_objects(RML.languageMap)):
+        values = list(g.objects(tm, RML.constant))
+        if len(values) != 1 or not isinstance(values[0], Literal) or values[0].language or values[0].datatype:
+            continue
+        tags = list(g.objects(lm, RML.constant))
+        rest = {(p, o) for p, o in g.predicate_objects(lm)} - {(RML.constant, t) for t in tags} \
+            - {(RML.termType, RML.Literal)}
+        if len(tags) != 1 or not isinstance(tags[0], Literal) or rest:
+            continue
+        g.remove((tm, RML.languageMap, lm))
+        g.remove((tm, RML.constant, values[0]))
+        g.add((tm, RML.constant, Literal(str(values[0]), lang=str(tags[0]))))
+        if (None, None, lm) not in g:
+            g.remove((lm, None, None))
 
 
 def _unshare(g: Graph) -> Graph:
@@ -214,4 +248,4 @@ def quads_as_graph(path_or_data, fmt="nquads", data=False):
 
 
 def same_output(a: Graph, b: Graph) -> bool:
-    return isomorphic(a, b)
+    return isomorphic(_lowercase_language_tags(a), _lowercase_language_tags(b))
