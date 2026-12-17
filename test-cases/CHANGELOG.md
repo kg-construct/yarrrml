@@ -12,9 +12,11 @@ Snapshot: [docs/20261217/](docs/20261217/).
 ### Changed
 
 - RMLTTC0005b expects a warning: its target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).
+- `tools/rml_compare.py` lowercases language tags when comparing rules and RDF output, as RDF 1.1 allows.
 - `tools/spec_examples.py` reads `../spec/dev.html`.
 - The test cases link to the spec at `https://w3id.org/kg-construct/yarrrml/spec`.
 - `tools/rml_compare.py` drops `rml:Source`, `rml:Target`, `rml:LogicalTarget` and `rml:LogicalView` when it compares rules, as the structure of the rules implies them (`rml:source`, `rml:target`, `rml:logicalTarget`, `rml:viewOn`): a processor that does not write them gives the same rules. The expected RML (`mapping.ttl`) keeps them.
+- `tools/rml_compare.py` writes a plain constant with a constant language map as the language-tagged constant when it compares rules (`rml:constant "train"; rml:language "en"` as `rml:constant "train"@en`), as RML Core generates the same term for both: RMLTC0032a and RMLTC0032d expect the first form, RMLTC0028c-JSON the second, so a processor that writes one form passes all three. The expected RML (`mapping.ttl`) keeps the form it states.
 
 ## 20261216
 
