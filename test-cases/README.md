@@ -61,7 +61,8 @@ A processor passes a case when the RML that it generates from `mapping.yml` equa
 `rml:subject`, `rml:predicate`, `rml:object`, `rml:graph`, `rml:datatype`, `rml:language` and the reference shortcuts
 `rml:child`, `rml:parent` of RML Core; `rml:function`, `rml:parameter`, `rml:return`, `rml:inputValue` of RML-FNML; and
 `rml:class` as a predicate-object map with `rdf:type`), defaults made explicit
-(term types, RML-IO and RML-CC defaults), inferable `rdf:type`s dropped, and the two graphs are compared up to the names
+(term types, RML-IO and RML-CC defaults), inferable `rdf:type`s dropped (also `rml:Source`, `rml:Target`,
+`rml:LogicalTarget` and `rml:LogicalView`, which the structure of the rules implies), and the two graphs are compared up to the names
 of their blank nodes (graph isomorphism): the labels and the Turtle layout of blank nodes do not matter, and a blank node
 shared by several rules (such as one logical source for two triples maps) equals a copy per rule.
 The rules are named as the spec says (`<#person>`, `<#person_0>`, `<#person-source>`).

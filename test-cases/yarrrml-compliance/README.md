@@ -47,7 +47,8 @@ the document: no `mapping.ttl`, no `output.nq`) or a warning case (rules still g
   written as the expression maps they stand for; `rml:class` as a predicate-object map with `rdf:type`.
   Rules are named as the spec says (`<#person>`, `<#person_0>`, ...), relative unless the case sets `ruleBase`.
 - **Comparison** (see [tools/rml_compare.py](../tools/rml_compare.py)): generated and expected RML are both normalized,
-  then compared as graphs: shortcuts expanded, inferable `rdf:type`s dropped, RML default term types made explicit,
+  then compared as graphs: shortcuts expanded, inferable `rdf:type`s dropped (also `rml:Source`, `rml:Target`,
+  `rml:LogicalTarget` and `rml:LogicalView`, which the structure of the rules implies), RML default term types made explicit,
   defaults of RML-IO and RML-CC dropped, and shared blank nodes (one logical source for two triples maps) treated as copies.
 - **Expected output**: N-Quads; relative IRIs resolve against the processor's default base IRI `http://example.com/`.
 
