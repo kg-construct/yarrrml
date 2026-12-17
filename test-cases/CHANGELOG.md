@@ -5,8 +5,13 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+## 20261217
+
+Snapshot: [docs/20261217/](docs/20261217/).
+
 ### Changed
 
+- RMLTTC0005b expects a warning: its target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).
 - `tools/rml_compare.py` lowercases language tags when comparing rules and RDF output, as RDF 1.1 allows.
 - `tools/spec_examples.py` reads `../spec/dev.html`.
 - The test cases link to the spec at `https://w3id.org/kg-construct/yarrrml/spec`.

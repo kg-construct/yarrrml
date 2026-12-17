@@ -8,7 +8,7 @@ For every representative RML test case, rml-coverage/<module>/<RML test case>/ g
                 encoding or strategy stays, as the YARRRML states it too), with the
                 rules named as YARRRML names them (<#TriplesMap1>, <#LogicalSource1>, ...)
   input files and expected output of the RML test case, unchanged
-  README.md     title and description of the RML test case, link to it, error expected?
+  README.md     title and description of the RML test case, link to it, error and warning expectations
 
 The converter reads every triple of the RML mapping; a triple that it does not convert makes the case
 "not expressible in YARRRML". A case that expects an error needs no YARRRML version. Both get no case folder but a line
@@ -73,6 +73,11 @@ BURP_KNOWN = {
         "RMLTC0032a", "RMLTC0032d", "RMLFNMLTC0200")},
     "RMLTC0027b-JSON": "the output of the RML test case has an IRI with a space (rml:UnsafeIRI), which is not valid "
                        "N-Quads and which rdflib does not read",
+}
+
+# YARRRML warnings are independent of whether the original RML test case expects an error.
+WARNING_CASES = {
+    "RMLTTC0005b": "The target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).",
 }
 
 
@@ -747,14 +752,16 @@ def main(src_root):
         title, desc = readme_meta(src)
         error = r["error_expected"] == "yes"
         also = covered.get(case, [])
+        warning = WARNING_CASES.get(case)
         (dst / "README.md").write_text(
             f"# {case}\n\n**Title**: {title}\n\n**Description**: {desc}\n\n"
             f"**Spec**: <{MODULE_SPEC[mod]}>\n\n"
             f"**Default Base IRI**: {DEFAULT_BASE.get(mod, 'http://example.com/')}\n\n"
             f"**RML test case**: <https://github.com/kg-construct/{mod}/tree/main/test-cases/{case}>\n\n"
             + (f"**Also covers**: {', '.join(also)}\n\n" if also else "")
-            + f"**Error expected?** No\n\n**Warning expected?** No\n\n"
-            f"**Error expected when running the rules?** {'Yes' if error else 'No'}\n", encoding="utf-8")
+            + f"**Error expected?** No\n\n**Warning expected?** {'Yes' if warning else 'No'}\n\n"
+            + f"**Error expected when running the rules?** {'Yes' if error else 'No'}\n"
+            + (f"\n**Notes**\n\n- {warning}\n" if warning else ""), encoding="utf-8")
         rules = (dst / "mapping.ttl").read_text(encoding="utf-8")
         if case in BURP_KNOWN:
             limits.append((case, "known: " + BURP_KNOWN[case]))
