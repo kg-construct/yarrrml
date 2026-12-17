@@ -7,6 +7,7 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ### Changed
 
+- RMLTTC0005b expects a warning: its target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).
 - `tools/spec_examples.py` reads `../spec/dev.html`.
 - The test cases link to the spec at `https://w3id.org/kg-construct/yarrrml/spec`.
 - `tools/rml_compare.py` drops `rml:Source`, `rml:Target`, `rml:LogicalTarget` and `rml:LogicalView` when it compares rules, as the structure of the rules implies them (`rml:source`, `rml:target`, `rml:logicalTarget`, `rml:viewOn`): a processor that does not write them gives the same rules. The expected RML (`mapping.ttl`) keeps them.

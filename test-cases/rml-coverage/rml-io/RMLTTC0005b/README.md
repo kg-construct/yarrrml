@@ -12,6 +12,10 @@
 
 **Error expected?** No
 
-**Warning expected?** No
+**Warning expected?** Yes
 
 **Error expected when running the rules?** No
+
+**Notes**
+
+- The target specifies UTF-16 for N-Quads, which is always UTF-8 (as in TGT-048).
