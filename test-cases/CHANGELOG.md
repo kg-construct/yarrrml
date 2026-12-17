@@ -7,6 +7,7 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ### Changed
 
+- `tools/rml_compare.py` lowercases language tags when comparing rules and RDF output, as RDF 1.1 allows.
 - `tools/spec_examples.py` reads `../spec/dev.html`.
 - The test cases link to the spec at `https://w3id.org/kg-construct/yarrrml/spec`.
 - `tools/rml_compare.py` drops `rml:Source`, `rml:Target`, `rml:LogicalTarget` and `rml:LogicalView` when it compares rules, as the structure of the rules implies them (`rml:source`, `rml:target`, `rml:logicalTarget`, `rml:viewOn`): a processor that does not write them gives the same rules. The expected RML (`mapping.ttl`) keeps them.
