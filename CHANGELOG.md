@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Changed
+
+- The specification page shows its version (2.0), the Community Group that maintains it, and links to the repository, test cases, tutorial, JSON Schema, changelog and archived release.
+
 ## 2.0.0 - 2026-12-17
 
 ### Added
