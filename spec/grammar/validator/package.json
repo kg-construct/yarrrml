@@ -1,6 +1,7 @@
 {
   "name": "yarrrml-validator",
   "private": true,
+  "license": "MIT",
   "description": "Validates YARRRML documents: YAML 1.2, then the JSON Schema of the structure, then the syntax of expressions (the EBNF of the specification) on the strings that the schema marks with a format.",
   "type": "module",
   "engines": {
