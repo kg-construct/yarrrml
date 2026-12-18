@@ -33,3 +33,5 @@ Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You should have received a copy of the license along with this
 work.  If not, see <https://creativecommons.org/licenses/by/4.0/>.
+
+Code in `spec/grammar/validator`, `spec/tools`, `spec/publish.js` and `test-cases/tools` is MIT; everything else is CC BY 4.0.

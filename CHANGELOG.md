@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Changed
+
+- The code in `spec/grammar/validator`, `spec/tools`, `spec/publish.js` and `test-cases/tools` is under the MIT license; everything else stays CC BY 4.0.
+
 ## 2.0.0 - 2026-12-17
 
 ### Added
