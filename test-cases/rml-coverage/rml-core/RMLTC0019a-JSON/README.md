@@ -10,8 +10,6 @@
 
 **RML test case**: <https://github.com/kg-construct/rml-core/tree/main/test-cases/RMLTC0019a-JSON>
 
-**Also covers**: RMLTC0019b-JSON
-
 **Error expected?** No
 
 **Warning expected?** No

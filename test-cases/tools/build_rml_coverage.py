@@ -11,8 +11,9 @@ For every representative RML test case, rml-coverage/<module>/<RML test case>/ g
   README.md     title and description of the RML test case, link to it, error and warning expectations
 
 The converter reads every triple of the RML mapping; a triple that it does not convert makes the case
-"not expressible in YARRRML". A case that expects an error needs no YARRRML version. Both get no case folder but a line
-with the reason in rml-coverage/without-case.csv.
+"not expressible in YARRRML". A case that expects an error needs no YARRRML version, also when another case has the same
+mapping: it is not in the "Also covers" of that case. Both get no case folder but a line with the reason in
+rml-coverage/without-case.csv.
 """
 import csv
 import re
@@ -700,7 +701,7 @@ def main(src_root):
     rows = list(csv.DictReader(open(ROOT / "rml-coverage" / "manifest.csv", encoding="utf-8")))
     covered = {}
     for r in rows:
-        if r["representative"] != "yes":
+        if r["representative"] != "yes" and r["error_expected"] == "no":
             covered.setdefault(r["representative"], []).append(r["rml_test_case"])
     # Cases without an expected error, per mapping shape (L2 group): they cover the translation of an error case.
     same_shape = {}
@@ -770,6 +771,16 @@ def main(src_root):
         elif "logicalTarget" in rules:
             limits.append((case, "logical target: BURP does not write logical targets"))
         n += 1
+    # A case that expects an error and has the mapping of a representative: the reason of the representative if that has
+    # no case either, else the error comes when running the rules (as above).
+    reasons = {case: reason for _, case, _, reason in without_case}
+    for r in rows:
+        if r["representative"] != "yes" and r["error_expected"] == "yes":
+            same = same_shape.get(r["l2_group"], [])
+            without_case.append((r["module"], r["rml_test_case"], r["title"], reasons.get(r["representative"], ERROR_WHEN_RUNNING + (
+                f" Cases with the same mapping shape: {', '.join(same)}." if same else ""))))
+    order = {r["rml_test_case"]: i for i, r in enumerate(rows)}
+    without_case.sort(key=lambda x: order[x[1]])
     with open(ROOT / "rml-coverage" / "without-case.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["module", "rml_test_case", "title", "error_expected", "expressivity_needed", "reason"])
