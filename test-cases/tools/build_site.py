@@ -346,16 +346,17 @@ def rml_coverage_page(limits):
     base = ROOT / "rml-coverage"
     rows = list(csv.DictReader(open(base / "manifest.csv", encoding="utf-8")))
     modules = list(dict.fromkeys(r["module"] for r in rows))
-    body, n_cases = [], 0
+    errors = {r["rml_test_case"]: r["error_expected"] for r in rows}
+    covered = {}  # over all modules: a representative can be in another module
+    for r in rows:
+        if r["representative"] != "yes":
+            covered.setdefault(r["representative"], []).append(r["rml_test_case"])
+    body, n_cases, covers = [], 0, []
     ne_path = base / "without-case.csv"
     without_case = list(csv.DictReader(open(ne_path, encoding="utf-8"))) if ne_path.exists() else []
     for mod in modules:
         mrows = [r for r in rows if r["module"] == mod]
         reps = [r for r in mrows if r["representative"] == "yes"]
-        covered = {}
-        for r in mrows:
-            if r["representative"] != "yes":
-                covered.setdefault(r["representative"], []).append(r["rml_test_case"])
         n_mod = sum((base / mod / r["rml_test_case"] / "mapping.yml").exists() for r in reps)
         missing = [x for x in without_case if x["module"] == mod]
         needed = [x for x in missing if x["expressivity_needed"] == "yes"]
@@ -371,6 +372,7 @@ def rml_coverage_page(limits):
             if (d / "mapping.yml").exists():
                 done += 1
                 also = covered.get(r["rml_test_case"], [])
+                covers += [r["rml_test_case"]] + also
                 extra = f'<dt>Also covers</dt><dd>{E(", ".join(also))}</dd>' if also else ""
                 parts.append(case_block(f"YARRRMLTC-RML-{r['rml_test_case']}", d, readme_fields(d / "README.md"), limits, 3, extra))
         def items(xs):
@@ -391,10 +393,10 @@ def rml_coverage_page(limits):
     return (page("YARRRML: Test Cases – RML Coverage", "RML Coverage", "yarrrml-test-cases-rml-coverage",
                  "YARRRML cases (" + SPEC_LINK + ") for the test cases of the RML modules, one per distinct RML mapping "
                  "after normalization. The RML test cases are those of the following commits.</p>" + rml_versions_table() + "<p>",
-                 "".join(body)), n_cases, sum(r["representative"] == "yes" for r in rows))
+                 "".join(body)), n_cases, len(rows), sum(errors[c] == "yes" for c in covers), len(covers))
 
 
-def index_page(counts, n_examples, n_rml, n_rml_total):
+def index_page(counts, n_examples, n_rml, n_rml_total, n_covered_errors, n_covered):
     ne_path = ROOT / "rml-coverage" / "without-case.csv"
     ne = list(csv.DictReader(open(ne_path, encoding="utf-8"))) if ne_path.exists() else []
     n_needed = sum(x["expressivity_needed"] == "yes" for x in ne)
@@ -402,8 +404,10 @@ def index_page(counts, n_examples, n_rml, n_rml_total):
             f'per section of the spec; one feature with one value per case</td><td>{sum(counts.values())}</td></tr>'
             f'<tr><td><a href="spec-examples.html">Spec examples</a></td><td>The examples of the spec</td><td>{n_examples}</td></tr>'
             f'<tr><td><a href="rml-coverage.html">RML coverage</a></td><td>The test cases of the RML modules in YARRRML</td>'
-            f'<td>{n_rml} (of {n_rml_total} RML test cases; {n_needed} not expressible in YARRRML, '
-            f'{len(ne) - n_needed} that expect an error, which need no YARRRML version)</td></tr>')
+            f'<td>{n_rml} (of {n_rml_total} RML test cases: {n_covered} covered by the cases'
+            + (f', {n_covered_errors} of which expect an error' if n_covered_errors else "")
+            + f'; {n_needed} not expressible in YARRRML; {len(ne) - n_needed} that expect an error, which need no YARRRML version'
+            + (f'; {rest} neither covered nor listed as without a case' if (rest := n_rml_total - n_covered - len(ne)) else "") + ')</td></tr>')
     body = f"""
 <section id="sections"><h2>Sections</h2>
 <table class="simple"><thead><tr><th>Section</th><th>What it tests</th><th>Cases</th></tr></thead><tbody>{rows}</tbody></table></section>
@@ -435,10 +439,10 @@ def main():
     limits = burp_limits()
     compliance, counts = compliance_page(limits)
     examples, n_examples = spec_examples_page(limits)
-    rml, n_rml, n_rml_total = rml_coverage_page(limits)
+    rml, *rml_counts = rml_coverage_page(limits)
     for name, text in (("yarrrml-compliance.html", compliance),
                        ("spec-examples.html", examples), ("rml-coverage.html", rml),
-                       ("index.html", index_page(counts, n_examples, n_rml, n_rml_total))):
+                       ("index.html", index_page(counts, n_examples, *rml_counts))):
         # LF only: on Windows, write_text would add a CR before every LF, also after the CR of a case file in a CRLF checkout
         (out / name).write_text(text, encoding="utf-8", newline="\n")
         print(f"{out / name}: {len(text) // 1024} KiB")

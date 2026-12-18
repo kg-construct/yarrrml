@@ -8,7 +8,7 @@ Test suite for [YARRRML](https://w3id.org/kg-construct/yarrrml/spec), a human-fr
 | --- | --- | --- | ---: |
 | [yarrrml-compliance/](yarrrml-compliance/) | Does a processor accept every YARRRML key, short key and syntax form and translate it correctly? | Section of the [YARRRML spec](../spec/dev.html); one feature with one value per case | 385 |
 | [spec-examples/](spec-examples/) | Does a processor give the rules that the spec shows for each of its examples? | The spec's examples, generated from `../spec/dev.html` and completed to checkable cases (the spec's own tabs kept in `spec/`) | 82 |
-| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 333; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed) |
+| [rml-coverage/](rml-coverage/) | Can YARRRML express everything the RML modules test? | RML module; one case per distinct normalized RML mapping | 260 (of 355 RML test cases: 281 covered by the cases, 2 of which expect an error; 12 not expressible in YARRRML: expressivity needed; 61 expect an error: no YARRRML version needed; 1 that expects an error, RMLIOREGTC0005h, in neither list) |
 
 rml-star is deprecated and not covered.
 
