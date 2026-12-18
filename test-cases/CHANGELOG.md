@@ -5,6 +5,10 @@ A version is a dated snapshot of the web pages (`docs/<date>/`); `## Unreleased`
 
 ## Unreleased
 
+### Changed
+
+- An RML test case that expects an error is never in the "Also covers" of a case, and is in `rml-coverage/without-case.csv` also when another case has its mapping: RMLTC0019b-JSON, RMLSTC0010a and RMLIOREGTC0005h (64 RML test cases expect an error, 279 are covered by the 260 cases).
+
 ## 20261217
 
 Snapshot: [docs/20261217/](docs/20261217/).

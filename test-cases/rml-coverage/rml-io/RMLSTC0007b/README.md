@@ -10,7 +10,7 @@
 
 **RML test case**: <https://github.com/kg-construct/rml-io/tree/main/test-cases/RMLSTC0007b>
 
-**Also covers**: RMLSTC0009a, RMLSTC0010a
+**Also covers**: RMLSTC0009a
 
 **Error expected?** No
 

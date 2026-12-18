@@ -76,32 +76,32 @@ BURP checks that the expected RML gives the output of the RML test case.
 python tools/build_rml_coverage.py <dir-with-module-clones>
 ```
 
-Counted in RML test cases (a case also covers the RML test cases of its L1 group):
+Counted in RML test cases (a case also covers the RML test cases of its L1 group that expect no error):
 
 | Module | RML test cases | Cases | Covered by a case | Not expressible: expressivity needed | Error expected, cannot occur in YARRRML | Error expected when running the rules | Coverage |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| rml-core | 82 | 62 | 66 | 0 | 11 | 5 | 100% |
-| rml-io | 73 | 65 | 72 | 0 | 0 | 1 | 100% |
+| rml-core | 82 | 62 | 65 | 0 | 11 | 6 | 100% |
+| rml-io | 73 | 65 | 71 | 0 | 0 | 2 | 100% |
 | rml-io-registry | 102 | 58 | 60 | 12 | 0 | 30 | 83% |
 | rml-cc | 35 | 28 | 35 | 0 | 0 | 0 | 100% |
 | rml-fnml | 22 | 17 | 17 | 0 | 0 | 5 | 100% |
 | rml-lv | 41 | 30 | 31 | 0 | 2 | 8 | 100% |
-| **total** | 355 | 260 | 281 | 12 | 13 | 49 | 96% |
+| **total** | 355 | 260 | 279 | 12 | 13 | 51 | 96% |
 
 Coverage: the RML test cases covered by a case, of those that expect no error (covered + not expressible).
 The RML test cases that expect an error need no YARRRML version (see below).
 
-[without-case.csv](without-case.csv) lists every representative RML test case without a YARRRML case (73: 12 + 13 + 48), with the reason.
+[without-case.csv](without-case.csv) lists every RML test case without a YARRRML case (76: 12 + 13 + 51), with the reason.
 Its column `expressivity_needed` separates two kinds:
 
 - **Expressivity needed** (`yes`, 12): valid RML that YARRRML cannot express, so YARRRML lacks this expressivity
   (todo.csv #47): CSVW options other than the delimiter,
   and sources that are not files, CSVW tables or databases (DCAT, HTTP API, Kafka, MQTT, SPARQL).
-- **Expressivity not needed** (`no`, 61): RML test cases that expect an error. They need no YARRRML version:
+- **Expressivity not needed** (`no`, 64): RML test cases that expect an error. They need no YARRRML version:
   - 13 expect an error for RML that YARRRML cannot write (a literal subject or graph, two or no subject maps, a mapping
     that is not valid Turtle, a template with an unescaped `{` in a reference, a cycle of nested fields, two fields with
     the same name, a template without references in a triples map without a logical source): the error cannot occur in YARRRML.
-  - 48 expect an error when running the rules (49 RML test cases) (a missing column or value, an invalid path, query or table, an unknown
+  - 51 expect an error when running the rules (a missing column or value, an invalid path, query or table, an unknown
     function, a cycle of views, fields with the same name after a join). YARRRML can write their mapping, but the error
     comes from running the rules, not from translating YARRRML to RML. Every construct of their YARRRML and RML is in
     other cases (todo.csv #76), so they would test nothing more.
