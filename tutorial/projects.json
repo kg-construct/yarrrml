@@ -1,0 +1,10 @@
+{ "projects": [ {
+  "id": "p1",
+  "title": "Knowledge graphs",
+  "acronym": "kg",
+  "keywords": ["RML", "YARRRML"],
+  "members": [
+    { "person": "alice",
+      "role": "lead" },
+    { "person": "bob",
+      "role": "developer" } ] } ] }

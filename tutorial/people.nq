@@ -1,0 +1,10 @@
+
+<http://example.org/alice> <http://schema.org/birthDate> "1990-05-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://example.org/alice> <http://schema.org/name> "Alice" .
+<http://example.org/alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+<http://example.org/bob> <http://schema.org/birthDate> "1985-11-23"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://example.org/bob> <http://schema.org/name> "Bob" .
+<http://example.org/bob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
+<http://example.org/carol> <http://schema.org/birthDate> "1979-02-14"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://example.org/carol> <http://schema.org/name> "Carol" .
+<http://example.org/carol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://schema.org/Person> .
