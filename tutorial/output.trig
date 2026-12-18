@@ -1,0 +1,21 @@
+PREFIX ex: <http://example.org/>
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+ex:p1 a schema:Project ;
+  schema:name "Knowledge graphs"@en ;
+  schema:alternateName "KG" ;
+  schema:keywords ("RML" "YARRRML") .
+
+ex:memberships {
+  ex:p1-0 a ex:Membership ;
+    ex:member ex:alice ;
+    ex:role "lead" ;
+    rdfs:label "Alice as lead" ;
+    ex:inProject ex:p1 .
+  ex:p1-1 a ex:Membership ;
+    ex:member ex:bob ;
+    ex:role "developer" ;
+    rdfs:label "Bob as developer" ;
+    ex:inProject ex:p1 .
+}

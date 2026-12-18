@@ -4,6 +4,7 @@ YARRRML is a human readable text-based representation for declarative generation
 
 - Specification: https://w3id.org/kg-construct/yarrrml/spec
 - Test-cases: [test-cases](./test-cases)
+- Tutorial: [tutorial](./tutorial), one example that uses all supported RML modules, with its input data, RML rules, and expected RDF
 
 ## Specification
 

@@ -1,0 +1,64 @@
+prefixes:
+  ex: http://example.org/
+sources:
+  projects: [projects.json, "$.projects[*]"]
+  people:
+    viewOn: people.csv~csv
+    fields:
+      id: $(id)
+      name: $(name)
+      born: $(birthdate)
+    annotations:
+      - primaryKey: id
+  members:
+    viewOn: projects
+    fields:
+      project: $($.id)
+      member:
+        iterator: $.members[*]
+        fields:
+          person: $($.person)
+          role: $($.role)
+    leftJoin:
+      - parent: people
+        condition: [$(member.person), $(id)]
+        fields:
+          name: $(name)
+mappings:
+  person:
+    sources:
+      - people
+      - guests.csv~csv
+    s:
+      v: ex:$(id)
+      t: [people.nq]
+    po:
+      - [a, schema:Person]
+      - [schema:name, $(name)]
+      - [schema:birthDate, $(born), xsd:date]
+  project:
+    sources: projects
+    s: ex:$($.id)
+    po:
+      - [a, schema:Project]
+      - [schema:name, $($.title), en~lang]
+      - p: schema:alternateName
+        o:
+          f: toUpperCase
+          pms: [[input, $($.acronym)]]
+      - p: schema:keywords
+        o:
+          list: $($.keywords[*])
+  membership:
+    sources: members
+    s: ex:$(project)-$(member.#)
+    g: ex:memberships
+    po:
+      - [a, ex:Membership]
+      - [ex:member, ex:$(member.person)~iri]
+      - [ex:role, $(member.role)]
+      - [rdfs:label, $(name) as $(member.role)]
+      - p: ex:inProject
+        o:
+          mapping: project
+          condition: [$(project), $($.id)]
