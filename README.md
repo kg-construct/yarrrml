@@ -2,9 +2,18 @@
 
 YARRRML is a human readable text-based representation for declarative generation rules.
 
-- Specification: https://w3id.org/kg-construct/yarrrml/spec
-- Test-cases: [test-cases](./test-cases)
-- Tutorial: [tutorial](./tutorial), one example that uses all supported RML modules, with its input data, RML rules, and expected RDF
+## Getting started
+
+- [Tutorial](./tutorial): one example that uses all supported RML modules, from YARRRML to RDF, with its input data, RML rules, and expected RDF
+- [Specification](https://w3id.org/kg-construct/yarrrml/spec)
+- [Test cases](https://w3id.org/kg-construct/yarrrml/test-cases) ([source](./test-cases))
+- [Validator](spec/grammar/validator) for YARRRML documents
+
+Implementations:
+
+- [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser) (JavaScript, npm `@rmlio/yarrrml-parser`) translates YARRRML to RML: `npx @rmlio/yarrrml-parser -i mapping.yml -o mapping.ttl`
+- [Yatter](https://github.com/citiususc/yatter) (Python) translates YARRRML to RML
+- [Morph-KGC](https://github.com/morph-kgc/morph-kgc) is an RML processor with its own YARRRML translator; it does not support logical views and logical targets yet
 
 ## Specification
 
@@ -12,7 +21,7 @@ The specification webpage is generated from directory [/spec](spec).
 
 It is accessible using URL https://w3id.org/kg-construct/yarrrml/spec.
 
-#### Edition quickstart
+### Edition quickstart
 
 - cd to [/spec](spec)
 - Edit dev.html

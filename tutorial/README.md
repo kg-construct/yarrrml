@@ -22,14 +22,25 @@ A YARRRML translator turns a YARRRML document into RML, and an RML processor run
 mapping.yml --(YARRRML translator)--> mapping.ttl --(RML processor + input data)--> RDF
 ```
 
-For example, with [YARRRML-Parser](https://github.com/RMLio/yarrrml-parser):
+Prerequisites: [Node.js](https://nodejs.org) for `npx`, and Java 21 or later for the RML processor [BURP](https://github.com/kg-construct/BURP).
+Download `burp.jar` from the [BURP releases](https://github.com/kg-construct/BURP/releases).
+
+Copy this folder first: the rules write `people.nq` in the folder where they run, and that would overwrite the expected file.
+In the copy:
 
 ```sh
 npx @rmlio/yarrrml-parser -f RMLKGC -i mapping.yml -o generated.ttl
+java -jar burp.jar -m generated.ttl -o result.trig
 ```
 
-Then run the RML rules with an RML processor that supports the RML modules above, in this folder, so that the relative file paths resolve.
-[Morph-KGC](https://github.com/morph-kgc/morph-kgc) also reads YARRRML directly.
+The first command translates the YARRRML document to RML ([YARRRML-Parser](https://github.com/RMLio/yarrrml-parser)).
+The second runs the RML rules: `people.nq` gets the people, and `result.trig` gets the other triples.
+The relative file paths in the rules resolve against the folder of the rules.
+
+BURP (0.1.4) does not support the default function `rml-fn:toUpperCase` yet, so it stops at the function of this example (see [Functions](#functions-rml-fnml)).
+With another function for that one object, BURP generates the RDF of [people.nq](people.nq) and [output.trig](output.trig).
+Other processors that support the RML modules above can run `generated.ttl` too.
+[Morph-KGC](https://github.com/morph-kgc/morph-kgc) also reads YARRRML directly, but does not support logical views and logical targets yet.
 
 ## RML in a few words
 
